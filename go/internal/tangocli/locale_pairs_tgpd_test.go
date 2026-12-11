@@ -1,8 +1,8 @@
 //ff:func feature=cli type=command control=sequence
-//ff:what localePairsTGPd — the KO/EN document pairs of TGP-020…024 for TestLocalePairs
+//ff:what localePairsTGPd — the KO/EN document pairs of TGP-020…026 for TestLocalePairs
 package tangocli
 
-// localePairsTGPd returns the KO/EN document pairs of the codes TGP-020…024 (see
+// localePairsTGPd returns the KO/EN document pairs of the codes TGP-020…026 (see
 // localePair): one row per sub-case, each pair the same fault written in
 // either edition, with the code both must give and where.
 func localePairsTGPd() []localePair {
@@ -33,5 +33,6 @@ func localePairsTGPd() []localePair {
 		{code: "TGP-024", sub: "024 level on rule", want: "TGP-024", ko: kh + "## tango:규칙\n- `r` 은 실패를 보고하는 `f`.`R` 쓰는 규칙이다\n\n" + kc, en: eh + "## tango:Rules\n- `r` uses `f`.`R`, level fail\n\n" + ec, koAt: "8:3", enAt: "8:3"},
 		{code: "TGP-024", sub: "024 checking on rule", want: "TGP-024", ko: kh + "## tango:규칙\n- `r` 은 `C` 판정 쓰는 규칙이다\n\n" + kc, en: eh + "## tango:Rules\n- `r` uses checking `C`\n\n" + ec, koAt: "8:3", enAt: "8:3"},
 		{code: "TGP-024", sub: "024 checking on rule2", want: "TGP-024", ko: kh + "## tango:규칙\n- `r` 은 `C` 판정 쓰는 규칙이다\n\n" + kc, en: eh + "## tango:Rules\n- `r` checking `C`\n\n" + ec, koAt: "8:3", enAt: "8:3"},
+		{code: "TGP-026", sub: "026 see go import path", want: "TGP-026", ko: "## tango:주제\n- 이 문서는 `p` 의 `d` 이다\n\n## tango:참조\n- `f` 는 `github.com/toulminhq/tangostd/go/f` 에서 참조한다\n\n" + kr + kc, en: "## tango:Subject\n- this document is `d` of `p`\n\n## tango:See\n- see `f` from `github.com/toulminhq/tangostd/go/f`\n\n" + er + ec, koAt: "5:3", enAt: "5:3"},
 	}
 }

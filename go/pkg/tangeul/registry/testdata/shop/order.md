@@ -6,7 +6,7 @@
 ## tango:See
 - see `adm` from `../admin`
 - see `log` from `log`
-- see `bank` from `example.com/bank`
+- see `bank` from `bank`
 
 ## tango:Cases
 - in case of `placed`

@@ -27,8 +27,8 @@ func TestCheckFuncsLocales(t *testing.T) {
 	for name, src := range files {
 		writeCheckFile(t, filepath.Join(dir, name), src)
 	}
-	const koHead = "## tango:주제\n- 이 문서는 `p` 의 `d` 이다\n\n## tango:참조\n- `c` 는 `example.com/fx/calls` 에서 참조한다\n- `nf` 는 `example.com/fx/nofuncs` 에서 참조한다\n- `m` 는 `example.com/fx/missing` 에서 참조한다\n\n"
-	const enHead = "## tango:Subject\n- this document is `d` of `p`\n\n## tango:See\n- see `c` from `example.com/fx/calls`\n- see `nf` from `example.com/fx/nofuncs`\n- see `m` from `example.com/fx/missing`\n\n"
+	const koHead = "## tango:주제\n- 이 문서는 `p` 의 `d` 이다\n\n## tango:참조\n- `c` 는 `calls` 에서 참조한다\n- `nf` 는 `nofuncs` 에서 참조한다\n- `m` 는 `missing` 에서 참조한다\n\n"
+	const enHead = "## tango:Subject\n- this document is `d` of `p`\n\n## tango:See\n- see `c` from `calls`\n- see `nf` from `nofuncs`\n- see `m` from `missing`\n\n"
 	koRule := func(fn string) string {
 		return koHead + "## tango:규칙\n- `r` 은 " + fn + " 쓰는 규칙이다\n\n## tango:사안\n- `C` 의 경우에\n  1. `r` 은 일반 규칙이다\n"
 	}

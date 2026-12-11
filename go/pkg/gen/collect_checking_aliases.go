@@ -6,7 +6,7 @@ import "github.com/toulminhq/tango/go/pkg/ast"
 
 // collectCheckingAliases scans every case node's "checking" clause for an
 // alias-qualified target and returns the set of aliases used. Unlike a
-// "using" alias (a Go import path), a checking alias names a sibling TANGEUL
+// "using" alias (a logical path resolved to a Go import path), a checking alias names a sibling TANGEUL
 // document, so buildAliasImports resolves it via deriveGoImportPath rather
 // than resolveSeePath.
 func collectCheckingAliases(doc *ast.Document) map[string]bool {

@@ -9,7 +9,8 @@ import "github.com/toulminhq/tango/go/pkg/materialize"
 // a TANGO package to the Go import path of that package's generated code, as
 // registry.TangoImports resolves it (the registry alone decides a See path's
 // kind and resolves TANGO package paths). A See alias not in Imports is a Go
-// package, imported by its path as written (resolveSeePath).
+// package, imported by the Go import path its logical path resolves to
+// (resolveSeePath: tango/…, tangostd/…, else under the document's module).
 type GenerateOptions struct {
 	Loaders materialize.DefinitionLoaderRegistry
 	Imports map[string]string

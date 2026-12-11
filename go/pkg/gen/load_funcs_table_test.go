@@ -13,10 +13,10 @@ func TestLoadFuncsTable(t *testing.T) {
 	doc := &ast.Document{
 		Path: "testdata/funcsmod/policy.md",
 		Sees: []ast.See{
-			{Alias: "c", Package: "example.com/funcsmod/calls"},
-			{Alias: "t", Package: "example.com/funcsmod/toulmin"},
-			{Alias: "d", Package: "example.com/funcsmod/dynamic"},
-			{Alias: "m", Package: "example.com/funcsmod/missing"},
+			{Alias: "c", Package: "calls"},
+			{Alias: "t", Package: "toulmin"},
+			{Alias: "d", Package: "dynamic"},
+			{Alias: "m", Package: "missing"},
 		},
 	}
 	if got := loadFuncsTable(doc, "m"); got.Problem == "" || got.Declared || got.Entries != nil || strings.Contains(got.Problem, "\n") {

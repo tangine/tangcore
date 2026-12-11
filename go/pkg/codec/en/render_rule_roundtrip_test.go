@@ -18,7 +18,7 @@ import (
 // expression rule form is rejected with TGP-020.
 func TestRenderRuleRoundtrip(t *testing.T) {
 	head := "## tango:Subject\n- this document is `demo` of `p`\n\n" +
-		"## tango:See\n- see `expression` from `github.com/toulminhq/tangostd/go/expression`\n\n" +
+		"## tango:See\n- see `expression` from `tangostd/expression`\n\n" +
 		"## tango:Definitions\n- `limit` means [\"a\", \"b\"]\n\n"
 	src := head + "## tango:Rules\n" +
 		"- `a` uses `expression`.`IsNotEmpty` with {value: ctx[\"users\"]}\n" +

@@ -16,7 +16,7 @@ package translatego
 func noCasesTree() map[string]string {
 	return map[string]string{
 		"policy/policy.md": "## tango:Subject\n- this document is `policy` of `policy`\n\n" +
-			"## tango:See\n- see `expression` from `github.com/toulminhq/tangostd/go/expression`\n\n" +
+			"## tango:See\n- see `expression` from `tangostd/expression`\n\n" +
 			"## tango:Rules\n- `funded` uses `expression`.`IsGreaterThan` with {value: ctx[\"balance\"], target: 0}\n\n" +
 			"## tango:Cases\n" +
 			"- in case of `approved`\n" +

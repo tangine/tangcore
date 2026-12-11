@@ -36,7 +36,7 @@ func TestRunGenBranches(t *testing.T) {
 	}
 	saveTangeul(t, filepath.Join(nomod, "bank", "core", "core.geul"), buildJudgeTransferDoc())
 	load := filepath.Join(t.TempDir(), "load.md")
-	writeCheckFile(t, load, "## tango:Subject\n- this document is `l` of `load`\n\n## tango:See\n- see `m` from `example.com/missing`\n\n"+
+	writeCheckFile(t, load, "## tango:Subject\n- this document is `l` of `load`\n\n## tango:See\n- see `m` from `missing`\n\n"+
 		"## tango:Rules\n- `ok` uses `m`.`X`\n\n## tango:Cases\n- in case of `n`\n  1. `ok` is a general rule\n")
 	txt := filepath.Join(t.TempDir(), "notes.txt")
 	writeCheckFile(t, txt, "hi\n")
@@ -67,7 +67,7 @@ func TestRunGenBranches(t *testing.T) {
 		{"geul imports", genCmdWith(t), filepath.Join(nomod, "transfer.geul"), "no go.mod"},
 		{"geul generate", genCmdWith(t), zero, `7:00`},
 		{"geul -o is a file", genCmdWith(t, "-o", file), judge, "not a directory"},
-		{"funcs load", genCmdWith(t), load, "load.md:5:16: TGV-040 error: see `m`: cannot locate Go package \"example.com/missing\""},
+		{"funcs load", genCmdWith(t), load, "load.md:5:16: TGV-040 error: see `m`: cannot locate Go package \"missing\""},
 	} {
 		tt.cmd.SetOut(&bytes.Buffer{})
 		tt.cmd.SetErr(&bytes.Buffer{})

@@ -12,7 +12,7 @@ func TestCaseNodeFuncErrs(t *testing.T) {
 	const p = "testdata/funcsmod/policy.md"
 	doc := &ast.Document{
 		Path: p,
-		Sees: []ast.See{{Alias: "c", Package: "example.com/funcsmod/calls"}},
+		Sees: []ast.See{{Alias: "c", Package: "calls"}},
 		Cases: []ast.Case{{Name: "ok", Nodes: []ast.Node{
 			{Name: "plain", Line: 1},
 			{Name: "local", Using: &ast.Ref{Name: "Respond"}, Line: 2},

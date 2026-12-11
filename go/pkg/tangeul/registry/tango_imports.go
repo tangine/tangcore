@@ -15,7 +15,8 @@ import (
 // directory; such a local package wins over a Go package of the same path):
 // the module path of the nearest go.mod at or above that directory joined
 // with the directory below the module root (goImportPath). A See naming a Go
-// package is left out — gen imports its path as written. This is what
+// package is left out — gen resolves its logical path to a Go import path
+// (tango/…, tangostd/…, else under the document's module). This is what
 // gen.GenerateOptions.Imports takes. The error is a referenced directory that
 // cannot be read or has no enclosing Go module.
 func TangoImports(doc *ast.Document) (map[string]string, error) {

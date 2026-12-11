@@ -7,9 +7,9 @@ import "github.com/toulminhq/tango/go/pkg/ast"
 // resolveAliasImport resolves a single See alias into an importSpec bound to
 // the alias's Go import name (goImportName). An alias in tango names a TANGO
 // package, whose generated code's import path the registry resolved
-// (GenerateOptions.Imports). Any other alias is a Go package: its See path
-// mapped by resolveSeePath (the `tango/` shortcut), or "tango/<alias>" when
-// no See declares it.
+// (GenerateOptions.Imports). Any other alias is a Go package: its logical
+// See path mapped by resolveSeePath under the document's module
+// (docModulePath), or "tango/<alias>" when no See declares it.
 func resolveAliasImport(doc *ast.Document, alias string, tango map[string]string) importSpec {
 	if path, ok := tango[alias]; ok {
 		return importSpec{Alias: goImportName(alias), Path: path}
@@ -18,5 +18,5 @@ func resolveAliasImport(doc *ast.Document, alias string, tango map[string]string
 	if see, ok := findSee(doc, alias); ok {
 		path = see.Package
 	}
-	return importSpec{Alias: goImportName(alias), Path: resolveSeePath(path)}
+	return importSpec{Alias: goImportName(alias), Path: resolveSeePath(path, docModulePath(doc))}
 }

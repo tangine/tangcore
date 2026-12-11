@@ -4,7 +4,7 @@ package translatego
 
 // funcsTree returns, as writeTree takes them, module fx with the Go package
 // fx/calls (no Funcs registry) and the TANGO package pol whose rule `ok`
-// uses `c`.`Gate` through See `c` from `fx/calls`: the package check accepts
+// uses `c`.`Gate` through See `c` from `calls`: the package check accepts
 // it, gen.CheckFuncs reports that fx/calls has no Funcs.
 func funcsTree() map[string]string {
 	return map[string]string{
@@ -12,7 +12,7 @@ func funcsTree() map[string]string {
 		"calls/calls.go": "package calls\n\nfunc Gate() {}\n",
 		"pol/p.md": "# Policy\n\n" +
 			"## tango:Subject\n- this document is `p` of `pol`\n\n" +
-			"## tango:See\n- see `c` from `fx/calls`\n\n" +
+			"## tango:See\n- see `c` from `calls`\n\n" +
 			"## tango:Rules\n- `ok` uses `c`.`Gate`\n\n" +
 			"## tango:Cases\n" +
 			"- in case of `n`\n" +

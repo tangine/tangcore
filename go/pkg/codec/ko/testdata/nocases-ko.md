@@ -2,7 +2,7 @@
 - 이 문서는 `testdata` 의 `heartbeat` 이다
 
 ## tango:참조
-- `audit` 은 `example.com/audit` 에서 참조한다
+- `audit` 은 `audit` 에서 참조한다
 
 ## tango:업무
 - `ping` 을 한다면

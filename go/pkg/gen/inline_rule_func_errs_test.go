@@ -10,7 +10,7 @@ import (
 
 func TestInlineRuleFuncErrs(t *testing.T) {
 	const p = "testdata/funcsmod/policy.md"
-	doc := &ast.Document{Path: p, Sees: []ast.See{{Alias: "c", Package: "example.com/funcsmod/calls"}}, Rules: []ast.InlineRule{
+	doc := &ast.Document{Path: p, Sees: []ast.See{{Alias: "c", Package: "calls"}}, Rules: []ast.InlineRule{
 		{Name: "none", Line: 1},
 		{Name: "local", Using: &ast.Ref{Name: "Nope"}, Line: 2},
 		{Name: "ok", Using: &ast.Ref{Alias: "c", Name: "Allow"}, Line: 3},

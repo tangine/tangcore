@@ -5,6 +5,7 @@ package ko
 import (
 	"github.com/toulminhq/tango/go/pkg/ast"
 	"github.com/toulminhq/tango/go/pkg/codec/scan"
+	"github.com/toulminhq/tango/go/pkg/diag"
 )
 
 // seeItemKo matches a 참조 statement against seePatKo: the alias first, then
@@ -17,6 +18,9 @@ func seeItemKo(it scan.Item, path string) (ast.See, error) {
 	caps, ok := matchPatternKo(seePatKo, toks)
 	if !ok {
 		return ast.See{}, formMissKo(toks, "참조한다", "`p` 는 `path` 에서 참조한다", it.No, path)
+	}
+	if msg, bad := seePathProblemKo(caps["path"][0].Parts[0]); bad {
+		return ast.See{}, errAtKo(path, it.No, diag.CodeSeePath, "%s", msg)
 	}
 	see := ast.See{Alias: caps["alias"][0].Parts[0], Package: caps["path"][0].Parts[0], AliasSpan: tokSpanKo(it, caps["alias"][0]), PackageSpan: tokSpanKo(it, caps["path"][0])}
 	see.Line, see.Col, see.EndLine, see.EndCol = stmtPosKo(it)

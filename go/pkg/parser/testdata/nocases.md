@@ -2,7 +2,7 @@
 - this document is `heartbeat` of `testdata`
 
 ## tango:See
-- see `audit` from `example.com/audit`
+- see `audit` from `audit`
 
 ## tango:Provides
 - provides `ping`

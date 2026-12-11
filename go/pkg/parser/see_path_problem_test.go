@@ -1,0 +1,34 @@
+//ff:func feature=tango type=parser control=iteration dimension=1
+//ff:what TestSeePathProblem — a Go import path See gives TGP-026 naming the logical path; logical and relative paths pass
+package parser
+
+import (
+	"strings"
+	"testing"
+
+	"github.com/toulminhq/tango/go/pkg/diag"
+)
+
+func TestSeePathProblem(t *testing.T) {
+	bad := []struct{ path, want string }{
+		{"github.com/toulminhq/tangostd/go/errors", `write the logical path "tangostd/errors"`},
+		{"github.com/toulminhq/tango/go/pkg/log", `write the logical path "tango/log"`},
+		{"example.com/app/internal/pay", "relative to the project root, without the module path"},
+	}
+	for _, c := range bad {
+		it := item{Text: "see `x` from `" + c.path + "`", Line: 7}
+		_, err := parseSeeItem(it, "t.md")
+		if err == nil {
+			t.Fatalf("%s: expected TGP-026", c.path)
+		}
+		le, ok := err.(*lineError)
+		if !ok || le.Code != diag.CodeSeePath || le.Line != 7 || !strings.Contains(le.Msg, c.want) {
+			t.Errorf("%s: got %v", c.path, err)
+		}
+	}
+	for _, p := range []string{"tangostd/errors", "tango/log", "internal/pay", "admin", "./admin", "../admin", "..", "yongol/model"} {
+		if msg, isBad := seePathProblem(p); isBad {
+			t.Errorf("%s: unexpected problem %q", p, msg)
+		}
+	}
+}

@@ -7,7 +7,7 @@ import "path/filepath"
 // resolveCheckingAliasPath resolves a checking-alias's See.Package into an
 // absolute .geul file path, relative to the directory of the document
 // that declared it (referencingDocPath, i.e. ast.Document.Path). Unlike
-// gen's resolveSeePath (Go-import resolution for `using`), Package here is a
+// gen's resolveSeePath (logical path to Go import path for `using`), Package here is a
 // filesystem path: a missing ".geul" extension is appended, and the
 // result is resolved to a cleaned absolute path.
 func resolveCheckingAliasPath(referencingDocPath, pkg string) (string, error) {

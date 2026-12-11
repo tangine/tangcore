@@ -40,7 +40,7 @@ func writeGenTree(t *testing.T, module bool) string {
 			"  1. do `reserve` when `can order`\n",
 		"shop/payment.md": "# 결제\n\n" +
 			"## tango:주제\n- 이 문서는 `shop` 의 `payment` 이다\n\n" +
-			"## tango:참조\n- `expression` 은 `github.com/toulminhq/tangostd/go/expression` 에서 참조한다\n\n" +
+			"## tango:참조\n- `expression` 은 `tangostd/expression` 에서 참조한다\n\n" +
 			"## tango:규칙\n- `소액` 은 {value: 맥락[\"amount\"], target: 100} 을 기준으로 하는 `expression`.`IsLessThan` 쓰는 규칙이다\n\n" +
 			"## tango:사안\n" +
 			"- `결제 가능` 의 경우에\n" +
@@ -50,7 +50,7 @@ func writeGenTree(t *testing.T, module bool) string {
 			"  1. `can order` 면 `charge` 한다\n",
 		"bank/account.md": "# Account\n\n" +
 			"## tango:Subject\n- this document is `account` of `bank`\n\n" +
-			"## tango:See\n- see `expression` from `github.com/toulminhq/tangostd/go/expression`\n\n" +
+			"## tango:See\n- see `expression` from `tangostd/expression`\n\n" +
 			"## tango:Rules\n- `funded` uses `expression`.`IsGreaterThan` with {value: ctx[\"balance\"], target: 0}\n\n" +
 			"## tango:Cases\n" +
 			"- in case of `solvent`\n" +

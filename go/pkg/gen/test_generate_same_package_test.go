@@ -12,7 +12,7 @@ import (
 func TestGenerateSamePackage(t *testing.T) {
 	src := "" +
 		"## tango:Subject\n- this document is `order` of `shop`\n\n" +
-		"## tango:See\n- see `bank` from `example.com/bank`\n\n" +
+		"## tango:See\n- see `bank` from `bank`\n\n" +
 		"## tango:Cases\n" +
 		"- in case of `placed`\n" +
 		"  1. `pay ok` is a general rule checking `paid`\n\n" +

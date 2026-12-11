@@ -33,6 +33,9 @@ func parseSeeItem(it item, path string) (ast.See, error) {
 	if err := rejectChildren(it, path); err != nil {
 		return ast.See{}, err
 	}
+	if msg, bad := seePathProblem(pkg); bad {
+		return ast.See{}, errAt(path, it.Line, diag.CodeSeePath, "%s", msg)
+	}
 	s := ast.See{Alias: alias, Package: pkg, Line: it.Line, AliasSpan: aliasSpan, PackageSpan: pkgSpan}
 	s.Col, s.EndLine, s.EndCol = stmtPos(it)
 	return s, nil

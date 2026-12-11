@@ -25,7 +25,7 @@ import (
 func TestCompileSyntheticDoc(t *testing.T) {
 	src := "" +
 		"## tango:Subject\n- this document is `demo` of `demo`\n\n" +
-		"## tango:See\n- see `expression` from `github.com/toulminhq/tangostd/go/expression`\n\n" +
+		"## tango:See\n- see `expression` from `tangostd/expression`\n\n" +
 		"## tango:Definitions\n- `threshold` means 5\n\n" +
 		"## tango:Rules\n- `qualifies` uses `expression`.`IsAtLeast` with {value: ctx[\"score\"], target: 5}\n\n" +
 		"## tango:Cases\n" +

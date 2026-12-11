@@ -31,7 +31,7 @@ import (
 func TestCompilePackageDocs(t *testing.T) {
 	order := "# order\n\n" +
 		"## tango:Subject\n- this document is `order` of `shop`\n\n" +
-		"## tango:See\n- see `expression` from `github.com/toulminhq/tangostd/go/expression`\n\n" +
+		"## tango:See\n- see `expression` from `tangostd/expression`\n\n" +
 		"## tango:Rules\n" +
 		"- `stock ok` uses `hasStock` with {sku: ctx[\"req\"][\"sku\"], opts: {min: 1, who: ctx[\"user\"]}}\n" +
 		"- `big order` uses `expression`.`IsGreaterThan` with {value: ctx[\"qty\"], target: 10}\n\n" +
@@ -52,7 +52,7 @@ func TestCompilePackageDocs(t *testing.T) {
 		"  1. do `notify` once when `can order`\n"
 	payment := "# 결제\n\n" +
 		"## tango:주제\n- 이 문서는 `shop` 의 `payment` 이다\n\n" +
-		"## tango:참조\n- `expression` 은 `github.com/toulminhq/tangostd/go/expression` 에서 참조한다\n\n" +
+		"## tango:참조\n- `expression` 은 `tangostd/expression` 에서 참조한다\n\n" +
 		"## tango:규칙\n" +
 		"- `카드 유효` 는 {card: 맥락[\"req\"][\"card\"], meta: {who: 맥락[\"user\"]}, list: [맥락[\"user\"]]} 을 기준으로 하는 `cardValid` 쓰는 규칙이다\n" +
 		"- `소액` 은 {value: 맥락[\"amount\"], target: 100} 을 기준으로 하는 `expression`.`IsLessThan` 쓰는 규칙이다\n\n" +

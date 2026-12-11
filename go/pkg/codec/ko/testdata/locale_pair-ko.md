@@ -5,7 +5,7 @@
 
 ## tango:참조
 - `정책` 은 `app/policy` 에서 참조한다
-- `expression` 은 `github.com/toulminhq/tangostd/go/expression` 에서 참조한다
+- `expression` 은 `tangostd/expression` 에서 참조한다
 - `관리자` 은 `admin` 에서 참조한다
 
 ## tango:정의

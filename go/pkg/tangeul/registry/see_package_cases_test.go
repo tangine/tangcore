@@ -15,7 +15,7 @@ func TestSeePackageCases(t *testing.T) {
 	lib := &tangoPackage{Dir: "lib", Docs: []*packageDoc{{AST: &ast.Document{Cases: []ast.Case{{Name: "y"}}}}}}
 	bad := &tangoPackage{Dir: "bad", Err: errors.New("denied")}
 	d := &packageDoc{Path: "app/a.md", Tango: map[string]*tangoPackage{"lib": lib, "bad": bad}, AST: &ast.Document{Sees: []ast.See{
-		{Alias: "gopkg", Package: "example.com/gopkg", Line: 3},
+		{Alias: "gopkg", Package: "gopkg", Line: 3},
 		{Alias: "bad", Package: "../bad", Line: 4},
 		{Alias: "lib", Package: "../lib", Line: 5},
 	}}}

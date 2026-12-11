@@ -10,7 +10,7 @@ import (
 
 func TestExecFuncErrs(t *testing.T) {
 	const p = "testdata/funcsmod/policy.md"
-	doc := &ast.Document{Path: p, Sees: []ast.See{{Alias: "c", Package: "example.com/funcsmod/calls"}}}
+	doc := &ast.Document{Path: p, Sees: []ast.See{{Alias: "c", Package: "calls"}}}
 	execs := []ast.Exec{
 		{Kind: ast.DoExec, Line: 1},
 		{Kind: ast.DoExec, Func: &ast.Ref{Name: "local"}, Line: 2},

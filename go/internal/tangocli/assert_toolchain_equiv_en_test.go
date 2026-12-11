@@ -17,7 +17,8 @@ import (
 // assertToolchainEquiv takes the judgment-only part (judgmentOnlySource) of the
 // parser-testdata fixture named `name` — a provides do statement has no .geul
 // slot yet — parses it directly (astA), then encodes+saves+loads it into astB
-// via the codec and stream, and
+// via the codec and stream, both placed in one stubbed directory (stubbedDir:
+// the same module, so their logical See paths resolve alike), and
 // asserts gen.Generate and effects.Closure for the fixture's single endpoint agree
 // across the two paths — the .geul path must reproduce the old text-direct
 // output byte-for-byte.
@@ -29,7 +30,8 @@ func assertToolchainEquiv(t *testing.T, name, endpoint string) {
 		t.Fatalf("%s: read: %v", name, err)
 	}
 	src = judgmentOnlySource(src)
-	astA, err := parser.ParseSource(string(src), p)
+	dir := stubbedDir(t)
+	astA, err := parser.ParseSource(string(src), filepath.Join(dir, name))
 	if err != nil {
 		t.Fatalf("%s: direct parse: %v", name, err)
 	}
@@ -37,7 +39,7 @@ func assertToolchainEquiv(t *testing.T, name, endpoint string) {
 	if err != nil {
 		t.Fatalf("%s: Encode: %v", name, err)
 	}
-	out := filepath.Join(stubbedDir(t), "equiv.geul")
+	out := filepath.Join(dir, "equiv.geul")
 	if err := tangeul.Save(d, out); err != nil {
 		t.Fatalf("%s: Save: %v", name, err)
 	}

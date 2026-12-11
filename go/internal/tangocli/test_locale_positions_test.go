@@ -26,8 +26,8 @@ func TestLocalePositions(t *testing.T) {
 	} {
 		writeCheckFile(t, filepath.Join(dir, name), src)
 	}
-	const koHead = "## tango:주제\n- 이 문서는 `p` 의 `d` 이다\n\n## tango:참조\n- `c` 는 `example.com/fx/calls` 에서 참조한다\n\n"
-	const enHead = "## tango:Subject\n- this document is `d` of `p`\n\n## tango:See\n- see `c` from `example.com/fx/calls`\n\n"
+	const koHead = "## tango:주제\n- 이 문서는 `p` 의 `d` 이다\n\n## tango:참조\n- `c` 는 `calls` 에서 참조한다\n\n"
+	const enHead = "## tango:Subject\n- this document is `d` of `p`\n\n## tango:See\n- see `c` from `calls`\n\n"
 	koCase := "## tango:사안\n- `가능` 의 경우에\n  1. `조건` 은 일반 규칙이다\n\n"
 	enCase := "## tango:Cases\n- in case of `가능`\n  1. `조건` is a general rule\n\n"
 	koDo := func(stmt string) string {
@@ -60,8 +60,8 @@ func TestLocalePositions(t *testing.T) {
 			side{koDo("`가능` 이면 `c`.`Respond` 해서 {id: 맥락[\"같은\"], id2: 맥락[\"같은\"]} 에 쓴다"), "맥락[\"같은\"]", 13, 1},
 			side{enDo("do `c`.`Respond` into {id: ctx[\"같은\"], id2: ctx[\"같은\"]} when `가능`"), "ctx[\"같은\"]", 13, 1}},
 		{"See alias that is not a Go identifier", "TGV-011", "d.md",
-			side{"## tango:주제\n- 이 문서는 `p` 의 `d` 이다\n\n## tango:참조\n- `별-칭` 는 `example.com/x` 에서 참조한다\n\n" + koCase, "`별-칭`", 5, 0},
-			side{"## tango:Subject\n- this document is `d` of `p`\n\n## tango:See\n- see `별-칭` from `example.com/x`\n\n" + enCase, "`별-칭`", 5, 0}},
+			side{"## tango:주제\n- 이 문서는 `p` 의 `d` 이다\n\n## tango:참조\n- `별-칭` 는 `x` 에서 참조한다\n\n" + koCase, "`별-칭`", 5, 0},
+			side{"## tango:Subject\n- this document is `d` of `p`\n\n## tango:See\n- see `별-칭` from `x`\n\n" + enCase, "`별-칭`", 5, 0}},
 		{"package name main", "TGV-023", "d.md",
 			side{"## tango:주제\n- 이 문서는 `main` 의 `문서` 이다\n\n" + koCase, "`main`", 2, 0},
 			side{"## tango:Subject\n- this document is `문서` of `main`\n\n" + enCase, "`main`", 2, 0}},

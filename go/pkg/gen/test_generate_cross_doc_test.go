@@ -46,7 +46,7 @@ func TestGenerateCrossDoc(t *testing.T) {
 	// wrapper expansion.
 	gateSrc := "" +
 		"## tango:Subject\n- this document is `gate` of `gate`\n\n" +
-		"## tango:See\n- see `expression` from `github.com/toulminhq/tangostd/go/expression`\n\n" +
+		"## tango:See\n- see `expression` from `tangostd/expression`\n\n" +
 		"## tango:Rules\n- `qualifies` uses `expression`.`IsAtLeast` with {value: ctx[\"score\"], target: 5}\n\n" +
 		"## tango:Cases\n" +
 		"- in case of `can pass`\n" +

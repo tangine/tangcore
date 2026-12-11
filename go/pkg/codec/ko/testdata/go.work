@@ -7,9 +7,9 @@ use (
 	./stubs/app/loan
 	./stubs/app/log
 	./stubs/app/policy
+	./stubs/audit
 	./stubs/bank/core
 	./stubs/bank/policy
-	./stubs/example.com/audit
 	./stubs/github.com/toulminhq/tango/go/pkg/log
 	./stubs/reins/gate
 	./stubs/robot/arm

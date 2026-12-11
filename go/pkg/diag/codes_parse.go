@@ -31,4 +31,5 @@ const (
 	// TGP-023 retired: reserved quantifier of the removed condition rule.
 	CodeOwnership = "TGP-024" // property written on the wrong owner (weight on a rule, checking in a rule)
 	// TGP-025 retired: host-call marker of the removed condition rule.
+	CodeSeePath = "TGP-026" // See path written as a Go import path (domain first element) instead of a logical path
 )

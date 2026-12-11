@@ -11,7 +11,7 @@ import (
 
 func TestGenerateDocument(t *testing.T) {
 	funcsErr := &ast.Document{Path: "testdata/funcsmod/policy.md", Package: "p", Subject: "p",
-		Sees:  []ast.See{{Alias: "c", Package: "example.com/funcsmod/calls"}},
+		Sees:  []ast.See{{Alias: "c", Package: "calls"}},
 		Cases: []ast.Case{{Name: "n", Nodes: []ast.Node{{Name: "x", Using: &ast.Ref{Alias: "c", Name: "Nope"}, Line: 4}}}}}
 	loaderErr := &ast.Document{Path: "/p.md", Package: "p", Subject: "list", Defs: []ast.Definition{{Name: "domains", Kind: ast.FileSpecDef, LoadType: "JSON list", FilePath: "x.json", Line: 3}}}
 	ruleErr := &ast.Document{Package: "p", Subject: "t", Rules: []ast.InlineRule{{Name: "bad"}}}

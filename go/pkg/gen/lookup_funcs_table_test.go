@@ -11,7 +11,7 @@ import (
 func TestLookupFuncsTable(t *testing.T) {
 	doc := &ast.Document{
 		Path: "testdata/funcsmod/policy.md",
-		Sees: []ast.See{{Alias: "t", Package: "example.com/funcsmod/toulmin"}},
+		Sees: []ast.See{{Alias: "t", Package: "toulmin"}},
 	}
 	sentinel := &funcsTable{ImportPath: "cached"}
 	cache := map[string]*funcsTable{"x": sentinel}

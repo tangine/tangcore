@@ -36,9 +36,9 @@ summaries — and the two editions differ only in language: one fault is one
 diagnostic code in either ([DIAGNOSTICS.ko.md](../DIAGNOSTICS.ko.md)).
 
 Judgment has three layers: an atomic judgment is a rule function (Go —
-your host function or tangostd's `github.com/toulminhq/tangostd/go/expression`
-comparisons such as `IsAtLeast`, `IsIn`, `IsNotEmpty`, declared through See
-and a `tango:Rules` host rule with `{…}` arguments); combining judgments
+your host function or the comparisons of tangostd's `expression` package
+(`` see `expression` from `tangostd/expression` ``) such as `IsAtLeast`,
+`IsIn`, `IsNotEmpty`, declared through See and a `tango:Rules` host rule with `{…}` arguments); combining judgments
 (warrants, rebuttals, exceptions, `checking` another case) is a case; the
 conclusion is the toulmin evaluation. Quantifiers are expressed by case
 combination (a case form judging each element of a list is decision pending).
@@ -48,7 +48,7 @@ combination (a case form judging each element of a list is decision pending).
 | Section | Purpose |
 |---|---|
 | `tango:Subject` | names the package and the document (`this document is \`name\` of \`package\``) |
-| `tango:See` | imports (`see \`alias\` from \`pkg/path\``) |
+| `tango:See` | imports (`see \`alias\` from \`pkg/path\``); a TANGO package directory relative to the document, or a Go package's language-neutral logical path (`tango/<pkg>`, `tangostd/<pkg>`, else relative to the project root) — a Go import path (`github.com/…`) is TGP-026 |
 | `tango:Definitions` | constants, struct types, inline JSON string-list Specs, and registry-loaded file Specs |
 | `tango:Rules` | named host rules (`` `n` uses `alias`.`F` ``, KO `` `n` 은 … `별칭`.`F` 쓰는 규칙이다 ``); owns `with` criteria and `{…}` arguments and `grounded on` fact contracts. The condition-rule (expression) grammar is removed (TGP-020) |
 | `tango:Cases` | binds named Rules to general/counter/except graph roles and case-specific qualifier/level; also owns attacks, supersedes, and checking. Cases only judge — a `do`/`undo`/`run` edge in a case is an error |
@@ -144,8 +144,8 @@ Provides and Internal bodies.
 | `validate` | structural checks + advisories, as coded diagnostics (`DIAGNOSTICS.ko.md`) | `Diagnose(doc *ast.Document) diag.List` (every TGV error, then every TGL warning, in one list), `Validate(doc *ast.Document) error` (the TGV errors as a `diag.List`, nil when none: malformed/duplicate names, See aliases that are not Go identifiers, dangling references, definition/rule/node binding conflicts, invalid `every` intervals, with terms, do/rule argument and output blocks, weights/forces outside `[0, 1]`, Go identifiers gen cannot emit, checking/don't/supersede cycles — and execution statements in a case, which only a `.geul` stream or a hand-built AST can still carry), `ValidateReferences(doc *ast.Document) error` (only the dangling-reference rules, in line order; `tango encode` runs it on the parsed `.md` so every reference error carries its `.md` line), `Lint(doc *ast.Document) []string` (the TGL warnings as text: a `do` without `once` in a `tango:Internal` body, certainty gates outside `(50%, 100%]`, time-of-day `every` schedules, which `gen` does not support) |
 | `diag` | the diagnostic type shared by the parsers and the validator | `Diagnostic{Code, Severity, Path, Pos, End, Message}`, `List` (implements `error`; text is one `path:line: message` per diagnostic), `FromError(err) (List, bool)`, `List.Locate(src)` (fill the statement span), code constants `Code*` (TGP parse, TGV validate, TGL lint — listed in `DIAGNOSTICS.ko.md`) |
 | `effects` | static effect-summary analyzer | `Closure(doc *ast.Document, endpoint string) ([]Entry, error)`, `List(doc *ast.Document) []Entry`; `Entry{Owner, Func, Once, Case, Unless, Certainty}` |
-| `gen` | AST → Go source | `Generate`, `GenerateWithOptions`, `GeneratePackage(docs []*ast.Document, opts []GenerateOptions) (files []string, helpers string, err error)` (the documents of one package: one Go file per document plus one shared helper file) (`GenerateOptions.Imports` maps a TANGO-package See alias to its generated Go import path; `tango gen` fills it from `registry.TangoImports`) — definitions and materialized list Specs, rules, case graphs, endpoints, internal triggers, `gofmt`-ed. A host function reached through a See alias is emitted with an upper-case first letter (`` `bank`.`withdraw` `` → `bank.Withdraw`); `` see `x` from `tango/<pkg>` `` imports `github.com/toulminhq/tango/go/pkg/<pkg>` |
-| `tangeul/registry` | TANGO packages: See path kind (a directory of TANGO documents next to the document, else a Go import path), package loading and the package check | `CheckPackage(dir string) (docs []*ast.Document, diags diag.List)`, `DiagnosePackage(dir string) diag.List` (per document the TGV/TGL of `validate.DiagnoseInPackage`, then the package rules TGV-027…032, TGL-005), `TangoImports(doc *ast.Document) (map[string]string, error)`, `ReadDocument(path string) (*ast.Document, diag.List)` (one `.md`/`.geul` document, or its TGP / TGV-032 diagnostics), `PackageDirs(root string) []string` (every directory under root, root included, holding TANGO documents — `tango check md <dir>`) |
+| `gen` | AST → Go source | `Generate`, `GenerateWithOptions`, `GeneratePackage(docs []*ast.Document, opts []GenerateOptions) (files []string, helpers string, err error)` (the documents of one package: one Go file per document plus one shared helper file) (`GenerateOptions.Imports` maps a TANGO-package See alias to its generated Go import path; `tango gen` fills it from `registry.TangoImports`) — definitions and materialized list Specs, rules, case graphs, endpoints, internal triggers, `gofmt`-ed. A host function reached through a See alias is emitted with an upper-case first letter (`` `bank`.`withdraw` `` → `bank.Withdraw`); a See path is a language-neutral logical path (TANGEUL §Logical paths) resolved to a Go import path: `` see `x` from `tango/<pkg>` `` imports `github.com/toulminhq/tango/go/pkg/<pkg>`, `tangostd/<pkg>` imports `github.com/toulminhq/tangostd/go/<pkg>`, any other path goes under the module of the document's nearest `go.mod` (`internal/pay` → `<module>/internal/pay`) |
+| `tangeul/registry` | TANGO packages: See path kind (a directory of TANGO documents relative to the document, else a Go package's logical path), package loading and the package check | `CheckPackage(dir string) (docs []*ast.Document, diags diag.List)`, `DiagnosePackage(dir string) diag.List` (per document the TGV/TGL of `validate.DiagnoseInPackage`, then the package rules TGV-027…032, TGL-005), `TangoImports(doc *ast.Document) (map[string]string, error)`, `ReadDocument(path string) (*ast.Document, diag.List)` (one `.md`/`.geul` document, or its TGP / TGV-032 diagnostics), `PackageDirs(root string) []string` (every directory under root, root included, holding TANGO documents — `tango check md <dir>`) |
 | `translatego` | single entry point of the direct translation path `.md → .go` (not via `.geul`; the long-term canonical path is `.md → .geul → .go`) | `Translate(dirs []string, opts Options) (files []File, diags diag.List, err error)` — per package directory `registry.CheckPackage`, then `gen.CheckFuncs` and `gen.GeneratePackage` with `registry.TangoImports`; files `<doc>.go` beside each document plus `tango_helpers.go` per package, returned not written |
 | `materialize` | eagerly snapshots file-backed Definitions | `DefinitionLoaderRegistry`, `DefinitionLoadRequest`, `DefinitionSnapshot`, `Lists` |
 | `types` | base field types for `Definitions` | `Valid(typeName string, v any) bool` — text/number/integer/boolean/date/time/currency/quantity/email/url |
@@ -336,8 +336,8 @@ source is read once) is one TANGO package and gets the package check
 the package rules TGV-025/027…032 and TGL-005). Directories without TANGO
 documents and non-TANGO files are skipped. A document (single file) or package
 (directory) without errors then gets the Funcs check (`gen.CheckFuncs`), whose
-errors are diagnostics TGV-033…037 and TGV-040 (a referenced Go package whose
-Funcs cannot be read: not located, not parsed, or not a literal) printed like
+errors are diagnostics TGV-033…037 and TGV-040 (a referenced Go package — the
+See logical path resolved by the Go rule — whose Funcs cannot be read: not located, not parsed, or not a literal) printed like
 the others.
 
 The directory walk of `tango check md <dir>` and `tango gen <dir>` is one

@@ -19,12 +19,12 @@ func TestCheckFuncs(t *testing.T) {
 	doc := &ast.Document{
 		Path: p,
 		Sees: []ast.See{
-			{Alias: "c", Package: "example.com/funcsmod/calls"},
-			{Alias: "t", Package: "example.com/funcsmod/toulmin"},
-			{Alias: "b", Package: "example.com/funcsmod/broken", Line: 30},
-			{Alias: "d", Package: "example.com/funcsmod/dynamic", Line: 31},
-			{Alias: "d", Package: "example.com/funcsmod/calls", Line: 32},
-			{Alias: "m", Package: "example.com/funcsmod/missing", Line: 33, PackageSpan: ast.Span{Line: 33, Col: 9, EndLine: 33, EndCol: 20}},
+			{Alias: "c", Package: "calls"},
+			{Alias: "t", Package: "toulmin"},
+			{Alias: "b", Package: "broken", Line: 30},
+			{Alias: "d", Package: "dynamic", Line: 31},
+			{Alias: "d", Package: "calls", Line: 32},
+			{Alias: "m", Package: "missing", Line: 33, PackageSpan: ast.Span{Line: 33, Col: 9, EndLine: 33, EndCol: 20}},
 		},
 		Rules: []ast.InlineRule{
 			{Name: "rule do", Using: &ast.Ref{Alias: "c", Name: "Respond"}, Line: 20},

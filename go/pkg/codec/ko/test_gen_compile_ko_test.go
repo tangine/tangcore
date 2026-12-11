@@ -30,7 +30,7 @@ import (
 func TestGenCompileKo(t *testing.T) {
 	src := strings.Join([]string{
 		"## tango:주제", "- 이 문서는 `p` 의 `demo` 이다", "",
-		"## tango:참조", "- `expression` 은 `github.com/toulminhq/tangostd/go/expression` 에서 참조한다", "",
+		"## tango:참조", "- `expression` 은 `tangostd/expression` 에서 참조한다", "",
 		"## tango:정의", "- `기준값` 는 5 를 뜻한다", "",
 		"## tango:규칙", "- `자격` 은 {value: 맥락[\"점수\"], target: 5} 을 기준으로 하는 `expression`.`IsAtLeast` 쓰는 규칙이다", "",
 		"## tango:사안",

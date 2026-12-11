@@ -13,7 +13,7 @@ import (
 // would fail if checked, once without a path and once at a missing directory.
 func TestCheckFuncsNoDir(t *testing.T) {
 	doc := &ast.Document{
-		Sees:     []ast.See{{Alias: "m", Package: "example.com/missing"}},
+		Sees:     []ast.See{{Alias: "m", Package: "missing"}},
 		Provides: []ast.Endpoint{{Name: "e", Execs: []ast.Exec{{Kind: ast.DoExec, Func: &ast.Ref{Alias: "m", Name: "X"}}}}},
 	}
 	if err := CheckFuncs(doc); err != nil {

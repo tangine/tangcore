@@ -156,15 +156,30 @@ TANGEUL의 설계 원리는 "AI가 작성, 인간이 읽는다". 읽는 인간�
 
 참조의 **종류는 경로가 가리키는 것으로 정한다** — 별칭이 쓰이는 자리(`쓰는`·`판정`)로 정하지 않는다:
 - **TANGO 패키지**: 선언한 문서의 디렉터리를 기준으로 `path`에 TANGO 문서(`## tango:` 헤더가 코드 블록 밖에 있는 `.md`, 또는 `.geul`)가 있는 디렉터리가 있으면 그 디렉터리의 문서들이 참조한 패키지다(파일 하나를 가리키지 않는다). 접두 없이 쓰는 것이 기본이다 — `` `관리자` 는 `admin` 에서 참조한다 ``. `./admin`도 같은 뜻으로 받고, 위로 가는 경로(`../admin`)도 받는다. 그 패키지의 사안은 `` `관리자`.`사안` ``으로 판정한다.
-- **Go 패키지**: 그런 디렉터리가 없으면 `path`는 Go import 경로다(toulmin 등) — 그 패키지의 규칙 함수·Spec 팩토리를 `` `별칭`.`이름` ``으로 호출한다.
-- **둘 다 될 수 있으면 로컬 TANGO 패키지가 이긴다** — 문서 옆에 `log` 디렉터리(TANGO 문서가 든)가 있으면 `` `l` 는 `log` 에서 참조한다 ``는 Go 표준 `log`가 아니라 그 디렉터리다.
+- **Go 패키지**: 그런 디렉터리가 없으면 `path`는 Go 패키지의 **논리 경로**다(아래 §논리 경로) — 도구가 Go import 경로로 풀고, 그 패키지의 규칙 함수·Spec 팩토리를 `` `별칭`.`이름` ``으로 호출한다.
+- **둘 다 될 수 있으면 로컬 TANGO 패키지가 이긴다** — 문서 옆에 `log` 디렉터리(TANGO 문서가 든)가 있으면 `` `l` 는 `log` 에서 참조한다 ``는 Go 패키지 `<모듈 루트>/log`가 아니라 그 디렉터리다.
 - 경로 해석(상대 경로 → 디렉터리 → 문서들, 생성 Go import 경로)은 `pkg/tangeul/registry` 한 곳에서만 한다. TANGO 패키지의 생성 Go import 경로는 그 디렉터리에서 가장 가까운 상위 `go.mod`의 module 경로에 module 루트부터의 상대 디렉터리를 붙인 것이다 — `registry.TangoImports`가 계산해 `gen`에 `GenerateOptions.Imports`로 넘긴다(`tango gen`이 그렇게 한다). 한 디렉터리에 `x.md`와 `x.geul`이 함께 있으면 같은 문서로 보고 `.md`만 읽는다.
 - 종류와 쓰임이 어긋나면 오류다(TGV-028): TANGO 패키지 별칭으로 함수를 부르거나(`` `관리자`.`F` 쓰는 ``, do의 `` `관리자`.`F` ``), Go 패키지 별칭으로 사안을 판정하는 것(`` `log`.`X` 판정 ``, do 조건 `` `log`.`X` 면 ``). 참조한 TANGO 패키지에 그 사안이 없으면 TGV-009, 경로가 가리키는 디렉터리를 읽을 수 없으면 TGV-032다. 종류는 파일 시스템을 봐야 정해지므로 이 셋은 패키지 검사가 한다.
 - 문서 간 합성은 런타임 동적 로더가 아니라 **`gen` 시점에 고정되는 Go 교차 패키지 호출**이다: `gen`이 `` `별칭`.`Checking<사안>` ``을 방출한다. §사안(`판정` · CASE_REF) 참조.
 
 별칭은 `gen`이 그대로 Go import 이름으로 쓰므로 **Go 식별자**여야 한다 — 글자(한글 포함)나 `_`로 시작하고 글자·숫자·`_`만 쓴다. 띄어쓰기·`-`·`.` 같은 문장 부호가 든 별칭(`` `계정 함수` ``)과 `_` 하나는 `tango check md` 오류(TGV-011)다. Go 키워드나 미리 선언된 식별자(`error` 등)는 받는다(§업무 — `<별칭>pkg`로 가져온다).
 
-Go 패키지 경로 중 `tango/`로 시작하는 것은 이 모듈 안의 패키지다 — `gen`이 `tango/<pkg>`를 `github.com/toulminhq/tango/go/pkg/<pkg>`로 가져온다(모듈에 있는 것은 `tango/types`). 그 밖의 경로는 적힌 그대로 Go import 경로이므로 응용의 패키지(`app/log`, `bank/core`)는 전체 경로로 쓴다.
+#### 논리 경로
+
+참조 경로는 **언어 중립 논리 경로**다 — `/`로 마디를 나눈 경로이고, 언어별 실제 경로(Go import 경로, Python 모듈 이름 등)는 문서에 쓰지 않는다. 논리 경로를 언어별 경로로 바꾸는 일은 도구(생성기·검사기)가 한다. `tango/`와 `tangostd/`는 내장 접두사이고, 그 밖의 경로는 **프로젝트 루트 기준 상대 경로**다:
+
+| 문서 | Go | Python | TS | Rust | C |
+|---|---|---|---|---|---|
+| `tangostd/<pkg>` | `github.com/toulminhq/tangostd/go/<pkg>` | `tangostd.<pkg>` | `tangostd/<pkg>` | `tangostd::<pkg>` | 접두사 `tangostd_<pkg>_` |
+| `tango/<pkg>` | `github.com/toulminhq/tango/go/pkg/<pkg>` | `tango.<pkg>` | `tango/<pkg>` | `tango::<pkg>` | `tango_<pkg>_` |
+| 그 밖 `a/b` | `<모듈 루트>/a/b` | `<패키지 루트>.a.b` | `<패키지 루트>/a/b` | `<크레이트>::a::b` | `<접두사>_a_b_` |
+
+- **구현은 Go 열뿐이다.** `tango gen`과 `tango check md`(Funcs 검사, §업무)는 Go 열의 규칙으로 푼다. Python·TS·Rust·C 열은 그 언어 생성기가 따를 규칙으로만 정해 두었다(아직 그런 생성기는 없다).
+- `tango/<pkg>`는 tango 모듈 안의 패키지다(모듈에 있는 것은 `tango/types`). `tangostd/<pkg>`는 표준 함수 패키지 tangostd다 — 예: `` `error` 는 `tangostd/errors` 에서 참조한다 ``는 `import errorpkg "github.com/toulminhq/tangostd/go/errors"`가 된다.
+- **프로젝트 루트는 문서에 쓰지 않고 도구가 얻는다.** tango CLI는 문서(패키지 디렉터리)에서 가장 가까운 상위 `go.mod`의 module 경로를, yongol은 manifest의 `backend.module`을 루트로 쓴다. 그래서 응용의 패키지는 module 경로 없이 루트 기준으로 쓴다 — module이 `example.com/shop`이면 `` `은행` 은 `bank/core` 에서 참조한다 ``의 `bank/core`는 `example.com/shop/bank/core`로, `app/log`는 `example.com/shop/app/log`로 풀린다. 루트를 알 수 없으면(경로 없는 AST, 감싸는 `go.mod`가 없음) 적힌 그대로 쓴다.
+- **도메인 꼴 경로는 받지 않는다.** 첫 마디(첫 `/` 앞)에 `.`이 든 경로 — `github.com/…` 같은 Go import 경로 — 는 파서 오류(TGP-026)다. 메시지가 고칠 논리 경로를 알려 준다: `github.com/toulminhq/tangostd/go/errors`는 `tangostd/errors`로, `github.com/toulminhq/tango/go/pkg/log`는 `tango/log`로, 그 밖의 것은 module 경로를 뺀 루트 기준 경로(`<모듈>/internal/pay`는 `internal/pay`)로 쓰라고 한다. `.`·`..`으로 시작하는 상대 경로(`./admin`, `../admin`, `..`)는 해당하지 않는다.
+- TANGO 패키지 참조(위)는 여전히 **문서 디렉터리 기준**이다 — 경로가 문서 디렉터리에서 TANGO 문서 디렉터리를 가리키지 않을 때만 Go 패키지 논리 경로로 루트 기준 규칙을 쓴다.
+- Go 표준 라이브러리 패키지(`fmt` 등)는 See로 가리킬 수 없다 — `fmt`도 루트 아래(`<모듈 루트>/fmt`)로 풀린다. 부를 수 있는 함수는 `Funcs`가 있는 패키지의 것뿐이므로(TGV-033) 표준 라이브러리를 가리킬 일은 없다.
 
 ### 정의 (tango:정의)
 
@@ -198,7 +213,7 @@ JSON 목록은 정확히 문자열 배열만 허용한다. 빈 배열은 유효�
 
 ### 규칙 (tango:규칙)
 
-**판정은 세 층으로 나눈다.** 원자 판정은 규칙 함수(Go 호스트 함수)가 하고, 조합(근거·반박·예외·무효다·배제한다·다른 사안 `판정`)은 사안이 하고, 결론은 evaluate가 낸다. 규칙 절은 원자 판정 하나하나에 이름을 붙이고 그 함수와 기준·근거를 선언하는 곳이다 — 조건식(비교·논리·경로·한정사)을 쓰는 문법은 없다. 비교 같은 흔한 원자 판정은 tangostd의 `expression` 패키지(`github.com/toulminhq/tangostd/go/expression`)의 규칙 함수를 쓴다.
+**판정은 세 층으로 나눈다.** 원자 판정은 규칙 함수(Go 호스트 함수)가 하고, 조합(근거·반박·예외·무효다·배제한다·다른 사안 `판정`)은 사안이 하고, 결론은 evaluate가 낸다. 규칙 절은 원자 판정 하나하나에 이름을 붙이고 그 함수와 기준·근거를 선언하는 곳이다 — 조건식(비교·논리·경로·한정사)을 쓰는 문법은 없다. 비교 같은 흔한 원자 판정은 tangostd의 `expression` 패키지(`tangostd/expression`)의 규칙 함수를 쓴다.
 
 규칙 섹션은 판정 구현과 판정 입력의 정본이다. 필요한 기준과 근거는 규칙 선언에 둔다. 사안은 동명 규칙에 역할·레벨·가중치만 부여한다. 규칙 하나를 여러 사안에 서로 다른 역할·레벨·가중치로 묶을 수 있다.
 
@@ -216,7 +231,7 @@ JSON 목록은 정확히 문자열 배열만 허용한다. 빈 배열은 유효�
 - `계정 행 있음` 은 {value: 맥락["users"]} 을 기준으로 하는 `expression`.`IsNotEmpty` 쓰는 규칙이다
 ```
 
-(참조 절에 `` `expression` 은 `github.com/toulminhq/tangostd/go/expression` 에서 참조한다 `` 를 선언한다.) `expression` 함수의 입력은 모두 `any`다: `IsEmpty`/`IsNotEmpty`·`IsTrue`/`IsNotTrue`는 `value`, `Equals`/`NotEquals`·`IsGreaterThan`/`IsNotGreaterThan`·`IsLessThan`/`IsNotLessThan`·`IsAtLeast`/`IsNotAtLeast`·`IsAtMost`/`IsNotAtMost`는 `value`·`target`, `IsIn`/`IsNotIn`은 `value`·`list`를 받는다. 정의 목록(`` `x` 는 ["a", "b"] 을 뜻한다 ``)을 `IsIn`의 `list`에 잇는 방법은 아직 정하지 않았다 — 지금은 `list`에 배열 리터럴을 쓴다.
+(참조 절에 `` `expression` 은 `tangostd/expression` 에서 참조한다 `` 를 선언한다.) `expression` 함수의 입력은 모두 `any`다: `IsEmpty`/`IsNotEmpty`·`IsTrue`/`IsNotTrue`는 `value`, `Equals`/`NotEquals`·`IsGreaterThan`/`IsNotGreaterThan`·`IsLessThan`/`IsNotLessThan`·`IsAtLeast`/`IsNotAtLeast`·`IsAtMost`/`IsNotAtMost`는 `value`·`target`, `IsIn`/`IsNotIn`은 `value`·`list`를 받는다. 정의 목록(`` `x` 는 ["a", "b"] 을 뜻한다 ``)을 `IsIn`의 `list`에 잇는 방법은 아직 정하지 않았다 — 지금은 `list`에 배열 리터럴을 쓴다.
 
 **조합은 사안이 한다.** 여러 원자 판정을 "그리고·또는·아니다"로 묶는 일은 사안의 일반·반박·예외 규칙과 무효다·배제한다 간선, 다른 사안의 `판정`으로 쓴다(§사안). 한정사("하나라도", "모두")도 사안 조합(toulmin 그래프)으로 표현한다. 목록 원소마다 판정하는 사안 꼴은 결정 대기다.
 
@@ -408,7 +423,7 @@ verdict = 2 · q · a_eff / (1 + S) − 1
   4. `응시 가능` 이면 한 번만 {exam: 맥락["exam"]} 로 `시험`.`Start` 해서 {session: 맥락["session"]} 에 쓴다
 ```
 
-`error` 는 참조 절에 `` `error` 는 `github.com/toulminhq/tangostd/go/errors` 에서 참조한다 `` 로 선언한다. 별칭이 Go 키워드나 Go의 미리 선언된 식별자(`error`, `string`, `len`, `nil` 등)와 같아도 된다 — `tango gen`이 그런 import를 `<별칭>pkg`(예: `errorpkg`)라는 이름으로 가져온다. 함수 이름은 Go 함수 이름을 적힌 그대로 쓴다(`Response`).
+`error` 는 참조 절에 `` `error` 는 `tangostd/errors` 에서 참조한다 `` 로 선언한다. 별칭이 Go 키워드나 Go의 미리 선언된 식별자(`error`, `string`, `len`, `nil` 등)와 같아도 된다 — `tango gen`이 그런 import를 `<별칭>pkg`(예: `errorpkg`)라는 이름으로 가져온다. 함수 이름은 Go 함수 이름을 적힌 그대로 쓴다(`Response`).
 
 감사자가 읽으면: "응시를 한다면 — 응시자는 필수다. 내 세션 번호로 세션을 찾아 맥락에 쓴다. 응시가 가능하지 않으면 exam_close로 거절하고 멈춘다. 응시가 가능하면 시험을 한 번만 시작해서 세션을 맥락에 쓴다."
 
@@ -454,7 +469,7 @@ verdict = 2 · q · a_eff / (1 + S) − 1
 
 **Go 생성 구조.** 사안 하나는 규칙 함수 하나 `func(toulmin.Context, toulmin.Specs) (float64, any)`로 내린다 — `float64`는 그 사안 일반 규칙 판정값의 최댓값(일반 규칙이 없으면 `−1`), `any`는 `[]toulmin.EvalResult`이고, `Checking<사안>`으로 export한다. 업무 하나는 do 함수 하나 `func(toulmin.Context, toulmin.Specs) error`로 내리고, 본문을 번호 순서대로 실행한다(사안 판정 한 번·재사용, `필수다` 확인, do 발화, error면 멈춤 — 규칙 함수 결과의 기억은 toulmin 엔진이 맡는다). host 함수 꼴은 do 모두 `func(ctx toulmin.Context, specs toulmin.Specs) error`다. `한 번만`의 맥락 키는 `once:<문서>.<업무>#<n>`(`<문서>`는 주제의 문서 이름, n은 본문 do 문장 가운데 0부터 센 순번, 내부 본문은 `<업무>` 자리에 생성 함수 이름)이다. 내부 본문의 생성 함수 이름은 `on<문서><이벤트><n>`·`tick<문서><씨앗><n>`이다 — 문서 이름이 들어가므로 같은 패키지의 문서끼리 겹치지 않는다. 인자·출력은 host 함수에 `toulmin.Specs`로 넘긴다 — 인자 하나는 `toulmin.InSpec{Name: "이름", Value: toulmin.CtxRef{Path: []string{"키"}}}`(맥락 참조, 2단계면 `[]string{"키", "키"}`)·`toulmin.InSpec{Name: "이름", Value: "문자열"}`·`toulmin.InSpec{Name: "이름", Value: int64(403)}`(정수는 `int64`, gen이 범위를 검사해 `int64`를 넘으면 오류)·`Value: float64(-1500)`(소수·지수가 있는 숫자는 `float64`, 무한대가 되면 오류)·`Value: true`·`Value: nil`(`null`)이고, 중첩 객체·배열 인자는 `toulmin.InSpec{Name: "이름", Value: map[string]any{…}}` / `Value: []any{…}`다 — 그 안의 문자열은 `string`, 숫자는 `int64(n)`/`float64(f)`, `true`/`false`는 `bool`, `null`은 `nil`이다. 맥락 참조(1~2단계)는 최상위든 중첩 안이든 `toulmin.CtxRef{Path: []string{"키", …}}`로 `Value`에 실리고(최상위면 `toulmin.InSpec{Name: "이름", Value: toulmin.CtxRef{…}}`), host 함수가 `toulmin.Arg`/`OptArg`/`Specs.Get`으로 읽는 순간 현재 맥락에서 풀린다 — 맥락에 없으면 `nil`(오류가 아니다). 출력은 출력 블록 항목마다 `toulmin.OutSpec{Name: "출력이름", Path: []string{"키"}}` 하나다(2단계면 `[]string{"키", "키"}`; 인자는 소스 순서, 출력은 그 뒤에 소스 순서). 인자·출력이 없으면 `nil`을 넘긴다. host 함수는 `toulmin.Arg`/`OptArg`로 입력을 읽고 `specs.Set`으로 출력을 쓴다. `services/` 업무는 예전처럼 HTTP 핸들러로, `commands/` 업무는 Cobra 하위 명령으로 감싼다.
 
-**부를 수 있는 함수 — `Funcs`(R2).** TANGO이 별칭으로 부르는 함수는 참조 패키지가 export한 `var Funcs = toulmin.Registry{…}`에 등록된 것만이다. `tango gen`과 `tango check md`는 See 경로의 Go 패키지를 찾을 수 있으면(문서가 있는 디렉터리의 모듈에서 `go list`로) 그 패키지 소스를 읽어 확인한다: `Funcs`가 없으면 오류(TGV-033), 부른 이름이 `Funcs`에 없으면 오류(TGV-034), 종류가 맞지 않으면 오류(TGV-035, do 문장은 do 함수, 사안의 `` `별칭`.`함수` 쓰는 `` 규칙 노드와 규칙 절의 `` `n` 은 `별칭`.`함수` 쓰는 규칙이다 `` 선언은 규칙 함수), do 문장의 인자 이름이나 규칙 기준절 `{…}`의 이름이 Usage의 `in:`에 없거나(TGV-036) 출력 블록의 출력 이름이 `out:`에 없으면(TGV-037) 오류다(빠진 입력은 `OptArg`일 수 있어 따지지 않는다). 이름 검사는 블록의 최상위 이름만 본다 — 중첩 객체의 키는 검사하지 않는다. Usage의 `in:`이 와일드카드 `"*": T` 하나뿐이면(아무 입력 이름이나 받는 함수, 예: tangostd `response`.`JSON` — 인자 객체 전체가 응답 본문) 인자 이름은 대조하지 않는다(종류·출력 이름 검사는 그대로). 타입 흐름은 검사하지 않는다. See 경로의 Go 패키지를 찾지 못하거나(경로 오타, 모듈 없음, require 없음 등) 그 Go 파일이 파싱되지 않거나 `Funcs`가 정적으로 읽을 수 있는 맵 리터럴이 아니면 오류다(TGV-040, 그 참조 줄에 별칭마다 한 번). 항목 하나의 Usage를 읽을 수 없으면 그 항목의 이름 검사만 하지 않는다. 문서에 경로가 없거나 그 디렉터리가 디스크에 없으면(프로그램이 만든 AST) 패키지를 찾을 모듈이 없으므로 Funcs 검사를 하지 않는다. 이 오류는 다른 진단과 같은 꼴(`path:line:col: TGV-03N error: …`)로 나온다.
+**부를 수 있는 함수 — `Funcs`(R2).** TANGO이 별칭으로 부르는 함수는 참조 패키지가 export한 `var Funcs = toulmin.Registry{…}`에 등록된 것만이다. `tango gen`과 `tango check md`는 See 논리 경로를 Go 규칙(§논리 경로)으로 푼 import 경로의 패키지를 찾을 수 있으면(문서가 있는 디렉터리의 모듈에서 `go list`로) 그 패키지 소스를 읽어 확인한다 — 대조하는 것은 Go 구현뿐이고, 다른 언어 구현은 대조하지 않는다: `Funcs`가 없으면 오류(TGV-033), 부른 이름이 `Funcs`에 없으면 오류(TGV-034), 종류가 맞지 않으면 오류(TGV-035, do 문장은 do 함수, 사안의 `` `별칭`.`함수` 쓰는 `` 규칙 노드와 규칙 절의 `` `n` 은 `별칭`.`함수` 쓰는 규칙이다 `` 선언은 규칙 함수), do 문장의 인자 이름이나 규칙 기준절 `{…}`의 이름이 Usage의 `in:`에 없거나(TGV-036) 출력 블록의 출력 이름이 `out:`에 없으면(TGV-037) 오류다(빠진 입력은 `OptArg`일 수 있어 따지지 않는다). 이름 검사는 블록의 최상위 이름만 본다 — 중첩 객체의 키는 검사하지 않는다. Usage의 `in:`이 와일드카드 `"*": T` 하나뿐이면(아무 입력 이름이나 받는 함수, 예: tangostd `response`.`JSON` — 인자 객체 전체가 응답 본문) 인자 이름은 대조하지 않는다(종류·출력 이름 검사는 그대로). 타입 흐름은 검사하지 않는다. See 논리 경로를 푼 Go 패키지를 찾지 못하거나(경로 오타, 모듈 없음, require 없음 등) 그 Go 파일이 파싱되지 않거나 `Funcs`가 정적으로 읽을 수 있는 맵 리터럴이 아니면 오류다(TGV-040, 그 참조 줄에 별칭마다 한 번). 항목 하나의 Usage를 읽을 수 없으면 그 항목의 이름 검사만 하지 않는다. 문서에 경로가 없거나 그 디렉터리가 디스크에 없으면(프로그램이 만든 AST) 패키지를 찾을 모듈이 없으므로 Funcs 검사를 하지 않는다. 이 오류는 다른 진단과 같은 꼴(`path:line:col: TGV-03N error: …`)로 나온다.
 
 확신도 게이트의 문턱 연산자(`확신 <N>%` 뒤에 붙는 한 단어 토큰):
 
@@ -683,7 +698,7 @@ verdict = 2 · q · a_eff / (1 + S) − 1
 ## tango:참조
 - `은행` 은 `bank/core` 에서 참조한다
 - `기록` 은 `app/log` 에서 참조한다
-- `error` 는 `github.com/toulminhq/tangostd/go/errors` 에서 참조한다
+- `error` 는 `tangostd/errors` 에서 참조한다
 
 ## tango:규칙
 - `잔액 충분` 은 `은행`.`hasBalance` 쓰는 규칙이다
@@ -784,7 +799,7 @@ do   log.TransferComplete    (when can deposit)
 | TANGEUL | Go |
 |---|---|
 | `` 이 문서는 `p` 의 `d` 이다 `` | `package p` (문서 `d`의 생성 파일) |
-| `` `p` 는 `path` 에서 참조한다 `` | `import p "path"` (`tango/<pkg>` → `import p "github.com/toulminhq/tango/go/pkg/<pkg>"`) |
+| `` `p` 는 `path` 에서 참조한다 `` | `import p "…"` — 논리 경로 `path`를 §참조의 Go 규칙으로 푼 import 경로: `tango/<pkg>` → `import p "github.com/toulminhq/tango/go/pkg/<pkg>"`, `tangostd/<pkg>` → `import p "github.com/toulminhq/tangostd/go/<pkg>"`, 그 밖 `a/b` → `import p "<모듈 루트>/a/b"`. TANGO 패키지 참조는 registry가 그 디렉터리에서 도출한 import 경로 |
 | `` `x` 는 ["a", "b"] 을 뜻한다 `` | `toulmin.NewStringListSpec("x", []string{"a", "b"})` |
 | `` `x` 는 `loader` 을 "./x.json" 파일에서 읽는다 `` | 컴파일·생성 시점의 loader 스냅샷, 그 뒤 같은 `NewStringListSpec` |
 | `` `x` 의 경우에 `` | `x := toulmin.NewGraph("subject.x")` |
