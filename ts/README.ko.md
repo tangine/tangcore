@@ -1,0 +1,112 @@
+# tango (TypeScript) — `check custom`
+
+Go `tango check custom`의 TypeScript판이다. TypeScript 호스트 함수(rule, do)가
+toulmin/ts 함수 계약대로 쓰였는지 검사한다. 쓰임은 둘이다. tangostd/ts를
+검사하고, 사용자의 custom 함수를 검사한다.
+
+소스는 TypeScript 컴파일러 API(`createSourceFile`, 그리고 lib도 모듈 해석도
+없는 program의 구문 진단)로 읽기만 한다. 검사 대상을 빌드하거나 import하거나
+실행하지 않는다.
+
+## 설치
+
+```sh
+cd ts
+npm ci          # toulmin은 ../../toulmin/ts에서 가져온다(로컬 경로 의존성)
+npm run build   # tsc → dist/
+npm link        # 선택: `tango` 명령을 PATH에 둔다
+```
+
+Node.js 22로 시험했다. `parseUsage`를 toulmin/ts에서 가져오므로 toulmin/ts가
+빌드되어(`dist/`) 있어야 한다.
+
+## 사용
+
+```sh
+tango check custom [PATH]          # PATH를 빼면 "."
+node dist/bin.js check custom [PATH]
+```
+
+PATH는 폴더다. 그 아래에서 `.ts` 파일이 있는 폴더 하나가 패키지 하나다.
+패키지 안에서 `*.d.ts`와 `*.test.ts`는 toulmin의 `registryCheck`처럼 건너뛴다.
+숨은 항목과 `node_modules`도 건너뛴다.
+
+진단은 stdout에 한 줄에 하나씩 찍는다. 파일, 줄, 열, 코드, 메시지 순으로
+정렬하고 마지막에 개수 줄을 찍는다.
+
+```
+file:line:col: CODE [level]: message
+check N, lint M
+```
+
+줄과 열은 1부터 세고, 열은 바이트(UTF-8)로 센다. 읽지 못한 파일이나
+폴더(TSP-001)는 위치가 없어서 Go처럼 `path:0:0`으로 찍는다. 종료 코드는 Go와
+같다.
+
+| 종료 | 경우 |
+|---|---|
+| 0 | check 진단이 없다. lint만 있어도 0이다. |
+| 1 | check 진단이 있거나, PATH가 없거나 폴더가 아니다. stderr에 `PATH: N check diagnostics`, `PATH: not a folder`, 또는 Node의 `ENOENT: …` 메시지가 나온다. |
+| 2 | 사용법 오류: PATH가 둘 이상, 모르는 플래그, 모르는 명령. stderr에 `Error: …`와 사용법이 나온다. |
+| 3 | 내부 오류(tango 버그). |
+
+### std와 custom
+
+플래그는 없다. PATH 또는 그 위에서 가장 가까운 `package.json`이 정한다.
+`name`이 `tangostd`면 **std**, 그 밖에는(파일이 없거나, 못 읽거나, name이
+없어도) **custom**이다. 메시지의 패키지 경로는 그 name에 `package.json` 아래
+폴더를 붙인 것이다(예: `tangostd/expression`).
+
+## 규칙
+
+코드는 모두 단일 출처인 `../go/pkg/custom/codes.yaml`에서 온다.
+`tests/codes.test.ts`가 여기서 내는 코드마다 그 파일에 같은 이름의 살아 있는
+코드로 있는지 확인한다.
+
+| 코드 | 수준 | TypeScript에서 검사하는 것 | 대상 |
+|---|---|---|---|
+| TSP-001 | check | 폴더나 `.ts` 파일을 읽지 못한다. 나머지는 계속 읽는다. | 공통 |
+| TSP-002 | check | `.ts` 파일에 구문 오류가 있다. 오류마다 바이트 열 위치로 낸다. 그 파일은 빠진다. | 공통 |
+| TSV-006 | check | 한 파일에서 최상위 이름(본문 있는 함수, 클래스, enum, 변수)을 두 번 선언하거나, export한 이름을 한 패키지의 두 파일에서 선언한다. 뒤에 나온 곳에 처음 위치와 함께 낸다. | 공통 |
+| TSV-007 | check | `Funcs`를 정적으로 읽을 수 없다. `export const Funcs: Registry = { ... }`(Registry는 `toulmin`)여야 한다. 키는 이름이나 문자열 리터럴, 값은 `{ fn: Name, kind: FuncKind.Rule \| FuncKind.Do, usage: "..." }`이어야 한다. 펼침(spread)과 다른 필드는 안 되고, `kind`는 읽을 수 있어야 하며, `usage`는 문자열이나 템플릿 리터럴(또는 그것에 묶인 `const`, 빼도 된다)이어야 한다. `Funcs` 자체나 키를 읽지 못하면 그 패키지의 TSV-010은 내지 않는다. | 공통 |
+| TSV-008 | check | `Funcs` 항목이 자기 패키지의 export된 rule·do 함수가 아니다. fn 없음, 이름이 아닌 fn, 함수 이름과 다른 키(`import { X as Y }`도 포함), 이 패키지에 선언되지 않은 함수(Funcs 파일에 있거나 같은 폴더 파일에서 상대 경로로 import해야 한다), export되지 않은 함수, 제네릭, value 꼴(`unknown`/`any` 반환), 그 밖의 시그니처, 시그니처와 맞지 않는 `kind`를 잡는다. | 공통 |
+| TSV-009 | check | toulmin `parseUsage`가 usage를 거부한다(kebab-case 이름, `"*"`는 혼자서만, `in`/`out` 절만). `out:`이 있는 rule도 낸다. | 공통 |
+| TSV-010 | check | rule·do 시그니처인 export 최상위 함수가 자기 패키지 `Funcs`의 키가 아니다(`Funcs`가 없는 패키지 포함). | 공통 |
+| TSV-011 | check | custom 코드가 DB·네트워크·프로세스·파일 라이브러리를 import한다: `fs`, `child_process`, `cluster`, `net`, `tls`, `dgram`, `dns`, `http`, `https`, `http2`, `sqlite`(`node:` 유무, 하위 경로 포함), DB 드라이버, `axios`, `node-fetch`, `undici`, `@grpc/grpc-js`, `nodemailer`, `redis`, `ioredis`, `@aws-sdk/*`, `aws-sdk`. `import`, `export … from`, `import x = require()`, 리터럴 인자의 동적 `import()`와 `require()`를 모두 센다. | custom |
+| TSV-012 | check | tangostd 코드가 DB 드라이버를 import한다(tangostd/ts `tests/no-db.test.ts`의 목록): `pg`, `pg-pool`, `postgres`, `mysql`, `mysql2`, `sqlite3`, `better-sqlite3`, `node:sqlite`. 같은 실행에서 읽은 패키지를 거쳐 닿는 import도 import 사슬을 메시지에 넣어 낸다. 상대 import는 그 폴더로 푼다. | std |
+| TSV-013 | check | tangostd의 `interface.yaml`이 DB 계약을 선언한다. Go와 같은 표시를 쓴다: `query:` 포트, `canonical_ddl`/`canonical_queries`, DDL, SQL 문, `postgres`. | std |
+
+rule은 `function f(ctx: Context, specs: Specs): [number, unknown]`이다.
+toulmin/ts처럼 `[boolean, unknown]`과 `[number | boolean, unknown]`도 받는다.
+do는 `function f(ctx: Context, specs: Specs): void` 또는
+`async function f(…): Promise<void>`이다. `Context`와 `Specs`는 `toulmin`에서
+이름 import(별칭 가능)나 namespace import(`t.Context`)로 와야 한다. 매개변수
+이름은 자유다.
+
+## Go와 다른 점
+
+- **내지 않는 코드.**
+  - TSP-003, TSP-004, TSV-002는 yongol specs 배치 규칙이고 yongol은 Go만 쓴다.
+  - TSP-005(go 도구가 무시하는 `_` 이름)는 해당하지 않는다. TypeScript는 그런 파일도 그대로 읽는다.
+  - TSP-006(Go 패키지 이름이 될 수 없는 폴더 이름)은 해당하지 않는다. TypeScript는 어떤 폴더 이름도 import할 수 있다.
+  - TSV-001(package 절)과 TSV-003(`package main`)은 해당하지 않는다. TypeScript에는 둘 다 없다.
+  - TSV-004와 TSV-005는 은퇴했다.
+- **codes.yaml 예시는 Go다.** 시험은 코드마다 `tests/testdata/` 아래 TypeScript 예시를 쓴다.
+- **패키지.** 패키지는 `.ts` 파일이 있는 폴더다. 한 폴더의 파일들은 export한 이름을 공유하고, export하지 않은 이름은 파일마다 따로다.
+- **Registry 항목.** toulmin/ts처럼 항목이 `kind`를 적는다. Go는 시그니처로만 kind를 정한다. 시그니처와 맞지 않는 `kind`는 TSV-008이다.
+- **value 꼴.** toulmin/ts에는 value 꼴이 없다. `unknown`이나 `any`를 돌려주는 함수를 그 대응으로 보고 value 꼴 메시지를 낸다.
+- **I/O 규칙(TSV-011)**은 Go import 목록의 TypeScript 대응이다. 전역 `fetch`는 import가 아니라서 잡지 않는다. 예외 파일은 없다. Go는 `yongl import` 생성 파일을 빼지만 yongol은 Go만 생성한다.
+- **std 표시**는 `package.json`의 name이다. Go는 `go.mod` 모듈 경로를 쓴다.
+
+## 시험
+
+```sh
+npx vitest run
+```
+
+시험은 `~/6-github/tangostd/ts`도 검사해 진단이 없기를 기대한다. 그 폴더가
+없으면 그 시험은 건너뛴다.
+
+## 라이선스
+
+MIT. [LICENSE](../LICENSE) 참고.

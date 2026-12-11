@@ -1,0 +1,25 @@
+{
+  "name": "tango",
+  "version": "0.10.0",
+  "description": "tango check custom for TypeScript: checks rule and do host functions against the toulmin function contract",
+  "type": "module",
+  "bin": {
+    "tango": "dist/bin.js"
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "toulmin": "file:../../toulmin/ts",
+    "typescript": "^5.8"
+  },
+  "devDependencies": {
+    "@types/node": "^22",
+    "vitest": "^4.1.12"
+  },
+  "license": "MIT"
+}

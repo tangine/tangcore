@@ -1,0 +1,11 @@
+version: 1
+package: sql
+ports:
+  - name: X
+    when: manifest.cache.backend == "postgres"
+    query:
+      cardinality: one
+canonical_ddl: |
+  CREATE TABLE t (k TEXT);
+canonical_queries: |
+  SELECT v FROM t WHERE k = @k;

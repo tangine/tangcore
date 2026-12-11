@@ -1,0 +1,3 @@
+# Custom code: interface.yaml is not read (TSV-013 holds for tangostd only).
+canonical_ddl: |
+  CREATE TABLE t (k TEXT);
