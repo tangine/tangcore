@@ -1,0 +1,28 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "tango"
+version = "0.10.0"
+description = "tango check custom for Python host functions: checks rule and do functions against the toulmin function contract"
+requires-python = ">=3.11"
+license = "MIT"
+dependencies = [
+    # 개발 중에는 로컬 toulmin/py 포트를 참조한다(tangostd/py와 같은 방식, 배포용 의존 방식은 미정).
+    "toulmin @ {root:parent:parent:uri}/toulmin/py",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+
+[tool.hatch.metadata]
+allow-direct-references = true
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/tango"]
+
+[tool.pytest.ini_options]
+# 설치 없이 시험을 돌리도록 tango와 로컬 toulmin 포트를 경로에 넣는다.
+pythonpath = ["src", "../../toulmin/py/src"]
+testpaths = ["tests"]
