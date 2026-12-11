@@ -15,7 +15,7 @@ This product includes software developed by third parties.
 The following third-party Go modules are compiled into / linked with the
 `tango` binary and library:
 
-* github.com/toulminhq/toulmin/go  v0.9.1
+* github.com/toulminhq/toulmin/go  v0.10.0
     License:     MIT
     Copyright:   Copyright (c) 2026 park-jun-woo
     URL:         https://github.com/park-jun-woo/toulmin

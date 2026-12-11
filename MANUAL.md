@@ -1,6 +1,6 @@
 # tango — Manual for AI Agents
 
-tango is TANGEUL, a markdown policy language compiled onto the toulmin rule engine (`github.com/toulminhq/toulmin/go/pkg/toulmin`, imported as a dependency, v0.10.0). For engine concepts (Graph, Rule, Spec, Ground, h-Categoriser, evaluation flow), see the toulmingo MANUAL: https://github.com/toulminhq/toulmin/blob/main/go/MANUAL.md
+tango is TANGEUL, a markdown policy language compiled onto the toulmin rule engine (`github.com/toulminhq/toulmin/go/pkg/toulmin`, imported as a dependency, v0.10.0). For engine concepts (Graph, Rule, Spec, Ground, h-Categoriser, evaluation flow), see the toulmin Go MANUAL: https://github.com/toulminhq/toulmin/blob/main/go/MANUAL.md
 
 Module: `github.com/toulminhq/tango`. Install the CLI: `go install github.com/toulminhq/tango/cmd/tango@latest`.
 

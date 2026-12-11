@@ -1,5 +1,7 @@
 # tango
 
+[![version](https://img.shields.io/badge/version-0.10.0-blue)](https://github.com/toulminhq/tango/releases)
+
 [한국어](README.ko.md)
 
 TANGEUL is a markdown policy language compiled onto the [toulmin](https://github.com/toulminhq/toulmin) rule engine, which this module imports as a dependency (`github.com/toulminhq/toulmin/go/pkg/toulmin`, v0.10.0). A `tango:Cases` block compiles straight to a `toulmin.Graph` and only judges; execution is the ordered `do` statements of a `tango:Provides` endpoint body or a `tango:Internal` trigger body, each conditioned on a case (`when`/`unless`) or unconditional, with a static effect summary for audit (compensation via `undo` is decision pending). This repository holds the TANGEUL toolchain: parser, validator, evaluator, Go code generator, EN/KO codecs, the `.geul` binary stream, and the `tango` CLI.

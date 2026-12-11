@@ -1,5 +1,7 @@
 # tango
 
+[![version](https://img.shields.io/badge/version-0.10.0-blue)](https://github.com/toulminhq/tango/releases)
+
 [English](README.md)
 
 TANGEUL은 [toulmin](https://github.com/toulminhq/toulmin) 규칙 엔진 위에 컴파일되는 마크다운 정책 언어다. 이 모듈은 toulmin을 의존성으로 가져온다(`github.com/toulminhq/toulmin/go/pkg/toulmin`, v0.10.0). `tango:사안` 블록은 `toulmin.Graph`로 그대로 컴파일되며 판정만 한다. 실행은 `tango:업무`·`tango:내부` 본문의 do 문장이 사안을 조건으로(`면`/`가 아니면`) 또는 조건 없이 순서대로 하고, 감사용 정적 effect summary를 제공한다(`undo` 보상은 결정 대기). 이 저장소는 TANGEUL 도구 체인(파서, 검증기, 평가기, Go 코드 생성기, 한·영 코덱, `.geul` 이진 스트림, `tango` CLI)을 담는다.
