@@ -13,13 +13,13 @@ func TestParseDir(t *testing.T) {
 	const tm = "import \"github.com/toulminhq/toulmin/go/pkg/toulmin\"\n\n"
 	specs := writeTree(t, map[string]string{
 		"manifest.yaml":                "backend: {}\n",
-		"internal/pay/charge.go":       "package pay\n\n" + tm + "var Funcs = toulmin.Registry{\"Charge\": {Fn: Charge}}\n\nfunc Charge(ctx toulmin.Context, s toulmin.Specs) error { return nil }\n",
+		"internal/pay/charge.go":       "package pay\n\n" + tm + "var Funcs = toulmin.Registry{\"Charge\": {Fn: Charge}}\n\nfunc Charge(ctx toulmin.Context, s toulmin.Specs) error { ctx.Set(\"k\", 1); return nil }\n",
 		"internal/pay/charge_test.go":  "package pay\n\nfunc TestX() {}\n",
 		"internal/pay/README.md":       "# pay\n",
 		"internal/pay/testdata/x.json": "{}\n",
 		"internal/pay/.hidden.go":      "package nope\n",
 		"internal/pay/bad.go":          "package pay\n\nimport 5\n",
-		"internal/notify/mail/send.go": "package mail\n\n" + tm + "func Send(c toulmin.Context, s toulmin.Specs) error { return nil }\n",
+		"internal/notify/mail/send.go": "package mail\n\n" + tm + "func Send(c toulmin.Context, s toulmin.Specs) error { c.Set(\"k\", 1); return nil }\n",
 		"internal/root.go":             "package root\n",
 		"internal/notes.md":            "# notes\n",
 		"internal/pay/rates.json":      "{}\n",

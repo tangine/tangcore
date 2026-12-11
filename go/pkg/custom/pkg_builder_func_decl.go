@@ -1,15 +1,19 @@
 //ff:func feature=custom type=parser control=sequence
-//ff:what pkgBuilder.funcDecl — 패키지 함수를 이름 중복에 올리고, 처음 보는 이름이면 시그니처 꼴로 가른 종류와 함께 기록한다(메서드는 건너뜀)
+//ff:what pkgBuilder.funcDecl — 패키지 함수를 이름 중복에 올리고, 처음 보는 이름이면 시그니처 꼴로 가른 종류와 함께 기록한다(메서드는 건너뜀). rule·do 함수 본문이 껍데기면 TSV-014
 package custom
 
-import "go/ast"
+import (
+	"fmt"
+	"go/ast"
+)
 
 // funcDecl handles one function declaration. Methods are not package
 // names and cannot be registered in Funcs: they are skipped. A package
 // function's name joins the duplicate check, and its first declaration
 // is recorded with the kind its signature gives, so finish can resolve
 // the Fn of a Funcs entry and find rule and do functions left out of
-// Funcs.
+// Funcs. A rule or do function whose body is a stub (stubBody) is
+// reported (TSV-014).
 func (b *pkgBuilder) funcDecl(f goFile, d *ast.FuncDecl) {
 	if d.Recv != nil {
 		return
@@ -22,4 +26,7 @@ func (b *pkgBuilder) funcDecl(f goFile, d *ast.FuncDecl) {
 	fn := topFunc{name: d.Name.Name, kind: kind, reason: reason, pos: f.pos(d.Name.Pos())}
 	b.fns[fn.name] = fn
 	b.fnList = append(b.fnList, fn)
+	if kind != "" && stubBody(d.Body) {
+		b.diags = append(b.diags, newDiagnostic(fn.pos, CodeStub, fmt.Sprintf("%s function %s of %s is a stub (empty, a lone panic, or a return of zero values only); implement it", kind, fn.name, b.pkg.Path)))
+	}
 }

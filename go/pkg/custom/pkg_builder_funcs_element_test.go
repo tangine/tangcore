@@ -10,7 +10,7 @@ import (
 )
 
 func TestPkgBuilderFuncsElement(t *testing.T) {
-	b, f := builderOf(t, "var Funcs = tm.Registry{A, name: {}, \"B\": B, \"Do\": {Fn: Do}}\n\nfunc Do(c tm.Context, s tm.Specs) error { return nil }\n")
+	b, f := builderOf(t, "var Funcs = tm.Registry{A, name: {}, \"B\": B, \"Do\": {Fn: Do}}\n\nfunc Do(c tm.Context, s tm.Specs) error { c.Set(\"k\", 1); return nil }\n")
 	var got []bool
 	for _, el := range b.funcs.value.(*ast.CompositeLit).Elts {
 		got = append(got, b.funcsElement(f, el))

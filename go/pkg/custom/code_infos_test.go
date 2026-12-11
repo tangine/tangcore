@@ -32,7 +32,7 @@ func TestCodeInfos(t *testing.T) {
 			t.Errorf("code %s: retired %v, name %q, fix %q, explain %q", c.Code, c.Retired, c.Name, c.Fix, c.Explain)
 		}
 	}
-	if len(infos) != 19 || strings.Contains(order, "TSV TSP") {
-		t.Errorf("%d codes (want 19), order %s", len(infos), order)
+	if len(infos) != 26 || strings.Contains(order, "TSV TSP") {
+		t.Errorf("%d codes (want 26), order %s", len(infos), order)
 	}
 }

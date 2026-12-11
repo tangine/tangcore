@@ -12,7 +12,7 @@ tango로 옮기며(2026-12-11 사용자 결정) yongol specs 밖의 Go 코드도
 
 - **PATH.** `manifest.yaml`이 있는 폴더(yongol specs)는 그 아래 `internal/`을, 부모에 `manifest.yaml`이 있는 `internal` 폴더는 그 폴더를 읽고 아래 "배치" 규칙을 모두 쓴다(패키지 `Path`는 `internal/<경로>`). 그 밖의 폴더는 Go 패키지 하나이거나 패키지 트리이고, 루트 폴더도 패키지일 수 있다. specs 배치 규칙(TSP-003, TSP-004, TSV-002)은 쓰지 않고 `.go` 아닌 파일은 무시한다(go 모듈에는 `go.mod`, `README.md`, `interface.yaml` 같은 파일이 있기 마련이다). 패키지 `Path`는 모듈 안이면 import 경로(`<module>/<경로>`), 모듈 밖이면 상대 경로다.
 - **std·custom.** PATH에서 위로 가장 가까운 `go.mod`의 `module`이 `github.com/toulminhq/tangostd/go`이거나 그 아래(`…/go/<x>`)면 std, 아니면 custom이다. 플래그를 두지 않은 것은 같은 코드에 두 판정이 나오지 않게 하기 위해서다.
-- **custom만:** TSV-011(I/O 금지).
+- **custom만:** TSV-011(I/O 금지), TSV-015~TSV-020(런타임 안전). tangostd는 tango 자신의 라이브러리이고 `MustGet` 같은 panic 함수를 일부러 둔다.
 - **std만:** TSV-012(DB import), TSV-013(`interface.yaml` DB 계약). tangostd는 파일·세션·캐시를 맡으므로 I/O는 허용하지만, DB는 yongol model 몫이다(tangostd README "No Database Access"). 이 둘은 tangostd 루트 시험 `TestNoDBImport`·`TestNoDBContract`가 하던 검사다.
 - 나머지 코드는 둘 다에 쓴다.
 
@@ -71,8 +71,15 @@ tango로 옮기며(2026-12-11 사용자 결정) yongol specs 밖의 Go 코드도
 | TSV-011 | (custom) 사용자 코드는 I/O를 하지 않는다: I/O 패키지 import 금지, `os` 파일 함수 사용 금지, `os` 점 import 금지. `yongl import` 생성 파일 제외 | import·선택자 |
 | TSV-012 | (std) SQL DB 패키지를 직접·간접으로 import하지 않는다 | import |
 | TSV-013 | (std) `interface.yaml`에 DB 계약을 적지 않는다 | 파일 |
+| TSV-014 | rule·do 꼴의 패키지 함수는 스텁이 아니다(빈 본문, `panic` 하나, 영값만 돌려주는 `return` 하나) | 함수 |
+| TSV-015 | (custom) `panic`을 부르지 않는다 | 호출 |
+| TSV-016 | (custom) `Context`·`Specs`의 `Get`으로 읽은 값을 comma-ok 없이 단언하지 않는다 | 단언 |
+| TSV-017 | (custom) `Unmarshal`의 오류를 버리지 않는다 | 문장 |
+| TSV-018 | (custom) 길이를 보지 않은 `x[0]` 금지 | 인덱스 |
+| TSV-019 | (custom) 포인터 값 맵 원소의 필드를 바로 읽지 않는다 | 선택자 |
+| TSV-020 | (custom) `Get*`·`Find*` 메서드 결과의 필드를 바로 읽지 않는다 | 선택자 |
 
-모두 if 두 단계 이내라 Go로 썼다(toulmin 그래프 없음).
+모두 if 두 단계 이내라 Go로 썼다(toulmin 그래프 없음). TSV-018의 가드 수집처럼 갈래가 여럿인 곳은 `switch` 한 단계로 썼다.
 
 ### `Funcs` 레지스트리 (TSV-007 ~ TSV-010)
 
@@ -109,6 +116,23 @@ TANGO가 부를 수 있는 함수는 패키지가 export한 `var Funcs = toulmin
 - **TSV-012.** DB 패키지(`db_names.go` `dbImports`: `database/sql`, `github.com/jackc/pgx`, `github.com/lib/pq`와 그 하위, 단 `ioImportsAllowed`의 `pgx/v5/pgtype`은 값 타입이라 허용)를 import한 자리마다 진단한다. 같은 실행에서 읽은 패키지를 import하고 그 패키지가 (다시 거쳐서라도) DB 패키지를 import하면 그 import 자리에도 진단하고, 메시지에 사슬을 ` → `로 잇는다. 간접은 같은 실행에서 읽은 패키지만 따라간다(모듈 밖 의존성은 소스를 읽지 않는다). `_test.go`는 원래 읽지 않는다.
 - **TSV-013.** 패키지 폴더의 `interface.yaml`에서 `dbContractSigns`의 표지(SQL 포트 `ports[].query`, `canonical_ddl`·`canonical_queries`, DDL 문, SQL 질의 문, `postgres`) 중 하나라도 맞으면 첫 자리에 진단한다. YAML을 해석하지 않고 원문 정규식으로 본다(옛 시험과 같다).
 - 판정은 if 두 단계 이내라 Go로 썼다(toulmin 그래프 없음).
+
+### 스텁 (TSV-014)
+
+레거시 XFF-40(`func/` 함수의 빈 구현)을 이었다. `funcDecl`이 첫 선언을 기록할 때, 시그니처가 rule·do 꼴(종류가 있음)이고 본문이 `stubBody`면 함수 이름에 낸다: 본문이 비었거나, 문장 하나가 `panic(…)` 호출이거나, 결과가 모두 영값(`nil`, `false`, `zeroLiterals`의 `0`·`0.0`·`""`·빈 raw 문자열, 원소 없는 복합 리터럴)인 `return`이다. 본문 없는 선언(어셈블리)은 아니다. 보조 함수·메서드는 꼴이 정해지지 않아 영값 반환이 정상일 수 있으므로 보지 않는다. rule의 `return 0, nil`(판정 없음)도 스텁으로 본다: 실제 rule이 늘 0을 낼 까닭이 없다. std·custom 모두 쓴다.
+
+### 런타임 안전 (TSV-015 ~ TSV-020, custom만)
+
+레거시 PRV-10~PRV-17은 생성 코드의 보존 파일(사람이 채운 구현)을 검사했다. 신용골에는 보존 파일이 없고, 사람이 쓰는 Go 코드는 커스텀 함수뿐이라 그쪽으로 옮겼다. 커스텀 함수는 쓸 수 없는 값에 panic하지 않고 오류를 돌려준다는 한 원칙의 여러 탐지다. 코드를 나눈 것은 고치는 법이 서로 달라서다.
+
+- **대상.** `safety`가 파일마다(`generated()` 파일 제외) 본문 있는 함수 선언(메서드 포함, 패키지 수준 `init` 제외)을 본다. `go/types` 없이 이름으로 맞추므로 가려진 이름·다른 함수의 같은 이름은 가려내지 않는다.
+- **TSV-015(PRV-10).** 본문의 `panic(…)` 호출마다. TSV-014가 낸 스텁 host 함수는 중복을 피해 건너뛴다.
+- **TSV-016(PRV-11).** 매개변수 중 `<toulmin>.Context`·`<toulmin>.Specs`의 `Get` 결과를 받은 변수(`v, _ := ctx.Get("k")`, `=` 대입, `var v, ok = specs.Get(…)`의 첫 이름)의 단언 `v.(T)`가 comma-ok 대입(`x, ok := v.(T)`, `var x, ok = …`)이 아니면 낸다. 타입 switch는 `Type`이 없어 해당하지 않는다. 옛 규칙의 `ctx.Value("currentUser").(T)`에 해당하는 신용골 꼴이다.
+- **TSV-017(PRV-12).** `json`·`yaml`·`toml`·`xml` 이름(`unmarshalPkgs`)의 `Unmarshal` 호출이 문장 그 자체이거나, 그 결과를 받은 변수(`_` 아님)를 같은 문장 목록의 뒤(또는 `if` 머리라면 조건·본문·else)에서 읽지 않으면 낸다. `_ = json.Unmarshal(…)`은 버리겠다고 적은 것이라 옛 규칙대로 보지 않는다.
+- **TSV-018(PRV-14).** `x[0]`(`x`가 이름·선택자 사슬)인데 함수 안에 `len(x)`, `range x`, `x`와 `""` 비교가 없고 `x`가 맵·길이 있는 배열 매개변수도 아니면 낸다. 가드의 위치(인덱스보다 앞인지)는 보지 않는다.
+- **TSV-019(PRV-15).** 값이 포인터인 맵(매개변수, 함수 안 선언·대입, 같은 파일의 패키지 수준 선언에서 타입이 보이는 것)의 원소에서 필드를 읽는 `m[k].F`(부르는 `m[k].F()`는 제외). 다른 파일·구조체 필드의 맵은 타입을 몰라 판정하지 않는다.
+- **TSV-020(PRV-16).** `x.Get…()`·`x.Find…()`(`getterName`: 접두사 뒤가 비었거나 대문자) 결과의 필드 읽기. 부르는 선택자(nil 안전 getter 사슬)와 import한 패키지 이름(`importNames`, 경로의 마지막 요소 또는 별칭)의 함수는 제외.
+- **옮기지 않음.** PRV-13(`rows.Scan` 오류 무시)·PRV-17(자원의 `defer Close` 누락): 커스텀 함수는 DB·파일·네트워크 패키지를 쓸 수 없어(TSV-011) 대상이 생기지 않는다. tangostd는 이 규칙 묶음 밖이다.
 
 ## 모델
 

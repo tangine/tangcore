@@ -2,8 +2,9 @@
 # functions tango check custom checks (package custom of tango, moved from yongol pkg/custom
 # with the same codes), the user Go code under specs/internal among them. The
 # legacy of each code is its old CF code (CFP-/CFV-, before the user code
-# became the SSOT TS). TSV-011 holds for custom code only, TSV-012 and TSV-013
-# for the tangostd module only; the rest hold for both.
+# became the SSOT TS, or the old yongol XFF/PRV rule a code took over).
+# TSV-011 and TSV-015 to TSV-020 hold for custom code only, TSV-012 and
+# TSV-013 for the tangostd module only; the rest hold for both.
 # Examples written as "-- <path> --" blocks are file trees under specs/internal/,
 # or, when they hold a go.mod, a module tree; the package tests write them out
 # and parse them (bad gives the code, good gives none).
@@ -275,7 +276,7 @@
       `},
       }
 
-      func Charge(ctx toulmin.Context, specs toulmin.Specs) error { return nil }
+      func Charge(ctx toulmin.Context, specs toulmin.Specs) error { ctx.Set("charged", true); return nil }
   fix: 'Write Funcs as var Funcs = toulmin.Registry{"Name": {Fn: Name, Usage: `...`}} with string literal keys and a string literal Usage.'
 
 - code: TSV-008
@@ -317,7 +318,7 @@
       	"Fee": {Fn: Fee, Usage: "out:\n  fee: int64\n"},
       }
 
-      func Fee(ctx toulmin.Context, specs toulmin.Specs) error { return nil }
+      func Fee(ctx toulmin.Context, specs toulmin.Specs) error { ctx.Set("fee", int64(100)); return nil }
   fix: Key the entry by the function's own name and give Fn an exported rule or do function of the package; turn a value function into a do function with out:.
 
 - code: TSV-009
@@ -341,7 +342,7 @@
       	"Overdue": {Fn: Overdue, Usage: "out:\n  late: bool\n"},
       }
 
-      func Overdue(ctx toulmin.Context, specs toulmin.Specs) (float64, any) { return 0, nil }
+      func Overdue(ctx toulmin.Context, specs toulmin.Specs) (float64, any) { return 1, nil }
     good: |
       -- pay/pay.go --
       package pay
@@ -352,7 +353,7 @@
       	"Overdue": {Fn: Overdue, Usage: "in:\n  order-id: string\n"},
       }
 
-      func Overdue(ctx toulmin.Context, specs toulmin.Specs) (float64, any) { return 0, nil }
+      func Overdue(ctx toulmin.Context, specs toulmin.Specs) (float64, any) { return 1, nil }
   fix: 'Write Usage as in:/out: maps of kebab-case names to Go types (quote "[]T" and "*T"), and drop out: from a rule.'
 
 - code: TSV-010
@@ -372,7 +373,7 @@
 
       import "github.com/toulminhq/toulmin/go/pkg/toulmin"
 
-      func Charge(ctx toulmin.Context, specs toulmin.Specs) error { return nil }
+      func Charge(ctx toulmin.Context, specs toulmin.Specs) error { ctx.Set("charged", true); return nil }
     good: |
       -- pay/pay.go --
       package pay
@@ -383,7 +384,7 @@
       	"Charge": {Fn: Charge},
       }
 
-      func Charge(ctx toulmin.Context, specs toulmin.Specs) error { return nil }
+      func Charge(ctx toulmin.Context, specs toulmin.Specs) error { ctx.Set("charged", true); return nil }
   fix: 'Add the function to var Funcs ("Charge": {Fn: Charge, Usage: ...}), or unexport it if TANGO does not call it.'
 
 - code: TSV-011
@@ -499,3 +500,266 @@
       -- cache/interface.yaml --
       ports: []
   fix: Remove the SQL contract from interface.yaml; a tangostd backend is not a database, and data in a database is reached through a yongol model.
+
+- code: TSV-014
+  name: CodeStub
+  summary: rule or do function of a checked package is a stub (its body is empty, a lone panic, or a single return of zero values)
+  legacy: XFF-40
+  explain: |
+    A package-level function with a rule or do signature, registered or
+    not, whose body is empty, is a single panic call (panic("TODO")), or
+    is a single return whose results are all zero values (nil, false, 0,
+    0.0, "", or a composite literal without elements, such as return nil
+    or return 0, nil) is not implemented yet: TANGO would run it and get
+    nothing. A body with any other statement, or returning any other
+    value, is not judged. The old yongol XFF-40 found the same shapes in
+    the func specs. Both custom and tangostd code are checked.
+  example:
+    bad: |
+      -- pay/pay.go --
+      package pay
+
+      import "github.com/toulminhq/toulmin/go/pkg/toulmin"
+
+      func overdue(ctx toulmin.Context, specs toulmin.Specs) (float64, any) { return 0, nil }
+    good: |
+      -- pay/pay.go --
+      package pay
+
+      import "github.com/toulminhq/toulmin/go/pkg/toulmin"
+
+      func overdue(ctx toulmin.Context, specs toulmin.Specs) (float64, any) {
+      	days, err := toulmin.Arg[int64](ctx, specs, "days")
+      	if err != nil || days <= 30 {
+      		return 0, err
+      	}
+      	return 1, nil
+      }
+  fix: Implement the function body, or remove the function until it is written.
+
+- code: TSV-015
+  name: CodePanic
+  summary: custom Go code calls panic outside an init function
+  legacy: PRV-10
+  explain: |
+    A custom function runs inside the process TANGO serves from: a panic
+    stops every request, where an error fails only the one call and is
+    reported. Every panic call in a function or method body of custom
+    code is reported, except in init functions (a broken setup may stop
+    the start) and in a rule or do function whose whole body is the panic
+    (that stub is TSV-014). A client yongl import generated is not
+    checked. The old yongol PRV-10 checked the preserved files; its
+    nolint escape comment is not kept. Without go/types a local function
+    named panic is not told apart.
+  example:
+    bad: |
+      -- pay/pay.go --
+      package pay
+
+      func cents(amount int64) int64 {
+      	if amount < 0 {
+      		panic("negative amount")
+      	}
+      	return amount * 100
+      }
+    good: |
+      -- pay/pay.go --
+      package pay
+
+      import "errors"
+
+      func cents(amount int64) (int64, error) {
+      	if amount < 0 {
+      		return 0, errors.New("negative amount")
+      	}
+      	return amount * 100, nil
+      }
+  fix: Return an error instead of panicking; the do function returns it and TANGO reports it.
+
+- code: TSV-016
+  name: CodeContextAssert
+  summary: custom Go code asserts the type of a value read from toulmin Context or Specs without the comma-ok form
+  legacy: PRV-11
+  explain: |
+    A value read with Get from a parameter of type toulmin.Context or
+    toulmin.Specs (v, ok := ctx.Get("key")) is any: a single-value type
+    assertion v.(T) panics when the value is missing or of another type.
+    The comma-ok form (x, ok := v.(T), var x, ok = v.(T)) and a type
+    switch are safe, and toulmin.Arg reads and converts in one step with
+    an error. Variables are matched by name within the function. Custom
+    code only. The old yongol PRV-11 checked ctx.Value("currentUser").(T)
+    in the preserved files; the current user is now a TANGO value read
+    the same way.
+  example:
+    bad: |
+      -- pay/pay.go --
+      package pay
+
+      import "github.com/toulminhq/toulmin/go/pkg/toulmin"
+
+      func payer(ctx toulmin.Context) string {
+      	v, _ := ctx.Get("payer")
+      	return v.(string)
+      }
+    good: |
+      -- pay/pay.go --
+      package pay
+
+      import "github.com/toulminhq/toulmin/go/pkg/toulmin"
+
+      func payer(ctx toulmin.Context) string {
+      	v, _ := ctx.Get("payer")
+      	s, _ := v.(string)
+      	return s
+      }
+  fix: Write s, ok := v.(T) and return an error when !ok, or read the value with toulmin.Arg[T](ctx, specs, name).
+
+- code: TSV-017
+  name: CodeUnmarshal
+  summary: custom Go code drops the error of json, yaml, toml or xml Unmarshal
+  legacy: PRV-12
+  explain: |
+    <pkg>.Unmarshal with pkg json, yaml, toml or xml (the name the file
+    calls) returns the decoding error; dropping it leaves a half-filled
+    value. Reported are a call written as a statement and an error
+    assigned to a variable that nothing after it in the same statement
+    list reads (for an if's init, its condition, body and else). Returning
+    the call, assigning the error to _ (a written decision, as in the old
+    rule) or to a field are not reported. Custom code only. The old yongol
+    PRV-12 checked the preserved files.
+  example:
+    bad: |
+      -- pay/pay.go --
+      package pay
+
+      import "encoding/json"
+
+      func rates(b []byte) map[string]float64 {
+      	var r map[string]float64
+      	json.Unmarshal(b, &r)
+      	return r
+      }
+    good: |
+      -- pay/pay.go --
+      package pay
+
+      import "encoding/json"
+
+      func rates(b []byte) (map[string]float64, error) {
+      	var r map[string]float64
+      	if err := json.Unmarshal(b, &r); err != nil {
+      		return nil, err
+      	}
+      	return r, nil
+      }
+  fix: Check the error (if err := json.Unmarshal(b, &v); err != nil { return ..., err }) and return it.
+
+- code: TSV-018
+  name: CodeFirstIndex
+  summary: custom Go code reads x[0] without a length check of x in the same function
+  legacy: PRV-14
+  explain: |
+    x[0] panics when x is empty. x is a name or a selector chain
+    (s.items); it is reported when nothing in the same function shows it
+    is not empty: len(x) anywhere, a range over x, a comparison of x with
+    "", or x being a parameter of map or fixed-size array type. Where the
+    guard stands is not checked, and other indexes are not judged. Custom
+    code only. The old yongol PRV-14 checked the preserved files.
+  example:
+    bad: |
+      -- pay/pay.go --
+      package pay
+
+      func first(ids []string) string { return ids[0] }
+    good: |
+      -- pay/pay.go --
+      package pay
+
+      func first(ids []string) string {
+      	if len(ids) == 0 {
+      		return ""
+      	}
+      	return ids[0]
+      }
+  fix: Check the length first (if len(x) == 0 { return ... }) and return an error or a default for an empty value.
+
+- code: TSV-019
+  name: CodeMapDeref
+  summary: custom Go code reads a field of an element of a map with pointer values (m[k].F), which is nil for a missing key
+  legacy: PRV-15
+  explain: |
+    m[k] of a map[K]*V gives nil for a missing key, and reading a field
+    of it panics. Reported is m[k].F, a field read rather than a method
+    call, when m's pointer-value map type is written in reach: a
+    parameter, a variable the function declares or assigns (var,
+    make(map[K]*V), map[K]*V{...}), or a package-level variable of the
+    same file. A map of non-pointer values gives the zero value and is
+    not reported; a map whose type is written elsewhere is not judged.
+    Custom code only. The old yongol PRV-15 reported every x[k].F, slices
+    included, in the preserved files.
+  example:
+    bad: |
+      -- pay/pay.go --
+      package pay
+
+      type plan struct{ fee int64 }
+
+      func fee(plans map[string]*plan, name string) int64 { return plans[name].fee }
+    good: |
+      -- pay/pay.go --
+      package pay
+
+      type plan struct{ fee int64 }
+
+      func fee(plans map[string]*plan, name string) int64 {
+      	p, ok := plans[name]
+      	if !ok || p == nil {
+      		return 0
+      	}
+      	return p.fee
+      }
+  fix: Split the access and check it (v, ok := m[k]; if !ok || v == nil { return ... }) before reading the field.
+
+- code: TSV-020
+  name: CodeGetDeref
+  summary: custom Go code reads a field straight off the result of a Get or Find method (x.GetY().F), which may be nil
+  legacy: PRV-16
+  explain: |
+    A method named Get or Find, or starting with Get or Find and an
+    upper-case letter (GetUser, FindByID), returns nil when nothing is
+    found by convention; reading a field off its result in the same
+    expression panics then. Reported is x.GetY(...).F with F a field
+    read; a method called on the result (x.GetY().Z(), the nil-safe
+    getter chains of generated code) and a function of an imported
+    package (pkg.GetY().F) are not. Custom code only. The old yongol
+    PRV-16 checked the preserved files.
+  example:
+    bad: |
+      -- pay/pay.go --
+      package pay
+
+      type user struct{ name string }
+
+      type users map[string]*user
+
+      func (u users) GetUser(id string) *user { return u[id] }
+
+      func name(u users, id string) string { return u.GetUser(id).name }
+    good: |
+      -- pay/pay.go --
+      package pay
+
+      type user struct{ name string }
+
+      type users map[string]*user
+
+      func (u users) GetUser(id string) *user { return u[id] }
+
+      func name(u users, id string) string {
+      	v := u.GetUser(id)
+      	if v == nil {
+      		return ""
+      	}
+      	return v.name
+      }
+  fix: Bind the result and check it (v := x.GetY(); if v == nil { return ... }) before reading the field.

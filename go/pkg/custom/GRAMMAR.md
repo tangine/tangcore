@@ -1,6 +1,6 @@
 # Go host 함수 문법서 (`specs/internal/**/*.go`, tangostd)
 
-TANGO가 부르는 특수기능 함수(host 함수: rule, do)와 그 보조 코드는 사용자가 직접 Go로 써서 `specs/internal/` 아래에 둔다. 10번 SSOT **TS**(tangostd·커스텀 함수)이고, 선언이 아니라 Go 코드로 된 유일한 SSOT다: host 함수의 등록(`var Funcs`)과 Usage 계약, 그리고 그 구현을 담는다. 승인 잠금(`.yongol`) 대상은 아니다. tango `pkg/custom`(`ParseDir`, 명령 `tango check custom [PATH]`)이 파싱하고 배치·Go 문법·`Funcs` 레지스트리·I/O 금지를 검사하며, yongol(`yongl check`)이 이를 부른다. tangostd 모듈의 함수도 같은 규칙(배치 규칙 제외)으로 검사하고, I/O 금지 대신 DB 금지(TSV-012, TSV-013, 6절)를 쓴다. 파서는 Go 표준 AST(`go/parser`, `go/ast`, `go/token`)만 쓴다. 타입 검사(`go/types`)·빌드·실행은 하지 않는다. 진단 코드는 `TSP-`(파싱·배치)·`TSV-`(검증)이며 모두 check(오류)다.
+TANGO가 부르는 특수기능 함수(host 함수: rule, do)와 그 보조 코드는 사용자가 직접 Go로 써서 `specs/internal/` 아래에 둔다. 10번 SSOT **TS**(tangostd·커스텀 함수)이고, 선언이 아니라 Go 코드로 된 유일한 SSOT다: host 함수의 등록(`var Funcs`)과 Usage 계약, 그리고 그 구현을 담는다. 승인 잠금(`.yongol`) 대상은 아니다. tango `pkg/custom`(`ParseDir`, 명령 `tango check custom [PATH]`)이 파싱하고 배치·Go 문법·`Funcs` 레지스트리·빈 host 함수·I/O 금지·런타임 안전(panic, 단언, 오류 무시, 인덱스, nil 역참조)을 검사하며, yongol(`yongl check`)이 이를 부른다. tangostd 모듈의 함수도 같은 규칙(배치 규칙 제외)으로 검사하고, I/O 금지 대신 DB 금지(TSV-012, TSV-013, 6절)를 쓴다. 파서는 Go 표준 AST(`go/parser`, `go/ast`, `go/token`)만 쓴다. 타입 검사(`go/types`)·빌드·실행은 하지 않는다. 진단 코드는 `TSP-`(파싱·배치)·`TSV-`(검증)이며 모두 check(오류)다.
 
 ## 1. 파일 위치
 
@@ -142,7 +142,10 @@ var Funcs = tm.Registry{
 }
 
 // Send is a do function.
-func Send(c tm.Context, s tm.Specs) error { return nil }
+func Send(c tm.Context, s tm.Specs) error {
+	c.Set("sent", true)
+	return nil
+}
 ```
 
 ### I/O를 하지 않는다 (TSV-011, 커스텀 함수만)
@@ -183,6 +186,63 @@ func DefaultRate() float64 {
 func Cents(n pgtype.Numeric) int64 { return n.Int.Int64() }
 ```
 
+### 빈 host 함수를 두지 않는다 (TSV-014)
+
+`Funcs`에 넣을 rule·do 꼴의 패키지 함수(공개·비공개 모두)는 실제로 일을 한다. 본문이 비었거나, 문장이 `panic(…)` 하나뿐이거나, 영값(`nil`, `false`, `0`, `0.0`, `""`, 빈 복합 리터럴 `T{}`)만 돌려주는 `return` 하나뿐이면 스텁으로 보고 함수 이름에 TSV-014를 낸다(레거시 XFF-40). tangostd·커스텀 둘 다 쓰고, rule·do 꼴이 아닌 보조 함수와 메서드는 보지 않는다. rule이 판정 값을 정하지 않고 `return 0, nil`만 하는 것도 스텁이다.
+
+### 런타임에 터지지 않는다 (TSV-015 ~ TSV-020, 커스텀 함수만)
+
+커스텀 함수는 쓸 수 없는 값을 받으면 panic하지 않고 오류를 돌려준다. 생성 서버는 host 함수의 panic을 요청 하나의 오류로 돌리지 못한다. 레거시 PRV-10~PRV-16(보존 파일 검사)을 사용자 코드에 옮겼다. 메서드를 포함한 본문 있는 함수 선언을 보고, 패키지 수준 `init`과 생성 파일(`// Code generated … DO NOT EDIT.`)은 건너뛴다. `go/types`가 없어 변수는 함수 안에서 이름으로 맞춘다.
+
+| 코드 | 금지 | 바르게 |
+|---|---|---|
+| TSV-015 | `panic(…)` 호출(TSV-014가 이미 낸 스텁 host 함수의 `panic` 하나는 빼고) | `return …, err` |
+| TSV-016 | `toulmin.Context`·`toulmin.Specs` 매개변수의 `Get`으로 읽은 값의 단일 값 단언 `v.(T)` | `x, ok := v.(T)`(`!ok`면 오류), 타입 switch, `toulmin.Arg` |
+| TSV-017 | `json`·`yaml`·`toml`·`xml`의 `Unmarshal` 결과를 버림(호출만 하는 문장, 또는 오류를 받은 변수를 뒤에서 읽지 않음). `_ =`로 받는 것은 버리겠다는 결정이라 보지 않는다 | `if err := json.Unmarshal(…); err != nil { return …, err }` |
+| TSV-018 | `x[0]`인데 함수 안 어디에도 `len(x)`, `range x`, `x == ""`/`x != ""`가 없고, `x`가 맵·길이 있는 배열 매개변수도 아님 | `if len(x) == 0 { return …, err }` |
+| TSV-019 | 값이 포인터인 맵(`map[K]*V`, 매개변수·함수 안·같은 파일 패키지 수준 선언)의 `m[k].F` 필드 읽기 | `v, ok := m[k]; if !ok \|\| v == nil { … }` |
+| TSV-020 | 메서드 `Get`·`Find`(또는 `Get`·`Find` 뒤 대문자: `GetUser`, `FindByID`) 결과의 필드 읽기 `x.GetUser().Name`. 결과에 메서드를 부르는 것(`x.GetUser().Name()`)과 import한 패키지 함수(`pkg.GetX().F`)는 보지 않는다 | `u := x.GetUser(); if u == nil { … }` |
+
+DB 결과 `Scan`(PRV-13)과 자원의 `defer Close`(PRV-17)는 옮기지 않았다: 커스텀 함수는 DB·파일·네트워크를 열 수 없다(TSV-011).
+
+```go ok checkout/checkout.go
+package checkout
+
+import (
+	"encoding/json"
+	"errors"
+)
+
+// Line is one order line.
+type Line struct{ Qty int }
+
+// First returns the first line, or an error when there is none.
+func First(lines []Line) (Line, error) {
+	if len(lines) == 0 {
+		return Line{}, errors.New("checkout: no lines")
+	}
+	return lines[0], nil
+}
+
+// Decode reads lines from raw JSON and returns the decode error.
+func Decode(raw []byte) ([]Line, error) {
+	var lines []Line
+	if err := json.Unmarshal(raw, &lines); err != nil {
+		return nil, err
+	}
+	return lines, nil
+}
+
+// Qty reads the quantity of line id without panicking on a missing key.
+func Qty(byID map[string]*Line, id string) (int, error) {
+	l, ok := byID[id]
+	if !ok || l == nil {
+		return 0, errors.New("checkout: unknown line")
+	}
+	return l.Qty, nil
+}
+```
+
 ## 4. 모델
 
 `ParseDir`는 패키지마다 `Package`를 돌려준다(경로 순, 폴더가 그 안 폴더보다 먼저).
@@ -212,6 +272,10 @@ host 함수의 입력·출력은 Usage 이름으로 정하고, 구조체를 함�
 | TANGO에 `github.com/acme/app/internal/pay`로 참조 | `internal/pay` |
 | `specs/internal/pay/rates.json` | `specs/internal/pay/testdata/rates.json` (TSP-004) |
 | 커스텀 함수에서 `os.ReadFile`, `net/http`, `database/sql`, `pgxpool` | TANGO에서 tangostd 함수·`yongl import` 클라이언트·model을 불러 결과를 인자로 넘긴다 (TSV-011) |
+| `func Charge(ctx toulmin.Context, specs toulmin.Specs) error { return nil }` | 실제로 일을 한다(결과를 `specs.Set`) (TSV-014) |
+| `user, _ := ctx.Get("user"); u := user.(*User)` | `u, ok := user.(*User); if !ok { return … }` (TSV-016) |
+| `json.Unmarshal(raw, &v)`만 부름 | 오류를 확인해 돌려준다 (TSV-017) |
+| `items[0]` | 먼저 `len(items) == 0`을 본다 (TSV-018) |
 
 ## 6. tangostd: DB에 닿지 않는다 (TSV-012, TSV-013)
 
