@@ -36,7 +36,7 @@ func TestKoE2E(t *testing.T) {
 		t.Fatalf("encode: %v", err)
 	}
 
-	chk := NewCheckCmd()
+	chk := NewCheckMdCmd()
 	var chkOut, chkErr bytes.Buffer
 	chk.SetOut(&chkOut)
 	chk.SetErr(&chkErr)

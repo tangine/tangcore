@@ -13,7 +13,7 @@ import (
 // cannot be read yields no AST but diagnostics: the parse diagnostics the
 // error carries (TGP, positioned), or else one TGV-032 at path naming the
 // error (an unreadable file, a broken .geul stream). The package check reads
-// each document with it; `tango check <file>` reads its single file with it.
+// each document with it; `tango check md <file>` reads its single file with it.
 func ReadDocument(path string) (*ast.Document, diag.List) {
 	d, err := loadDocument(path)
 	if err == nil {

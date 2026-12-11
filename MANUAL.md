@@ -12,6 +12,7 @@ Module: `github.com/toulminhq/tango`. Install the CLI: `go install github.com/to
 | `pkg/ast`, `pkg/parser`, `pkg/validate`, `pkg/effects`, `pkg/eval`, `pkg/gen`, `pkg/materialize`, `pkg/types` | AST, markdown parser, validator/lint, effect summary, reference evaluator, Go codegen, list materialization, field types | see "Key API by Package" below |
 | `pkg/codec/en`, `pkg/codec/ko`, `pkg/codec/scan` | EN/KO surface codecs over a shared locale-blind span scanner | `TANGEUL.en.md`, `TANGEUL.ko.md` |
 | `pkg/tangeul` | TANGEUL binary stream: the `.geul` SSOT the CLI operates on (load/save, AST+prose tiling) | `pkg/tangeul/README.md` |
+| `pkg/custom` | Go host functions against the function contract (`tango check custom`), with its own yongol-spec diagnostics and `codes.yaml` | `pkg/custom/README.md` |
 | `cmd/tango`, `internal/tangocli` | CLI entry point and implementation | `test/README.md` |
 
 ## How to Navigate
@@ -144,7 +145,7 @@ Provides and Internal bodies.
 | `diag` | the diagnostic type shared by the parsers and the validator | `Diagnostic{Code, Severity, Path, Pos, End, Message}`, `List` (implements `error`; text is one `path:line: message` per diagnostic), `FromError(err) (List, bool)`, `List.Locate(src)` (fill the statement span), code constants `Code*` (TGP parse, TGV validate, TGL lint — listed in `DIAGNOSTICS.ko.md`) |
 | `effects` | static effect-summary analyzer | `Closure(doc *ast.Document, endpoint string) ([]Entry, error)`, `List(doc *ast.Document) []Entry`; `Entry{Owner, Func, Once, Case, Unless, Certainty}` |
 | `gen` | AST → Go source | `Generate`, `GenerateWithOptions`, `GeneratePackage(docs []*ast.Document, opts []GenerateOptions) (files []string, helpers string, err error)` (the documents of one package: one Go file per document plus one shared helper file) (`GenerateOptions.Imports` maps a TANGO-package See alias to its generated Go import path; `tango gen` fills it from `registry.TangoImports`) — definitions and materialized list Specs, rules, case graphs, endpoints, internal triggers, `gofmt`-ed. A host function reached through a See alias is emitted with an upper-case first letter (`` `bank`.`withdraw` `` → `bank.Withdraw`); `` see `x` from `tango/<pkg>` `` imports `github.com/toulminhq/tango/pkg/<pkg>` |
-| `tangeul/registry` | TANGO packages: See path kind (a directory of TANGO documents next to the document, else a Go import path), package loading and the package check | `CheckPackage(dir string) (docs []*ast.Document, diags diag.List)`, `DiagnosePackage(dir string) diag.List` (per document the TGV/TGL of `validate.DiagnoseInPackage`, then the package rules TGV-027…032, TGL-005), `TangoImports(doc *ast.Document) (map[string]string, error)`, `ReadDocument(path string) (*ast.Document, diag.List)` (one `.md`/`.geul` document, or its TGP / TGV-032 diagnostics), `PackageDirs(root string) []string` (every directory under root, root included, holding TANGO documents — `tango check <dir>`) |
+| `tangeul/registry` | TANGO packages: See path kind (a directory of TANGO documents next to the document, else a Go import path), package loading and the package check | `CheckPackage(dir string) (docs []*ast.Document, diags diag.List)`, `DiagnosePackage(dir string) diag.List` (per document the TGV/TGL of `validate.DiagnoseInPackage`, then the package rules TGV-027…032, TGL-005), `TangoImports(doc *ast.Document) (map[string]string, error)`, `ReadDocument(path string) (*ast.Document, diag.List)` (one `.md`/`.geul` document, or its TGP / TGV-032 diagnostics), `PackageDirs(root string) []string` (every directory under root, root included, holding TANGO documents — `tango check md <dir>`) |
 | `translatego` | single entry point of the direct translation path `.md → .go` (not via `.geul`; the long-term canonical path is `.md → .geul → .go`) | `Translate(dirs []string, opts Options) (files []File, diags diag.List, err error)` — per package directory `registry.CheckPackage`, then `gen.CheckFuncs` and `gen.GeneratePackage` with `registry.TangoImports`; files `<doc>.go` beside each document plus `tango_helpers.go` per package, returned not written |
 | `materialize` | eagerly snapshots file-backed Definitions | `DefinitionLoaderRegistry`, `DefinitionLoadRequest`, `DefinitionSnapshot`, `Lists` |
 | `types` | base field types for `Definitions` | `Valid(typeName string, v any) bool` — text/number/integer/boolean/date/time/currency/quantity/email/url |
@@ -215,7 +216,7 @@ collected and reported in one run.
 ```
 $ tango encode pkg/parser/testdata/transfer.md -o transfer.geul
 
-$ tango check transfer.geul
+$ tango check md transfer.geul
 ok
 
 $ tango effects transfer.geul transfer
@@ -263,20 +264,44 @@ $ tango gen transfer.geul --target go | grep -n 'bank\.Withdraw'
 ```bash
 tango encode <file.md> [-o out.geul]       # absorb a .md surface into a .geul stream (locale auto-detected)
 tango decode <file.geul> [--locale en|ko]  # render a stream back to text (default: mode-1 byte-identical; --locale: mode-2)
-tango check <file.md|file.geul>             # check one document: validate + lint + Funcs; prints "ok" or diagnostics
-tango check <dir>                           # package-check every TANGO package under <dir>, recursively (<dir>/.tgignore applied)
+tango check md <file.md|file.geul>         # check one document: validate + lint + Funcs; prints "ok" or diagnostics
+tango check md <dir>                       # package-check every TANGO package under <dir>, recursively (<dir>/.tgignore applied)
+tango check custom [PATH]                  # check the Go host functions (rule, do) under PATH (default ".") against the function contract
 tango ast <file.geul>                       # load and print the AST as indented JSON
 tango effects <file.geul> <endpoint>        # print the static effect summary of <endpoint>
 tango effects <subject>.<endpoint> --dir DIR  # same, resolving <subject> by scanning DIR for a matching .geul (default DIR ".")
-tango gen <dir|file.md> --target go -o <folder>  # check like `tango check`, then generate each package into <folder>
+tango gen <dir|file.md> --target go -o <folder>  # check like `tango check md`, then generate each package into <folder>
 tango gen <file.geul> --target go [-o <folder>]  # check, then generate one document (stdout, or <folder>/<name>.go)
 ```
 
-`tango gen <path>` checks `<path>` exactly as `tango check <path>` does — a
+`tango check` is a command group with no path of its own (`NewCheckCmd`): its
+subcommands are `md` (`NewCheckMdCmd`, TANGO documents) and `custom`
+(`NewCheckCustomCmd`, Go host functions). Bare `tango check` prints its help;
+any other argument — the old `tango check <path>` form included — is an
+unknown command (usage error, exit `2`).
+
+`tango check custom [PATH]` runs `custom.ParseDir` on PATH (default `.`, a
+folder) and prints `custom.Sort`ed diagnostics, one `String()` line each on
+stdout, `file:line:col: CODE [level]: message`, then `check N, lint M`; with a
+check diagnostic the exit status is `1`. Only `go/parser`, `go/ast` and
+`go/token` are used. PATH is one Go package or a tree of them; a yongol specs
+folder (holding `manifest.yaml`) stands for its `internal/` and gets the specs
+layout rules (TSP-003, TSP-004, TSV-002). The module of the nearest `go.mod`
+decides the target, with no flag: the tangostd module
+(`github.com/toulminhq/tangostd/go` or a module below it) may not touch a
+database — TSV-012 for a DB import, direct or through its own packages (the
+chain is in the message), TSV-013 for an `interface.yaml` declaring a DB
+contract — and any other code is custom and may not do I/O (TSV-011). The
+diagnostics are `custom.Diagnostic`, yongol's diagnostic spec (byte columns,
+level check/lint, code `TS[PVL]-NNN`, advice, basis), not `pkg/diag`; the
+codes are in `pkg/custom/codes.yaml` (`custom.CodeInfos`), described in
+`pkg/custom/README.md`, `RULES.md` and `GRAMMAR.md`.
+
+`tango gen <path>` checks `<path>` exactly as `tango check md <path>` does — a
 directory every package under it (the same directory walk), a `.md` the
 package of its directory (`registry.CheckPackage`), a `.geul` that document
 alone — and the Funcs check after it. With any error diagnostic nothing is
-generated: the lines `tango check` would print go to stderr and the exit
+generated: the lines `tango check md` would print go to stderr and the exit
 status is `1`; warnings go to stderr and generation goes on. `--target`/`-t` is
 required, with no default; `go` is the only target, and a missing or unknown
 value is a usage error (exit `2`).
@@ -299,7 +324,7 @@ before; `-o` is now a folder and the file is `<folder>/<name>.go`. The old
 `-o out.go` file-path form is refused with an error naming the new place
 rather than taken as a folder called `out.go`.
 
-`tango check <path>` on a file checks only that file, as a package of one
+`tango check md <path>` on a file checks only that file, as a package of one
 document (the single-document rules: `validate.Diagnose`): a `.md` is parsed in
 the language (Korean or English) of its `## tango:` section headers, a `.geul`
 is read with its tiling verified (`registry.ReadDocument`); any other extension
@@ -315,7 +340,7 @@ errors are diagnostics TGV-033…037 and TGV-040 (a referenced Go package whose
 Funcs cannot be read: not located, not parsed, or not a literal) printed like
 the others.
 
-The directory walk of `tango check <dir>` and `tango gen <dir>` is one
+The directory walk of `tango check md <dir>` and `tango gen <dir>` is one
 function (`walkPackages` in `internal/tangocli`) and reads `<dir>/.tgignore` —
 that file only, no parent directory's; without it nothing is left out, and
 there are no default exclusions (`defaultIgnorePatterns`, empty, is the one

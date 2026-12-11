@@ -5,7 +5,7 @@
 검사). 여기서는 `tango:Provides`를 `tango:Cases`보다 앞에 두어 파서가
 정확히 거부하는지 검증한다.
 
-기대: `tango check test/bad-section-order.md` 는 0이 아닌
+기대: `tango check md test/bad-section-order.md` 는 0이 아닌
 종료 코드로 실패하고, 메시지에 `tango:Cases appears out of order` 가
 포함되어야 한다(파서 단계 에러 — `Validate` 이전에 `parser.Parse`에서
 멈춘다).

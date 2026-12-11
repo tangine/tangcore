@@ -17,7 +17,7 @@ import (
 // error and sorts among the others.
 func TestReportCheck(t *testing.T) {
 	run := func(diags diag.List) (string, string, error) {
-		cmd := NewCheckCmd()
+		cmd := NewCheckMdCmd()
 		var out, errOut bytes.Buffer
 		cmd.SetOut(&out)
 		cmd.SetErr(&errOut)

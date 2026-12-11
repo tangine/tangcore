@@ -7,7 +7,7 @@ import (
 	"github.com/toulminhq/tango/pkg/tangeul/registry"
 )
 
-// walkPackages is the one directory walk of `tango check <dir>` and `tango
+// walkPackages is the one directory walk of `tango check md <dir>` and `tango
 // gen <dir>`: every directory under root, root included, holding TANGO
 // documents (registry.PackageDirs) is kept when the walk reaches it — it and
 // every directory above it up to root are not ignored by ignoreRules(root)

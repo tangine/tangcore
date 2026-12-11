@@ -21,7 +21,7 @@ $ tango <sub> /tmp/<file>.geul ...
 `check` 단계 진단의 `path:line`이 `<file>.geul:0`으로 정규화되는 점만 다르다
 (Phase 008 step 5 재검증 로그는 문서 하단 참조).
 
-지금 `tango check`는 `.md`를 그대로 받고(`tango check test/<file>.md`, 언어는
+지금 `tango check md`는 `.md`를 그대로 받고(`tango check md test/<file>.md`, 언어는
 `## tango:` 섹션 머리로 정한다), 디렉터리를 주면 그 아래 TANGO 패키지를 모두
 재귀로 패키지 검사한다. 진단은 한 줄에 하나씩 `path:line:col: CODE severity:
 message` 꼴이다(MANUAL.md §Commands). 아래 기록의 `check` 출력은 그 전의
@@ -97,7 +97,7 @@ fee` 두 판정을 순수 합성한다. (예전에는 Rules의 `either`/`and`/`o
   경로가 Evaluate로 컴파일되어 순수하다는 것을 직접 확인
 
 ```
-$ tango check test/library-renewal.md
+$ tango check md test/library-renewal.md
 ok
 
 $ tango effects test/library-renewal.md "renew"
@@ -124,11 +124,11 @@ do log.ProcessSummary  (can process renewal request / renewal allowed)
   반영하는 가드"(§틱 멱등성 요구의 (c))까지 이중으로 방어한다 → 경고 0건.
 
 ```
-$ tango check test/newsletter-tick-warn.md
+$ tango check md test/newsletter-tick-warn.md
 test/newsletter-tick-warn.md:24: warning: case "can send digest" do mailer.sendDigest has no once guard and is reachable from tango:Internal
 ok
 
-$ tango check test/newsletter-tick-fixed.md
+$ tango check md test/newsletter-tick-fixed.md
 ok
 ```
 
@@ -150,7 +150,7 @@ sent today` counter 가드를 걸어도 `logDigestSent`에 `once`를 빼면 경�
 캐스케이드 전체가 공유한다(§undo 간선 구현 노트).
 
 ```
-$ tango check test/order-saga.md
+$ tango check md test/order-saga.md
 ok
 
 $ tango effects test/order-saga.md "place order"
@@ -177,7 +177,7 @@ do   log.OrderComplete        (can book shipment / address deliverable)
 생산 시작 case에서 `checking`으로만 참조한다.
 
 ```
-$ tango check test/factory-line-cascade.md
+$ tango check md test/factory-line-cascade.md
 ok
 
 $ tango effects test/factory-line-cascade.md "start line"
@@ -326,12 +326,12 @@ EN 인코더(plans/tango-en) 완성 후, 위 8개 예제를 `encode → check`(�
 
 ```
 $ tango encode test/bad-undo-without-do.md -o /tmp/x.geul
-$ tango check /tmp/x.geul
+$ tango check md /tmp/x.geul
 /tmp/x.geul:0: case "can refund": undo when "balance sufficient" has no preceding do on that node
 (exit 1)
 
 $ tango encode test/bad-run-cycle.md -o /tmp/x.geul
-$ tango check /tmp/x.geul
+$ tango check md /tmp/x.geul
 /tmp/x.geul:0: run cycle detected at "can start a": "can start a" -> "can start b" -> "can start a"
 (exit 1)
 
@@ -361,12 +361,12 @@ KO 코덱(`codec/ko`) 완성 후, 한국어 저작 표면(서술어형 정규형
 
 ```
 $ tango encode test/order-saga-ko.md -o /tmp/saga-ko.geul
-$ tango check /tmp/saga-ko.geul                 # ok
+$ tango check md /tmp/saga-ko.geul                 # ok
 $ tango effects /tmp/saga-ko.geul "place order" # order-saga.md와 동일
 $ tango decode /tmp/saga-ko.geul | diff - test/order-saga-ko.md  # 차이 없음
 
 $ tango encode test/newsletter-tick-ko.md -o /tmp/news-ko.geul
-$ tango check /tmp/news-ko.geul
+$ tango check md /tmp/news-ko.geul
 /tmp/news-ko.geul:0: warning: case "can send digest" do mailer.sendDigest has no once guard and is reachable from tango:Internal
 ok
 ```

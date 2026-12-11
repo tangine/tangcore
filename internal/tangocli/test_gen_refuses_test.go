@@ -13,7 +13,7 @@ import (
 // TestGenRefuses covers what tango gen refuses: no --target and an unknown
 // one are usage errors (exit 2), and a tree with a check error (writeCheckTree,
 // whose refunds package repeats a rule) fails with exit 1 and the very
-// lines `tango check` prints, with the output folder never created.
+// lines `tango check md` prints, with the output folder never created.
 func TestGenRefuses(t *testing.T) {
 	root := writeCheckTree(t)
 	out := filepath.Join(t.TempDir(), "out")
@@ -33,7 +33,7 @@ func TestGenRefuses(t *testing.T) {
 		}
 	}
 	var stdout, checkErr, genErr bytes.Buffer
-	Execute([]string{"check", root}, &stdout, &checkErr)
+	Execute([]string{"check", "md", root}, &stdout, &checkErr)
 	Execute([]string{"gen", root, "--target", "go", "-o", out}, &stdout, &genErr)
 	if checkErr.String() != genErr.String() {
 		t.Errorf("gen stderr %q, want check's %q", genErr.String(), checkErr.String())

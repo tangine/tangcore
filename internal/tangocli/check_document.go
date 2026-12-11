@@ -22,7 +22,7 @@ import (
 // the document is returned too, so tango gen generates the one it checked.
 func checkDocument(path string) (*ast.Document, diag.List, error) {
 	if ext := filepath.Ext(path); ext != ".md" && ext != ".geul" {
-		return nil, nil, fmt.Errorf("%s: not a TANGO document file; tango check and tango gen take a .md, a .geul or a directory", path)
+		return nil, nil, fmt.Errorf("%s: not a TANGO document file; tango check md and tango gen take a .md, a .geul or a directory", path)
 	}
 	d, diags := registry.ReadDocument(path)
 	if d == nil {

@@ -10,7 +10,7 @@ import (
 )
 
 // TestCheckCmdTransferOK saves the clean judgment-only transfer fixture to a .geul file and
-// runs "tango check" against it, expecting a single "ok" line on stdout with no
+// runs "tango check md" against it, expecting a single "ok" line on stdout with no
 // error.
 func TestCheckCmdTransferOK(t *testing.T) {
 	path := filepath.Join(stubbedDir(t), "transfer.geul")
@@ -20,7 +20,7 @@ func TestCheckCmdTransferOK(t *testing.T) {
 	var out, errOut bytes.Buffer
 	cmd.SetOut(&out)
 	cmd.SetErr(&errOut)
-	cmd.SetArgs([]string{"check", path})
+	cmd.SetArgs([]string{"check", "md", path})
 	if err := cmd.Execute(); err != nil {
 		t.Fatalf("Execute: %v (stderr: %s)", err, errOut.String())
 	}

@@ -1,5 +1,5 @@
 //ff:func feature=cli type=command control=sequence
-//ff:what runGen — tango gen: checks the input like tango check and, with no error, generates it for the --target
+//ff:what runGen — tango gen: checks the input like tango check md and, with no error, generates it for the --target
 package tangocli
 
 import (

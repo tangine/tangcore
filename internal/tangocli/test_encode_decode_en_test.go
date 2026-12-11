@@ -50,7 +50,7 @@ func TestEncodeDecodeEN(t *testing.T) {
 		if _, err := os.Stat(tangeulPath); err != nil {
 			t.Fatalf("%s: encode produced no .geul: %v", f.path, err)
 		}
-		run(t, "check", tangeulPath)
+		run(t, "check", "md", tangeulPath)
 		run(t, "effects", tangeulPath, f.endpoint)
 		run(t, "gen", tangeulPath, "--target", "go")
 

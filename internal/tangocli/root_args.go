@@ -1,5 +1,5 @@
 //ff:func feature=cli type=command control=sequence
-//ff:what rootArgs — rejects positional arguments to the bare root command as an unknown-command usage error
+//ff:what rootArgs — rejects positional arguments to the bare root command (and the check group) as an unknown-command usage error
 package tangocli
 
 import (
@@ -8,7 +8,8 @@ import (
 	"github.com/spf13/cobra"
 )
 
-// rootArgs validates the root command's positional arguments. Any argument that
+// rootArgs validates the positional arguments of the root command and of
+// the check group (NewCheckCmd), neither of which takes any. Any argument that
 // did not resolve to a subcommand is an unknown command; it is reported as a
 // usageError so the root usage block is shown and tango exits with status 2.
 // (Cobra's built-in check for this case runs before execution and cannot be

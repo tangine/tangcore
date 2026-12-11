@@ -12,7 +12,7 @@
    서로 다른 방어선이며 함께 두어도 안전하다(둘 다 있어도 중복 실행은
    일어나지 않는다).
 
-`tango check`는 경고 없이 통과해야 한다.
+`tango check md`는 경고 없이 통과해야 한다.
 
 ## tango:Subject
 - this document is `newsletterfixed` of `test`

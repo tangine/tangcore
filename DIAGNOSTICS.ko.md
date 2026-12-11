@@ -29,11 +29,11 @@
 | `registry.DiagnosePackage(dir)` | `diag.List` — 디렉터리의 문서들(`.md`·`.geul`)을 한 패키지로 읽어 문서마다(파일 이름 순) `validate.DiagnoseInPackage`의 TGV·TGL을 내고, 이어서 패키지 규칙(도달 R — 문서 사이의 TGV-025 포함)을 낸다 |
 | `validate.DiagnoseInPackage(doc, pkgCases, tangoCases)` | `diag.List` — `Diagnose`와 같되 같은 패키지의 사안 이름(`pkgCases`)과 TANGO 패키지 별칭마다 그 패키지의 사안 이름(`tangoCases`)을 알고 돌린다(TGV-009·028). 둘 다 nil이면 `Diagnose`와 같다 |
 | `registry.ReadDocument(path)` | `(*ast.Document, diag.List)` — 문서 파일 하나(`.md`는 머리 언어로 파싱, `.geul`은 `tangeul.Load`). 읽지 못하면 AST 없이 TGP 진단 또는 TGV-032 하나 |
-| `registry.PackageDirs(root)` | `[]string` — root 아래(root 포함, 재귀) TANGO 문서가 든 디렉터리. `tango check <디렉터리>`가 그 하나하나에 `registry.CheckPackage`를 돌린다 |
+| `registry.PackageDirs(root)` | `[]string` — root 아래(root 포함, 재귀) TANGO 문서가 든 디렉터리. `tango check md <디렉터리>`가 그 하나하나에 `registry.CheckPackage`를 돌린다 |
 | `registry.TangoImports(doc)` | 별칭 → 생성 Go import 경로(TANGO 패키지 별칭만) — `gen`의 `GenerateOptions.Imports`로 넘긴다 |
 | `validate.Lint(doc)` | `[]string` — `Diagnose`의 경고를 글로 바꾼 것(예전 꼴) |
 
-`tango check`는 진단을 한 줄에 하나씩 `path:line:col: CODE severity: message`(예: `orders/b.md:7:3: TGV-030 error: …`)로 낸다 — `Diagnostic.Error()`에 열·코드·심각도를 더한 꼴이다. 열은 진단이 가진 것을 쓰고(AST 위치), 줄만 있으면 원문에서 `List.Locate`로 문장 위치를 채우며, 줄·열을 모르면 0이다. 경로·줄·열 순으로 정렬해 오류·경고 모두 stderr에 쓰고, 오류가 하나라도 있으면 종료 1이다(MANUAL.md §Commands).
+`tango check md`는 진단을 한 줄에 하나씩 `path:line:col: CODE severity: message`(예: `orders/b.md:7:3: TGV-030 error: …`)로 낸다 — `Diagnostic.Error()`에 열·코드·심각도를 더한 꼴이다. 열은 진단이 가진 것을 쓰고(AST 위치), 줄만 있으면 원문에서 `List.Locate`로 문장 위치를 채우며, 줄·열을 모르면 0이다. 경로·줄·열 순으로 정렬해 오류·경고 모두 stderr에 쓰고, 오류가 하나라도 있으면 종료 1이다(MANUAL.md §Commands).
 
 인코더 자신의 불변식 실패(`doc.VerifyTiling`, 스캐너·파서 어긋남)는 문서의 잘못이 아니라 내부 오류라 진단이 아니다 — 코드 없는 보통 `error`다.
 
@@ -93,7 +93,7 @@
 
 ## 검증 규칙서 — TGV
 
-검증기는 모든 규칙을 돌려 위반을 모두 모은다(`pattern=error-collection`). 파서가 같은 불변식을 이미 막는 규칙은 `.geul` 스트림이나 프로그램이 만든 AST로 들어온 문서를 위해 둔다 — "도달" 칸의 P는 파싱한 `.md`에서도 나오는 것, G는 `.geul`에서 읽은 AST, H는 프로그램이 만든 AST에서만 나오는 것이다. F는 오류 없는 문서에 이어 도는 **Funcs 검사**(`gen.CheckFuncs` — `tango check`, `gen`, tango가 부른다. 참조한 Go 패키지 소스를 읽는다)에서만 나오는 것이다. D는 디렉터리를 검사할 때(`tango check <dir>`·`tango gen <dir>`, 그 dir의 `.tgignore`를 적용한 탐색) CLI만 내는 것이다. R은 한 문서만으로는 볼 수 없어 **패키지 검사**(`pkg/tangeul/registry`가 디렉터리의 문서들과 참조한 TANGO 패키지를 함께 읽어 하는 검사, `registry.DiagnosePackage`)만 내는 것이다. 패키지 검사는 패키지의 문서마다 단일 문서 규칙도 돌리되 같은 패키지 다른 문서의 사안을 아는 채로 돌린다.
+검증기는 모든 규칙을 돌려 위반을 모두 모은다(`pattern=error-collection`). 파서가 같은 불변식을 이미 막는 규칙은 `.geul` 스트림이나 프로그램이 만든 AST로 들어온 문서를 위해 둔다 — "도달" 칸의 P는 파싱한 `.md`에서도 나오는 것, G는 `.geul`에서 읽은 AST, H는 프로그램이 만든 AST에서만 나오는 것이다. F는 오류 없는 문서에 이어 도는 **Funcs 검사**(`gen.CheckFuncs` — `tango check md`, `gen`, tango가 부른다. 참조한 Go 패키지 소스를 읽는다)에서만 나오는 것이다. D는 디렉터리를 검사할 때(`tango check md <dir>`·`tango gen <dir>`, 그 dir의 `.tgignore`를 적용한 탐색) CLI만 내는 것이다. R은 한 문서만으로는 볼 수 없어 **패키지 검사**(`pkg/tangeul/registry`가 디렉터리의 문서들과 참조한 TANGO 패키지를 함께 읽어 하는 검사, `registry.DiagnosePackage`)만 내는 것이다. 패키지 검사는 패키지의 문서마다 단일 문서 규칙도 돌리되 같은 패키지 다른 문서의 사안을 아는 채로 돌린다.
 
 | 코드 | 이름 | 조건(위반) | 예외 / 예외의 예외 | 근거 | 도달 | 구현 |
 |---|---|---|---|---|---|---|
@@ -135,7 +135,7 @@
 | TGV-036 | 인자 이름 | do 인자·규칙 인자 `{…}`의 최상위 이름이 그 함수 Usage의 `in:` 이름에 없음 | 예외: Usage를 읽을 수 없으면 보지 않는다. 예외: `in:`이 와일드카드 `"*"`면 어떤 이름이든 받는다. 중첩 객체·배열 안의 이름은 함수 몫이라 보지 않는다 | 같음 | F | if-else |
 | TGV-037 | 출력 이름 | do 출력 블록의 이름이 그 함수 Usage의 `out:` 이름에 없음 | 예외: Usage를 읽을 수 없으면 보지 않는다 | 같음 | F | if-else |
 | TGV-038 | 예약 파일 이름 | 문서 파일에서 생성할 Go 파일 이름(확장자를 `.go`로 바꾼 것)이 예약 이름임 — 보조 파일 `tango_helpers.go`(`validate.HelperGoFile`), `_`·`.`으로 시작, `_test`로 끝남, `_<GOOS>`·`_<GOARCH>`·`_<GOOS>_<GOARCH>`로 끝남(첫 `_` 앞은 세지 않는다) | 예외: 경로가 없는 문서(프로그램이 만든 AST)는 보지 않는다. 두 문서가 같은 Go 파일 이름이 되는 일은 없다 — 같은 디렉터리의 `x.md`·`x.geul`은 한 문서로 읽는다 | ko §주제 / en §Subject | P·G | if-else(switch) |
-| TGV-039 | 제외된 패키지 참조 | `tango check <dir>`·`tango gen <dir>`이 검사하는 문서의 참조 경로가 그 dir의 `.tgignore`로 탐색에서 뺀 TANGO 패키지 디렉터리를 가리킴 — 생성 코드가 생성하지 않는 패키지를 import하게 된다 | 예외: 파일을 직접 지정한 검사는 `.tgignore`를 읽지 않으므로 나오지 않는다. Go 패키지를 가리키는 참조는 보지 않는다 | README §Usage(`.tgignore`) | D | if-else |
+| TGV-039 | 제외된 패키지 참조 | `tango check md <dir>`·`tango gen <dir>`이 검사하는 문서의 참조 경로가 그 dir의 `.tgignore`로 탐색에서 뺀 TANGO 패키지 디렉터리를 가리킴 — 생성 코드가 생성하지 않는 패키지를 import하게 된다 | 예외: 파일을 직접 지정한 검사는 `.tgignore`를 읽지 않으므로 나오지 않는다. Go 패키지를 가리키는 참조는 보지 않는다 | README §Usage(`.tgignore`) | D | if-else |
 | TGV-040 | 참조 Go 패키지 읽기 | 참조 별칭으로 함수를 부르는데(쓰는 규칙·노드, do) 그 별칭의 Go 패키지를 읽지 못해 Funcs 검사를 할 수 없음 — 패키지를 찾을 수 없음(경로 오타, 모듈 없음, 모듈이 그 패키지를 require하지 않음, Go 파일 없음 등 `go list`의 실패), 패키지의 Go 파일이 파싱되지 않음, `Funcs`가 정적으로 읽을 수 있는 맵 리터럴(문자열 리터럴 키)이 아님(초기값 없음, 함수 호출 등). 원인은 메시지에 적고, 별칭마다 한 번 그 참조 줄(경로 자리)에 적는다 | 예외: 함수를 부르지 않는 별칭은 읽지 않는다. `Funcs`가 아예 없으면 TGV-033이다. 정적 파싱만 하므로 타입 오류·`Funcs`의 타입은 보지 않는다. 문서에 경로가 없거나 그 디렉터리가 디스크에 없으면 나오지 않는다(TGV-033 예외와 같음). 참조 절에 없는 별칭은 TGV-010 몫이다 | ko §업무(부를 수 있는 함수) / en §Provides(callable functions) | F | if-else |
 
 ## 린트 — TGL

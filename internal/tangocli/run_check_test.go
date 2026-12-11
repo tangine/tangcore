@@ -15,7 +15,7 @@ import (
 // and a validation error returns both lines as the error, "ok" not printed.
 func TestRunCheck(t *testing.T) {
 	run := func(path string) (string, string, error) {
-		cmd := NewCheckCmd()
+		cmd := NewCheckMdCmd()
 		var out, errOut bytes.Buffer
 		cmd.SetOut(&out)
 		cmd.SetErr(&errOut)

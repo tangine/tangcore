@@ -32,7 +32,7 @@ func TestRunCheckFuncs(t *testing.T) {
 		"## tango:Cases\n- in case of `can pass`\n  1. `passes` is a general rule using `ext`.`Check`\n"
 	geul := encodeMD(t, dir, "policy", md)
 
-	cmd := NewCheckCmd()
+	cmd := NewCheckMdCmd()
 	var out, errOut bytes.Buffer
 	cmd.SetOut(&out)
 	cmd.SetErr(&errOut)

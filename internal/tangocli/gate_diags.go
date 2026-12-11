@@ -1,5 +1,5 @@
 //ff:func feature=cli type=command control=sequence
-//ff:what gateDiags — the check gate shared by tango check and tango gen: errors fail with every line, warnings go to stderr
+//ff:what gateDiags — the check gate shared by tango check md and tango gen: errors fail with every line, warnings go to stderr
 package tangocli
 
 import (
@@ -10,7 +10,7 @@ import (
 	"github.com/toulminhq/tango/pkg/diag"
 )
 
-// gateDiags prints a check's diagnostics the way `tango check` does
+// gateDiags prints a check's diagnostics the way `tango check md` does
 // (checkLines): when any is an error, every line is returned as one error
 // (Execute prints it to stderr, exit 1); otherwise the warning lines, if
 // any, are written to stderr and nil is returned, so the command goes on.

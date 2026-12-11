@@ -44,7 +44,7 @@ func TestRunDecodeForceLocale(t *testing.T) {
 		t.Fatal(err)
 	}
 	run("encode", koMd, "-o", koGeul)
-	run("check", koGeul)
+	run("check", "md", koGeul)
 	if got := run("decode", koGeul); got != string(koSrc) {
 		t.Fatalf("mode-1 decode is not byte-identical:\n%s", got)
 	}

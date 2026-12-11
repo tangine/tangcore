@@ -10,7 +10,7 @@ import "github.com/toulminhq/tango/pkg/ast"
 // .md lines — before saving, because the .geul stream cannot represent a
 // dangling reference and would otherwise fail on the first one without a
 // location. Every other check (cycles, undo-without-do, ...) stays in
-// Validate, run by `tango check`. Violations are reported in .md line order.
+// Validate, run by `tango check md`. Violations are reported in .md line order.
 func ValidateReferences(doc *ast.Document) error {
 	return newMultiError(sortErrsByLine(doc.Path, referenceErrs(doc, nil)))
 }

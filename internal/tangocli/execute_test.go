@@ -24,10 +24,10 @@ func TestExecute(t *testing.T) {
 		wantMsg   string
 		wantUsage bool
 	}{
-		{"ok", []string{"check", okPath}, 0, "", false},
-		{"validation error", []string{"check", badPath}, 1, `undo when "n2" has no preceding do`, false},
-		{"missing file", []string{"check", filepath.Join(dir, "none.geul")}, 1, "no such file", false},
-		{"arg count", []string{"check"}, 2, "accepts 1 arg(s), received 0", true},
+		{"ok", []string{"check", "md", okPath}, 0, "", false},
+		{"validation error", []string{"check", "md", badPath}, 1, `undo when "n2" has no preceding do`, false},
+		{"missing file", []string{"check", "md", filepath.Join(dir, "none.geul")}, 1, "no such file", false},
+		{"arg count", []string{"check", "md"}, 2, "accepts 1 arg(s), received 0", true},
 		{"unknown flag", []string{"gen", "--bogus", okPath}, 2, "unknown flag: --bogus", true},
 		{"unknown command", []string{"frobnicate"}, 2, `unknown command "frobnicate"`, true},
 	}

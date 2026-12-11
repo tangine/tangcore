@@ -1,5 +1,5 @@
 //ff:func feature=cli type=command control=sequence
-//ff:what TestCheckIgnore — tango check <dir> skips what .tgignore leaves out (only the given dir's), checks a named file anyway, and gives TGV-039 for a See of an ignored package
+//ff:what TestCheckIgnore — tango check md <dir> skips what .tgignore leaves out (only the given dir's), checks a named file anyway, and gives TGV-039 for a See of an ignored package
 package tangocli
 
 import (
@@ -24,24 +24,24 @@ func TestCheckIgnore(t *testing.T) {
 		code := Execute(args, &stdout, &stderr)
 		return code, stdout.String() + stderr.String()
 	}
-	if code, out := run("check", root); code != 1 || !strings.Contains(out, "refunds") {
+	if code, out := run("check", "md", root); code != 1 || !strings.Contains(out, "refunds") {
 		t.Fatalf("without .tgignore: exit %d, %q; want the refunds error", code, out)
 	}
 	writeCheckFile(t, filepath.Join(root, ".tgignore"), "# drafts\nnested/\n/orders\n")
-	if code, out := run("check", root); code != 0 || !strings.Contains(out, "ok") {
+	if code, out := run("check", "md", root); code != 0 || !strings.Contains(out, "ok") {
 		t.Errorf("nested/ ignored: exit %d, %q; want ok", code, out)
 	}
-	if code, _ := run("check", filepath.Join(root, "billing")); code != 1 {
+	if code, _ := run("check", "md", filepath.Join(root, "billing")); code != 1 {
 		t.Errorf("check billing: exit %d, want 1 (a parent's .tgignore is not read)", code)
 	}
-	if code, _ := run("check", filepath.Join(root, "billing", "nested", "refunds", "r.md")); code != 1 {
+	if code, _ := run("check", "md", filepath.Join(root, "billing", "nested", "refunds", "r.md")); code != 1 {
 		t.Errorf("check of the ignored file: exit %d, want 1 (a named file is checked anyway)", code)
 	}
 	genGoEnv(t)
 	tree := writeGenTree(t, true)
 	writeCheckFile(t, filepath.Join(tree, ".tgignore"), "/bank\n")
 	want := filepath.Join(tree, "shop", "order.md") + ":7:19: TGV-039 error: see \"bank\" names TANGO package " + filepath.Join(tree, "bank")
-	if code, out := run("check", tree); code != 1 || !strings.Contains(out, want) {
+	if code, out := run("check", "md", tree); code != 1 || !strings.Contains(out, want) {
 		t.Errorf("see of an ignored package: exit %d, %q; want %q", code, out, want)
 	}
 }

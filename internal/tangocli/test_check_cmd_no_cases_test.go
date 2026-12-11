@@ -1,5 +1,5 @@
 //ff:func feature=cli type=command control=iteration dimension=1
-//ff:what TestCheckCmdNoCases — tango check and encode on documents without a Cases/사안 section: a package directory, single EN/KO files, TGP-005 when none of Cases/Provides/Internal, and the .geul outcome
+//ff:what TestCheckCmdNoCases — tango check md and encode on documents without a Cases/사안 section: a package directory, single EN/KO files, TGP-005 when none of Cases/Provides/Internal, and the .geul outcome
 package tangocli
 
 import (
@@ -9,7 +9,7 @@ import (
 	"testing"
 )
 
-// TestCheckCmdNoCases runs "tango check" and "tango encode" through Execute
+// TestCheckCmdNoCases runs "tango check md" and "tango encode" through Execute
 // on documents without a Cases (사안) section. A tree whose ops package holds
 // an English endpoint-only document and a Korean 내부-only document, both
 // conditioned on a sibling's case that checks package policy in .., checks
@@ -29,7 +29,7 @@ func TestCheckCmdNoCases(t *testing.T) {
 	writeCheckFile(t, filepath.Join(root, "ops", "gate.md"), "## tango:Subject\n- this document is `gate` of `ops`\n\n## tango:See\n- see `policy` from `../policy`\n\n## tango:Cases\n- in case of `can ship`\n  1. `ok` is a general rule checking `policy`.`approved`\n")
 	writeCheckFile(t, filepath.Join(root, "ops", "ship.md"), "## tango:Subject\n- this document is `ship` of `ops`\n\n## tango:Provides\n- provides `ship order`\n  1. do `reserve` when `can ship`\n  2. do `reject` unless `can ship`\n")
 	writeCheckFile(t, filepath.Join(root, "ops", "tick.md"), "## tango:주제\n- 이 문서는 `ops` 의 `tick` 이다\n\n## tango:내부\n- `start` 발생 시\n  1. `can ship` 면 한 번만 `reserve` 한다\n")
-	if code, out, errOut := run("check", root); code != 0 || out != "ok\n" || errOut != "" {
+	if code, out, errOut := run("check", "md", root); code != 0 || out != "ok\n" || errOut != "" {
 		t.Errorf("tree: exit %d, stdout %q, stderr %q", code, out, errOut)
 	}
 
@@ -39,7 +39,7 @@ func TestCheckCmdNoCases(t *testing.T) {
 	ko := filepath.Join(dir, "ko.md")
 	writeCheckFile(t, ko, "## tango:주제\n- 이 문서는 `solo` 의 `ko` 이다\n\n## tango:내부\n- `start` 발생 시\n  1. 한 번만 `greet` 한다\n")
 	for _, p := range []string{en, ko} {
-		if code, out, errOut := run("check", p); code != 0 || out != "ok\n" || errOut != "" {
+		if code, out, errOut := run("check", "md", p); code != 0 || out != "ok\n" || errOut != "" {
 			t.Errorf("%s: exit %d, stdout %q, stderr %q", p, code, out, errOut)
 		}
 	}
@@ -52,7 +52,7 @@ func TestCheckCmdNoCases(t *testing.T) {
 		bareEN: bareEN + ":1:1: TGP-005 error: at least one of tango:Cases, tango:Provides, tango:Internal sections is required\n",
 		bareKO: bareKO + ":1:1: TGP-005 error: at least one of tango:사안, tango:업무, tango:내부 sections is required\n",
 	} {
-		if code, out, errOut := run("check", p); code != 1 || out != "" || errOut != want {
+		if code, out, errOut := run("check", "md", p); code != 1 || out != "" || errOut != want {
 			t.Errorf("%s: exit %d, stdout %q, stderr %q, want %q", p, code, out, errOut, want)
 		}
 	}
@@ -63,7 +63,7 @@ func TestCheckCmdNoCases(t *testing.T) {
 	if code, _, errOut := run("encode", req, "-o", geul); code != 0 {
 		t.Fatalf("encode req: exit %d, stderr %q", code, errOut)
 	}
-	if code, out, errOut := run("check", geul); code != 0 || out != "ok\n" || errOut != "" {
+	if code, out, errOut := run("check", "md", geul); code != 0 || out != "ok\n" || errOut != "" {
 		t.Errorf("req.geul: exit %d, stdout %q, stderr %q", code, out, errOut)
 	}
 	code, _, errOut := run("encode", en, "-o", filepath.Join(dir, "en.geul"))

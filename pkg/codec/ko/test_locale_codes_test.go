@@ -1,5 +1,5 @@
 //ff:func feature=tango type=parser control=iteration dimension=1
-//ff:what TestLocaleCodes — the KO and EN forms of each faulty document draw the same diagnostic codes from `tango check`
+//ff:what TestLocaleCodes — the KO and EN forms of each faulty document draw the same diagnostic codes from `tango check md`
 package ko
 
 import (
@@ -15,7 +15,7 @@ import (
 // do in a case), structure (no judging/executing section, an empty Cases
 // section, a `- ` item in a numbered body, a repeated section), placement
 // and range errors, and reference errors — and checks that both locales
-// draw the same set of codes, as `tango check` reports them — non-empty but
+// draw the same set of codes, as `tango check md` reports them — non-empty but
 // for the two modifier placements both locales accept.
 func TestLocaleCodes(t *testing.T) {
 	const koHead = "## tango:주제\n- 이 문서는 `p` 의 `d` 이다\n\n## tango:참조\n- `f` 는 `app/f` 에서 참조한다\n\n"

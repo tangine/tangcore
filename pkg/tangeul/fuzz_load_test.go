@@ -11,7 +11,7 @@ import (
 )
 
 // FuzzLoad feeds bytes through the Load path (stream.ReadDoc then
-// doc.VerifyTiling) and, when they load, through what `tango check` runs next
+// doc.VerifyTiling) and, when they load, through what `tango check md` runs next
 // (validate.Validate, validate.Lint) and a re-save (stream.WriteDoc). Any
 // error is fine; a panic is a failure. Seeds are the golden .geul files and
 // the damaged streams in testdata/corrupt (former panics), so a plain

@@ -1,5 +1,5 @@
 //ff:func feature=cli type=command control=iteration dimension=1
-//ff:what TestCheckFuncsLocales — each Funcs check fault, written in KO and in EN, gives the same TGV code from tango check
+//ff:what TestCheckFuncsLocales — each Funcs check fault, written in KO and in EN, gives the same TGV code from tango check md
 package tangocli
 
 import (

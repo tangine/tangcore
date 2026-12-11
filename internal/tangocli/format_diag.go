@@ -8,7 +8,7 @@ import (
 	"github.com/toulminhq/tango/pkg/diag"
 )
 
-// formatDiag renders d as one line of `tango check` output:
+// formatDiag renders d as one line of `tango check md` output:
 // "path:line:col: CODE severity: message". It is diag.Diagnostic.Error
 // ("path:line: message") with the column and the code and severity added;
 // an unknown line or column is 0.

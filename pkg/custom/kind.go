@@ -1,0 +1,14 @@
+//ff:type feature=custom type=model
+//ff:what Kind — Funcs 항목 함수의 종류(rule, do). 시그니처 꼴로 정한다
+package custom
+
+// Kind is the kind of a registered function, from its signature
+// (toulmin.KindOf, tango gen). do and undo have the same signature; TANGO
+// has no undo any more, so a do is KindDo whatever its TANGO place.
+type Kind string
+
+// Function kinds by signature.
+const (
+	KindRule Kind = "rule" // func(toulmin.Context, toulmin.Specs) (float64, any); (bool, any) is deprecated, removed at the next cleanup
+	KindDo   Kind = "do"   // func(toulmin.Context, toulmin.Specs) error
+)

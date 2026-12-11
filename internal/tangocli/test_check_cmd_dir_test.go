@@ -1,5 +1,5 @@
 //ff:func feature=cli type=command control=sequence
-//ff:what TestCheckCmdPaths — tango check end to end: a directory tree, Korean and English .md files, warnings alone, and the exit status
+//ff:what TestCheckCmdPaths — tango check md end to end: a directory tree, Korean and English .md files, warnings alone, and the exit status
 package tangocli
 
 import (
@@ -8,7 +8,7 @@ import (
 	"testing"
 )
 
-// TestCheckCmdPaths runs "tango check" through Execute. The tree of
+// TestCheckCmdPaths runs "tango check md" through Execute. The tree of
 // writeCheckTree fails with exit 1 and its two errors on stderr, one line
 // each in "path:line:col: CODE severity: message" form, sorted by path (the
 // nested package before orders); its clean Korean document checked alone
@@ -18,7 +18,7 @@ import (
 func TestCheckCmdPaths(t *testing.T) {
 	run := func(path string) (int, string, string) {
 		var out, errOut bytes.Buffer
-		code := Execute([]string{"check", path}, &out, &errOut)
+		code := Execute([]string{"check", "md", path}, &out, &errOut)
 		return code, out.String(), errOut.String()
 	}
 	root := writeCheckTree(t)

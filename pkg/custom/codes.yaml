@@ -1,0 +1,501 @@
+# Diagnostic codes of the TS SSOT (tangostd and custom functions): the Go host
+# functions tango check custom checks (package custom of tango, moved from yongol pkg/custom
+# with the same codes), the user Go code under specs/internal among them. The
+# legacy of each code is its old CF code (CFP-/CFV-, before the user code
+# became the SSOT TS). TSV-011 holds for custom code only, TSV-012 and TSV-013
+# for the tangostd module only; the rest hold for both.
+# Examples written as "-- <path> --" blocks are file trees under specs/internal/,
+# or, when they hold a go.mod, a module tree; the package tests write them out
+# and parse them (bad gives the code, good gives none).
+
+- code: TSP-001
+  name: CodeRead
+  summary: a folder or a file the checker reads (under specs/internal or the checked package tree) cannot be read
+  legacy: CFP-001
+  explain: |
+    The parser reads every folder under specs/internal and every .go file
+    in it. A folder or file that cannot be read (permissions, a broken
+    path) gives this code at that path; the rest is still read. A specs
+    folder without internal/ has no user code and is not reported; an
+    internal folder given directly must exist.
+  example:
+    bad: |
+      yongl reads specs/internal/pay/ but the folder is not readable (chmod 000), or the path given does not exist
+    good: |
+      specs/internal/pay/ readable, with pay.go in it
+  fix: Make the folder and its .go files readable, or give the right path (the internal folder, or the specs folder holding manifest.yaml).
+
+- code: TSP-002
+  name: CodeSyntax
+  summary: .go file of a checked package has a Go syntax error (go/parser rejects it)
+  legacy: CFP-002
+  explain: |
+    Each .go file is parsed with go/parser, reporting all errors. Every
+    error is one diagnostic at its line and byte column, with go/parser's
+    message; its full text is kept in Basis. A file with syntax errors
+    adds nothing to the model (no functions, structs or imports).
+  example:
+    bad: |
+      -- pay/pay.go --
+      package pay
+
+      func amount(cents int) int {
+    good: |
+      -- pay/pay.go --
+      package pay
+
+      func amount(cents int) int { return cents / 100 }
+  fix: Correct the Go syntax at the reported line and column; the message is go/parser's.
+
+- code: TSP-003
+  name: CodeRootFile
+  summary: .go file sits directly in specs/internal/, not in a package folder internal/<path>/ (specs layout only)
+  legacy: CFP-003
+  explain: |
+    A folder is a Go package and TANGO references a package by
+    internal/<path>. A .go file directly in specs/internal/ has no such
+    path, so it is not read (a _test.go file there too).
+  example:
+    bad: |
+      -- pay.go --
+      package pay
+    good: |
+      -- pay/pay.go --
+      package pay
+  fix: Move the file into a package folder, specs/internal/<path>/ (e.g. specs/internal/pay/pay.go).
+
+- code: TSP-004
+  name: CodeStrayFile
+  summary: file under specs/internal is neither a .go file nor an ignored .md note (specs layout only)
+  legacy: CFP-004
+  explain: |
+    specs/internal holds Go packages: .go files (a _test.go file is
+    allowed and not read) and .md notes, which are ignored. Hidden entries
+    (.gitkeep) and testdata/ folders are ignored too. Any other file
+    (.GO, .txt, go.mod, an editor backup) is not read and is reported, so
+    nothing is dropped silently.
+  example:
+    bad: |
+      -- pay/pay.go --
+      package pay
+      -- pay/rates.json --
+      {}
+    good: |
+      -- pay/pay.go --
+      package pay
+      -- pay/testdata/rates.json --
+      {}
+  fix: Rename the file to .go if it is Go code, move test fixtures into a testdata/ folder, or move the file out of specs/internal.
+
+- code: TSP-005
+  name: CodeGoIgnored
+  summary: file or folder under the checked folder starts with _, so the go tool would ignore it
+  legacy: CFP-005
+  explain: |
+    The go tool skips files and folders whose name starts with _ (and
+    with ., which yongl ignores as hidden). Code under such a name would
+    be copied to arts/backend/internal and then left out of the build
+    without a word, so it is reported and not read.
+  example:
+    bad: |
+      -- pay/_draft.go --
+      package pay
+    good: |
+      -- pay/draft.go --
+      package pay
+  fix: Rename the file or folder without the leading _, or move it out of specs/internal.
+
+- code: TSP-006
+  name: CodeFolderName
+  summary: folder name under the checked folder is not a Go import path element (letters, digits, _ . -)
+  legacy: CFP-006
+  explain: |
+    The folder path is the package's import path and its TANGO reference
+    path internal/<path>, so every folder name must be an import path
+    element: ASCII letters and digits first, then letters, digits, _, .
+    or -, not ending with a dot. A folder with another name (spaces,
+    Hangul) is not read.
+  example:
+    bad: |
+      -- my pay/pay.go --
+      package pay
+    good: |
+      -- mypay/pay.go --
+      package pay
+  fix: Rename the folder with ASCII letters, digits, _, . or - (e.g. my_pay or mypay).
+
+- code: TSV-001
+  name: CodePackageName
+  summary: .go files in one package folder declare different package names
+  legacy: CFV-001
+  explain: |
+    A folder is one Go package, so every .go file in it (not _test.go)
+    has the same package clause. The first file in name order sets the
+    name; each file that differs is reported at its package clause.
+  example:
+    bad: |
+      -- pay/a.go --
+      package pay
+      -- pay/b.go --
+      package payment
+    good: |
+      -- pay/a.go --
+      package pay
+      -- pay/b.go --
+      package pay
+  fix: Use one package name in all .go files of the folder, or move the other file into its own folder.
+
+- code: TSV-002
+  name: CodeEmptyPackage
+  summary: folder under specs/internal has no .go file and no package folder inside it (specs layout only)
+  legacy: CFV-002
+  explain: |
+    A folder under specs/internal is a Go package (it has .go files) or a
+    middle folder that holds package folders. A folder with neither (only
+    .md notes, only _test.go files, or nothing) is neither and is
+    reported.
+  example:
+    bad: |
+      -- pay/README.md --
+      # pay
+    good: |
+      -- pay/README.md --
+      # pay
+      -- pay/pay.go --
+      package pay
+  fix: Add the package's .go files to the folder, or remove the folder.
+
+- code: TSV-003
+  name: CodePackageMain
+  summary: .go file of a checked package declares package main, which cannot be imported
+  legacy: CFV-003
+  explain: |
+    The user code is a library: the generated backend imports each
+    package to register its host functions. A main package cannot be
+    imported, so its functions can never be called by TANGO.
+  example:
+    bad: |
+      -- pay/pay.go --
+      package main
+    good: |
+      -- pay/pay.go --
+      package pay
+  fix: Name the package after its folder (package pay); the generated backend has its own main.
+
+- code: TSV-004
+  summary: "exported function under specs/internal is not a host function (rule, value, do/undo signature) (retired: TANGO calls only the entries of var Funcs)"
+  legacy: CFV-004
+  explain: |
+    Retired: TANGO calls only the functions a package registers in its
+    var Funcs = toulmin.Registry{...} (toulmin R2), not every exported
+    function, so an exported helper with another signature is allowed.
+    Replaced by TSV-008 (a Funcs entry whose Fn is not a rule or do
+    function of the package) and TSV-010 (an exported rule or do function
+    missing from Funcs).
+  retired: true
+
+- code: TSV-005
+  summary: "rule or value function under specs/internal takes a context.Context; rule/value are pure and take only toulmin.Context (retired: the signature check is TSV-008)"
+  legacy: CFV-005
+  explain: |
+    Retired: a function that takes a context.Context besides the
+    toulmin.Context and specs has neither the rule nor the do signature,
+    so it cannot be registered in Funcs (TSV-008), and the value form is
+    deprecated and refused (TSV-008). An exported function of that shape
+    outside Funcs is a helper TANGO cannot call. Replaced by TSV-008.
+  retired: true
+
+- code: TSV-006
+  name: CodeDuplicate
+  summary: package-level name is declared twice in one checked package (across its files)
+  legacy: CFV-006
+  explain: |
+    Package-level functions, types, variables and constants share one
+    name space across all files of a package (the Go compiler rejects a
+    second one). The first in file then source order is kept; each later
+    one is reported. init and _ may repeat; methods are not checked.
+  example:
+    bad: |
+      -- pay/a.go --
+      package pay
+
+      func rate() int { return 1 }
+      -- pay/b.go --
+      package pay
+
+      var rate = 2
+    good: |
+      -- pay/a.go --
+      package pay
+
+      func rate() int { return 1 }
+      -- pay/b.go --
+      package pay
+
+      var defaultRate = 2
+  fix: Rename one of the two declarations.
+
+- code: TSV-007
+  name: CodeFuncsLiteral
+  summary: var Funcs of a checked package cannot be read statically (not a toulmin.Registry literal of string keys and keyed entries)
+  legacy: CFV-007
+  explain: |
+    A package lists the functions TANGO may call in one package-level
+    var Funcs = toulmin.Registry{...} (toulmin is
+    github.com/toulminhq/toulmin/go/pkg/toulmin, any alias). yongol
+    reads it from the source, without building, so it must be written as
+    a literal: Funcs initialized with a <toulmin>.Registry{...} composite
+    literal, each key a string literal, each value a keyed FuncEntry
+    literal {Fn: <function>, Usage: <string literal>} (the type may be
+    written <toulmin>.FuncEntry; Usage may be omitted, raw or
+    interpreted). Anything else (a function call, a constant key or
+    Usage, a positional entry) is reported. When the literal itself or a
+    key cannot be read, the registered names are unknown and TSV-010 is
+    not reported for the package.
+  example:
+    bad: |
+      -- pay/pay.go --
+      package pay
+
+      import "github.com/toulminhq/toulmin/go/pkg/toulmin"
+
+      var Funcs = newFuncs()
+
+      func newFuncs() toulmin.Registry { return toulmin.Registry{} }
+    good: |
+      -- pay/pay.go --
+      package pay
+
+      import "github.com/toulminhq/toulmin/go/pkg/toulmin"
+
+      var Funcs = toulmin.Registry{
+      	"Charge": {Fn: Charge, Usage: `
+      in:
+        order-id: string
+      `},
+      }
+
+      func Charge(ctx toulmin.Context, specs toulmin.Specs) error { return nil }
+  fix: 'Write Funcs as var Funcs = toulmin.Registry{"Name": {Fn: Name, Usage: `...`}} with string literal keys and a string literal Usage.'
+
+- code: TSV-008
+  name: CodeFuncsEntry
+  summary: Funcs entry of a checked package is not a rule or do function of that package
+  legacy: CFV-008
+  explain: |
+    Every Funcs entry registers one function of the package under its
+    own name: the key is the Go function name, and Fn names an exported
+    package-level function declared in the package (not a _test.go file)
+    with a rule or do signature:
+    rule  func(toulmin.Context, toulmin.Specs) (float64, any); (bool, any) is deprecated, removed at the next cleanup
+    do    func(toulmin.Context, toulmin.Specs) error
+    Parameter names are free and any may be written interface{}. A
+    missing Fn, a key that differs from the Fn name, an Fn that is a
+    variable, another package's function or unexported, a generic
+    function, and any other signature are reported. The value form
+    func(toulmin.Context, toulmin.Specs) (any, error) is deprecated and
+    refused: a do function returns its results through out: in its Usage.
+  example:
+    bad: |
+      -- pay/pay.go --
+      package pay
+
+      import "github.com/toulminhq/toulmin/go/pkg/toulmin"
+
+      var Funcs = toulmin.Registry{
+      	"Fee": {Fn: Fee},
+      }
+
+      func Fee(ctx toulmin.Context, specs toulmin.Specs) (any, error) { return int64(0), nil }
+    good: |
+      -- pay/pay.go --
+      package pay
+
+      import "github.com/toulminhq/toulmin/go/pkg/toulmin"
+
+      var Funcs = toulmin.Registry{
+      	"Fee": {Fn: Fee, Usage: "out:\n  fee: int64\n"},
+      }
+
+      func Fee(ctx toulmin.Context, specs toulmin.Specs) error { return nil }
+  fix: Key the entry by the function's own name and give Fn an exported rule or do function of the package; turn a value function into a do function with out:.
+
+- code: TSV-009
+  name: CodeFuncsUsage
+  summary: Usage of a Funcs entry in a checked package is invalid (toulmin.ParseUsage rejects it, or a rule has out:)
+  legacy: CFV-009
+  explain: |
+    Usage is YAML with optional in: and out: maps from a kebab-case name
+    to a Go type name, read with toulmin.ParseUsage (its error is in the
+    message); an empty Usage has no parameters. Type names YAML would
+    misread ("[]T", "*T") are quoted. A rule only judges and has no
+    results, so its Usage has no out:.
+  example:
+    bad: |
+      -- pay/pay.go --
+      package pay
+
+      import "github.com/toulminhq/toulmin/go/pkg/toulmin"
+
+      var Funcs = toulmin.Registry{
+      	"Overdue": {Fn: Overdue, Usage: "out:\n  late: bool\n"},
+      }
+
+      func Overdue(ctx toulmin.Context, specs toulmin.Specs) (float64, any) { return 0, nil }
+    good: |
+      -- pay/pay.go --
+      package pay
+
+      import "github.com/toulminhq/toulmin/go/pkg/toulmin"
+
+      var Funcs = toulmin.Registry{
+      	"Overdue": {Fn: Overdue, Usage: "in:\n  order-id: string\n"},
+      }
+
+      func Overdue(ctx toulmin.Context, specs toulmin.Specs) (float64, any) { return 0, nil }
+  fix: 'Write Usage as in:/out: maps of kebab-case names to Go types (quote "[]T" and "*T"), and drop out: from a rule.'
+
+- code: TSV-010
+  name: CodeUnregistered
+  summary: exported rule or do function of a checked package is missing from its var Funcs
+  legacy: CFV-010
+  explain: |
+    An exported package-level function with a rule or do signature is
+    meant for TANGO, but TANGO calls only the functions registered in
+    var Funcs (toulmin R2, the other half of TSV-008; Registry.Check
+    reports the same). A package with such a function and no Funcs is
+    reported too. A helper with another signature needs no entry.
+  example:
+    bad: |
+      -- pay/pay.go --
+      package pay
+
+      import "github.com/toulminhq/toulmin/go/pkg/toulmin"
+
+      func Charge(ctx toulmin.Context, specs toulmin.Specs) error { return nil }
+    good: |
+      -- pay/pay.go --
+      package pay
+
+      import "github.com/toulminhq/toulmin/go/pkg/toulmin"
+
+      var Funcs = toulmin.Registry{
+      	"Charge": {Fn: Charge},
+      }
+
+      func Charge(ctx toulmin.Context, specs toulmin.Specs) error { return nil }
+  fix: 'Add the function to var Funcs ("Charge": {Fn: Charge, Usage: ...}), or unexport it if TANGO does not call it.'
+
+- code: TSV-011
+  name: CodeIO
+  summary: custom Go code (not the tangostd module) does I/O (imports a database, network, process or file I/O package, or calls a file function of os)
+  explain: |
+    A custom function only computes on the values TANGO passes in and
+    returns: each layer owns its I/O. The database is read and written
+    through a model (sqlc queries under specs/dbs/<DB>/models), an
+    external API is called through a client yongl import generates, and
+    files, sessions, caches, queues and mail go through tangostd
+    functions; TANGO calls all of them and hands the results on. I/O in a
+    custom function would be hidden from features data and from the
+    generated wiring.
+    Forbidden imports, with their sub-paths: database/sql,
+    github.com/jackc/pgx (but github.com/jackc/pgx/v5/pgtype and below,
+    value types only, are allowed), github.com/lib/pq, net/http, net/rpc,
+    net/smtp, google.golang.org/grpc, os/exec, io/ioutil,
+    github.com/redis/go-redis, github.com/go-redis/redis,
+    github.com/aws/aws-sdk-go, github.com/aws/aws-sdk-go-v2. Package os
+    may be imported (os.Getenv), but its file functions may not be used:
+    Open, OpenFile, Create, ReadFile, WriteFile, ReadDir, Mkdir, MkdirAll,
+    MkdirTemp, CreateTemp, Remove, RemoveAll, Rename, Stat, Lstat, Chdir,
+    DirFS, Truncate, Symlink, Link, Chmod, Chown (under any import alias).
+    A dot import of os is reported too, as it would hide those calls.
+    A file whose first comment lines, before the package clause, hold
+    "// Code generated by yongl import. DO NOT EDIT." is a generated API
+    client and is not checked; _test.go files are not read at all.
+    Without go/types, a local variable that shadows the os name is not
+    told apart.
+  example:
+    bad: |
+      -- pay/rates.go --
+      package pay
+
+      import "os"
+
+      func rates() ([]byte, error) { return os.ReadFile("rates.json") }
+    good: |
+      -- pay/rates.go --
+      package pay
+
+      import "os"
+
+      func currency() string { return os.Getenv("CURRENCY") }
+  fix: Take the I/O out of the custom function and pass its result in from TANGO; a custom function only processes the values it receives. Read and write the database through a model, call an external API through a yongl import client, and use files, sessions, caches and the like through tangostd functions, all called from TANGO.
+
+- code: TSV-012
+  name: CodeDBImport
+  summary: tangostd code imports a SQL database access package (database/sql, pgx but pgx/v5/pgtype, lib/pq), directly or through another package read in the same run
+  explain: |
+    The database belongs to yongol models, which TANGO documents call;
+    tangostd functions do not access a database (tangostd README "No
+    Database Access"). An import of database/sql, github.com/jackc/pgx
+    (but github.com/jackc/pgx/v5/pgtype and below, value types only) or
+    github.com/lib/pq, each with its sub-paths, is reported at the import;
+    so is an import of another package read in the same run (under the
+    checked folder) that reaches one of them, with the chain of imports in
+    the message. Only the tangostd module (the nearest go.mod declares
+    github.com/toulminhq/tangostd/go or a module below it) is checked;
+    _test.go files are not read. This was the tangostd root test
+    TestNoDBImport.
+  example:
+    bad: |
+      -- go.mod --
+      module github.com/toulminhq/tangostd/go
+      -- store/store.go --
+      package store
+
+      import "database/sql"
+
+      var DB *sql.DB
+    good: |
+      -- go.mod --
+      module github.com/toulminhq/tangostd/go
+      -- store/store.go --
+      package store
+
+      import "github.com/jackc/pgx/v5/pgtype"
+
+      var Zero pgtype.Text
+  fix: Remove the database access from tangostd; read and write the database through a yongol model called from the TANGO document and pass the values in.
+
+- code: TSV-013
+  name: CodeDBContract
+  summary: interface.yaml of a tangostd package declares a database contract (SQL port, canonical DDL or queries, SQL statement or postgres implementation)
+  explain: |
+    A tangostd package's interface.yaml is where a store injected through
+    Init used to be declared as SQL. tangostd does not take a store that
+    wraps a database: file, session, cache and queue backends are not
+    databases. Each sign is reported once, at its first match: a query:
+    key (a SQL port), a canonical_ddl: or canonical_queries: key, a
+    CREATE/ALTER/DROP TABLE/INDEX statement, an INSERT INTO, DELETE FROM,
+    UPDATE ... SET or SELECT ... FROM statement, and the word postgres.
+    Only the tangostd module is checked. This was the tangostd root test
+    TestNoDBContract.
+  example:
+    bad: |
+      -- go.mod --
+      module github.com/toulminhq/tangostd/go
+      -- cache/cache.go --
+      package cache
+      -- cache/interface.yaml --
+      ports:
+        - name: Get
+          query:
+            cardinality: one
+    good: |
+      -- go.mod --
+      module github.com/toulminhq/tangostd/go
+      -- cache/cache.go --
+      package cache
+      -- cache/interface.yaml --
+      ports: []
+  fix: Remove the SQL contract from interface.yaml; a tangostd backend is not a database, and data in a database is reached through a yongol model.

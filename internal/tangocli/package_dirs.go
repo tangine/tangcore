@@ -1,5 +1,5 @@
 //ff:func feature=cli type=command control=sequence
-//ff:what packageDirs — the TANGO package directories under root that tango check and tango gen walk (.tgignore applied)
+//ff:what packageDirs — the TANGO package directories under root that tango check md and tango gen walk (.tgignore applied)
 package tangocli
 
 // packageDirs returns the TANGO package directories under root that
