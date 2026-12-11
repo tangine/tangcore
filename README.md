@@ -12,10 +12,10 @@ This repository holds the TANGEUL toolchain, one folder per language, together w
 | Language | Folder | Contents |
 |---|---|---|
 | Go | [go/](go/) | Reference implementation: parser, validator, evaluator, Go code generator, EN/KO codecs, the `.geul` binary stream, and the `tango` CLI (`tango check md`, `tango check custom`, …). [README](go/README.md) · [한국어](go/README.ko.md) · [MANUAL](go/MANUAL.md) |
-| TypeScript | ts/ | Host function checker for TypeScript (in progress) |
-| Python | py/ | Host function checker for Python (in progress) |
-| C | c/ | Host function checker for C (in progress) |
-| Rust | rust/ | Host function checker for Rust (in progress) |
+| TypeScript | [ts/](ts/) | `tango check custom`: checks TypeScript rule/do functions against the toulmin/ts function contract (reads source with TypeScript compiler API; entry: package.json `bin` `tango`). [README](ts/README.md) · [한국어](ts/README.ko.md) |
+| Python | [py/](py/) | `tango check custom`: checks Python rule/do functions against the toulmin/py function contract (reads source with `ast`; entry: `python -m tango`). [README](py/README.md) · [한국어](py/README.ko.md) |
+| C | [c/](c/) | `tango check custom`: checks C rule/do functions against the toulmin/c function contract (reads source with a narrow hand parser; entry: `make` → `build/tango`). [README](c/README.md) · [한국어](c/README.ko.md) |
+| Rust | [rust/](rust/) | `tango check custom`: checks Rust rule/do functions against the toulmin/rust function contract (reads source with `syn`; entry: cargo bin `tango`). [README](rust/README.md) · [한국어](rust/README.ko.md) |
 
 ## Shared references
 
