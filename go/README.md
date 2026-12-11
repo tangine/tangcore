@@ -67,7 +67,7 @@ This output was produced under the previous case-attached model and is out of da
 | `pkg/eval`, `pkg/gen`, `pkg/materialize`, `pkg/types` | Reference evaluator; Go codegen; file-backed list snapshots; field types | `eval.CompileDocument`, `gen.GenerateWithOptions` |
 | `pkg/codec/en`, `pkg/codec/ko`, `pkg/codec/scan` | EN and KO surface codecs over a shared locale-blind span scanner | `codec/en.ENCodec`, `codec/ko.KoCodec` |
 | `pkg/tangeul` | TANGEUL binary SSOT (`.geul` = one GEUL t002 DOC, TOULMIN codec): load/save, AST+prose tiling | `tangeul.Load`, `tangeul.Save` |
-| `pkg/tangeul/registry` | TANGO packages: See path kind, package loading, the package check | `registry.DiagnosePackage`, `registry.CheckPackage`, `registry.TangoImports`, `registry.ReadDocument`, `registry.PackageDirs` |
+| `pkg/tangeul/registry` | TANGO packages: See path kind, package loading, the package check | `registry.DiagnosePackage`, `registry.DiagnosePackageWith`, `registry.CheckPackage`, `registry.TangoImports`, `registry.ReadDocument`, `registry.PackageDirs` |
 | `pkg/custom` | Go host functions against the function contract (`tango check custom`): parsing, registration, std/custom target rules; its own yongol-spec diagnostics, codes in [codes.yaml](pkg/custom/codes.yaml) | `custom.ParseDir`, `custom.Sort`, `custom.CodeInfos` |
 | `pkg/translatego` | Single entry point of the direct translation path (`.md` → `.go`, not via `.geul`) | `translatego.Translate` |
 | `cmd/tango`, `internal/tangocli` | CLI entry point and implementation | |

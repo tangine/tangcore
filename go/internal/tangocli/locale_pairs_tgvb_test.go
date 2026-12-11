@@ -1,8 +1,8 @@
 //ff:func feature=cli type=command control=sequence
-//ff:what localePairsTGVb — the KO/EN document pairs of TGV-020…040 for TestLocalePairs
+//ff:what localePairsTGVb — the KO/EN document pairs of TGV-020…041 for TestLocalePairs
 package tangocli
 
-// localePairsTGVb returns the KO/EN document pairs of the codes TGV-020…040 (see
+// localePairsTGVb returns the KO/EN document pairs of the codes TGV-020…041 (see
 // localePair): one row per sub-case, each pair the same fault written in
 // either edition, with the code both must give and where.
 func localePairsTGVb() []localePair {
@@ -38,6 +38,7 @@ func localePairsTGVb() []localePair {
 		{code: "TGV-036", sub: "V036 arg name", want: "TGV-036", koTree: withFx(map[string]string{"p/d.md": "## tango:주제\n- 이 문서는 `p` 의 `d` 이다\n\n## tango:참조\n- `c` 는 `calls` 에서 참조한다\n- `nf` 는 `nofuncs` 에서 참조한다\n" + ke + "  1. {zzz: 1} 로 `c`.`Respond` 한다\n"}), enTree: withFx(map[string]string{"p/d.md": "## tango:Subject\n- this document is `d` of `p`\n\n## tango:See\n- see `c` from `calls`\n- see `nf` from `nofuncs`\n" + ee + "  1. do `c`.`Respond` with {zzz: 1}\n"}), koAt: "p/d.md:10:7", enAt: "p/d.md:10:29"},
 		{code: "TGV-037", sub: "V037 out name", want: "TGV-037", koTree: withFx(map[string]string{"p/d.md": "## tango:주제\n- 이 문서는 `p` 의 `d` 이다\n\n## tango:참조\n- `c` 는 `calls` 에서 참조한다\n- `nf` 는 `nofuncs` 에서 참조한다\n" + ke + "  1. `c`.`Respond` 해서 {zzz: 맥락[\"k\"]} 에 쓴다\n"}), enTree: withFx(map[string]string{"p/d.md": "## tango:Subject\n- this document is `d` of `p`\n\n## tango:See\n- see `c` from `calls`\n- see `nf` from `nofuncs`\n" + ee + "  1. do `c`.`Respond` into {zzz: ctx[\"k\"]}\n"}), koAt: "p/d.md:10:28", enAt: "p/d.md:10:29"},
 		{code: "TGV-040", sub: "V040 unreadable Go pkg", want: "TGV-040", koTree: withFx(map[string]string{"p/d.md": "## tango:주제\n- 이 문서는 `p` 의 `d` 이다\n\n## tango:참조\n- `c` 는 `calls` 에서 참조한다\n- `m` 는 `missing` 에서 참조한다\n\n## tango:규칙\n- `r` 은 `m`.`X` 쓰는 규칙이다\n\n" + kc}), enTree: withFx(map[string]string{"p/d.md": "## tango:Subject\n- this document is `d` of `p`\n\n## tango:See\n- see `c` from `calls`\n- see `m` from `missing`\n\n## tango:Rules\n- `r` uses `m`.`X`\n\n" + ec}), koAt: "p/d.md:6:11", enAt: "p/d.md:6:16"},
+		{code: "TGV-041", sub: "V041 read before write", want: "TGV-041", koTree: map[string]string{"p/d.md": kh + kr + kc + ke + "  1. {a: 맥락[\"x\"]} 로 `f`.`G` 한다\n  2. `f`.`H` 해서 {b: 맥락[\"x\"]} 에 쓴다\n"}, enTree: map[string]string{"p/d.md": eh + er + ec + ee + "  1. do `f`.`G` with {a: ctx[\"x\"]}\n  2. do `f`.`H` into {b: ctx[\"x\"]}\n"}, koAt: "p/d.md:16:10", enAt: "p/d.md:16:26"},
 		{code: "TGV-039", sub: "V039 ignored see", want: "TGV-039", koTree: map[string]string{".tgignore": "adm\n", "adm/a.md": "## tango:주제\n- 이 문서는 `adm` 의 `a` 이다\n\n## tango:참조\n- `f` 는 `app/f` 에서 참조한다\n\n" + kr + "## tango:사안\n- `ok` 의 경우에\n  1. `r` 은 일반 규칙이다\n", "p/a.md": "## tango:주제\n- 이 문서는 `p` 의 `a` 이다\n\n## tango:참조\n- `adm` 은 `../adm` 에서 참조한다\n\n" + kr + "## tango:사안\n- `x` 의 경우에\n  1. `r` 은 일반 규칙이다\n"}, enTree: map[string]string{".tgignore": "adm\n", "adm/a.md": "## tango:Subject\n- this document is `a` of `adm`\n\n## tango:See\n- see `f` from `app/f`\n\n" + er + "## tango:Cases\n- in case of `ok`\n  1. `r` is a general rule\n", "p/a.md": "## tango:Subject\n- this document is `a` of `p`\n\n## tango:See\n- see `adm` from `../adm`\n\n" + er + "## tango:Cases\n- in case of `x`\n  1. `r` is a general rule\n"}, koAt: "p/a.md:5:13", enAt: "p/a.md:5:18"},
 	}
 }

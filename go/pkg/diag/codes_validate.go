@@ -45,4 +45,5 @@ const (
 	CodeReservedFileName   = "TGV-038" // the Go file generated from a document would get a reserved name
 	CodeIgnoredPackage     = "TGV-039" // a See names a TANGO package that .tgignore leaves out of the directory walk
 	CodeFuncsLoad          = "TGV-040" // the Go package a See alias calls through cannot be located or parsed, or its Funcs cannot be read
+	CodeContextReadOrder   = "TGV-041" // a body step reads a context key no earlier step writes or requires (nor the host provides)
 )
