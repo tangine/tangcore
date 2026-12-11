@@ -102,7 +102,7 @@ names are free, and string annotations are parsed too.
 ~/venv/geul/bin/python3 -I -m pytest -q
 ```
 
-The tests also check `~/6-github/tangostd/py` and expect no diagnostics.
+The tests also check `~/6-github/toulminhq/tangostd/py` and expect no diagnostics.
 That test is skipped when the folder is missing.
 
 ## License

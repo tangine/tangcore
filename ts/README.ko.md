@@ -104,7 +104,7 @@ do는 `function f(ctx: Context, specs: Specs): void` 또는
 npx vitest run
 ```
 
-시험은 `~/6-github/tangostd/ts`도 검사해 진단이 없기를 기대한다. 그 폴더가
+시험은 `~/6-github/toulminhq/tangostd/ts`도 검사해 진단이 없기를 기대한다. 그 폴더가
 없으면 그 시험은 건너뛴다.
 
 ## 라이선스

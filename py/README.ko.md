@@ -96,7 +96,7 @@ rule은 `def f(ctx: Context, specs: Specs) -> tuple[float, Any]`이다. 옛 꼴
 ~/venv/geul/bin/python3 -I -m pytest -q
 ```
 
-시험은 `~/6-github/tangostd/py`도 검사해 진단이 0개인지 확인한다.
+시험은 `~/6-github/toulminhq/tangostd/py`도 검사해 진단이 0개인지 확인한다.
 그 폴더가 없으면 이 시험은 건너뛴다.
 
 ## 라이선스

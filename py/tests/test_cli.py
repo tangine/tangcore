@@ -12,7 +12,7 @@ from conftest import GOOD_PAY, write_tree
 from tango import cli
 from tango.custom.diagnostic import Diagnostic, sort_diagnostics
 
-TANGOSTD_PY = os.path.expanduser("~/6-github/tangostd/py")
+TANGOSTD_PY = os.path.expanduser("~/6-github/toulminhq/tangostd/py")
 
 
 def run(args, cwd=None):

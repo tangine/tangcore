@@ -107,7 +107,7 @@ Parameter names are free.
 npx vitest run
 ```
 
-The tests also check `~/6-github/tangostd/ts` and expect no diagnostics.
+The tests also check `~/6-github/toulminhq/tangostd/ts` and expect no diagnostics.
 That test is skipped when the folder is missing.
 
 ## License

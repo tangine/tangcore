@@ -210,7 +210,7 @@ describe("TSV-013 DB contract (std)", () => {
   });
 });
 
-const tangostd = join(homedir(), "6-github/tangostd/ts");
+const tangostd = join(homedir(), "6-github/toulminhq/tangostd/ts");
 
 describe.skipIf(!existsSync(join(tangostd, "package.json")))("tangostd/ts", () => {
   it("has no diagnostic", () => {
