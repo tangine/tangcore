@@ -1,0 +1,16 @@
+//ff:func feature=tango type=codegen control=sequence
+//ff:what collectFlags — scans the Document once to decide optional imports/helpers needed
+package gen
+
+import "github.com/toulminhq/tango/go/pkg/ast"
+
+// collectFlags scans the Document once to decide which optional imports
+// and shared helper functions (tango runtime, time, tangoCaseVerdict) the
+// generated file needs.
+func collectFlags(doc *ast.Document) genFlags {
+	return genFlags{
+		NeedsTango:      needsTango(doc),
+		NeedsTime:       needsTime(doc),
+		NeedsCaseHelper: needsCaseHelper(doc),
+	}
+}

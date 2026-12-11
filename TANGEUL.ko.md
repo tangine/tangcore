@@ -164,7 +164,7 @@ TANGEUL의 설계 원리는 "AI가 작성, 인간이 읽는다". 읽는 인간�
 
 별칭은 `gen`이 그대로 Go import 이름으로 쓰므로 **Go 식별자**여야 한다 — 글자(한글 포함)나 `_`로 시작하고 글자·숫자·`_`만 쓴다. 띄어쓰기·`-`·`.` 같은 문장 부호가 든 별칭(`` `계정 함수` ``)과 `_` 하나는 `tango check md` 오류(TGV-011)다. Go 키워드나 미리 선언된 식별자(`error` 등)는 받는다(§업무 — `<별칭>pkg`로 가져온다).
 
-Go 패키지 경로 중 `tango/`로 시작하는 것은 이 모듈 안의 패키지다 — `gen`이 `tango/<pkg>`를 `github.com/toulminhq/tango/pkg/<pkg>`로 가져온다(모듈에 있는 것은 `tango/types`). 그 밖의 경로는 적힌 그대로 Go import 경로이므로 응용의 패키지(`app/log`, `bank/core`)는 전체 경로로 쓴다.
+Go 패키지 경로 중 `tango/`로 시작하는 것은 이 모듈 안의 패키지다 — `gen`이 `tango/<pkg>`를 `github.com/toulminhq/tango/go/pkg/<pkg>`로 가져온다(모듈에 있는 것은 `tango/types`). 그 밖의 경로는 적힌 그대로 Go import 경로이므로 응용의 패키지(`app/log`, `bank/core`)는 전체 경로로 쓴다.
 
 ### 정의 (tango:정의)
 
@@ -784,7 +784,7 @@ do   log.TransferComplete    (when can deposit)
 | TANGEUL | Go |
 |---|---|
 | `` 이 문서는 `p` 의 `d` 이다 `` | `package p` (문서 `d`의 생성 파일) |
-| `` `p` 는 `path` 에서 참조한다 `` | `import p "path"` (`tango/<pkg>` → `import p "github.com/toulminhq/tango/pkg/<pkg>"`) |
+| `` `p` 는 `path` 에서 참조한다 `` | `import p "path"` (`tango/<pkg>` → `import p "github.com/toulminhq/tango/go/pkg/<pkg>"`) |
 | `` `x` 는 ["a", "b"] 을 뜻한다 `` | `toulmin.NewStringListSpec("x", []string{"a", "b"})` |
 | `` `x` 는 `loader` 을 "./x.json" 파일에서 읽는다 `` | 컴파일·생성 시점의 loader 스냅샷, 그 뒤 같은 `NewStringListSpec` |
 | `` `x` 의 경우에 `` | `x := toulmin.NewGraph("subject.x")` |

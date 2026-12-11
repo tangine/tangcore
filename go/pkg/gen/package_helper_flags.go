@@ -1,0 +1,18 @@
+//ff:func feature=tango type=codegen control=iteration dimension=1
+//ff:what packageHelperFlags — the shared-helper flags of a package: what any of its documents needs
+package gen
+
+import "github.com/toulminhq/tango/go/pkg/ast"
+
+// packageHelperFlags returns the flags of the shared helpers the documents of
+// one package need together: collectFlags over one document holding every
+// document's cases and internals (the only parts the helper flags read —
+// tangoCaseVerdict comes from the cases and the internals' until clauses).
+func packageHelperFlags(docs []*ast.Document) genFlags {
+	all := &ast.Document{}
+	for _, d := range docs {
+		all.Cases = append(all.Cases, d.Cases...)
+		all.Internals = append(all.Internals, d.Internals...)
+	}
+	return collectFlags(all)
+}

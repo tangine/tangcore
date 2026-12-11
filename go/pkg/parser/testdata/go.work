@@ -1,0 +1,12 @@
+go 1.27.4
+
+use (
+	../../..
+	./stubs/bank/core
+	./stubs/bank/policy
+	./stubs/example.com/audit
+	./stubs/github.com/toulminhq/tango/go/pkg/log
+	./stubs/mail/check
+	./stubs/robot/arm
+	./stubs/robot/sensor
+)

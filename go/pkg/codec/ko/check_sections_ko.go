@@ -1,0 +1,26 @@
+//ff:func feature=tango type=parser control=iteration dimension=1
+//ff:what checkSectionsKo — stop at the first unknown, duplicate, or out-of-order KO section header
+package ko
+
+import (
+	"github.com/geul-org/gogeul/pkg/toulmin"
+
+	"github.com/toulminhq/tango/go/pkg/codec/scan"
+)
+
+// checkSectionsKo checks the section headers in document order and returns the
+// first structural error (sectionOrderKo). Like the EN parser, a section
+// structure error stops encoding before any statement is parsed.
+func checkSectionsKo(secs []scan.Section, path string) error {
+	first := map[toulmin.SectionCode]int{}
+	maxCode := toulmin.SectionCode(0)
+	for _, sec := range secs {
+		code, err := sectionOrderKo(sec, first, maxCode, path)
+		if err != nil {
+			return err
+		}
+		first[code] = sec.HeaderNo
+		maxCode = code
+	}
+	return nil
+}

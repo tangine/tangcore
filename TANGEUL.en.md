@@ -110,7 +110,7 @@ External case references in **another** package go through a See-declared **loca
 
 `gen` uses the alias itself as the Go import name, so an alias must be a **Go identifier** — a letter (Hangul included) or `_` followed by letters, digits and `_`. An alias with a space or punctuation such as `-` or `.` (`` `account funcs` ``), or the lone `_`, is a `tango check md` error (TGV-011). A Go keyword or predeclared identifier (`error`, …) is accepted (imported as `<alias>pkg`, §Provides).
 
-A Go package path that begins with `tango/` names a package inside this module: `gen` imports `tango/<pkg>` as `github.com/toulminhq/tango/pkg/<pkg>` (the module ships `tango/types`). Any other Go path is the import path as written, so an application's own Go packages (`app/log`, `bank/core`) are written in full.
+A Go package path that begins with `tango/` names a package inside this module: `gen` imports `tango/<pkg>` as `github.com/toulminhq/tango/go/pkg/<pkg>` (the module ships `tango/types`). Any other Go path is the import path as written, so an application's own Go packages (`app/log`, `bank/core`) are written in full.
 
 ## Term definitions (tango:Definitions)
 
@@ -796,7 +796,7 @@ CASE_REF = NAME | NAME "." NAME        # same grammar as FUNC_REF: bare local ca
 | TANGEUL | Go |
 |---|---|
 | `` this document is `d` of `p` `` | `package p` (the generated file of document `d`) |
-| `` see `p` from `path` `` | `import p "path"` (`tango/<pkg>` → `import p "github.com/toulminhq/tango/pkg/<pkg>"`) |
+| `` see `p` from `path` `` | `import p "path"` (`tango/<pkg>` → `import p "github.com/toulminhq/tango/go/pkg/<pkg>"`) |
 | `` `x` means ["a", "b"] `` | `toulmin.NewStringListSpec("x", []string{"a", "b"})` |
 | `` `x` reads `loader` from "./x.json" `` | loader snapshot at compile/generate time, then the same `NewStringListSpec` |
 | `` in case of `x` `` | `x := toulmin.NewGraph("subject.x")` |
