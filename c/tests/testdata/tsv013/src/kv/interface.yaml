@@ -1,0 +1,9 @@
+version: 1
+package: kv
+implementations:
+  - postgres
+ports:
+  - name: get
+    query: SELECT v FROM kv WHERE k = $1
+canonical_ddl: |
+  CREATE TABLE kv (k text, v text);

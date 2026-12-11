@@ -1,0 +1,3 @@
+tests/testdata/tsv010/p/funcs.c:10:16: TSV-010 [check]: exported rule function p_is_hidden is not in the toulmin_registry of p; TANGO calls only the functions registered there
+tests/testdata/tsv010/p/funcs.c:17:16: TSV-010 [check]: exported do function p_send is not in the toulmin_registry of p; TANGO calls only the functions registered there
+check 2, lint 0

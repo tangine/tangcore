@@ -1,0 +1,2 @@
+tests/testdata/tsv007/p/funcs.c:12:5: TSV-007 [check]: entry 2 of p_funcs has a name that is not a string literal, so its name cannot be read
+check 1, lint 0

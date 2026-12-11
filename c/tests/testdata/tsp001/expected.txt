@@ -1,0 +1,2 @@
+tests/testdata/tsp001/p/broken.c:0:0: TSP-001 [check]: open tests/testdata/tsp001/p/broken.c: No such file or directory
+check 1, lint 0

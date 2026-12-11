@@ -1,0 +1,2 @@
+tests/testdata/tsv007_registry/p/funcs.c:5:24: TSV-007 [check]: toulmin_registry p_funcs in p does not point at a toulmin_func_entry array defined with an initializer in its file, so its entries cannot be read; write {entries, sizeof entries / sizeof entries[0]} over a toulmin_func_entry array of the same file, or {NULL, 0}
+check 1, lint 0

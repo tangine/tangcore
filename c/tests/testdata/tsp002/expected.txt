@@ -1,0 +1,2 @@
+tests/testdata/tsp002/p/bad.c:3:1: TSP-002 [check]: comment not terminated
+check 1, lint 0

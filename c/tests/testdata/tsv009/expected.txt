@@ -1,0 +1,3 @@
+tests/testdata/tsv009/p/funcs.c:18:6: TSV-009 [check]: Funcs entry IsOk has an invalid Usage: usage: yaml: line 3: did not find expected ',' or ']'
+tests/testdata/tsv009/p/funcs.c:19:6: TSV-009 [check]: Funcs entry IsBig has an invalid Usage: a rule has no out:
+check 2, lint 0
