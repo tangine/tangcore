@@ -25,5 +25,9 @@ func writeCaseHelper(w *strings.Builder) {
 	return v, results, nil
 }
 
+// A host can explicitly collect errors from independent child cases.
+// Without a package-local handler the engine propagates the failure.
+type tangoCaseErrorKey struct{}
+
 `)
 }

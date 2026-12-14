@@ -15,6 +15,10 @@ func TestRenderCheckingWrapper(t *testing.T) {
 	want := "func checkOrderWrapper(ctx toulmin.Context, backing toulmin.Backing) (float64, any) {\n" +
 		"\tv, results, err := tangoCaseVerdict(targetCaseGraph, ctx)\n" +
 		"\tif err != nil {\n" +
+		"\t\tcollect, _ := toulmin.GoContext(ctx).Value(tangoCaseErrorKey{}).(func(toulmin.Context, string, error) bool)\n" +
+		"\t\tif collect != nil && collect(ctx, \"targetCase\", err) {\n" +
+		"\t\t\treturn -1, err\n" +
+		"\t\t}\n" +
 		"\t\tpanic(err) // surfaced by the engine as this rule's Evaluate/Run error\n" +
 		"\t}\n" +
 		"\treturn v, results\n" +
