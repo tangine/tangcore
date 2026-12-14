@@ -8,7 +8,7 @@ package validate
 // `1hour`, `1h30m` — or a time of day `7:00`); the message names whether s is
 // not a duration at all or not positive.
 func intervalProblem(s string) string {
-	if !violates(intervalGraph(), s) {
+	if !intervalGraph(s) {
 		return ""
 	}
 	if _, ok := normalizeInterval(s); !ok {

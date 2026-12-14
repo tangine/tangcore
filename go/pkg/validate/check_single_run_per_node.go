@@ -3,10 +3,9 @@
 package validate
 
 import (
+	"github.com/toulminhq/tango/go/internal/check"
 	"github.com/toulminhq/tango/go/pkg/ast"
 	"github.com/toulminhq/tango/go/pkg/diag"
-	"github.com/toulminhq/tangostd/go/expression"
-	"github.com/toulminhq/toulmin/go/pkg/toulmin"
 )
 
 // checkSingleRunPerNode rejects a second `run <case> when <node>` on the same
@@ -21,11 +20,7 @@ func checkSingleRunPerNode(doc *ast.Document) []error {
 			if e.Kind != ast.RunExec {
 				continue
 			}
-			seen, _ := expression.HasKey(nil, toulmin.Backing{
-				toulmin.InSpec{Name: "value", Value: first},
-				toulmin.InSpec{Name: "key", Value: e.Node},
-			})
-			if seen > 0 {
+			if violates(check.CheckingRepeatrun, map[string]any{"triggers": first, "trigger": e.Node}) {
 				prev := first[e.Node]
 				errs = append(errs, errAt(doc.Path, execAt(e), diag.CodeCaseExec, "case %q: node %q already runs case %q; a node can run at most one case (split the trigger node to also run %q)", c.Name, e.Node, prev, e.Case))
 				continue

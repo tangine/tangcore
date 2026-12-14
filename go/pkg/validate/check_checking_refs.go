@@ -3,6 +3,7 @@
 package validate
 
 import (
+	"github.com/toulminhq/tango/go/internal/check"
 	"github.com/toulminhq/tango/go/pkg/ast"
 	"github.com/toulminhq/tango/go/pkg/diag"
 )
@@ -17,10 +18,7 @@ func checkCheckingRefs(doc *ast.Document, pkgCases map[string]bool) []error {
 			if n.Checking == nil {
 				continue
 			}
-			if n.Checking.Alias != "" {
-				continue // cross-document target — existence check deferred to Phase015's loader
-			}
-			if !cases[n.Checking.Name] {
+			if violates(check.CheckingUnresolvedtarget, map[string]any{"alias": n.Checking.Alias, "known": cases[n.Checking.Name]}) {
 				errs = append(errs, errAt(doc.Path, orStmt(n.Checking.Span, nodeAt(n)), diag.CodeMissingCase, "case %q: node %q checking target case %q does not exist", c.Name, n.Name, n.Checking.Name))
 			}
 		}

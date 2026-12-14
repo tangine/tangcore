@@ -20,7 +20,7 @@ func TestTermSpecGraph(t *testing.T) {
 		{ast.Definition{Kind: ast.FileSpecDef}, false},
 	}
 	for _, c := range cases {
-		if got := violates(termSpecGraph(), c.d); got != c.want {
+		if got := termSpecGraph(c.d); got != c.want {
 			t.Errorf("violates(%v) = %v, want %v", c.d.Kind, got, c.want)
 		}
 	}

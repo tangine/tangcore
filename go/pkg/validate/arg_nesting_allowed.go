@@ -10,5 +10,5 @@ import "github.com/toulminhq/tango/go/pkg/ast"
 // depth 3 only an object that is an element of an array. Nothing deeper. The
 // judgment is nestingGraph's.
 func argNestingAllowed(depth int, parent, kind ast.DoArgKind) bool {
-	return !violates(nestingGraph(), nestingFact{Depth: depth, Parent: parent, Kind: kind})
+	return !nestingGraph(nestingFact{Depth: depth, Parent: parent, Kind: kind})
 }

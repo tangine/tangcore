@@ -3,6 +3,7 @@
 package validate
 
 import (
+	"github.com/toulminhq/tango/go/internal/check"
 	"github.com/toulminhq/tango/go/pkg/ast"
 	"github.com/toulminhq/tango/go/pkg/diag"
 )
@@ -15,14 +16,17 @@ import (
 // located it, else at the statement.
 func argNameErr(s argSite, at, p string, kind ast.DoArgKind, a ast.DoArg, seen map[string]bool) error {
 	name, where := a.Name, orStmt(a.NameSpan, s.At)
-	switch {
-	case kind != ast.ObjectArg:
+	if kind != ast.ObjectArg {
 		return nil
-	case name == "" && at == "":
-		return errAt(s.Path, where, diag.CodeArgument, "%s: %s has an empty name", s.Owner, s.What)
-	case name == "":
+	}
+	facts := map[string]any{"name": name, "object": kind == ast.ObjectArg, "seen": seen[name]}
+	if violates(check.CheckingUnnamedargument, facts) {
+		if at == "" {
+			return errAt(s.Path, where, diag.CodeArgument, "%s: %s has an empty name", s.Owner, s.What)
+		}
 		return errAt(s.Path, where, diag.CodeArgument, "%s: %s %q has a field with an empty name", s.Owner, s.What, at)
-	case seen[name]:
+	}
+	if violates(check.CheckingReusedargument, facts) {
 		return errAt(s.Path, where, diag.CodeArgument, "%s: duplicate %s name %q", s.Owner, s.What, p)
 	}
 	seen[name] = true

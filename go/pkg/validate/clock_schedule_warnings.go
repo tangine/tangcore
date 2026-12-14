@@ -3,6 +3,7 @@
 package validate
 
 import (
+	"github.com/toulminhq/tango/go/internal/check"
 	"github.com/toulminhq/tango/go/pkg/ast"
 	"github.com/toulminhq/tango/go/pkg/diag"
 )
@@ -14,7 +15,7 @@ import (
 func clockScheduleWarnings(doc *ast.Document) diag.List {
 	var warnings diag.List
 	for _, in := range doc.Internals {
-		if in.Kind == ast.EveryTick && isClockTime(in.Interval) {
+		if violates(check.CheckingClockschedule, map[string]any{"periodic": in.Kind == ast.EveryTick, "clock": isClockTime(in.Interval)}) {
 			warnings = append(warnings, warnAt(doc.Path, internalAt(in), diag.CodeClockSchedule,
 				"every %s: time-of-day schedule is not supported by gen (only durations such as 30s or 1hour)",
 				in.Interval))

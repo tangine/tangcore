@@ -3,6 +3,7 @@
 package validate
 
 import (
+	"github.com/toulminhq/tango/go/internal/check"
 	"github.com/toulminhq/tango/go/pkg/ast"
 	"github.com/toulminhq/tango/go/pkg/diag"
 )
@@ -14,10 +15,10 @@ func checkSupersedeRefs(doc *ast.Document) []error {
 	for _, c := range doc.Cases {
 		nodes := caseNodeSet(c)
 		for _, s := range c.Supersedes {
-			if !nodes[s.Superseder] {
+			if violates(check.CheckingUnknownreference, map[string]any{"known": nodes[s.Superseder]}) {
 				errs = append(errs, errAt(doc.Path, orStmt(s.SupersederSpan, supersedeAt(s)), diag.CodeEdgeNode, "case %q: supersedes superseder %q is not a registered node", c.Name, s.Superseder))
 			}
-			if !nodes[s.Superseded] {
+			if violates(check.CheckingUnknownreference, map[string]any{"known": nodes[s.Superseded]}) {
 				errs = append(errs, errAt(doc.Path, orStmt(s.SupersededSpan, supersedeAt(s)), diag.CodeEdgeNode, "case %q: supersedes target %q is not a registered node", c.Name, s.Superseded))
 			}
 		}

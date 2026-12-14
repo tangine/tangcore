@@ -2,15 +2,11 @@
 //ff:what termSpecGraph — TGV-014 as a toulmin graph: a with term's definition is no Spec, except a list/file or a typed value
 package validate
 
-import "github.com/toulminhq/toulmin/go/pkg/toulmin"
+import (
+	"github.com/toulminhq/tango/go/internal/check"
+	"github.com/toulminhq/tango/go/pkg/ast"
+)
 
-// termSpecGraph declares the Spec rule of a rule's with term
-// (DIAGNOSTICS.ko.md TGV-014): definitionNotSpec claims a violation, and
-// listOrFileDefinition and constWithSpecRef each defeat it.
-func termSpecGraph() *toulmin.Graph {
-	g := toulmin.NewGraph("tango:validate:term-spec")
-	notSpec := g.Rule(definitionNotSpec)
-	g.Except(listOrFileDefinition).Attacks(notSpec)
-	g.Except(constWithSpecRef).Attacks(notSpec)
-	return g
+func termSpecGraph(f ast.Definition) bool {
+	return violates(check.CheckingInvalidspec, map[string]any{"list": f.Kind == ast.StringListDef, "fileSpec": f.Kind == ast.FileSpecDef, "constant": f.Kind == ast.ConstDef, "reference": f.SpecRef != nil})
 }

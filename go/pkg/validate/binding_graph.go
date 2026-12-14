@@ -2,14 +2,11 @@
 //ff:what bindingGraph — TGV-007 as a toulmin graph: a node repeats predicate properties, except legacy case-local input
 package validate
 
-import "github.com/toulminhq/toulmin/go/pkg/toulmin"
+import (
+	"github.com/toulminhq/tango/go/internal/check"
+)
 
-// bindingGraph declares the rule-binding rule (DIAGNOSTICS.ko.md TGV-007):
-// nodeCarriesPredicateProps claims a violation and legacyCaseLocalProps
-// defeats it.
-func bindingGraph() *toulmin.Graph {
-	g := toulmin.NewGraph("tango:validate:binding")
-	carries := g.Rule(nodeCarriesPredicateProps)
-	g.Except(legacyCaseLocalProps).Attacks(carries)
-	return g
+func bindingGraph(f bindingFact) bool {
+	n := f.Node
+	return violates(check.CheckingRepeatedproperties, map[string]any{"using": n.Using != nil, "arguments": len(n.Args), "terms": len(n.With), "grounds": len(n.Grounds), "declared": f.Declared})
 }

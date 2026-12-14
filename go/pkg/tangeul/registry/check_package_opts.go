@@ -5,8 +5,10 @@ package registry
 import (
 	"path/filepath"
 
+	"github.com/toulminhq/tango/go/internal/check"
 	"github.com/toulminhq/tango/go/pkg/ast"
 	"github.com/toulminhq/tango/go/pkg/diag"
+	"github.com/toulminhq/toulmin/go/pkg/toulmin"
 )
 
 // checkPackage is CheckPackage told opts (PackageOptions): the context read
@@ -23,13 +25,19 @@ func checkPackage(dir string, opts PackageOptions) (docs []*ast.Document, diags 
 		return nil, diag.List{diag.Errorf(diag.CodePackageLoad, root.Dir, 0, "cannot read TANGO package directory: %v", root.Err)}
 	}
 	out := append(diag.List{}, root.Diags...)
-	out = append(out, packageNameDiags(root)...)
-	out = append(out, duplicateNameDiags(root)...)
-	out = append(out, duplicateDocDiags(root)...)
-	out = append(out, identCollisionDiags(root)...)
-	out = append(out, memberDiags(root)...)
-	out = append(out, contextOrderDiags(root, opts)...)
-	out = append(out, crossDocCycleDiags(l, root)...)
+	ctx := toulmin.NewContext()
+	actions := map[string]any{}
+	ctx.Set("actions", actions)
+	actions["packageNameDiags"] = func() error { out = append(out, packageNameDiags(root)...); return nil }
+	actions["duplicateNameDiags"] = func() error { out = append(out, duplicateNameDiags(root)...); return nil }
+	actions["duplicateDocDiags"] = func() error { out = append(out, duplicateDocDiags(root)...); return nil }
+	actions["identCollisionDiags"] = func() error { out = append(out, identCollisionDiags(root)...); return nil }
+	actions["memberDiags"] = func() error { out = append(out, memberDiags(root)...); return nil }
+	actions["contextOrderDiags"] = func() error { out = append(out, contextOrderDiags(root, opts)...); return nil }
+	actions["crossDocCycleDiags"] = func() error { out = append(out, crossDocCycleDiags(l, root)...); return nil }
+	if err := check.InspectPackage(ctx, nil); err != nil {
+		panic(err)
+	}
 	for _, d := range root.Docs {
 		docs = append(docs, d.AST)
 	}

@@ -6,10 +6,12 @@ import (
 	"fmt"
 	"path/filepath"
 
+	"github.com/toulminhq/tango/go/internal/check"
 	"github.com/toulminhq/tango/go/pkg/ast"
 	"github.com/toulminhq/tango/go/pkg/diag"
 	"github.com/toulminhq/tango/go/pkg/tangeul/registry"
 	"github.com/toulminhq/tango/go/pkg/validate"
+	"github.com/toulminhq/toulmin/go/pkg/toulmin"
 )
 
 // checkDocument checks the document file at path as a package of one
@@ -21,7 +23,9 @@ import (
 // that holds no error, the gen.CheckFuncs diagnostics (funcsErrs) after them;
 // the document is returned too, so tango gen generates the one it checked.
 func checkDocument(path string) (*ast.Document, diag.List, error) {
-	if ext := filepath.Ext(path); ext != ".md" && ext != ".geul" {
+	ctx := toulmin.NewContext()
+	ctx.Set("extension", filepath.Ext(path))
+	if score, _ := check.CheckingInvalidextension(ctx, nil); score > 0 {
 		return nil, nil, fmt.Errorf("%s: not a TANGO document file; tango check md and tango gen take a .md, a .geul or a directory", path)
 	}
 	d, diags := registry.ReadDocument(path)

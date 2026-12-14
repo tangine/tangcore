@@ -5,6 +5,7 @@ package validate
 import (
 	"fmt"
 
+	"github.com/toulminhq/tango/go/internal/check"
 	"github.com/toulminhq/tango/go/pkg/ast"
 	"github.com/toulminhq/tango/go/pkg/diag"
 )
@@ -19,7 +20,7 @@ func checkRuleArgs(doc *ast.Document) []error {
 	for _, c := range doc.Cases {
 		for _, n := range c.Nodes {
 			owner := fmt.Sprintf("case %q node %q", c.Name, n.Name)
-			if n.Checking != nil && len(n.Args) > 0 {
+			if violates(check.CheckingCheckingarguments, map[string]any{"checking": n.Checking != nil, "arguments": len(n.Args)}) {
 				errs = append(errs, errAt(doc.Path, nodeAt(n), diag.CodeRuleArgPlace, "%s: a checking node takes no rule arguments; only a rule with a host function does", owner))
 			}
 			s := argSite{Path: doc.Path, At: nodeAt(n), Owner: owner, What: "rule argument"}

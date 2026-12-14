@@ -8,5 +8,5 @@ import "github.com/toulminhq/tango/go/pkg/ast"
 // definitions always do; a const does only when it names a Spec constructor.
 // The judgment is termSpecGraph's.
 func specCapable(d ast.Definition) bool {
-	return !violates(termSpecGraph(), d)
+	return !termSpecGraph(d)
 }

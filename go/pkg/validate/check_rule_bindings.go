@@ -3,6 +3,7 @@
 package validate
 
 import (
+	"github.com/toulminhq/tango/go/internal/check"
 	"github.com/toulminhq/tango/go/pkg/ast"
 	"github.com/toulminhq/tango/go/pkg/diag"
 )
@@ -12,17 +13,17 @@ func checkRuleBindings(doc *ast.Document) []error {
 	var errs []error
 	for _, rule := range doc.Rules {
 		rules[rule.Name] = rule
-		if rule.Using == nil {
+		if violates(check.CheckingMissinghost, map[string]any{"using": rule.Using != nil}) {
 			errs = append(errs, errAt(doc.Path, ruleAt(rule), diag.CodeRuleForm, "rule %q must declare a host function", rule.Name))
 		}
 	}
 	for _, c := range doc.Cases {
 		for _, node := range c.Nodes {
 			_, declared := rules[node.Name]
-			if node.Checking != nil && declared {
+			if violates(check.CheckingConflictingbinding, map[string]any{"checking": node.Checking != nil, "declared": declared}) {
 				errs = append(errs, errAt(doc.Path, orStmt(node.NameSpan, nodeAt(node)), diag.CodeCheckingVsRule, "case %q: checking node %q conflicts with a rule declaration", c.Name, node.Name))
 			}
-			if violates(bindingGraph(), bindingFact{Node: node, Declared: declared}) {
+			if bindingGraph(bindingFact{Node: node, Declared: declared}) {
 				errs = append(errs, errAt(doc.Path, orStmt(node.NameSpan, nodeAt(node)), diag.CodeNodeRepeatsRule, "case %q: node %q repeats predicate properties owned by its rule declaration", c.Name, node.Name))
 			}
 		}

@@ -3,6 +3,7 @@
 package validate
 
 import (
+	"github.com/toulminhq/tango/go/internal/check"
 	"github.com/toulminhq/tango/go/pkg/ast"
 	"github.com/toulminhq/tango/go/pkg/diag"
 )
@@ -18,7 +19,7 @@ func checkEndpointCaseRefs(doc *ast.Document, pkgCases map[string]bool) []error 
 	var errs []error
 	for _, ep := range doc.Provides {
 		for _, e := range ep.Execs {
-			if e.Node != "" && e.NodeAlias == "" && !cases[e.Node] {
+			if violates(check.CheckingMissinglocalcase, map[string]any{"name": e.Node, "alias": e.NodeAlias, "known": cases[e.Node]}) {
 				errs = append(errs, errAt(doc.Path, orStmt(e.CondSpan, execAt(e)), diag.CodeMissingCase, "provides %q: do condition case %q does not exist", ep.Name, e.Node))
 			}
 		}

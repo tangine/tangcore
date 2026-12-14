@@ -7,7 +7,9 @@ import (
 	"os"
 
 	"github.com/spf13/cobra"
+	"github.com/toulminhq/tango/go/internal/check"
 	"github.com/toulminhq/tango/go/pkg/custom"
+	"github.com/toulminhq/toulmin/go/pkg/toulmin"
 )
 
 // runCheckCustom checks the folder args[0] ("." without arguments) with
@@ -27,16 +29,25 @@ func runCheckCustom(cmd *cobra.Command, args []string) error {
 	if !info.IsDir() {
 		return fmt.Errorf("%s: not a folder", path)
 	}
-	_, diags := custom.ParseDir(path)
-	custom.Sort(diags)
-	out := cmd.OutOrStdout()
-	for _, d := range diags {
-		fmt.Fprintln(out, d.String())
+	ctx := toulmin.NewContext()
+	actions := map[string]any{}
+	ctx.Set("actions", actions)
+	var diags []custom.Diagnostic
+	actions["parse"] = func() error { _, diags = custom.ParseDir(path); return nil }
+	actions["report"] = func() error {
+		custom.Sort(diags)
+		out := cmd.OutOrStdout()
+		for _, d := range diags {
+			fmt.Fprintln(out, d.String())
+		}
+		checks, lints := customCounts(diags)
+		ctx.Set("checks", checks)
+		fmt.Fprintf(out, "check %d, lint %d\n", checks, lints)
+		return nil
 	}
-	checks, lints := customCounts(diags)
-	fmt.Fprintf(out, "check %d, lint %d\n", checks, lints)
-	if checks > 0 {
+	actions["fail"] = func() error {
+		checks, _ := customCounts(diags)
 		return fmt.Errorf("%s: %d check diagnostics", path, checks)
 	}
-	return nil
+	return check.InspectCustom(ctx, nil)
 }

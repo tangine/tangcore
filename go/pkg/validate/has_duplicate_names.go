@@ -2,10 +2,7 @@
 //ff:what hasDuplicateNames — check a declaration namespace once for repeated names
 package validate
 
-import (
-	"github.com/toulminhq/tangostd/go/expression"
-	"github.com/toulminhq/toulmin/go/pkg/toulmin"
-)
+import "github.com/toulminhq/tango/go/internal/check"
 
 // hasDuplicateNames projects declarations to their names for the standard
 // rule. The validator owns the source spans and the reporting policy.
@@ -14,8 +11,5 @@ func hasDuplicateNames(locs []nameLoc) bool {
 	for i, loc := range locs {
 		names[i] = loc.Name
 	}
-	verdict, _ := expression.HasDuplicates(toulmin.NewContext(), toulmin.Backing{
-		toulmin.InSpec{Name: "list", Value: names},
-	})
-	return verdict > 0
+	return violates(check.CheckingDuplicatenames, map[string]any{"names": names})
 }

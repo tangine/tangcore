@@ -2,7 +2,11 @@
 //ff:what pkgBuilder.entryKind — Funcs 항목의 Fn이 키와 같은 이름의 이 패키지 공개 rule·do 함수면 그 종류, 아니면 까닭(Fn 없음·이름 아님·키 불일치·없는 함수·비공개·꼴 아님)
 package custom
 
-import "go/ast"
+import (
+	"go/ast"
+
+	"github.com/toulminhq/tango/go/internal/check"
+)
 
 // entryKind gives the kind of the Funcs entry keyed name whose Fn is fn.
 // Fn must be the bare name of an exported package function of this
@@ -21,7 +25,7 @@ func (b *pkgBuilder) entryKind(name string, fn ast.Expr) (Kind, string) {
 		return "", "has no Fn"
 	case id == nil:
 		return "", "has an Fn that is not the name of a function of this package"
-	case id.Name != name:
+	case contract(check.CheckingInvalidhostkey, map[string]any{"key": name, "function": id.Name}):
 		return "", "has Fn " + id.Name + "; the key must be the function name"
 	case !declared:
 		return "", "has Fn " + id.Name + ", which is not a function declared in this package"

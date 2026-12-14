@@ -5,6 +5,8 @@ package custom
 import (
 	"fmt"
 	"go/ast"
+
+	"github.com/toulminhq/tango/go/internal/check"
 )
 
 // funcDecl handles one function declaration. Methods are not package
@@ -26,7 +28,7 @@ func (b *pkgBuilder) funcDecl(f goFile, d *ast.FuncDecl) {
 	fn := topFunc{name: d.Name.Name, kind: kind, reason: reason, pos: f.pos(d.Name.Pos())}
 	b.fns[fn.name] = fn
 	b.fnList = append(b.fnList, fn)
-	if kind != "" && stubBody(d.Body) {
+	if contract(check.CheckingHoststub, map[string]any{"host": kind != "", "stub": stubBody(d.Body)}) {
 		b.diags = append(b.diags, newDiagnostic(fn.pos, CodeStub, fmt.Sprintf("%s function %s of %s is a stub (empty, a lone panic, or a return of zero values only); implement it", kind, fn.name, b.pkg.Path)))
 	}
 }

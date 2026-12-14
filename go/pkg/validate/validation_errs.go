@@ -2,36 +2,47 @@
 //ff:what validationErrs — run every structural check on a Document and collect all violations
 package validate
 
-import "github.com/toulminhq/tango/go/pkg/ast"
+import (
+	"github.com/toulminhq/tango/go/internal/check"
+	"github.com/toulminhq/tango/go/pkg/ast"
+	"github.com/toulminhq/toulmin/go/pkg/toulmin"
+)
 
 // validationErrs runs every TGV rule of DIAGNOSTICS.ko.md on doc and collects
 // every violation, in check order (pattern=error-collection).
 func validationErrs(doc *ast.Document, pkgCases map[string]bool) []error {
-	errs := checkNameForms(doc)
-	errs = append(errs, checkReservedFileName(doc)...)
-	errs = append(errs, checkDuplicateCaseNames(doc)...)
-	errs = append(errs, checkDuplicateNodeNames(doc)...)
-	errs = append(errs, checkDuplicateSeeAlias(doc)...)
-	errs = append(errs, checkSeeAliasIdents(doc)...)
-	errs = append(errs, checkDuplicateDefNames(doc)...)
-	errs = append(errs, checkDefinitionKinds(doc)...)
-	errs = append(errs, checkDuplicateRuleNames(doc)...)
-	errs = append(errs, checkRuleBindings(doc)...)
-	errs = append(errs, checkDuplicateEndpointNames(doc)...)
-	errs = append(errs, referenceErrs(doc, pkgCases)...)
-	errs = append(errs, checkInternalIntervals(doc)...)
-	errs = append(errs, checkWithRefs(doc)...)
-	errs = append(errs, checkWeights(doc)...)
-	errs = append(errs, checkCaseExecs(doc)...)
-	errs = append(errs, checkEndpointExecs(doc)...)
-	errs = append(errs, checkUndoRequiresDo(doc)...)
-	errs = append(errs, checkDoArgs(doc)...)
-	errs = append(errs, checkRuleArgs(doc)...)
-	errs = append(errs, checkSingleRunPerNode(doc)...)
-	errs = append(errs, checkGoIdents(doc, pkgCases)...)
-	errs = append(errs, checkCheckingCycle(doc)...)
-	errs = append(errs, checkRunCycle(doc)...)
-	errs = append(errs, checkAttackCycle(doc)...)
-	errs = append(errs, checkSupersedeCycle(doc)...)
-	return errs
+	ctx := toulmin.NewContext()
+	actions := map[string]any{}
+	ctx.Set("actions", actions)
+	var out []error
+	actions["checkNameForms"] = func() error { out = append(out, checkNameForms(doc)...); return nil }
+	actions["checkReservedFileName"] = func() error { out = append(out, checkReservedFileName(doc)...); return nil }
+	actions["checkDuplicateCaseNames"] = func() error { out = append(out, checkDuplicateCaseNames(doc)...); return nil }
+	actions["checkDuplicateNodeNames"] = func() error { out = append(out, checkDuplicateNodeNames(doc)...); return nil }
+	actions["checkDuplicateSeeAlias"] = func() error { out = append(out, checkDuplicateSeeAlias(doc)...); return nil }
+	actions["checkSeeAliasIdents"] = func() error { out = append(out, checkSeeAliasIdents(doc)...); return nil }
+	actions["checkDuplicateDefNames"] = func() error { out = append(out, checkDuplicateDefNames(doc)...); return nil }
+	actions["checkDefinitionKinds"] = func() error { out = append(out, checkDefinitionKinds(doc)...); return nil }
+	actions["checkDuplicateRuleNames"] = func() error { out = append(out, checkDuplicateRuleNames(doc)...); return nil }
+	actions["checkRuleBindings"] = func() error { out = append(out, checkRuleBindings(doc)...); return nil }
+	actions["checkDuplicateEndpointNames"] = func() error { out = append(out, checkDuplicateEndpointNames(doc)...); return nil }
+	actions["referenceErrs"] = func() error { out = append(out, referenceErrs(doc, pkgCases)...); return nil }
+	actions["checkInternalIntervals"] = func() error { out = append(out, checkInternalIntervals(doc)...); return nil }
+	actions["checkWithRefs"] = func() error { out = append(out, checkWithRefs(doc)...); return nil }
+	actions["checkWeights"] = func() error { out = append(out, checkWeights(doc)...); return nil }
+	actions["checkCaseExecs"] = func() error { out = append(out, checkCaseExecs(doc)...); return nil }
+	actions["checkEndpointExecs"] = func() error { out = append(out, checkEndpointExecs(doc)...); return nil }
+	actions["checkUndoRequiresDo"] = func() error { out = append(out, checkUndoRequiresDo(doc)...); return nil }
+	actions["checkDoArgs"] = func() error { out = append(out, checkDoArgs(doc)...); return nil }
+	actions["checkRuleArgs"] = func() error { out = append(out, checkRuleArgs(doc)...); return nil }
+	actions["checkSingleRunPerNode"] = func() error { out = append(out, checkSingleRunPerNode(doc)...); return nil }
+	actions["checkGoIdents"] = func() error { out = append(out, checkGoIdents(doc, pkgCases)...); return nil }
+	actions["checkCheckingCycle"] = func() error { out = append(out, checkCheckingCycle(doc)...); return nil }
+	actions["checkRunCycle"] = func() error { out = append(out, checkRunCycle(doc)...); return nil }
+	actions["checkAttackCycle"] = func() error { out = append(out, checkAttackCycle(doc)...); return nil }
+	actions["checkSupersedeCycle"] = func() error { out = append(out, checkSupersedeCycle(doc)...); return nil }
+	if err := check.ValidateDocument(ctx, nil); err != nil {
+		panic(err)
+	}
+	return out
 }

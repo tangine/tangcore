@@ -3,9 +3,11 @@
 package tangocli
 
 import (
+	"github.com/toulminhq/tango/go/internal/check"
 	"github.com/toulminhq/tango/go/pkg/ast"
 	"github.com/toulminhq/tango/go/pkg/diag"
 	"github.com/toulminhq/tango/go/pkg/gen"
+	"github.com/toulminhq/toulmin/go/pkg/toulmin"
 )
 
 // funcsErrs checks every document of docs against the Funcs registries of the
@@ -13,13 +15,20 @@ import (
 // diagnostics in document order. Nothing is checked when diags holds an error: the Funcs check reads
 // only valid documents.
 func funcsErrs(diags diag.List, docs []*ast.Document) diag.List {
-	if len(diags.Filter(diag.Error)) > 0 {
-		return nil
-	}
+	ctx := toulmin.NewContext()
+	ctx.Set("errors", len(diags.Filter(diag.Error)))
 	var out diag.List
-	for _, d := range docs {
-		l, _ := diag.FromError(gen.CheckFuncs(d))
-		out = append(out, l...)
+	documents := make([]func() error, 0, len(docs))
+	for _, doc := range docs {
+		documents = append(documents, func() error {
+			l, _ := diag.FromError(gen.CheckFuncs(doc))
+			out = append(out, l...)
+			return nil
+		})
+	}
+	ctx.Set("documents", documents)
+	if err := check.InspectHosts(ctx, nil); err != nil {
+		panic(err)
 	}
 	return out
 }

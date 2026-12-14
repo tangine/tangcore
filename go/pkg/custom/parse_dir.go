@@ -2,6 +2,11 @@
 //ff:what ParseDir — Go host 함수 코드(specs 폴더의 internal/, 패키지 폴더 하나 또는 그 아래 트리)를 패키지 모델과 진단으로 바꾼다. tangostd 모듈이면 DB 규칙, 아니면 I/O 규칙
 package custom
 
+import (
+	"github.com/toulminhq/tango/go/internal/check"
+	"github.com/toulminhq/toulmin/go/pkg/toulmin"
+)
+
 // ParseDir parses and checks the Go code of the host functions (rule and
 // do) under path.
 //
@@ -32,7 +37,9 @@ func ParseDir(path string) ([]Package, []Diagnostic) {
 		return nil, nil
 	}
 	pkgs, diags := readPackageDir(t, root, "")
-	if t.std {
+	ctx := toulmin.NewContext()
+	ctx.Set("standard", t.std)
+	if score, _ := check.CheckingStandardlibrary(ctx, nil); score > 0 {
 		diags = append(diags, dbImportDiags(pkgs)...)
 	}
 	return pkgs, sortDiagnostics(diags)

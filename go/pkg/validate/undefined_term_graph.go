@@ -2,12 +2,10 @@
 //ff:what undefinedTermGraph — TGV-013 as a toulmin graph: an undefined with term
 package validate
 
-import "github.com/toulminhq/toulmin/go/pkg/toulmin"
+import (
+	"github.com/toulminhq/tango/go/internal/check"
+)
 
-// undefinedTermGraph declares the undefined-term rule (DIAGNOSTICS.ko.md
-// TGV-013): termUndefined claims a violation.
-func undefinedTermGraph() *toulmin.Graph {
-	g := toulmin.NewGraph("tango:validate:undefined-term")
-	g.Rule(termUndefined)
-	return g
+func undefinedTermGraph(f termFact) bool {
+	return violates(check.CheckingUndefinedterm, map[string]any{"defined": f.Defined})
 }

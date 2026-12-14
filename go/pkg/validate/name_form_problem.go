@@ -6,6 +6,8 @@ import (
 	"strings"
 	"unicode"
 	"unicode/utf8"
+
+	"github.com/toulminhq/tango/go/internal/check"
 )
 
 // nameFormProblem returns why name is not a well-formed tango name, or "":
@@ -13,15 +15,15 @@ import (
 // tab...), leading/trailing whitespace, or a run of consecutive whitespace.
 func nameFormProblem(name string) string {
 	switch {
-	case name == "":
+	case violates(check.CheckingEmptyname, map[string]any{"name": name}):
 		return "is empty"
-	case !utf8.ValidString(name):
+	case violates(check.CheckingMalformedname, map[string]any{"utf8": utf8.ValidString(name)}):
 		return "is not valid UTF-8"
-	case strings.IndexFunc(name, unicode.IsControl) >= 0:
+	case violates(check.CheckingControlname, map[string]any{"control": strings.IndexFunc(name, unicode.IsControl) >= 0}):
 		return "contains a control character"
-	case strings.TrimSpace(name) != name:
+	case violates(check.CheckingPaddedname, map[string]any{"name": name, "trimmed": strings.TrimSpace(name)}):
 		return "has leading or trailing whitespace"
-	case hasConsecutiveSpace(name):
+	case violates(check.CheckingSpacedname, map[string]any{"consecutive": hasConsecutiveSpace(name)}):
 		return "contains consecutive whitespace"
 	default:
 		return ""

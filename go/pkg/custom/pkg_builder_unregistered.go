@@ -5,6 +5,8 @@ package custom
 import (
 	"go/ast"
 	"slices"
+
+	"github.com/toulminhq/tango/go/internal/check"
 )
 
 // unregistered reports every exported package function with a rule or
@@ -13,7 +15,7 @@ import (
 // Funcs registers nothing. Other exported functions are helpers.
 func (b *pkgBuilder) unregistered() {
 	for _, fn := range b.fnList {
-		if fn.kind == "" || !ast.IsExported(fn.name) || slices.ContainsFunc(b.pkg.Funcs, func(e Func) bool { return e.Name == fn.name }) {
+		if !contract(check.CheckingMissingregistration, map[string]any{"host": fn.kind != "", "exported": ast.IsExported(fn.name), "registered": slices.ContainsFunc(b.pkg.Funcs, func(e Func) bool { return e.Name == fn.name })}) {
 			continue
 		}
 		b.diags = append(b.diags, newDiagnostic(fn.pos, CodeUnregistered, "exported "+string(fn.kind)+" function "+fn.name+" is not in var Funcs of "+b.pkg.Path+"; TANGO calls only the functions registered there"))

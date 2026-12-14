@@ -5,6 +5,7 @@ package validate
 import (
 	"path/filepath"
 
+	"github.com/toulminhq/tango/go/internal/check"
 	"github.com/toulminhq/tango/go/pkg/ast"
 	"github.com/toulminhq/tango/go/pkg/diag"
 )
@@ -19,7 +20,7 @@ func checkDefinitionKinds(doc *ast.Document) []error {
 			errs = append(errs, errAt(doc.Path, defAt(d), diag.CodeDefinitionFields, "definition %q has invalid fields for %s", d.Name, d.Kind.String()))
 			continue
 		}
-		if d.Kind == ast.FileSpecDef && !filepath.IsAbs(d.FilePath) && doc.Path == "" {
+		if violates(check.CheckingOrphanfile, map[string]any{"fileSpec": d.Kind == ast.FileSpecDef, "absolute": filepath.IsAbs(d.FilePath), "path": doc.Path}) {
 			errs = append(errs, errAt(doc.Path, defAt(d), diag.CodeRelativeFilePath, "definition %q uses a relative file path but Document.Path is empty", d.Name))
 		}
 	}

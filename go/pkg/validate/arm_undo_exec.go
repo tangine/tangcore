@@ -3,6 +3,7 @@
 package validate
 
 import (
+	"github.com/toulminhq/tango/go/internal/check"
 	"github.com/toulminhq/tango/go/pkg/ast"
 	"github.com/toulminhq/tango/go/pkg/diag"
 )
@@ -14,7 +15,7 @@ func armUndoExec(path string, caseName string, armed map[string]bool, e ast.Exec
 	case ast.DoExec:
 		armed[e.Node] = true
 	case ast.UndoExec:
-		if !armed[e.Node] {
+		if violates(check.CheckingMissingtrigger, map[string]any{"undo": e.Kind == ast.UndoExec, "armed": armed[e.Node]}) {
 			return errAt(path, execAt(e), diag.CodeCaseExec, "case %q: undo when %q has no preceding do on that node", caseName, e.Node)
 		}
 	}

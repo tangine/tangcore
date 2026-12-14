@@ -3,6 +3,7 @@
 package validate
 
 import (
+	"github.com/toulminhq/tango/go/internal/check"
 	"github.com/toulminhq/tango/go/pkg/ast"
 	"github.com/toulminhq/tango/go/pkg/diag"
 )
@@ -15,7 +16,7 @@ func unguardedDoWarnings(doc *ast.Document) diag.List {
 	var warnings diag.List
 	for _, in := range doc.Internals {
 		for _, e := range in.Execs {
-			if e.Kind != ast.DoExec || e.Once {
+			if !violates(check.CheckingUnguardedaction, map[string]any{"doAction": e.Kind == ast.DoExec, "once": e.Once}) {
 				continue
 			}
 			warnings = append(warnings, warnAt(doc.Path, execAt(e), diag.CodeUnguardedInternalDo,

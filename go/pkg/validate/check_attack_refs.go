@@ -3,6 +3,7 @@
 package validate
 
 import (
+	"github.com/toulminhq/tango/go/internal/check"
 	"github.com/toulminhq/tango/go/pkg/ast"
 	"github.com/toulminhq/tango/go/pkg/diag"
 )
@@ -14,10 +15,10 @@ func checkAttackRefs(doc *ast.Document) []error {
 	for _, c := range doc.Cases {
 		nodes := caseNodeSet(c)
 		for _, a := range c.Attacks {
-			if !nodes[a.Target] {
+			if violates(check.CheckingUnknownreference, map[string]any{"known": nodes[a.Target]}) {
 				errs = append(errs, errAt(doc.Path, orStmt(a.TargetSpan, attackAt(a)), diag.CodeEdgeNode, "case %q: don't target %q is not a registered node", c.Name, a.Target))
 			}
-			if !nodes[a.Attacker] {
+			if violates(check.CheckingUnknownreference, map[string]any{"known": nodes[a.Attacker]}) {
 				errs = append(errs, errAt(doc.Path, orStmt(a.AttackerSpan, attackAt(a)), diag.CodeEdgeNode, "case %q: don't attacker %q is not a registered node", c.Name, a.Attacker))
 			}
 		}

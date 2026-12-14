@@ -3,6 +3,7 @@
 package validate
 
 import (
+	"github.com/toulminhq/tango/go/internal/check"
 	"github.com/toulminhq/tango/go/pkg/ast"
 	"github.com/toulminhq/tango/go/pkg/diag"
 )
@@ -22,7 +23,7 @@ func checkInternalCaseRefs(doc *ast.Document, pkgCases map[string]bool) []error 
 			errs = append(errs, errAt(doc.Path, internalAt(in), diag.CodeMissingCase, "tango:Internal: until case %q does not exist", in.Until))
 		}
 		for _, e := range in.Execs {
-			if e.Node != "" && e.NodeAlias == "" && !cases[e.Node] {
+			if violates(check.CheckingMissinglocalcase, map[string]any{"name": e.Node, "alias": e.NodeAlias, "known": cases[e.Node]}) {
 				errs = append(errs, errAt(doc.Path, orStmt(e.CondSpan, execAt(e)), diag.CodeMissingCase, "%s: do condition case %q does not exist", internalOwner(in), e.Node))
 			}
 		}

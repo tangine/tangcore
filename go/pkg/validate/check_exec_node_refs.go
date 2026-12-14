@@ -3,6 +3,7 @@
 package validate
 
 import (
+	"github.com/toulminhq/tango/go/internal/check"
 	"github.com/toulminhq/tango/go/pkg/ast"
 	"github.com/toulminhq/tango/go/pkg/diag"
 )
@@ -14,7 +15,7 @@ func checkExecNodeRefs(doc *ast.Document) []error {
 	for _, c := range doc.Cases {
 		nodes := caseNodeSet(c)
 		for _, e := range c.Execs {
-			if !nodes[e.Node] {
+			if violates(check.CheckingUnknownreference, map[string]any{"known": nodes[e.Node]}) {
 				errs = append(errs, errAt(doc.Path, execAt(e), diag.CodeCaseExec, "case %q: exec 'when' node %q is not a registered node", c.Name, e.Node))
 			}
 		}

@@ -21,7 +21,7 @@ func TestNestingGraph(t *testing.T) {
 		{nestingFact{4, ast.ArrayArg, ast.ObjectArg}, true},
 	}
 	for _, c := range cases {
-		if got := violates(nestingGraph(), c.f); got != c.want {
+		if got := nestingGraph(c.f); got != c.want {
 			t.Errorf("violates(%+v) = %v, want %v", c.f, got, c.want)
 		}
 	}

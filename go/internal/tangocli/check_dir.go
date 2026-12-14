@@ -3,8 +3,10 @@
 package tangocli
 
 import (
+	"github.com/toulminhq/tango/go/internal/check"
 	"github.com/toulminhq/tango/go/pkg/diag"
 	"github.com/toulminhq/tango/go/pkg/tangeul/registry"
+	"github.com/toulminhq/toulmin/go/pkg/toulmin"
 )
 
 // checkDir checks every TANGO package under root that the walk keeps
@@ -20,11 +22,20 @@ func checkDir(root string) diag.List {
 		out[d] = true
 	}
 	var diags diag.List
+	ctx := toulmin.NewContext()
+	folders := make([]func() error, 0, len(kept))
 	for _, dir := range kept {
-		docs, ds := registry.CheckPackage(dir)
-		ds = append(ds, ignoredSeeDiags(docs, out)...)
-		diags = append(diags, ds...)
-		diags = append(diags, funcsErrs(ds, docs)...)
+		folders = append(folders, func() error {
+			docs, ds := registry.CheckPackage(dir)
+			ds = append(ds, ignoredSeeDiags(docs, out)...)
+			diags = append(diags, ds...)
+			diags = append(diags, funcsErrs(ds, docs)...)
+			return nil
+		})
+	}
+	ctx.Set("folders", folders)
+	if err := check.InspectPackages(ctx, nil); err != nil {
+		panic(err)
 	}
 	return diags
 }

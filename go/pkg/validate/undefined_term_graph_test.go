@@ -13,7 +13,7 @@ func TestUndefinedTermGraph(t *testing.T) {
 		{termFact{Defined: true}, false},
 	}
 	for _, c := range cases {
-		if got := violates(undefinedTermGraph(), c.f); got != c.want {
+		if got := undefinedTermGraph(c.f); got != c.want {
 			t.Errorf("violates(%+v) = %v, want %v", c.f, got, c.want)
 		}
 	}

@@ -7,7 +7,7 @@ import "testing"
 func TestIntervalGraph(t *testing.T) {
 	cases := map[string]bool{"30s": false, "1hour": false, "7:00": false, "0s": true, "-1s": true, "soon": true, "25:00": true}
 	for in, want := range cases {
-		if got := violates(intervalGraph(), in); got != want {
+		if got := intervalGraph(in); got != want {
 			t.Errorf("violates(%q) = %v, want %v", in, got, want)
 		}
 	}

@@ -2,7 +2,10 @@
 //ff:what definitionFieldsInvalid — whether a definition populates fields that its Kind does not allow
 package validate
 
-import "github.com/toulminhq/tango/go/pkg/ast"
+import (
+	"github.com/toulminhq/tango/go/internal/check"
+	"github.com/toulminhq/tango/go/pkg/ast"
+)
 
 // definitionFieldsInvalid reports whether d carries fields foreign to its Kind:
 // a const has no fields/strings/loader; a struct has no value/spec/strings/loader;
@@ -10,16 +13,10 @@ import "github.com/toulminhq/tango/go/pkg/ast"
 // value/spec/fields/strings but needs both a loader type and a file path. An
 // unknown Kind is always invalid.
 func definitionFieldsInvalid(d ast.Definition) bool {
-	switch d.Kind {
-	case ast.ConstDef:
-		return len(d.Fields) != 0 || len(d.Strings) != 0 || d.LoadType != "" || d.FilePath != ""
-	case ast.StructDef:
-		return d.Value != "" || d.SpecRef != nil || len(d.Strings) != 0 || d.LoadType != "" || d.FilePath != ""
-	case ast.StringListDef:
-		return d.Value != "" || d.SpecRef != nil || len(d.Fields) != 0 || d.LoadType != "" || d.FilePath != ""
-	case ast.FileSpecDef:
-		return d.Value != "" || d.SpecRef != nil || len(d.Fields) != 0 || len(d.Strings) != 0 || d.LoadType == "" || d.FilePath == ""
-	default:
-		return true
-	}
+	return violates(check.CheckingInvaliddefinition, map[string]any{
+		"constant": d.Kind == ast.ConstDef, "structure": d.Kind == ast.StructDef, "list": d.Kind == ast.StringListDef, "fileSpec": d.Kind == ast.FileSpecDef,
+		"recognized": d.Kind == ast.ConstDef || d.Kind == ast.StructDef || d.Kind == ast.StringListDef || d.Kind == ast.FileSpecDef,
+		"fields":     len(d.Fields) != 0, "strings": len(d.Strings) != 0, "reference": d.SpecRef != nil,
+		"load": d.LoadType != "", "filePath": d.FilePath != "", "value": d.Value != "",
+	})
 }

@@ -5,6 +5,7 @@ package validate
 import (
 	"go/token"
 
+	"github.com/toulminhq/tango/go/internal/check"
 	"github.com/toulminhq/tango/go/pkg/ast"
 	"github.com/toulminhq/tango/go/pkg/diag"
 )
@@ -21,7 +22,7 @@ func checkSubjectPackage(doc *ast.Document) []error {
 	if !token.IsIdentifier(pkg) {
 		return []error{errAt(doc.Path, orStmt(doc.PackageSpan, doc.SubjectSpan), diag.CodeSubjectPackage, "package name %q is not a Go identifier", pkg)}
 	}
-	if pkg == "_" || pkg == "main" {
+	if violates(check.CheckingReservedpackage, map[string]any{"package": pkg}) {
 		return []error{errAt(doc.Path, orStmt(doc.PackageSpan, doc.SubjectSpan), diag.CodeSubjectPackage, "package name %q cannot be a generated package: gen writes no func main and needs a named package", pkg)}
 	}
 	return nil

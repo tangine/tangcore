@@ -2,14 +2,11 @@
 //ff:what nestingGraph — TGV-020 nesting depth as a toulmin graph: too deep, except an array element object
 package validate
 
-import "github.com/toulminhq/toulmin/go/pkg/toulmin"
+import (
+	"github.com/toulminhq/tango/go/internal/check"
+	"github.com/toulminhq/tango/go/pkg/ast"
+)
 
-// nestingGraph declares the nesting-depth rule of a do or rule argument
-// value (DIAGNOSTICS.ko.md TGV-020): containerTooDeep claims a violation and
-// arrayElementObject defeats it.
-func nestingGraph() *toulmin.Graph {
-	g := toulmin.NewGraph("tango:validate:nesting")
-	tooDeep := g.Rule(containerTooDeep)
-	g.Except(arrayElementObject).Attacks(tooDeep)
-	return g
+func nestingGraph(f nestingFact) bool {
+	return violates(check.CheckingExcessivedepth, map[string]any{"depth": f.Depth, "arrayParent": f.Parent == ast.ArrayArg, "object": f.Kind == ast.ObjectArg})
 }

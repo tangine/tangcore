@@ -6,10 +6,12 @@ import (
 	"os"
 
 	"github.com/spf13/cobra"
+	"github.com/toulminhq/tango/go/internal/check"
 	"github.com/toulminhq/tango/go/pkg/diag"
+	"github.com/toulminhq/toulmin/go/pkg/toulmin"
 )
 
-// runCheck checks args[0] (if-else, one level): a directory with checkDir
+// runCheck binds the target workflow to checkDir for a directory
 // (every TANGO package under it, the package check), anything else with
 // checkFile (that one document, the single-document rules). A path that does
 // not exist, or a file that is neither .md nor .geul, is returned as an error
@@ -20,11 +22,13 @@ func runCheck(cmd *cobra.Command, args []string) error {
 	if err != nil {
 		return err
 	}
+	ctx := toulmin.NewContext()
+	actions := map[string]any{}
+	ctx.Set("actions", actions)
 	var diags diag.List
-	if info.IsDir() {
-		diags = checkDir(args[0])
-	} else if diags, err = checkFile(args[0]); err != nil {
-		return err
-	}
-	return reportCheck(cmd, diags)
+	ctx.Set("directory", info.IsDir())
+	actions["tree"] = func() error { diags = checkDir(args[0]); return nil }
+	actions["file"] = func() error { diags, err = checkFile(args[0]); return err }
+	actions["report"] = func() error { return reportCheck(cmd, diags) }
+	return check.InspectTarget(ctx, nil)
 }

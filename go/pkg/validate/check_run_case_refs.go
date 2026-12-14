@@ -3,6 +3,7 @@
 package validate
 
 import (
+	"github.com/toulminhq/tango/go/internal/check"
 	"github.com/toulminhq/tango/go/pkg/ast"
 	"github.com/toulminhq/tango/go/pkg/diag"
 )
@@ -17,7 +18,7 @@ func checkRunCaseRefs(doc *ast.Document) []error {
 			if e.Kind != ast.RunExec {
 				continue
 			}
-			if !cases[e.Case] {
+			if violates(check.CheckingUnknownreference, map[string]any{"known": cases[e.Case]}) {
 				errs = append(errs, errAt(doc.Path, execAt(e), diag.CodeCaseExec, "case %q: run target case %q does not exist", c.Name, e.Case))
 			}
 		}

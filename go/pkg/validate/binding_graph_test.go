@@ -22,7 +22,7 @@ func TestBindingGraph(t *testing.T) {
 		{bindingFact{ast.Node{Role: ast.CounterRule, Qualified: &q, Level: ast.LevelFail}, true}, false},
 	}
 	for i, c := range cases {
-		if got := violates(bindingGraph(), c.f); got != c.want {
+		if got := bindingGraph(c.f); got != c.want {
 			t.Errorf("case %d: violates = %v, want %v", i, got, c.want)
 		}
 	}

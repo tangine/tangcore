@@ -2,7 +2,10 @@
 //ff:what certaintyGateReach — classify a do edge's certainty gate as never passing or always passing once the handler fires
 package validate
 
-import "github.com/toulminhq/tango/go/pkg/ast"
+import (
+	"github.com/toulminhq/tango/go/internal/check"
+	"github.com/toulminhq/tango/go/pkg/ast"
+)
 
 // certaintyGateReach reports whether gate g can never pass (never) or always
 // passes (always) for a handler that fires. A do handler fires only when its
@@ -12,17 +15,6 @@ import "github.com/toulminhq/tango/go/pkg/ast"
 // `above N%` with N ≤ 50 are redundant; thresholds past 100 are the mirror
 // cases. An unknown operator is neither.
 func certaintyGateReach(g ast.Certainty) (never, always bool) {
-	n := g.Percent
-	switch g.Op {
-	case "at least":
-		return n > 100, n <= 50
-	case "above":
-		return n >= 100, n <= 50
-	case "less than":
-		return n <= 50, n > 100
-	case "at most":
-		return n <= 50, n >= 100
-	default:
-		return false, false
-	}
+	facts := map[string]any{"operator": g.Op, "percent": g.Percent}
+	return violates(check.CheckingImpossiblegate, facts), violates(check.CheckingCertaingate, facts)
 }
