@@ -21,7 +21,7 @@ func docModulePath(doc *ast.Document) string {
 	if err != nil {
 		return ""
 	}
-	_, module, err := findModulePath(dir)
+	_, module, err := findModulePath(goSourceDir(dir))
 	if err != nil {
 		return ""
 	}

@@ -18,7 +18,7 @@ import (
 // not checked, and CheckFuncs reports the problem once at the See (TGV-040).
 func loadFuncsTable(doc *ast.Document, alias string) *funcsTable {
 	spec := resolveAliasImport(doc, alias, nil)
-	files, err := parsePackageFiles(filepath.Dir(doc.Path), spec.Path)
+	files, err := parsePackageFiles(goSourceDir(filepath.Dir(doc.Path)), spec.Path)
 	if err != nil {
 		return &funcsTable{ImportPath: spec.Path, Problem: strings.Join(strings.Fields(err.Error()), " ")}
 	}
