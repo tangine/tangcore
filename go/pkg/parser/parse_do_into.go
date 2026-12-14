@@ -41,6 +41,9 @@ func parseDoInto(rest string, at textAt, path string) ([]ast.DoOutput, string, e
 		if a.Kind != ast.CtxArg {
 			return nil, "", errAt(path, at.line, diag.CodeArgBlock, "do output %q must be written to a ctx reference (ctx[\"key\"]), got a %s value", a.Name, a.Kind)
 		}
+		if a.Value == "judgments" {
+			return nil, "", errAt(path, at.line, diag.CodeArgBlock, "judgments is read-only")
+		}
 		outs = append(outs, ast.DoOutput{Key: a.Value, Sub: a.Sub, Name: a.Name, NameSpan: a.NameSpan, KeySpan: a.ValueSpan})
 	}
 	return outs, r, nil

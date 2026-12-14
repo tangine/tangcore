@@ -187,15 +187,32 @@ static void function(parser *p, statement *s) {
 /* Compile the value expression into a spec factory, keeping paths late-bound. */
 static char *value(parser *p, statement *s, bool out, int depth) {
     if (depth > 32 || p->failed) { fail(p,"invalid literal"); return "NULL"; }
-    if (eq(p->tok,"ctx") || eq(p->tok,"맥락")) {
-        char *keys = quote(p,list_key(p));
-        int n = 1;
+    bool shorthand=eq(p->tok,"judgments") || eq(p->tok,"판정");
+    if (shorthand || eq(p->tok,"ctx") || eq(p->tok,"맥락")) {
+        char *root="judgments";
+        if (shorthand) advance(p);
+        else root=list_key(p);
+        bool judgment=eq(root,"judgments");
+        if (out && judgment) { fail(p,"judgments is read-only"); return "NULL"; }
+        char *keys=quote(p,root);
+        int n=1;
         while (take(p,"[")) {
-            keys = keep(p,xasprintf("%s,%s",keys,quote(p,literal(p))));
+            char *field=literal(p);
+            if (!*field) fail(p,"empty path field");
+            if (judgment && n==2 && !eq(field,"verdict") && !eq(field,"results"))
+                fail(p,"unknown judgment field");
+            keys=keep(p,xasprintf("%s,%s",keys,quote(p,field)));
             need(p,"]");
             n++;
         }
-        if (depth) return keep(p,xasprintf("toulmin_value_ref((const char*[]){%s},%d)",keys,n));
+        if (judgment && n==2 && take(p,".")) {
+            char *field=advance(p);
+            if (!eq(field,"verdict") && !eq(field,"results")) fail(p,"unknown judgment field");
+            keys=keep(p,xasprintf("%s,%s",keys,quote(p,field)));
+            n++;
+        }
+        if ((shorthand && n<2) || n>(judgment?3:2)) fail(p,"invalid context path");
+        if (depth || n>2) return keep(p,xasprintf("toulmin_value_ref((const char*[]){%s},%d)",keys,n));
         return keep(p,xasprintf("%s,(const char*[]){%s},%d",out?"toulmin_out_spec":"toulmin_in_spec_path",keys,n));
     }
     if (out) { fail(p,"output requires context path"); return "NULL"; }
@@ -613,6 +630,7 @@ static void validate(parser *p) {
             if (j==i+1) fail(p,"empty body");
             s->end=j;
         }
+        if (eq(s->item,"judgments")) fail(p,"judgments is read-only");
         if (s->check) {
             s->ref=lookup(p,"case",s->check);
             if (!s->ref) fail(p,"unknown case");

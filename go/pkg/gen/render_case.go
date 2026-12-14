@@ -22,12 +22,11 @@ func renderCase(w *strings.Builder, gc *genContext, c ast.Case) error {
 	if err := checkCaseRuleArgs(c); err != nil {
 		return err
 	}
-	subject := gc.Doc.Subject
 	fnName := "new" + goIdentExported(c.Name) + "Graph"
 	varName := goIdent(c.Name) + "Graph"
 	writeCaseDoc(w, c)
 	fmt.Fprintf(w, "func %s() *toulmin.Graph {\n", fnName)
-	fmt.Fprintf(w, "\tg := toulmin.NewGraph(%s)\n", quoteGraphName(subject, c.Name))
+	fmt.Fprintf(w, "\tg := toulmin.NewGraph(%s)\n", quoteGraphName(c.Name))
 	nodes := registerCaseNodes(w, gc, c)
 	registerCaseAttacks(w, c, nodes)
 	registerCaseSupersedes(w, c, nodes)

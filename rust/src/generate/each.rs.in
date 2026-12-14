@@ -4,6 +4,7 @@ struct Item<'a> {
     parent: &'a dyn Context,
 }
 impl Context for Item<'_> {
+    fn judgment_context(&self) -> Option<&toulmin::MapContext> { Some(&self.local) }
     fn get(&self, key: &str) -> Option<Rc<dyn Any>> {
         self.local.get(key).or_else(|| self.parent.get(key))
     }

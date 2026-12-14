@@ -21,6 +21,9 @@ import (
 func argValueExpr(a ast.DoArg) string {
 	switch a.Kind {
 	case ast.CtxArg:
+		if a.Field != "" {
+			return "toulmin.CtxRef{Path: []string{" + strconv.Quote(a.Value) + ", " + strconv.Quote(a.Sub) + ", " + strconv.Quote(a.Field) + "}}"
+		}
 		return "toulmin.CtxRef{Path: " + doSpecPath(a.Value, a.Sub) + "}"
 	case ast.NumberArg:
 		expr, _ := numberGoExpr(a.Value) // checkDoSpecs/checkRuleArgs reject an invalid number first

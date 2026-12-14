@@ -16,6 +16,12 @@ import (
 // surface form and are errors. It inverts parseDoArgValueKo.
 func renderDoArgValueKo(a ast.DoArg) (string, error) {
 	switch {
+	case a.Kind == ast.CtxArg && a.Value == "judgments" && a.Sub != "":
+		ref, err := renderCtxRefKo(a.Sub, a.Field)
+		if err != nil {
+			return "", err
+		}
+		return "판정" + ref[len("맥락"):], nil
 	case a.Kind == ast.CtxArg:
 		return renderCtxRefKo(a.Value, a.Sub)
 	case a.Sub != "":

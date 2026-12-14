@@ -151,6 +151,9 @@ fn node(s: &str, k: bool) -> Res<Node> {
     ) {
         n.checking = reference(&c[1]);
         if !k && !c[2].is_empty() {
+            if c[3] == "judgments" {
+                return Err("judgments is read-only".into());
+            }
             n.quantifier = format!(".{}({:?},{:?})?", c[2], c[4], c[3]);
         }
     } else if k && parse_quantifier(&tail, &mut n) {
@@ -176,6 +179,9 @@ fn parse_quantifier(s: &str, n: &mut Node) -> bool {
         ("any", "맥락%L 의 %N 중 하나라도 %F 판정 쓰는"),
     ] {
         if let Some(c) = captures(grammar, s) {
+            if c[2] == "judgments" {
+                return false;
+            }
             n.checking = reference(&c[3]);
             n.quantifier = format!(".{mode}({:?},{:?})?", c[1], c[2]);
             return true;
@@ -251,10 +257,7 @@ fn case(
     lines: &[Line],
     refs: &mut Vec<(String, String)>,
 ) -> Res<String> {
-    let mut code = format!(
-        "{name:?} => {{\nlet graph=toulmin::Graph::new({:?});\n",
-        format!("{}.{name}", doc.subject)
-    );
+    let mut code = format!("{name:?} => {{\nlet graph=toulmin::Graph::new({name:?});\n");
     let mut ids = BTreeMap::new();
     let mut edges = vec![];
     for line in lines {
@@ -485,6 +488,9 @@ pub(super) fn body(
             } else {
                 (&c[1], &c[2])
             };
+            if item == "judgments" {
+                return Err("judgments is read-only".into());
+            }
             let start = i;
             while i < lines.len() && lines[i].depth > depth {
                 i += 1

@@ -4,6 +4,7 @@ package parser
 
 import (
 	"github.com/toulminhq/tango/go/pkg/ast"
+	"github.com/toulminhq/tango/go/pkg/diag"
 	"regexp"
 	"strings"
 )
@@ -35,6 +36,9 @@ func applyNodeSource(n *ast.Node, rest string, at textAt, path string) (string, 
 			n.Quantifier = &ast.Iteration{Mode: m[1], Item: m[2], List: m[3], Line: n.Line}
 			rest = strings.TrimSpace(tail)[len(m[0])-len(m[4]):]
 		}
+	}
+	if n.Quantifier != nil && n.Quantifier.Item == "judgments" {
+		return "", errAt(path, at.line, diag.CodeArgBlock, "judgments is read-only")
 	}
 	with, args, grounds, tail, err := parseNodeMods(rest, path, at)
 	if err != nil {

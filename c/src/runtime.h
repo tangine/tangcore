@@ -41,7 +41,9 @@ static toulmin_status tg_predicate(toulmin_context *ctx, toulmin_spec *const *sp
     if (call->entry) return call->entry->rule(ctx, specs, n, tg_user_data(ctx,call->op), v, ev);
     call->error = tg_judge(call->op->ref, ctx, call->host, v);
     if (call->error) return TOULMIN_ERR_RULE;
-    *ev = NULL;
+    toulmin_value *record = NULL;
+    toulmin_value_map_get(ctx->get(ctx, "judgments"), tg_code()[call->op->ref].name, &record);
+    *ev = toulmin_value_retain(record);
     return TOULMIN_OK;
 }
 
@@ -117,7 +119,20 @@ static toulmin_error *tg_judge(int start, toulmin_context *ctx, const toulmin_re
     size_t n;
     const toulmin_eval_result *items = toulmin_results_items(res, &n);
     *v = -1;
-    for (size_t i = 0; i < n; i++) if (items[i].verdict > *v) *v = items[i].verdict;
+    toulmin_value *record = NULL, *rows = NULL;
+    toulmin_value_map_get(ctx->get(ctx, "judgments"), ops[start].name, &record);
+    toulmin_value_map_get(record, "results", &rows);
+    for (size_t i = 0; i < n; i++) {
+        if (items[i].verdict > *v) *v = items[i].verdict;
+        /* Replace the engine's function identifier with the authored node
+           name in this newly created record before it reaches host code. */
+        for (int j = 1; j < ops[start].end-start; j++) {
+            if (!calls[j].rule || strcmp(toulmin_rule_id(calls[j].rule),items[i].name)) continue;
+            toulmin_value *row = toulmin_value_list_at(rows, i);
+            if (row) toulmin_value_map_set(row, "name", toulmin_value_string(calls[j].op->name));
+            break;
+        }
+    }
 done:
     toulmin_results_destroy(res);
     toulmin_graph_destroy(g);

@@ -88,14 +88,34 @@ pub(super) fn list(s: &str) -> Res<Vec<String>> {
         .ok_or("expected string list")?;
     parts(v)?.into_iter().map(string).collect()
 }
-fn path(s: &str, k: bool) -> Res<String> {
-    let p = pair("ctx%L(?:%L)?", "맥락%L(?:%L)?", s, k)
-        .ok_or_else(|| format!("invalid context reference {s}"))?;
+fn path(s: &str, k: bool, output: bool) -> Res<String> {
+    let mut steps = Vec::new();
+    if let Some(p) = pair(
+        r#"(?:judgments|ctx\["judgments"\])%L(?:%L)?"#,
+        r#"(?:판정|맥락\["judgments"\])%L(?:%L)?"#,
+        s,
+        k,
+    ) {
+        if !matches!(p[2].as_str(), "" | "verdict" | "results") {
+            return Err(format!("unknown judgment field {}", p[2]));
+        }
+        steps.push("judgments".to_owned());
+        steps.push(p[1].clone());
+        if !p[2].is_empty() {
+            steps.push(p[2].clone())
+        }
+    } else {
+        let p = pair("ctx%L(?:%L)?", "맥락%L(?:%L)?", s, k)
+            .ok_or_else(|| format!("invalid context reference {s}"))?;
+        steps.extend(p.into_iter().skip(1).filter(|x| !x.is_empty()));
+    }
+    if output && steps[0] == "judgments" {
+        return Err("judgments is read-only".into());
+    }
     Ok(format!(
         "vec![{}]",
-        p[1..]
+        steps
             .iter()
-            .filter(|a| !a.is_empty())
             .map(|a| format!("{a:?}.into()"))
             .collect::<Vec<_>>()
             .join(",")
@@ -104,8 +124,12 @@ fn path(s: &str, k: bool) -> Res<String> {
 fn value(s: &str, k: bool, depth: usize) -> Res<String> {
     let v = if s.starts_with('"') {
         format!("{:?}.to_string()", string(s)?)
-    } else if s.starts_with("ctx") || s.starts_with("맥락") {
-        format!("toulmin::CtxRef{{path:{}}}", path(s, k)?)
+    } else if s.starts_with("ctx")
+        || s.starts_with("맥락")
+        || s.starts_with("judgments")
+        || s.starts_with("판정")
+    {
+        format!("toulmin::CtxRef{{path:{}}}", path(s, k, false)?)
     } else if s.starts_with('{') && depth < 3 {
         let pairs = block(s, true)?
             .into_iter()
@@ -143,7 +167,7 @@ pub(super) fn arguments(s: &str, k: bool, outs: bool) -> Res<Vec<String>> {
     let mut result = vec![];
     for (n, v) in block(s, false)? {
         if outs {
-            let p = path(v, k)?;
+            let p = path(v, k, true)?;
             if !seen.insert(p.clone()) {
                 return Err(format!("duplicate output path {v}"));
             }

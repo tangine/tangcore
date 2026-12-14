@@ -26,6 +26,7 @@ func TestParseDoOutputBlockKo(t *testing.T) {
 		t.Errorf("got %+v, %q, %v", got, rest, err)
 	}
 	for _, in := range []string{
+		`{v: 맥락["judgments"]}`, `{v: 판정["준비"]}`,
 		"{}",
 		"{: 맥락[\"x\"]}",
 		"{a 맥락[\"x\"]}",

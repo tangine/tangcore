@@ -30,5 +30,8 @@ func matchNodeKo(toks []tokKo, it scan.Item, path string) (ast.Node, error) {
 		mode = "any"
 	}
 	n.Quantifier = &ast.Iteration{Mode: mode, List: key, Item: caps[mode][0].Parts[0], Line: it.No}
+	if n.Quantifier.Item == "judgments" {
+		return n, errAtKo(path, it.No, diag.CodeArgBlock, "judgments is read-only")
+	}
 	return n, nil
 }

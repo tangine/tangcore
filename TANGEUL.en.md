@@ -867,3 +867,13 @@ CASE_REF = NAME | NAME "." NAME        # same grammar as FUNC_REF: bare local ca
 11. **Repetition is only safe on top of idempotency** — every `do` in an Internal body is either idempotent, `once`, or protected by a completion guard. The tick loop runs only on top of this contract.
 12. **Failure is never silent** — a `do` that returns an error (or fails) stops the execution, which returns that error. How a half-executed endpoint is compensated (`undo`) is decision pending.
 13. **The execution surface must be statically enumerable** — an endpoint's effect summary is its own `do` statements, listed without executing anything. Execution order is the endpoint body's numbered order — same document, same world, same sequence.
+
+## Judgment records
+
+After a successful case evaluation, `judgments["ready"]` reads the record at
+`ctx["judgments"]["ready"]`. Its `["verdict"]` is the maximum active warrant
+verdict (−1 when none are active). Its `["results"]` contains the ordered active
+warrants with their names, verdicts, evidence and traces when enabled.
+Reading does not trigger evaluation. The last successful evaluation of the
+same name replaces its record. Each iteration records its own judgments locally.
+The reserved root `judgments` cannot be an output target or iteration variable.

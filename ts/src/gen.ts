@@ -235,6 +235,7 @@ function renderDocument(doc: Document, rules: Document["rules"], owners: Map<str
       }
       let expr = `  const ${id} = g.${method}(${body})`;
       for (const sp of args) expr += ".with(" + sp + ")";
+      if (n.item === "judgments") throw new Error("judgments is read-only");
       if (n.mode) expr += `.${n.mode}(${q(n.list)}, ${q(n.item)})`;
       if (n.qualifier) expr += `.qualifier(${weight(n.qualifier)})`;
       out.push(expr + ";");
@@ -265,6 +266,7 @@ function renderDocument(doc: Document, rules: Document["rules"], owners: Map<str
       const ko = /^맥락\["([^"]+)"\] 의 (?:각|모든) `([^`]+)` 에 대하여$/.exec(text);
       if (internal && (en || ko || required.test(text))) throw new Error("Internal only accepts do at line " + line);
       if (en || ko) {
+        if ((en?.[1] ?? ko![2]) === "judgments") throw new Error("judgments is read-only");
         if (!children.length) throw new Error("empty loop at line " + line);
         emit(`await each(ctx, ${q(en?.[2] ?? ko![1])}, ${q(en?.[1] ?? ko![2])}, async ctx => {`);
         steps(children, indent + "  ");

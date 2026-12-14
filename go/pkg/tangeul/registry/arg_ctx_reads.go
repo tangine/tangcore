@@ -13,6 +13,9 @@ import (
 func argCtxReads(args []ast.DoArg, via string) []ctxRead {
 	var out []ctxRead
 	for _, a := range args {
+		if a.Kind == ast.CtxArg && a.Value == "judgments" {
+			continue
+		}
 		if a.Kind == ast.CtxArg {
 			out = append(out, ctxRead{Key: a.Value, Via: via, At: a.ValueSpan})
 			continue

@@ -13,3 +13,5 @@
 - `검사` 를 한다면
   1. 맥락["items"] 의 각 `item` 에 대하여
     1. `good` 면 {label: 1} 로 `record` 한다
+- `보고` 를 한다면
+  1. `등록 여부` 면 {record: 판정["등록 여부"], value: 판정["등록 여부"].verdict, rows: 판정["등록 여부"]["results"]} 로 `inspectJudgment` 한다

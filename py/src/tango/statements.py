@@ -154,6 +154,8 @@ def node(text, ko, aliases):
             _, (n.fn, n.terms, n.args) = rule(
                 f"`{name}` uses {tail[7:]}", False, aliases
             )
+    if n.quantifier and n.quantifier[2] == "judgments":
+        raise ValueError("judgments is read-only")
     return name, n
 
 
@@ -236,6 +238,8 @@ def action(text, ko, aliases):
                 gate = OPS[op], int(percent)
     if gate and (unless or gate[1] > 100):
         raise ValueError("invalid certainty")
+    if any(isinstance(v, CtxRef) and v.path[0] == "judgments" for v in outputs.values()):
+        raise ValueError("judgments is read-only")
     if not all(isinstance(v, CtxRef) for v in outputs.values()):
         raise ValueError("output must be a context path")
     return ("do", reference(ref, aliases), args, outputs, cond, unless, gate, once)
@@ -259,6 +263,8 @@ def body(items, ko, aliases, internal=False, depth=0):
                 )
             else:
                 item, key = match("for each " + NAME + " in ctx" + KEY, child.text)
+            if item == "judgments":
+                raise ValueError("judgments is read-only")
             steps.append(
                 ("each", key, item, body(child.children, ko, aliases, depth=depth + 1))
             )

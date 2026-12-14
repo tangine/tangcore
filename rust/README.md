@@ -45,6 +45,14 @@ by nested position, from the innermost index to the outermost one. Required inpu
 in cases are documentation. Endpoints enforce them when the step is reached. Use `Vec<Rc<dyn Any>>` for mixed items and
 `HashMap<String, Rc<dyn Any>>` for records. Primitive vectors also work.
 
+A successful case evaluation stores its latest judgment by case name.
+A rule or action can read `judgments["gate"]` for the record,
+`judgments["gate"]["verdict"]` for the highest score (−1 for no results)
+or `judgments["gate"]["results"]` for the ordered `Vec<toulmin::EvalResult>`.
+The equivalent long form starts with `ctx["judgments"]`. These references
+read existing results without triggering an evaluation. The path is read-only.
+Each loop iteration has its own judgment scope.
+
 For Internal, `INTERNAL` lists (document, event or interval text, optional
 period) in source order. The host delivers one event or tick by calling
 `internal(index, &ctx, &hosts)`. Retain the context across ticks for `once`.

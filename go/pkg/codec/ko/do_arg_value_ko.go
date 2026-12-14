@@ -6,6 +6,7 @@ import (
 	"strings"
 
 	"github.com/toulminhq/tango/go/pkg/ast"
+	"github.com/toulminhq/tango/go/pkg/diag"
 )
 
 // doArgValueKo reads the argument value at the start of s (no leading
@@ -15,6 +16,21 @@ import (
 // parseArgObjectKo. It returns the argument without Name and the rest.
 func doArgValueKo(s string, line, end int, path string) (ast.DoArg, string, error) {
 	switch {
+	case strings.HasPrefix(s, "판정["), strings.HasPrefix(s, `맥락["judgments"][`):
+		tail, ok := strings.CutPrefix(s, "판정")
+		if !ok {
+			tail = strings.TrimPrefix(s, `맥락["judgments"]`)
+		}
+		name, rest, valid := takeCtxIndexKo(tail)
+		field := ""
+		if valid && strings.HasPrefix(rest, "[") {
+			field, rest, valid = takeCtxIndexKo(rest)
+			valid = valid && (field == "verdict" || field == "results")
+		}
+		if !valid || name == "" || strings.HasPrefix(rest, "[") {
+			return ast.DoArg{}, "", errAtKo(path, line, diag.CodeArgBlock, "invalid judgment reference %q", s)
+		}
+		return ast.DoArg{Kind: ast.CtxArg, Value: "judgments", Sub: name, Field: field}, rest, nil
 	case strings.HasPrefix(s, "맥락["):
 		key, sub, rest, err := parseCtxRefKo(s, line, path)
 		return ast.DoArg{Kind: ast.CtxArg, Value: key, Sub: sub}, rest, err

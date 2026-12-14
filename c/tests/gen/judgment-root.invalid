@@ -1,0 +1,5 @@
+## tango:Subject
+- this document is `Demo` of `sample`
+## tango:Provides
+- provides `write`
+  1. do `record` into {result: ctx["judgments"]}

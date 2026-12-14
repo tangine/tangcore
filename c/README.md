@@ -21,6 +21,8 @@ Run `build/tango gen PATH -t c -o OUT`. The target defaults to C. PATH is a Mark
 - `tango_internal(kind, name, ctx, host, &done)` handles one event (`on`) or tick (`every`). The host schedules ticks. The until case is evaluated before the body and sets done when it prevails.
 - Use a map context owning `toulmin_value` pointers. Host functions are entries of a `toulmin_registry`. A qualified custom function uses the name `alias.function`. To supply user_data, set a pointer value whose tag and key match, for example `ctx->set(ctx, "tangostd/mail", toulmin_value_ptr("tangostd/mail", &transport, NULL))`. For custom functions use `host/function`. Host evidence must be a transferred `toulmin_value`. Release a returned error with `toulmin_error_free`.
 
+After successful case evaluation, read `judgments["case"]` in an argument block. Its `["verdict"]` and `["results"]` fields also accept dot notation. The canonical path is `ctx["judgments"]["case"]`. These paths are read-only. Reads use the latest record and never trigger reevaluation. Each iteration has its own writes.
+
 The compiler supports the ordinary Korean and English rule, case and action forms with named input/output blocks. Definitions support inline JSON string lists, JSON list files loaded relative to their document at generation time and named list criteria combined with argument blocks. It rejects unsupported forms including constructor-backed definitions, level/grounds metadata, typed requirements and cross-package case references. Host functions resolve at execution. Each compiled package exports the same entry points and should be linked separately.
 
 ## Install

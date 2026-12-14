@@ -133,3 +133,79 @@ fn nested_once_uses_root_and_inner_to_outer_indexes() {
     assert_eq!(generated.matches("root.get(once_key").count(), 2);
     assert!(!generated.contains("required(ctx, \"info\")"));
 }
+
+#[test]
+fn judgment_arguments_are_scoped_read_only_and_reuse_case_evaluation() {
+    let en = r#"## tango:Subject
+- this document is `Scores` of `sample`
+## tango:Cases
+- in case of `score`
+  1. `ok` is a general rule
+## tango:Provides
+- provides `review`
+  1. do `inspect` with {decision: judgments["score"], value: judgments["score"]["verdict"], rows: judgments["score"]["results"]} when `score`
+  2. do `inspect` with {decision: judgments["score"], value: judgments["score"]["verdict"], rows: judgments["score"]["results"]} when `score`
+- provides `items`
+  1. for each `x` in ctx["xs"]
+    1. do `inspect` with {decision: judgments["score"], value: judgments["score"]["verdict"], rows: judgments["score"]["results"]} when `score`
+"#;
+    let ko = r#"## tango:주제
+- 이 문서는 `sample` 의 `점수` 이다
+## tango:사안
+- `score` 의 경우에
+  1. `ok` 는 일반 규칙이다
+## tango:업무
+- `검토` 를 한다면
+  1. `score` 면 {decision: 판정["score"], value: 판정["score"]["verdict"], rows: 판정["score"]["results"]} 로 `inspect` 한다
+"#;
+    for source in [en, ko] {
+        let generated = build(source).unwrap();
+        assert!(generated.contains("Graph::new(\"score\")"));
+        assert!(generated.contains(r#""judgments".into(),"score".into(),"verdict".into()"#));
+        assert!(generated.contains(r#""judgments".into(),"score".into(),"results".into()"#));
+        assert!(generated.contains(r#""judgments".into(),"score".into()]"#));
+    }
+    assert_eq!(
+        build(en)
+            .unwrap()
+            .matches("evaluate(\"score\",ctx,hosts)")
+            .count(),
+        2
+    );
+    for bad in [
+        "judgments[\"score\"]",
+        "judgments[\"score\"][\"results\"]",
+        "ctx[\"judgments\"]",
+        "ctx[\"judgments\"][\"score\"]",
+    ] {
+        let src = format!(
+            "{SUBJECT}## tango:Provides\n- provides `rewrite`\n  1. do `act` into {{x: {bad}}}"
+        );
+        assert!(build(&src).unwrap_err().contains("read-only"), "{src}");
+    }
+    assert!(build(&ko.replace("한다\n", "해서 {out: 판정[\"score\"]} 에 쓴다\n")).is_err());
+    assert!(build(&en.replace("judgments[\"score\"]", "판정[\"score\"]")).is_err());
+    assert!(build(&en.replace("for each `x`", "for each `judgments`")).is_err());
+}
+
+#[test]
+fn long_judgment_paths_match_short_paths() {
+    for (short, long, ko) in [
+        (
+            r#"judgments["case"]["verdict"]"#,
+            r#"ctx["judgments"]["case"]["verdict"]"#,
+            false,
+        ),
+        (
+            r#"판정["사안"]["results"]"#,
+            r#"맥락["judgments"]["사안"]["results"]"#,
+            true,
+        ),
+    ] {
+        let encode = |s: &str| values::arguments(&format!("{{v: {s}}}"), ko, false);
+        assert_eq!(encode(short).unwrap(), encode(long).unwrap());
+        assert!(values::arguments(&format!("{{v: {long}}}"), ko, true).is_err());
+        assert!(encode(&format!(r#"{short}["nested"]"#)).is_err());
+    }
+    assert!(values::arguments(r#"{v: judgments["case"]["unknown"]}"#, false, false).is_err());
+}

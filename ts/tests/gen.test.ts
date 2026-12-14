@@ -24,7 +24,7 @@ const english = [
   "  2. for each `x` in ctx[\"xs\"]",
   "    1. do `measure` into {rows: ctx[\"rows\"]}",
   "    2. for each `y` in ctx[\"rows\"]",
-  "      1. do `record` once with {value: ctx[\"y\"]} when `good`",
+  "      1. do `record` once with {value: ctx[\"y\"], full: judgments[\"good\"], score: judgments[\"good\"][\"verdict\"], details: ctx[\"judgments\"][\"good\"][\"results\"]} when `good`",
   "## tango:Internal",
   "- on start",
   "  1. do `start` once",
@@ -52,7 +52,7 @@ const korean = [
   "  2. 맥락[\"xs\"] 의 각 `x` 에 대하여",
   "    1. `measure` 해서 {rows: 맥락[\"rows\"]} 에 쓴다",
   "    2. 맥락[\"rows\"] 의 모든 `y` 에 대하여",
-  "      1. `good` 면 한 번만 {value: 맥락[\"y\"]} 로 `record` 한다",
+  "      1. `good` 면 한 번만 {value: 맥락[\"y\"], full: 판정[\"good\"], score: 판정[\"good\"][\"verdict\"], details: 맥락[\"judgments\"][\"good\"][\"results\"]} 로 `record` 한다",
   "## tango:내부",
   "- start 발생 시",
   "  1. 한 번만 `start` 한다",
@@ -86,7 +86,14 @@ it("compiles and runs equivalent Korean and English cases and nested endpoint sc
       }},
       positive: {kind: FuncKind.Rule, fn: (c,s) => [arg(c,s,"value") > 0 ? 1 : -1, null]},
       measure: {kind: FuncKind.Do, fn: (c,s) => specsSet(s,c,"rows",[c.get("x"), c.get("x")*10])},
-      record: {kind: FuncKind.Do, fn: async (c,s) => { seen.push(arg(c,s,"value")); }},
+      record: {kind: FuncKind.Do, fn: async (c,s) => {
+        const full = arg(c,s,"full");
+        assert.equal(arg(c,s,"score"),1);
+        assert.equal(full.verdict,1);
+        assert.equal(full.results,arg(c,s,"details"));
+        assert.equal(full.results.length,1);
+        seen.push(arg(c,s,"value"));
+      }},
     };
     await assert.rejects(provides.inspect(ctx, local), /required/);
     ctx.set("xs", [1,2]); ctx.set("blocked", []);
@@ -98,6 +105,8 @@ it("compiles and runs equivalent Korean and English cases and nested endpoint sc
     await provides.inspect(ctx,local);
     assert.deepEqual(seen,[1,10,2,20]);
     assert.equal(ctx.get("rows"),undefined);
+    assert.equal(ctx.get("judgments").good, undefined);
+    assert.equal(ctx.get("judgments").gate.verdict,-1);
     ctx.set("xs", "invalid");
     await assert.rejects(provides.inspect(ctx,local), /expected array/);
     assert.equal(internal[0].event, "start");
@@ -120,6 +129,11 @@ it("rejects malformed bodies, bindings, references and case cycles", () => {
   for (const source of [
     english.replace("every 1hour", "every 7:00"),
     english.replace("every 1hour", "every 0s"),
+    english.replace('rows: ctx["rows"]', 'rows: judgments["good"]'),
+    english.replace('rows: ctx["rows"]', 'rows: ctx["judgments"]["good"]'),
+    korean.replace('rows: 맥락["rows"]', 'rows: 판정["good"]["verdict"]'),
+    english.replace('["verdict"]', '["unknown"]'),
+    english.replace('for each `x`', 'for each `judgments`'),
     english.replace("## tango:Provides", "  4. don't `blocked` when `passed`\n## tango:Provides"),
     english.replace("until `good`", "until `unknown`"),
     english.replace("do `start` once", 'for each `x` in ctx["xs"]'),

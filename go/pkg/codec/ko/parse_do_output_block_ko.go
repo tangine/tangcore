@@ -37,6 +37,9 @@ func parseDoOutputBlockKo(s string, line, end int, path string) ([]ast.DoOutput,
 		if err != nil {
 			return nil, "", err
 		}
+		if key == "judgments" {
+			return nil, "", errAtKo(path, line, diag.CodeArgBlock, "judgments is read-only")
+		}
 		outs = append(outs, ast.DoOutput{Key: key, Sub: sub, Name: name,
 			NameSpan: spanKo(line, nameEnd-len(name), nameEnd), KeySpan: spanKo(line, keyStart, end-len(r))})
 		rest = strings.TrimLeft(r, " \t")

@@ -14,6 +14,9 @@ func applyEach(ep *ast.Endpoint, head item, path string, m []string) error {
 	if len(head.Children) == 0 {
 		return errAt(path, head.Line, diag.CodeNestedItemsNeeded, "each requires a numbered do body")
 	}
+	if m[1] == "judgments" {
+		return errAt(path, head.Line, diag.CodeArgBlock, "judgments is read-only")
+	}
 	loop := ast.Iteration{Mode: "each", Item: m[1], List: m[2], Line: head.Line}
 	start := len(ep.Execs)
 	for _, child := range head.Children {

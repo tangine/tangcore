@@ -32,6 +32,8 @@ The generator runs entirely in TypeScript. A single file defaults to stdout. Dir
 
 Documents in one directory must name the same package and use distinct subject, rule, case and endpoint names. A document can refer to another document's rules and cases, including in conditions and timer termination checks. References to a rule resolve its imports and definitions in the declaring document. Generate the whole directory to resolve sibling names. Case `is required` fields are descriptive. Endpoint requirements are checked at execution time.
 
+Case evaluation publishes a record under the case name. In input arguments, `judgments["approval"]` reads `ctx["judgments"]["approval"]`. Use `judgments["approval"]["verdict"]` for the maximum score and `judgments["approval"]["results"]` for the ordered results. Reading a record does not trigger evaluation. Item-local records stay in their iteration scope. The `judgments` key is reserved and cannot be an output path or iteration variable.
+
 - `cases["gate"](ctx, local)` returns the active evaluation results. Nested judgments and conditions take their maximum verdict, or -1 for an empty result. Pass a `Registry` as `local` for unqualified functions.
 - `await provides["inspect"](ctx, local)` executes ordered steps. Each iteration has a fresh scope with parent reads. Successful `once` calls persist by outer context and nested position.
 - `internal` lists triggers in source order. Wire events in the host. Call `await internal[i].run(ctx, local)` for an event or timer. Timers accept an optional third `AbortSignal`, test the termination case before each tick, and continue after a failed tick. Intervals must be whole milliseconds in 1–2147483647.

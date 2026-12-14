@@ -136,6 +136,12 @@ class Values:
                 if self.take("]"):
                     return entries
                 self.need(",")
+        m = re.match(r'(?:judgments|판정|(?:ctx|맥락)\["judgments"\])' + KEY + "(?:" + KEY + ")?", self.rest)
+        if m:
+            self.take(m[0])
+            if m[2] and m[2] not in ("verdict", "results"):
+                raise ValueError("unknown judgment field")
+            return CtxRef(["judgments", m[1]] + ([m[2]] if m[2] else []))
         m = re.match(r"(?:ctx|맥락)" + KEY + "(?:" + KEY + ")?", self.rest)
         if m:
             self.take(m[0])

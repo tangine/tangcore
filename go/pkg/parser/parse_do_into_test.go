@@ -27,6 +27,8 @@ func TestParseDoInto(t *testing.T) {
 		t.Errorf("two = %+v, %v", out, err)
 	}
 	errs := []struct{ in, msg string }{
+		{` into {v: ctx["judgments"]}`, "read-only"},
+		{` into {v: judgments["ready"]}`, "read-only"},
 		{" into ctx[\"total\"] as total", "is no longer accepted"},
 		{" into \"total\"", "expected '{' after 'into'"},
 		{" into {}", "empty output block"},

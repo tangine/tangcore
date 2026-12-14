@@ -6,6 +6,7 @@ import (
 	"strings"
 
 	"github.com/toulminhq/tango/go/pkg/ast"
+	"github.com/toulminhq/tango/go/pkg/diag"
 )
 
 // parseDoArgKind parses the value of one do or rule argument (s starts at it): a ctx reference
@@ -16,6 +17,21 @@ import (
 // encoding/json (takeJSONScalar). It returns the argument without its Name, and the rest.
 func parseDoArgKind(s string, at textAt, path string) (ast.DoArg, string, error) {
 	switch {
+	case strings.HasPrefix(s, "judgments["), strings.HasPrefix(s, `ctx["judgments"][`):
+		tail, ok := strings.CutPrefix(s, "judgments")
+		if !ok {
+			tail = strings.TrimPrefix(s, `ctx["judgments"]`)
+		}
+		name, rest, valid := takeCtxIndex(tail)
+		field := ""
+		if valid && strings.HasPrefix(rest, "[") {
+			field, rest, valid = takeCtxIndex(rest)
+			valid = valid && (field == "verdict" || field == "results")
+		}
+		if !valid || name == "" || strings.HasPrefix(rest, "[") {
+			return ast.DoArg{}, "", errAt(path, at.line, diag.CodeArgBlock, "invalid judgment reference %q", s)
+		}
+		return ast.DoArg{Kind: ast.CtxArg, Value: "judgments", Sub: name, Field: field}, rest, nil
 	case strings.HasPrefix(s, "ctx["):
 		key, sub, rest, err := parseCtxRef(s, at.line, path)
 		return ast.DoArg{Kind: ast.CtxArg, Value: key, Sub: sub}, rest, err

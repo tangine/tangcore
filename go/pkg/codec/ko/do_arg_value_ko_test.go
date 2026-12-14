@@ -26,4 +26,10 @@ func TestDoArgValueKo(t *testing.T) {
 			t.Errorf("doArgValueKo(%q) = %+v, %q, %v; want kind %v rest %q", c.in, a, rest, err, c.kind, c.rest)
 		}
 	}
+	for _, ref := range []string{`판정["A"]["results"]`, `맥락["judgments"]["A"]["results"]`} {
+		a, rest, err := doArgValueKo(ref, 1, len(ref), "t.md")
+		if err != nil || rest != "" || a.Value != "judgments" || a.Sub != "A" || a.Field != "results" {
+			t.Fatalf("judgment: %+v, %v", a, err)
+		}
+	}
 }

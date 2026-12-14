@@ -187,3 +187,27 @@ def test_package_and_typed_definition(tmp_path):
     assert p.checking_gate(c)[0] == 1
     c.set("roles", ["seller", "other"])
     assert p.checking_gate(c)[0] == -1
+
+
+@pytest.mark.parametrize("src,prefix,ctx", [(EN, "judgments", "ctx"), (KO, "판정", "맥락")])
+def test_judgment_inputs(tmp_path, src, prefix, ctx):
+    recorded = []
+    src = src.replace(f'[{ctx}["tmp"], {ctx}["y"]]',
+                      f'[{prefix}["good"]["verdict"], {ctx}["judgments"]["good"]["results"]]')
+    program = generate(tmp_path, src)({
+        "positive": lambda c, b: (1, c.get("x")),
+        "blocked": lambda c, b: (-1, None),
+        "copy": lambda c, b: b.set(c, "out", b.get(c, "value")[0]),
+        "save": lambda c, b: recorded.append(b.get(c, "item")[0]),
+    })
+    c = MapContext()
+    c.set("xs", [1, 2])
+    c.set("ys", [0])
+    program.inspect(c)
+    assert [(score, rows[0].evidence) for score, rows in recorded] == [(1, 1), (1, 2)]
+    assert c.get("judgments") is None
+
+
+@pytest.mark.parametrize("src", [EN, KO])
+def test_judgment_output_rejected(tmp_path, src):
+    generate(tmp_path, src.replace('["tmp"]', '["judgments"]'), 1)

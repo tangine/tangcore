@@ -75,15 +75,22 @@ export function specs(source: string, output = false): string[] {
   }
   const seen = new Set<string>();
   function value(depth: number): string {
-    if (/^(ctx|맥락)\[/.test(rest)) {
-      take(/^(?:ctx|맥락)/);
-      const path: string[] = [];
+    if (/^(?:ctx|맥락|judgments|판정)\[/.test(rest)) {
+      const root = take(/^(?:ctx|맥락|judgments|판정)/);
+      const shorthand = root === "judgments" || root === "판정";
+      const path: string[] = shorthand ? ["judgments"] : [];
       while (rest.startsWith("[")) {
         take(/^\[/);
         const key = JSON.parse(take(/^"(?:[^"\\]|\\.)*"/));
-        if (!key || path.length === 2) throw new Error("invalid ctx path");
+        if (!key || path.length >= (path[0] === "judgments" ? 3 : 2)) throw new Error("invalid ctx path");
         path.push(key);
         take(/^\]/);
+      }
+      if (path[0] === "judgments") {
+        if (output) throw new Error("judgments is read-only");
+        if (path.length === 3 && !["verdict", "results"].includes(path[2])) {
+          throw new Error("invalid judgment field " + path[2]);
+        }
       }
       if (output) {
         if (seen.has(quote(path))) throw new Error("duplicate output path");

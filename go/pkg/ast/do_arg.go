@@ -17,6 +17,7 @@ type DoArg struct {
 	Kind      DoArgKind `json:"kind"`
 	Value     string    `json:"value"`
 	Sub       string    `json:"sub,omitempty"`
+	Field     string    `json:"field,omitempty"`    // optional verdict or results selector on judgments
 	Items     []DoArg   `json:"items,omitempty"`    // ObjectArg fields / ArrayArg elements
 	NameSpan  Span      `json:"nameSpan,omitzero"`  // the argument name (key)
 	ValueSpan Span      `json:"valueSpan,omitzero"` // the value as written

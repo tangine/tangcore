@@ -1,9 +1,25 @@
 #include "generated.c"
 #include <assert.h>
 
-static int sum;
+static int sum, reads, evaluated;
+static toulmin_error *inspect_judgment(toulmin_context *ctx,toulmin_spec *const *a,size_t n,void *ud) {
+    (void)ud;
+    toulmin_value *record=NULL, *value=NULL, *rows=NULL, *name=NULL, *ev=NULL;
+    assert(toulmin_specs_get(ctx,a,n,"record",&record));
+    assert(toulmin_specs_get(ctx,a,n,"value",&value) && toulmin_value_as_float(value)==1);
+    assert(toulmin_specs_get(ctx,a,n,"rows",&rows) && toulmin_value_len(rows)==1);
+    toulmin_value *row=toulmin_value_list_at(rows,0);
+    assert(toulmin_value_map_get(row,"name",&name));
+    assert(!strcmp(toulmin_value_as_string(name,NULL),reads==2?"등록":"allowed"));
+    assert(toulmin_value_map_get(row,"evidence",&ev));
+    assert(!strcmp(toulmin_value_as_string(ev,NULL),"red"));
+    toulmin_value_release(record); toulmin_value_release(value); toulmin_value_release(rows);
+    reads++;
+    return NULL;
+}
 static toulmin_status contains(toulmin_context *ctx,toulmin_spec *const *a,size_t n,void *ud,double *v,void **ev) {
     (void)ud;
+    evaluated++;
     size_t count;
     const char *const *items=toulmin_string_list_spec_items(a[0],&count);
     assert(count==3 && !strcmp(items[0],items[2]));
@@ -35,8 +51,11 @@ int main(void) {
     toulmin_context *c=toulmin_map_context_create();
     toulmin_map_context_set_value_destructor(c,toulmin_value_release);
     c->set(c,"host/record",toulmin_value_ptr("host/record",&sum,NULL));
-    const toulmin_func_entry entries[]={{"score",score,NULL,NULL},{"record",NULL,record,NULL},{"contains",contains,NULL,NULL}};
-    toulmin_registry host={entries,3};
+    const toulmin_func_entry entries[]={{"score",score,NULL,NULL},{"record",NULL,record,NULL},{"contains",contains,NULL,NULL},
+        {"inspectJudgment",NULL,inspect_judgment,NULL}};
+    toulmin_registry host={entries,4};
+    assert(!tango_provide("report",c,&host) && evaluated==1 && reads==2);
+    assert(!tango_provide("보고",c,&host) && evaluated==2 && reads==3);
     double v;
     assert(!tango_checking("selection",c,&host,&v) && v==1);
     assert(!tango_checking("등록 여부",c,&host,&v) && v==1);
@@ -54,6 +73,12 @@ int main(void) {
     toulmin_value_list_append(ys,toulmin_value_int(3));
     assert(!tango_checking("정상",c,&host,&v) && v==0.5);
     assert(!tango_checking("one good",c,&host,&v) && v==0.75);
+    toulmin_value *j=c->get(c,"judgments"), *recorded=NULL, *rows=NULL, *evidence=NULL;
+    assert(!toulmin_value_map_get(j,"good",NULL));
+    assert(toulmin_value_map_get(j,"one good",&recorded));
+    assert(toulmin_value_map_get(recorded,"results",&rows));
+    assert(toulmin_value_map_get(toulmin_value_list_at(rows,0),"evidence",&evidence));
+    assert(toulmin_value_len(evidence)==2);
     bool done=false;
     assert(!tango_internal("every","1s",c,&host,&done) && done);
     toulmin_value_list_append(xs,toulmin_value_float(-1));
@@ -62,6 +87,7 @@ int main(void) {
     assert(!tango_provide("inspect",c,&host) && sum==13);
     assert(!tango_provide("inspect",c,&host) && sum==13);
     assert(!tango_provide("검사",c,&host) && sum==15);
+    assert(!toulmin_value_map_get(c->get(c,"judgments"),"good",NULL));
     assert(!c->get(c,"item") && !c->get(c,"label"));
     toulmin_map_context_destroy(c);
 }

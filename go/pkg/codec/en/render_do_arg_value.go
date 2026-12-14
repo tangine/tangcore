@@ -22,6 +22,12 @@ func renderDoArgValue(a ast.DoArg) (string, error) {
 		return renderArgArray(a.Items)
 	case len(a.Items) > 0:
 		return "", fmt.Errorf("en: do argument %q: items apply only to an object or array value", a.Name)
+	case a.Kind == ast.CtxArg && a.Value == "judgments" && a.Sub != "":
+		ref, err := renderCtxRef(a.Sub, a.Field)
+		if err != nil {
+			return "", err
+		}
+		return "judgments" + ref[len("ctx"):], nil
 	case a.Kind == ast.CtxArg:
 		return renderCtxRef(a.Value, a.Sub)
 	case a.Sub != "":

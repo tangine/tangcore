@@ -25,4 +25,10 @@ func TestParseDoArgKind(t *testing.T) {
 			t.Errorf("parseDoArgKind(%q) = %+v, %v; want kind %v", c.in, a, err, c.kind)
 		}
 	}
+	for _, ref := range []string{`judgments["A"]["results"]`, `ctx["judgments"]["A"]["results"]`} {
+		a, rest, err := parseDoArgKind(ref, textAt{line: 1}, "t.md")
+		if err != nil || rest != "" || a.Value != "judgments" || a.Sub != "A" || a.Field != "results" {
+			t.Fatalf("judgment: %+v, %v", a, err)
+		}
+	}
 }
