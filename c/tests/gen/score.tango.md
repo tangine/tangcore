@@ -19,7 +19,7 @@
   1. `items` is required
   2. for each `item` in ctx["items"]
     1. for each `label` in ctx["labels"]
-      1. do `record` once with {label: ctx["label"]} when `good`
+      1. do `record` once with {label: ctx["label"], value: judgments["good"]["verdict"]} when `good`
 - provides `report`
   1. do `inspectJudgment` with {record: judgments["selection"], value: judgments["selection"]["verdict"], rows: judgments["selection"].results} when `selection`
   2. do `inspectJudgment` with {record: ctx["judgments"]["selection"], value: ctx["judgments"]["selection"]["verdict"], rows: judgments["selection"]["results"]} when `selection`

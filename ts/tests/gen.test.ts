@@ -87,6 +87,7 @@ it("compiles and runs equivalent Korean and English cases and nested endpoint sc
       positive: {kind: FuncKind.Rule, fn: (c,s) => [arg(c,s,"value") > 0 ? 1 : -1, null]},
       measure: {kind: FuncKind.Do, fn: (c,s) => specsSet(s,c,"rows",[c.get("x"), c.get("x")*10])},
       record: {kind: FuncKind.Do, fn: async (c,s) => {
+        c.set("judgments", { forged: true });
         const full = arg(c,s,"full");
         assert.equal(arg(c,s,"score"),1);
         assert.equal(full.verdict,1);

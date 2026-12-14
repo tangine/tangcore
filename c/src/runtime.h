@@ -143,15 +143,24 @@ done:
 
 typedef struct {
     toulmin_context *local, *parent;
+    toulmin_value *judgments;
 } tg_scope;
 
 static void *tg_get(toulmin_context *ctx, const char *key) {
     tg_scope *scope = ctx->impl;
+    if (!strcmp(key, "judgments") && scope->judgments) return scope->judgments;
     void *value = scope->local->get(scope->local, key);
     return value ? value : scope->parent->get(scope->parent, key);
 }
 static void tg_set(toulmin_context *ctx, const char *key, void *v) {
     tg_scope *scope = ctx->impl;
+    /* The engine publishes here for this custom context. A normal map's
+       public setter ignores writes to the reserved key. */
+    if (!strcmp(key, "judgments")) {
+        if (scope->judgments != v) toulmin_value_release(scope->judgments);
+        scope->judgments = v;
+        return;
+    }
     scope->local->set(scope->local, key, v);
 }
 
@@ -183,7 +192,7 @@ static toulmin_error *tg_steps(int start, toulmin_context *ctx, toulmin_context 
             if (toulmin_value_kind_of(xs) != TOULMIN_VALUE_LIST)
                 err = toulmin_errorf("expected list: %s", op->list);
             for (size_t j = 0; !err && j < toulmin_value_len(xs); j++) {
-                tg_scope scope = {toulmin_map_context_create(), ctx};
+                tg_scope scope = {toulmin_map_context_create(), ctx, NULL};
                 toulmin_context child = {tg_get, tg_set, &scope};
                 size_t cap = strlen(position) + 24;
                 char *path = malloc(cap);
@@ -197,6 +206,7 @@ static toulmin_error *tg_steps(int start, toulmin_context *ctx, toulmin_context 
                     if (err) err = toulmin_error_wrap(err, "%s[%zu]", op->list, j);
                 }
                 free(path);
+                toulmin_value_release(scope.judgments);
                 toulmin_map_context_destroy(scope.local);
             }
             toulmin_value_release(xs);

@@ -40,6 +40,12 @@ static toulmin_status score(toulmin_context *ctx, toulmin_spec *const *a, size_t
 
 static toulmin_error *record(toulmin_context *ctx,toulmin_spec *const *a,size_t n,void *ud) {
     assert(ud==&sum);
+    if (ctx->get(ctx,"item")) {
+        toulmin_value *v=NULL;
+        assert(toulmin_specs_get(ctx,a,n,"value",&v));
+        assert(toulmin_value_as_float(v)==toulmin_value_as_float(ctx->get(ctx,"item")));
+        toulmin_value_release(v);
+    }
     toulmin_value *x=NULL;
     toulmin_error *err=toulmin_arg(ctx,a,n,"label",TOULMIN_VALUE_INT,&x);
     if (!err) sum+=(int)toulmin_value_as_int(x);
