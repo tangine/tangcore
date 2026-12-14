@@ -1,5 +1,5 @@
 //ff:func feature=tango type=codegen control=sequence
-//ff:what TestBuildProvides — tests buildProvides for empty and non-empty Provides lists and the legacy run/check and do-specs errors
+//ff:what TestBuildProvides — tests buildProvides for empty and non-empty Provides lists and the legacy run/check and do-backing errors
 package gen
 
 import (
@@ -30,7 +30,7 @@ func TestBuildProvides(t *testing.T) {
 			t.Fatal(err)
 		}
 		out := w.String()
-		if !strings.Contains(out, "func EndpointOne(ctx toulmin.Context, specs toulmin.Specs) error {") ||
+		if !strings.Contains(out, "func EndpointOne(ctx toulmin.Context, backing toulmin.Backing) error {") ||
 			!strings.Contains(out, `"once:s.endpoint one#0"`) {
 			t.Errorf("expected endpoint rendered, got:\n%s", out)
 		}
@@ -58,7 +58,7 @@ func TestBuildProvides(t *testing.T) {
 		var w strings.Builder
 		err := buildProvides(&w, gc)
 		if err == nil || !strings.Contains(err.Error(), `gen: provides "pay" line 4: do f argument "a": number 99999999999999999999 does not fit int64`) {
-			t.Fatalf("err = %v, want the do-specs error", err)
+			t.Fatalf("err = %v, want the do-backing error", err)
 		}
 	})
 }

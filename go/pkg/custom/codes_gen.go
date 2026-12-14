@@ -25,7 +25,7 @@ const (
 	CodeDBContract    = "TSV-013" // interface.yaml of a tangostd package declares a database contract (SQL port, canonical DDL or queries, SQL statement or postgres implementation)
 	CodeStub          = "TSV-014" // rule or do function of a checked package is a stub (its body is empty, a lone panic, or a single return of zero values)
 	CodePanic         = "TSV-015" // custom Go code calls panic outside an init function
-	CodeContextAssert = "TSV-016" // custom Go code asserts the type of a value read from toulmin Context or Specs without the comma-ok form
+	CodeContextAssert = "TSV-016" // custom Go code asserts the type of a value read from toulmin Context or Backing without the comma-ok form
 	CodeUnmarshal     = "TSV-017" // custom Go code drops the error of json, yaml, toml or xml Unmarshal
 	CodeFirstIndex    = "TSV-018" // custom Go code reads x[0] without a length check of x in the same function
 	CodeMapDeref      = "TSV-019" // custom Go code reads a field of an element of a map with pointer values (m[k].F), which is nil for a missing key

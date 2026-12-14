@@ -8,8 +8,8 @@ package tangocli
 // (in: user-id), and a package nofuncs without Funcs.
 var fxFiles = map[string]string{
 	"go.mod":             "module example.com/fx\n\ngo 1.22\n",
-	"toulmin/toulmin.go": "package toulmin\n\ntype Context interface{}\n\ntype Specs map[string]any\n\ntype FuncEntry struct {\n\tFn    any\n\tUsage string\n}\n\ntype Registry map[string]FuncEntry\n",
+	"toulmin/toulmin.go": "package toulmin\n\ntype Context interface{}\n\ntype Backing map[string]any\n\ntype FuncEntry struct {\n\tFn    any\n\tUsage string\n}\n\ntype Registry map[string]FuncEntry\n",
 	"calls/calls.go": "package calls\n\nimport \"example.com/fx/toulmin\"\n\nvar Funcs = toulmin.Registry{\n\t\"Respond\": {Fn: Respond, Usage: \"in:\\n  code: int64\\nout:\\n  id: string\\n\"},\n\t\"Allow\":   {Fn: Allow, Usage: \"in:\\n  user-id: int64\\n\"},\n}\n\n" +
-		"func Respond(ctx toulmin.Context, specs toulmin.Specs) error { return nil }\n\nfunc Allow(toulmin.Context, toulmin.Specs) (float64, any) { return 1, nil }\n",
+		"func Respond(ctx toulmin.Context, backing toulmin.Backing) error { return nil }\n\nfunc Allow(toulmin.Context, toulmin.Backing) (float64, any) { return 1, nil }\n",
 	"nofuncs/nofuncs.go": "package nofuncs\n",
 }

@@ -67,11 +67,11 @@ out:
 
 | 종류 | 시그니처 | TANGO 자리 |
 |---|---|---|
-| rule | `func(toulmin.Context, toulmin.Specs) (float64, any)` (옛 꼴 `(bool, any)`는 deprecated, 다음 정리 때 제거) | 사안의 `` `별칭`.`함수` 쓰는 `` 규칙 노드 |
-| do | `func(toulmin.Context, toulmin.Specs) error` | do 문장 `` {이름: 값} 로 `별칭`.`함수` 해서 {출력이름: 맥락["키"]} 에 쓴다 ``, `` `F` 한다 `` |
+| rule | `func(toulmin.Context, toulmin.Backing) (float64, any)` (옛 꼴 `(bool, any)`는 deprecated, 다음 정리 때 제거) | 사안의 `` `별칭`.`함수` 쓰는 `` 규칙 노드 |
+| do | `func(toulmin.Context, toulmin.Backing) error` | do 문장 `` {이름: 값} 로 `별칭`.`함수` 해서 {출력이름: 맥락["키"]} 에 쓴다 ``, `` `F` 한다 `` |
 
 - 매개변수 이름은 자유이고, `any`는 `interface{}`로 써도 된다.
-- value 꼴 `func(toulmin.Context, toulmin.Specs) (any, error)`은 deprecated라 등록할 수 없다(TSV-008). 결과는 do 함수가 Usage `out:`으로 내놓는다(`specs.Set`). undo는 TANGO에서 없어졌고 꼴은 do와 같다.
+- value 꼴 `func(toulmin.Context, toulmin.Backing) (any, error)`은 deprecated라 등록할 수 없다(TSV-008). 결과는 do 함수가 Usage `out:`으로 내놓는다(`backing.Set`). undo는 TANGO에서 없어졌고 꼴은 do와 같다.
 - I/O(DB, 네트워크)는 do가 하고 결과를 맥락에 쓴다. DB는 `yongol/model` do로만 닿는다.
 
 ### Usage
@@ -109,12 +109,12 @@ type ChargeInput struct {
 }
 
 // Overdue is a rule: +1 when the order is past its due date, -1 otherwise.
-func Overdue(ctx toulmin.Context, specs toulmin.Specs) (float64, any) {
+func Overdue(ctx toulmin.Context, backing toulmin.Backing) (float64, any) {
 	return -1, nil
 }
 
 // Charge is a do function: it charges the order.
-func Charge(ctx toulmin.Context, specs toulmin.Specs) error {
+func Charge(ctx toulmin.Context, backing toulmin.Backing) error {
 	return charge(ctx)
 }
 
@@ -142,7 +142,7 @@ var Funcs = tm.Registry{
 }
 
 // Send is a do function.
-func Send(c tm.Context, s tm.Specs) error {
+func Send(c tm.Context, s tm.Backing) error {
 	c.Set("sent", true)
 	return nil
 }
@@ -197,7 +197,7 @@ func Cents(n pgtype.Numeric) int64 { return n.Int.Int64() }
 | 코드 | 금지 | 바르게 |
 |---|---|---|
 | TSV-015 | `panic(…)` 호출(TSV-014가 이미 낸 스텁 host 함수의 `panic` 하나는 빼고) | `return …, err` |
-| TSV-016 | `toulmin.Context`·`toulmin.Specs` 매개변수의 `Get`으로 읽은 값의 단일 값 단언 `v.(T)` | `x, ok := v.(T)`(`!ok`면 오류), 타입 switch, `toulmin.Arg` |
+| TSV-016 | `toulmin.Context`·`toulmin.Backing` 매개변수의 `Get`으로 읽은 값의 단일 값 단언 `v.(T)` | `x, ok := v.(T)`(`!ok`면 오류), 타입 switch, `toulmin.Arg` |
 | TSV-017 | `json`·`yaml`·`toml`·`xml`의 `Unmarshal` 결과를 버림(호출만 하는 문장, 또는 오류를 받은 변수를 뒤에서 읽지 않음). `_ =`로 받는 것은 버리겠다는 결정이라 보지 않는다 | `if err := json.Unmarshal(…); err != nil { return …, err }` |
 | TSV-018 | `x[0]`인데 함수 안 어디에도 `len(x)`, `range x`, `x == ""`/`x != ""`가 없고, `x`가 맵·길이 있는 배열 매개변수도 아님 | `if len(x) == 0 { return …, err }` |
 | TSV-019 | 값이 포인터인 맵(`map[K]*V`, 매개변수·함수 안·같은 파일 패키지 수준 선언)의 `m[k].F` 필드 읽기 | `v, ok := m[k]; if !ok \|\| v == nil { … }` |
@@ -262,17 +262,17 @@ host 함수의 입력·출력은 Usage 이름으로 정하고, 구조체를 함�
 | 틀린 것 | 바른 것 |
 |---|---|
 | `specs/internal/pay.go` | `specs/internal/pay/pay.go` (TSP-003) |
-| `Funcs` 없이 `func Charge(ctx toulmin.Context, specs toulmin.Specs) error` | `var Funcs = toulmin.Registry{"Charge": {Fn: Charge}}` (TSV-010) |
+| `Funcs` 없이 `func Charge(ctx toulmin.Context, backing toulmin.Backing) error` | `var Funcs = toulmin.Registry{"Charge": {Fn: Charge}}` (TSV-010) |
 | `var Funcs = newFuncs()` | `var Funcs = toulmin.Registry{…}` 리터럴 (TSV-007) |
 | `"Pay": {Fn: Charge}` | `"Charge": {Fn: Charge}` — 키는 함수 이름 (TSV-008) |
-| `"Fee": {Fn: Fee}`, `func Fee(ctx toulmin.Context, specs toulmin.Specs) (any, error)` (value 꼴) | `func Fee(ctx toulmin.Context, specs toulmin.Specs) error`, Usage `out:` (TSV-008) |
+| `"Fee": {Fn: Fee}`, `func Fee(ctx toulmin.Context, backing toulmin.Backing) (any, error)` (value 꼴) | `func Fee(ctx toulmin.Context, backing toulmin.Backing) error`, Usage `out:` (TSV-008) |
 | rule에 `Usage: "out:\n  late: bool\n"` | rule은 `out:` 없이 (TSV-009) |
 | `Usage: "in:\n  list: []string\n"` | `list: "[]string"` 따옴표 (TSV-009) |
 | `package main` | `package pay` (TSV-003) |
 | TANGO에 `github.com/acme/app/internal/pay`로 참조 | `internal/pay` |
 | `specs/internal/pay/rates.json` | `specs/internal/pay/testdata/rates.json` (TSP-004) |
 | 커스텀 함수에서 `os.ReadFile`, `net/http`, `database/sql`, `pgxpool` | TANGO에서 tangostd 함수·`yongl import` 클라이언트·model을 불러 결과를 인자로 넘긴다 (TSV-011) |
-| `func Charge(ctx toulmin.Context, specs toulmin.Specs) error { return nil }` | 실제로 일을 한다(결과를 `specs.Set`) (TSV-014) |
+| `func Charge(ctx toulmin.Context, backing toulmin.Backing) error { return nil }` | 실제로 일을 한다(결과를 `backing.Set`) (TSV-014) |
 | `user, _ := ctx.Get("user"); u := user.(*User)` | `u, ok := user.(*User); if !ok { return … }` (TSV-016) |
 | `json.Unmarshal(raw, &v)`만 부름 | 오류를 확인해 돌려준다 (TSV-017) |
 | `items[0]` | 먼저 `len(items) == 0`을 본다 (TSV-018) |

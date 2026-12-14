@@ -1,5 +1,5 @@
 //ff:func feature=tango type=engine control=sequence
-//ff:what TestCompileDocument — materialization and rule-Spec errors abort; derived Specs reach the compiled rule
+//ff:what TestCompileDocument — materialization and rule-Spec errors abort; derived Backing reach the compiled rule
 package eval
 
 import (
@@ -7,8 +7,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/toulminhq/toulmin/go/pkg/toulmin"
 	"github.com/toulminhq/tango/go/pkg/ast"
+	"github.com/toulminhq/toulmin/go/pkg/toulmin"
 )
 
 func TestCompileDocument(t *testing.T) {
@@ -19,7 +19,7 @@ func TestCompileDocument(t *testing.T) {
 
 	specDoc := &ast.Document{
 		Defs:  []ast.Definition{{Name: "limit", Kind: ast.ConstDef, Value: "3", SpecRef: &ast.Ref{Name: "NewLimit"}}},
-		Rules: []ast.InlineRule{{Name: "r", Using: &ast.Ref{Alias: "x", Name: "Specs"}, With: []string{"limit"}}},
+		Rules: []ast.InlineRule{{Name: "r", Using: &ast.Ref{Alias: "x", Name: "Backing"}, With: []string{"limit"}}},
 	}
 	if _, err := CompileDocument(specDoc, CompileOptions{Resolver: failingDefinitionResolver{fakeResolver: hostResolver(), err: errors.New("boom")}}); err == nil || !strings.Contains(err.Error(), "boom") {
 		t.Fatalf("rule Spec error: err = %v", err)

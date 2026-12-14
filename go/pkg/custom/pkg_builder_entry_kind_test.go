@@ -9,10 +9,10 @@ import (
 )
 
 func TestPkgBuilderEntryKind(t *testing.T) {
-	b, _ := builderOf(t, "func Rule(c tm.Context, s tm.Specs) (float64, any) { return 0, nil }\n"+
-		"func Do(c tm.Context, s tm.Specs) error { return nil }\n"+
-		"func do(c tm.Context, s tm.Specs) error { return nil }\n"+
-		"func Fee(c tm.Context, s tm.Specs) (any, error) { return nil, nil }\n"+
+	b, _ := builderOf(t, "func Rule(c tm.Context, s tm.Backing) (float64, any) { return 0, nil }\n"+
+		"func Do(c tm.Context, s tm.Backing) error { return nil }\n"+
+		"func do(c tm.Context, s tm.Backing) error { return nil }\n"+
+		"func Fee(c tm.Context, s tm.Backing) (any, error) { return nil, nil }\n"+
 		"var V = 1\n")
 	cases := []struct {
 		key, fn string

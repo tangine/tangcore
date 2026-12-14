@@ -12,7 +12,7 @@ func TestRenderCheckingWrapper(t *testing.T) {
 	renderCheckingWrapper(&w, "checkOrderWrapper", "targetCase")
 	out := w.String()
 
-	want := "func checkOrderWrapper(ctx toulmin.Context, specs toulmin.Specs) (float64, any) {\n" +
+	want := "func checkOrderWrapper(ctx toulmin.Context, backing toulmin.Backing) (float64, any) {\n" +
 		"\tv, results, err := tangoCaseVerdict(targetCaseGraph, ctx)\n" +
 		"\tif err != nil {\n" +
 		"\t\tpanic(err) // surfaced by the engine as this rule's Evaluate/Run error\n" +

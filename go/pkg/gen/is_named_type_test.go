@@ -11,8 +11,8 @@ func TestIsNamedType(t *testing.T) {
 	cases := map[string]bool{
 		"Context":         true,
 		"toulmin.Context": true,
-		"toulmin.Specs":   false,
-		"Specs":           false,
+		"toulmin.Backing": false,
+		"Backing":         false,
 		"*Context":        false,
 	}
 	for src, want := range cases {

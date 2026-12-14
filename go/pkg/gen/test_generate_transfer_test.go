@@ -29,7 +29,7 @@ func TestGenerateTransfer(t *testing.T) {
 	}
 	for _, want := range []string{
 		"package testdata",
-		"func Transfer(ctx toulmin.Context, specs toulmin.Specs) error {",
+		"func Transfer(ctx toulmin.Context, backing toulmin.Backing) error {",
 		`tango.Required(ctx, "from account")`,
 		`"once:transfer.transfer#0"`,
 		`"once:transfer.transfer#1"`,

@@ -13,10 +13,10 @@ import (
 // toulmin.Spec implementation for Spec constructors.
 func stubSource(name string, syms map[string]string) string {
 	sig := map[string]string{
-		"rule":   "func %s(ctx toulmin.Context, specs toulmin.Specs) (float64, any) { return -1, nil }\n",
-		"holds":  "func %s(ctx toulmin.Context, specs toulmin.Specs) (float64, any) { return -1, nil }\n",
-		"result": "func %s(ctx toulmin.Context, specs toulmin.Specs) (any, error) { return nil, nil }\n",
-		"do":     "func %s(ctx toulmin.Context, specs toulmin.Specs) error { return nil }\n",
+		"rule":   "func %s(ctx toulmin.Context, backing toulmin.Backing) (float64, any) { return -1, nil }\n",
+		"holds":  "func %s(ctx toulmin.Context, backing toulmin.Backing) (float64, any) { return -1, nil }\n",
+		"result": "func %s(ctx toulmin.Context, backing toulmin.Backing) (any, error) { return nil, nil }\n",
+		"do":     "func %s(ctx toulmin.Context, backing toulmin.Backing) error { return nil }\n",
 		"spec":   "func %s(v any) toulmin.Spec { return stubSpec{} }\n",
 	}
 	var b strings.Builder

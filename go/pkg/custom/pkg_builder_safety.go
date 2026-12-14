@@ -7,7 +7,7 @@ import "go/ast"
 // safety runs the runtime-safety rules of custom code (the old yongol
 // PRV rules on preserved files) on every function body of f, methods
 // included: panic (TSV-015), a single-value assertion on a Context or
-// Specs value (TSV-016), a dropped Unmarshal error (TSV-017), [0]
+// Backing value (TSV-016), a dropped Unmarshal error (TSV-017), [0]
 // without a length guard (TSV-018), a field of a pointer map element
 // (TSV-019) and a field of a Get or Find result (TSV-020). A client yongl
 // import generated is skipped, as for TSV-011, and so are init functions

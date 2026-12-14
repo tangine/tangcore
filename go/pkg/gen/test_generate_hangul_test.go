@@ -58,7 +58,7 @@ func TestGenerateHangulDoc(t *testing.T) {
 	if err := os.WriteFile(filepath.Join(dir, "demo.go"), []byte(out), 0o644); err != nil {
 		t.Fatal(err)
 	}
-	stub := "package demo\n\nimport \"github.com/toulminhq/toulmin/go/pkg/toulmin\"\n\nfunc logIt(ctx toulmin.Context, specs toulmin.Specs) error { return nil }\n"
+	stub := "package demo\n\nimport \"github.com/toulminhq/toulmin/go/pkg/toulmin\"\n\nfunc logIt(ctx toulmin.Context, backing toulmin.Backing) error { return nil }\n"
 	if err := os.WriteFile(filepath.Join(dir, "stub.go"), []byte(stub), 0o644); err != nil {
 		t.Fatal(err)
 	}

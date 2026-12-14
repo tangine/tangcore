@@ -9,10 +9,10 @@ github.com/spf13/cobra v1.10.2/go.mod h1:7C1pvHqHw5A4vrJfjNwvOdzYu0Gml16OCs2GRiT
 github.com/spf13/pflag v1.0.9/go.mod h1:McXfInJRrz4CZXVZOBLb0bTZqETkiAhM9Iw0y3An2Bg=
 github.com/spf13/pflag v1.1.0 h1:6W6MbVUrnMb8PEhjkqwsVLY7ryuzRfFHF4mQd7L94ag=
 github.com/spf13/pflag v1.1.0/go.mod h1:McXfInJRrz4CZXVZOBLb0bTZqETkiAhM9Iw0y3An2Bg=
-github.com/toulminhq/tangostd/go v0.0.0-20261214112336-ac08793a324f h1:D0iVniUG7LRUi+9xQnsslUXmqWvzMxXDzlymczF8Xi8=
-github.com/toulminhq/tangostd/go v0.0.0-20261214112336-ac08793a324f/go.mod h1:KjWPwbMqp40sOJm1wgpl+/4C5K04TOyBmYFCo7SgA0Q=
-github.com/toulminhq/toulmin/go v0.10.1-0.20261211061204-1aaec6bb8e5d h1:irIGNXyP+OsFYrIaj59a5t4/gd5VW4hpzMcNJKvHW7Q=
-github.com/toulminhq/toulmin/go v0.10.1-0.20261211061204-1aaec6bb8e5d/go.mod h1:izx6oZSQP24qybMLx7wJE+pMd41KaXJfvAEu6/iYbTY=
+github.com/toulminhq/tangostd/go v0.0.0-20261214131534-49d713054318 h1:c6mtrTwNX7oJlFIOY8uFfyrqIzbvL5BfswSFAHXTZGI=
+github.com/toulminhq/tangostd/go v0.0.0-20261214131534-49d713054318/go.mod h1:+c+b61xN7pDMZLArn34z+GBeZ4kbhFCUCyO16ZU4iSw=
+github.com/toulminhq/toulmin/go v0.10.1-0.20261214131507-fce333f6564d h1:VSUFW0wwT0/EJNJKtZRgIC94rZbS/hXPWKHiXAb9vf0=
+github.com/toulminhq/toulmin/go v0.10.1-0.20261214131507-fce333f6564d/go.mod h1:izx6oZSQP24qybMLx7wJE+pMd41KaXJfvAEu6/iYbTY=
 go.yaml.in/yaml/v3 v3.0.4/go.mod h1:DhzuOOF2ATzADvBadXxruRBLzYTpT36CKvDb3+aBEFg=
 go.yaml.in/yaml/v3 v3.0.6 h1:zcDfvjXEqTQmpjniUBLc91xYJMB2c4QOFxEF/LCEckM=
 go.yaml.in/yaml/v3 v3.0.6/go.mod h1:HVTZu1O7/Vkt2N+BFy8Zza+lnLsABggaTM2ZpNIGuKg=

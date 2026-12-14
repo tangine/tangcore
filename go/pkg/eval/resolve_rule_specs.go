@@ -1,21 +1,21 @@
 //ff:func feature=tango type=engine control=iteration dimension=2
-//ff:what resolveRuleSpecs — instantiate rule-owned definition Specs through an optional loader contract
+//ff:what resolveRuleSpecs — instantiate rule-owned definition Backing through an optional loader contract
 package eval
 
 import (
 	"fmt"
 
-	"github.com/toulminhq/toulmin/go/pkg/toulmin"
 	"github.com/toulminhq/tango/go/pkg/ast"
+	"github.com/toulminhq/toulmin/go/pkg/toulmin"
 )
 
-func resolveRuleSpecs(doc *ast.Document, res Resolver, lists map[string]toulmin.StringListSpec) (map[string]toulmin.Specs, error) {
+func resolveRuleSpecs(doc *ast.Document, res Resolver, lists map[string]toulmin.StringListSpec) (map[string]toulmin.Backing, error) {
 	loader, ok := res.(DefinitionResolver)
 	defs := make(map[string]ast.Definition, len(doc.Defs))
 	for _, def := range doc.Defs {
 		defs[def.Name] = def
 	}
-	out := make(map[string]toulmin.Specs)
+	out := make(map[string]toulmin.Backing)
 	for _, rule := range doc.Rules {
 		terms := uniqueTerms(rule.With)
 		for _, term := range terms {

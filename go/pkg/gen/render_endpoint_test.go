@@ -13,7 +13,7 @@ func TestRenderEndpoint(t *testing.T) {
 	t.Run("empty endpoint is a do func returning nil", func(t *testing.T) {
 		var w strings.Builder
 		renderEndpoint(&w, "s", ast.Endpoint{Name: "empty endpoint"})
-		want := "func EmptyEndpoint(ctx toulmin.Context, specs toulmin.Specs) error {\n\treturn nil\n}\n\n"
+		want := "func EmptyEndpoint(ctx toulmin.Context, backing toulmin.Backing) error {\n\treturn nil\n}\n\n"
 		if got := w.String(); got != want {
 			t.Errorf("got %q, want %q", got, want)
 		}
@@ -30,7 +30,7 @@ func TestRenderEndpoint(t *testing.T) {
 			},
 		}
 		renderEndpoint(&w, "shop", ep)
-		want := "func Pay(ctx toulmin.Context, specs toulmin.Specs) error {\n" +
+		want := "func Pay(ctx toulmin.Context, backing toulmin.Backing) error {\n" +
 			"\tif err := tango.Required(ctx, \"amount\"); err != nil {\n\t\treturn err\n\t}\n" +
 			"\tcanPayVerdict, _, err := tangoCaseVerdict(canPayGraph, ctx)\n\tif err != nil {\n\t\treturn err\n\t}\n" +
 			"\tif canPayVerdict > 0 {\n" +

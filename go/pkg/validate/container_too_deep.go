@@ -6,7 +6,7 @@ import "github.com/toulminhq/toulmin/go/pkg/toulmin"
 
 // containerTooDeep is the general rule of nestingGraph: an object or array
 // value is allowed only as an argument's own value (depth 2).
-func containerTooDeep(ctx toulmin.Context, _ toulmin.Specs) (float64, any) {
+func containerTooDeep(ctx toulmin.Context, _ toulmin.Backing) (float64, any) {
 	v, _ := ctx.Get("fact")
 	if v.(nestingFact).Depth > 2 {
 		return 1, nil

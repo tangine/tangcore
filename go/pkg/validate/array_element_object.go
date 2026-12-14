@@ -3,15 +3,15 @@
 package validate
 
 import (
-	"github.com/toulminhq/toulmin/go/pkg/toulmin"
 	"github.com/toulminhq/tango/go/pkg/ast"
+	"github.com/toulminhq/toulmin/go/pkg/toulmin"
 )
 
 // arrayElementObject is the exception of nestingGraph: an object that is an
 // element of an argument's array (depth 3, parent array) is allowed. It
 // covers that object alone — anything nested inside it is depth 4, which the
 // exception does not reach (the exception's exception).
-func arrayElementObject(ctx toulmin.Context, _ toulmin.Specs) (float64, any) {
+func arrayElementObject(ctx toulmin.Context, _ toulmin.Backing) (float64, any) {
 	v, _ := ctx.Get("fact")
 	f := v.(nestingFact)
 	if f.Depth == 3 && f.Parent == ast.ArrayArg && f.Kind == ast.ObjectArg {

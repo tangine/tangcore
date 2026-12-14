@@ -14,7 +14,7 @@ import (
 // responsible for calling this immediately after the do(s) it compensates
 // have already succeeded, per the spec's undo-arming rule. The closure calls
 // the undo function as fn(t.Ctx(), nil) (doCallExpr), the do/undo signature
-// func(toulmin.Context, toulmin.Specs) error with empty specs.
+// func(toulmin.Context, toulmin.Backing) error with empty backing.
 func writeUndoPush(w *strings.Builder, e ast.Exec) {
 	fmt.Fprintln(w, "\t\ttango.PushCompensation(t.Ctx(), func() error {")
 	fmt.Fprintf(w, "\t\t\treturn %s\n", doCallExpr(e, "t.Ctx()"))

@@ -18,7 +18,7 @@ func parseSubjectItems(items []item, sec section, path string) (ast.Document, er
 	if len(items) == 0 {
 		return ast.Document{}, errAt(path, sec.HeaderLine, diag.CodeRequiredSection, "tango:Subject requires 'this document is `name` of `package`'")
 	}
-	over, _ := expression.CountExceeds(nil, toulmin.Specs{
+	over, _ := expression.CountExceeds(nil, toulmin.Backing{
 		toulmin.InSpec{Name: "value", Value: items},
 		toulmin.InSpec{Name: "max", Value: int64(1)},
 	})

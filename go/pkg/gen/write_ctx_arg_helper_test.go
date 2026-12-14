@@ -1,5 +1,5 @@
 //ff:func feature=tango type=codegen control=sequence
-//ff:what TestWriteCtxArgHelper — tests writeCtxArgHelper emits tangoCtxArg reading through toulmin Specs.Get
+//ff:what TestWriteCtxArgHelper — tests writeCtxArgHelper emits tangoCtxArg reading through toulmin Backing.Get
 
 //go:build ignore
 
@@ -15,7 +15,7 @@ func TestWriteCtxArgHelper(t *testing.T) {
 	writeCtxArgHelper(&w)
 	got := w.String()
 	if !strings.Contains(got, "func tangoCtxArg(ctx toulmin.Context, path ...string) any {") ||
-		!strings.Contains(got, `toulmin.Specs{toulmin.InSpec{Path: path}}.Get(ctx, "")`) {
+		!strings.Contains(got, `toulmin.Backing{toulmin.InSpec{Path: path}}.Get(ctx, "")`) {
 		t.Errorf("unexpected helper: %q", got)
 	}
 }

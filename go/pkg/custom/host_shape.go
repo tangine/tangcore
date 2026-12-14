@@ -5,7 +5,7 @@ package custom
 import "go/ast"
 
 // valueShape is the signature key of the deprecated value form.
-const valueShape = "toulmin.Context,toulmin.Specs->any,error"
+const valueShape = "toulmin.Context,toulmin.Backing->any,error"
 
 // hostShape gives the kind of the package function d from its signature
 // alone (q names the toulmin package in its file). A generic function is
@@ -21,8 +21,8 @@ func hostShape(d *ast.FuncDecl, q qualifiers) (Kind, string) {
 	case ok:
 		return kind, ""
 	case sig == valueShape:
-		return "", "has the deprecated value signature (toulmin.Context, toulmin.Specs) (any, error); write a do function that gives its results through out: in its Usage"
+		return "", "has the deprecated value signature (toulmin.Context, toulmin.Backing) (any, error); write a do function that gives its results through out: in its Usage"
 	default:
-		return "", "is neither a rule func(toulmin.Context, toulmin.Specs) (float64, any) nor a do func(toulmin.Context, toulmin.Specs) error"
+		return "", "is neither a rule func(toulmin.Context, toulmin.Backing) (float64, any) nor a do func(toulmin.Context, toulmin.Backing) error"
 	}
 }

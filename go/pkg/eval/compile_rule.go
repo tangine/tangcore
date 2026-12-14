@@ -22,5 +22,5 @@ func compileRule(rule ast.InlineRule, res Resolver) (evalFunc, error) {
 	if !ok {
 		return nil, fmt.Errorf("rule %q: unresolved host predicate %s.%s", rule.Name, rule.Using.Alias, rule.Using.Name)
 	}
-	return func(sc *scope) (float64, any) { return fn(sc.ctx, sc.specs) }, nil
+	return func(sc *scope) (float64, any) { return fn(sc.ctx, sc.backing) }, nil
 }

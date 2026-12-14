@@ -21,7 +21,7 @@ func TestRenderInternalEvery(t *testing.T) {
 		out := w.String()
 		for _, want := range []string{
 			"func tickNewsCaseA0(ctx toulmin.Context) {\n",
-			"\ttick := func(ctx toulmin.Context, specs toulmin.Specs) error {\n",
+			"\ttick := func(ctx toulmin.Context, backing toulmin.Backing) error {\n",
 			"caseAVerdict, _, err := tangoCaseVerdict(caseAGraph, ctx)",
 			`tango.OnceDone(ctx, "once:news.tickNewsCaseA0#0")`,
 			"mailer.Send(ctx, nil)",

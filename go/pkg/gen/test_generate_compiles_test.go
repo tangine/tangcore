@@ -60,10 +60,10 @@ func TestCompileSyntheticDoc(t *testing.T) {
 		"demo.go": out,
 		"stub.go": "package demo\n\nimport (\n\t\"errors\"\n\n\t\"github.com/toulminhq/toulmin/go/pkg/toulmin\"\n)\n\n" +
 			"var calls []string\n\nvar failAudit bool\n\n" +
-			"func logIt(ctx toulmin.Context, specs toulmin.Specs) error { calls = append(calls, \"logIt\"); return nil }\n" +
-			"func deny(ctx toulmin.Context, specs toulmin.Specs) error { calls = append(calls, \"deny\"); return nil }\n" +
-			"func celebrate(ctx toulmin.Context, specs toulmin.Specs) error { calls = append(calls, \"celebrate\"); return nil }\n" +
-			"func audit(ctx toulmin.Context, specs toulmin.Specs) error {\n\tcalls = append(calls, \"audit\")\n" +
+			"func logIt(ctx toulmin.Context, backing toulmin.Backing) error { calls = append(calls, \"logIt\"); return nil }\n" +
+			"func deny(ctx toulmin.Context, backing toulmin.Backing) error { calls = append(calls, \"deny\"); return nil }\n" +
+			"func celebrate(ctx toulmin.Context, backing toulmin.Backing) error { calls = append(calls, \"celebrate\"); return nil }\n" +
+			"func audit(ctx toulmin.Context, backing toulmin.Backing) error {\n\tcalls = append(calls, \"audit\")\n" +
 			"\tif failAudit {\n\t\treturn errors.New(\"audit failed\")\n\t}\n\treturn nil\n}\n",
 		"demo_test.go": "package demo\n\nimport (\n\t\"errors\"\n\t\"reflect\"\n\t\"testing\"\n\n" +
 			"\t\"github.com/toulminhq/tango/go/pkg/tango\"\n\t\"github.com/toulminhq/toulmin/go/pkg/toulmin\"\n)\n\n" +

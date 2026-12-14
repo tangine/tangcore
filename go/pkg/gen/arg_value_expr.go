@@ -16,7 +16,7 @@ import (
 // …} and an array as []any{value, …} in source order, and a ctx reference —
 // at the top or at any depth inside an object or array — as
 // toulmin.CtxRef{Path: []string{"key"[, "sub"]}}, which toulmin resolves
-// against the current Context when the input is read (Specs.Get, Arg, OptArg;
+// against the current Context when the input is read (Backing.Get, Arg, OptArg;
 // missing → nil). The expression holds no ctx value, so it can be built once.
 func argValueExpr(a ast.DoArg) string {
 	switch a.Kind {

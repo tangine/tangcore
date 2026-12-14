@@ -10,15 +10,16 @@ import (
 
 func TestSignatureKind(t *testing.T) {
 	cases := map[string]funcKind{
-		`func(toulmin.Context, toulmin.Specs) error`:                       funcKindDo,
-		`func(c Context, s Specs) (v float64, r any)`:                      funcKindRule,
-		`func(toulmin.Context, toulmin.Specs) (bool, interface{})`:         funcKindRule,
-		`func(toulmin.Context, toulmin.Specs) (string, error)`:             funcKindInvalid,
-		`func(toulmin.Context, toulmin.Specs) (float64, interface{ M() })`: funcKindInvalid,
-		`func(toulmin.Context, toulmin.Specs)`:                             funcKindInvalid,
-		`func(toulmin.Context) error`:                                      funcKindInvalid,
-		`func(a, b int) error`:                                             funcKindInvalid,
-		`func(c toulmin.Context, s toulmin.Other) error`:                   funcKindInvalid,
+		`func(toulmin.Context, toulmin.Backing) error`:                       funcKindDo,
+		`func(c Context, s Specs) (v float64, r any)`:                        funcKindInvalid,
+		`func(c Context, s Backing) (v float64, r any)`:                      funcKindRule,
+		`func(toulmin.Context, toulmin.Backing) (bool, interface{})`:         funcKindRule,
+		`func(toulmin.Context, toulmin.Backing) (string, error)`:             funcKindInvalid,
+		`func(toulmin.Context, toulmin.Backing) (float64, interface{ M() })`: funcKindInvalid,
+		`func(toulmin.Context, toulmin.Backing)`:                             funcKindInvalid,
+		`func(toulmin.Context) error`:                                        funcKindInvalid,
+		`func(a, b int) error`:                                               funcKindInvalid,
+		`func(c toulmin.Context, s toulmin.Other) error`:                     funcKindInvalid,
 	}
 	for src, want := range cases {
 		e, err := parser.ParseExpr(src)

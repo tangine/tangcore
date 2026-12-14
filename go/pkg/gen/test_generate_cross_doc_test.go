@@ -87,7 +87,7 @@ func TestGenerateCrossDoc(t *testing.T) {
 	}
 
 	// gate exports the wrapper the cross-package call needs.
-	if !strings.Contains(gateOut, "func CheckingCanPass(ctx toulmin.Context, specs toulmin.Specs) (float64, any)") {
+	if !strings.Contains(gateOut, "func CheckingCanPass(ctx toulmin.Context, backing toulmin.Backing) (float64, any)") {
 		t.Errorf("gate output missing exported CheckingCanPass wrapper:\n%s", gateOut)
 	}
 	// turn calls it cross-package and imports the resolved gate package path.

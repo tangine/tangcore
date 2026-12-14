@@ -5,8 +5,8 @@ package toulmin
 // Context is the evaluation context.
 type Context interface{}
 
-// Specs holds a call's arguments.
-type Specs map[string]any
+// Backing holds a call's arguments.
+type Backing map[string]any
 
 // FuncEntry is one registered function.
 type FuncEntry struct {

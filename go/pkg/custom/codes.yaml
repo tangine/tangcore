@@ -276,7 +276,7 @@
       `},
       }
 
-      func Charge(ctx toulmin.Context, specs toulmin.Specs) error { ctx.Set("charged", true); return nil }
+      func Charge(ctx toulmin.Context, backing toulmin.Backing) error { ctx.Set("charged", true); return nil }
   fix: 'Write Funcs as var Funcs = toulmin.Registry{"Name": {Fn: Name, Usage: `...`}} with string literal keys and a string literal Usage.'
 
 - code: TSV-008
@@ -288,13 +288,13 @@
     own name: the key is the Go function name, and Fn names an exported
     package-level function declared in the package (not a _test.go file)
     with a rule or do signature:
-    rule  func(toulmin.Context, toulmin.Specs) (float64, any); (bool, any) is deprecated, removed at the next cleanup
-    do    func(toulmin.Context, toulmin.Specs) error
+    rule  func(toulmin.Context, toulmin.Backing) (float64, any); (bool, any) is deprecated, removed at the next cleanup
+    do    func(toulmin.Context, toulmin.Backing) error
     Parameter names are free and any may be written interface{}. A
     missing Fn, a key that differs from the Fn name, an Fn that is a
     variable, another package's function or unexported, a generic
     function, and any other signature are reported. The value form
-    func(toulmin.Context, toulmin.Specs) (any, error) is deprecated and
+    func(toulmin.Context, toulmin.Backing) (any, error) is deprecated and
     refused: a do function returns its results through out: in its Usage.
   example:
     bad: |
@@ -307,7 +307,7 @@
       	"Fee": {Fn: Fee},
       }
 
-      func Fee(ctx toulmin.Context, specs toulmin.Specs) (any, error) { return int64(0), nil }
+      func Fee(ctx toulmin.Context, backing toulmin.Backing) (any, error) { return int64(0), nil }
     good: |
       -- pay/pay.go --
       package pay
@@ -318,7 +318,7 @@
       	"Fee": {Fn: Fee, Usage: "out:\n  fee: int64\n"},
       }
 
-      func Fee(ctx toulmin.Context, specs toulmin.Specs) error { ctx.Set("fee", int64(100)); return nil }
+      func Fee(ctx toulmin.Context, backing toulmin.Backing) error { ctx.Set("fee", int64(100)); return nil }
   fix: Key the entry by the function's own name and give Fn an exported rule or do function of the package; turn a value function into a do function with out:.
 
 - code: TSV-009
@@ -342,7 +342,7 @@
       	"Overdue": {Fn: Overdue, Usage: "out:\n  late: bool\n"},
       }
 
-      func Overdue(ctx toulmin.Context, specs toulmin.Specs) (float64, any) { return 1, nil }
+      func Overdue(ctx toulmin.Context, backing toulmin.Backing) (float64, any) { return 1, nil }
     good: |
       -- pay/pay.go --
       package pay
@@ -353,7 +353,7 @@
       	"Overdue": {Fn: Overdue, Usage: "in:\n  order-id: string\n"},
       }
 
-      func Overdue(ctx toulmin.Context, specs toulmin.Specs) (float64, any) { return 1, nil }
+      func Overdue(ctx toulmin.Context, backing toulmin.Backing) (float64, any) { return 1, nil }
   fix: 'Write Usage as in:/out: maps of kebab-case names to Go types (quote "[]T" and "*T"), and drop out: from a rule.'
 
 - code: TSV-010
@@ -373,7 +373,7 @@
 
       import "github.com/toulminhq/toulmin/go/pkg/toulmin"
 
-      func Charge(ctx toulmin.Context, specs toulmin.Specs) error { ctx.Set("charged", true); return nil }
+      func Charge(ctx toulmin.Context, backing toulmin.Backing) error { ctx.Set("charged", true); return nil }
     good: |
       -- pay/pay.go --
       package pay
@@ -384,7 +384,7 @@
       	"Charge": {Fn: Charge},
       }
 
-      func Charge(ctx toulmin.Context, specs toulmin.Specs) error { ctx.Set("charged", true); return nil }
+      func Charge(ctx toulmin.Context, backing toulmin.Backing) error { ctx.Set("charged", true); return nil }
   fix: 'Add the function to var Funcs ("Charge": {Fn: Charge, Usage: ...}), or unexport it if TANGO does not call it.'
 
 - code: TSV-011
@@ -521,14 +521,14 @@
 
       import "github.com/toulminhq/toulmin/go/pkg/toulmin"
 
-      func overdue(ctx toulmin.Context, specs toulmin.Specs) (float64, any) { return 0, nil }
+      func overdue(ctx toulmin.Context, backing toulmin.Backing) (float64, any) { return 0, nil }
     good: |
       -- pay/pay.go --
       package pay
 
       import "github.com/toulminhq/toulmin/go/pkg/toulmin"
 
-      func overdue(ctx toulmin.Context, specs toulmin.Specs) (float64, any) {
+      func overdue(ctx toulmin.Context, backing toulmin.Backing) (float64, any) {
       	days, err := toulmin.Arg[int64](ctx, specs, "days")
       	if err != nil || days <= 30 {
       		return 0, err
@@ -578,11 +578,11 @@
 
 - code: TSV-016
   name: CodeContextAssert
-  summary: custom Go code asserts the type of a value read from toulmin Context or Specs without the comma-ok form
+  summary: custom Go code asserts the type of a value read from toulmin Context or Backing without the comma-ok form
   legacy: PRV-11
   explain: |
     A value read with Get from a parameter of type toulmin.Context or
-    toulmin.Specs (v, ok := ctx.Get("key")) is any: a single-value type
+    toulmin.Backing (v, ok := ctx.Get("key")) is any: a single-value type
     assertion v.(T) panics when the value is missing or of another type.
     The comma-ok form (x, ok := v.(T), var x, ok = v.(T)) and a type
     switch are safe, and toulmin.Arg reads and converts in one step with

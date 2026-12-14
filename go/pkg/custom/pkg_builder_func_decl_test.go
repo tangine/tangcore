@@ -13,7 +13,7 @@ func TestPkgBuilderFuncDecl(t *testing.T) {
 		"type T struct{}\n" + // 5
 		"func (T) M() {}\n" + // 6
 		"func helper() {}\n" + // 7
-		"func Do(ctx toulmin.Context, s toulmin.Specs) error { return nil }\n" + // 8
+		"func Do(ctx toulmin.Context, s toulmin.Backing) error { return nil }\n" + // 8
 		"func Do() {}\n" // 9
 	f := mustGoFile(t, "p/a.go", src)
 	b := newBuilder()

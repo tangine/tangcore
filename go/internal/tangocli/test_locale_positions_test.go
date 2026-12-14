@@ -20,9 +20,9 @@ func TestLocalePositions(t *testing.T) {
 	dir := t.TempDir()
 	for name, src := range map[string]string{
 		"go.mod":             "module example.com/fx\n\ngo 1.22\n",
-		"toulmin/toulmin.go": "package toulmin\n\ntype Context interface{}\n\ntype Specs map[string]any\n\ntype FuncEntry struct {\n\tFn    any\n\tUsage string\n}\n\ntype Registry map[string]FuncEntry\n",
+		"toulmin/toulmin.go": "package toulmin\n\ntype Context interface{}\n\ntype Backing map[string]any\n\ntype FuncEntry struct {\n\tFn    any\n\tUsage string\n}\n\ntype Registry map[string]FuncEntry\n",
 		"calls/calls.go": "package calls\n\nimport \"example.com/fx/toulmin\"\n\nvar Funcs = toulmin.Registry{\n\t\"Respond\": {Fn: Respond, Usage: \"in:\\n  code: int64\\nout:\\n  id: string\\n\"},\n}\n\n" +
-			"func Respond(ctx toulmin.Context, specs toulmin.Specs) error { return nil }\n",
+			"func Respond(ctx toulmin.Context, backing toulmin.Backing) error { return nil }\n",
 	} {
 		writeCheckFile(t, filepath.Join(dir, name), src)
 	}

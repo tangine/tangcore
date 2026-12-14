@@ -9,8 +9,8 @@ import (
 )
 
 func TestDocResolverPredicate(t *testing.T) {
-	host := fakeResolver{predicates: map[string]func(toulmin.Context, toulmin.Specs) (float64, any){
-		"nlp\x00spam": func(toulmin.Context, toulmin.Specs) (float64, any) { return 1, "host" },
+	host := fakeResolver{predicates: map[string]func(toulmin.Context, toulmin.Backing) (float64, any){
+		"nlp\x00spam": func(toulmin.Context, toulmin.Backing) (float64, any) { return 1, "host" },
 	}}
 	d := docResolver{
 		host:    host,

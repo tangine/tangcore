@@ -4,7 +4,7 @@ package ast
 
 // InlineRule is a single entry of the tango:Rules section: a host rule
 // declaration. The atomic judgment is the host rule function (Using); the
-// with clause injects Specs (definition terms and `{…}` rule arguments) and
+// with clause injects Backing (definition terms and `{…}` rule arguments) and
 // the grounded clause names evaluation-time external facts.
 type InlineRule struct {
 	Name     string   `json:"name"`

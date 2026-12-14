@@ -22,7 +22,7 @@ import (
 // the result in a throwaway module and checks, per execution: expensive runs
 // twice — a and b share one result because nothing wrote ctx between their
 // judgments (the engine memo; the rule is registered directly, not through a
-// wrapper), c has other specs — and the last step reuses a's first verdict
+// wrapper), c has other backing — and the last step reuses a's first verdict
 // although req.pw changed in between (the generated case verdict cache), so
 // mark fires three times. A second execution evaluates again; graphs
 // evaluated outside an execution share results until the next ctx write.
@@ -76,14 +76,14 @@ func TestCompileRuleMemo(t *testing.T) {
 		"memo.go": out,
 		"stub.go": "package memo\n\nimport \"github.com/toulminhq/toulmin/go/pkg/toulmin\"\n\n" +
 			"var calls, flagCalls int\n\n" +
-			"func expensive(ctx toulmin.Context, specs toulmin.Specs) (float64, any) {\n\tcalls++\n" +
-			"\tpw, err := toulmin.Arg[string](ctx, specs, \"pw\")\n\tif err != nil {\n\t\tpanic(err)\n\t}\n" +
-			"\topts, err := toulmin.Arg[map[string]any](ctx, specs, \"opts\")\n\tif err != nil || opts[\"min\"] != int64(2) {\n\t\tpanic(opts)\n\t}\n" +
+			"func expensive(ctx toulmin.Context, backing toulmin.Backing) (float64, any) {\n\tcalls++\n" +
+			"\tpw, err := toulmin.Arg[string](ctx, backing, \"pw\")\n\tif err != nil {\n\t\tpanic(err)\n\t}\n" +
+			"\topts, err := toulmin.Arg[map[string]any](ctx, backing, \"opts\")\n\tif err != nil || opts[\"min\"] != int64(2) {\n\t\tpanic(opts)\n\t}\n" +
 			"\treq, _ := ctx.Get(\"req\")\n\tif deep := opts[\"deep\"].([]any)[0].(map[string]any); deep[\"pw\"] != req.(map[string]any)[\"pw\"] {\n\t\tpanic(deep)\n\t}\n" +
 			"\tif pw == \"ok\" {\n\t\treturn 1, nil\n\t}\n\treturn -1, nil\n}\n\n" +
-			"func flagRule(ctx toulmin.Context, specs toulmin.Specs) (float64, any) {\n\tflagCalls++\n\treturn 1, nil\n}\n\n" +
-			"func mark(ctx toulmin.Context, specs toulmin.Specs) error {\n\tn, _ := ctx.Get(\"marks\")\n" +
-			"\tinfo, err := toulmin.Arg[map[string]any](ctx, specs, \"info\")\n\treq, _ := ctx.Get(\"req\")\n" +
+			"func flagRule(ctx toulmin.Context, backing toulmin.Backing) (float64, any) {\n\tflagCalls++\n\treturn 1, nil\n}\n\n" +
+			"func mark(ctx toulmin.Context, backing toulmin.Backing) error {\n\tn, _ := ctx.Get(\"marks\")\n" +
+			"\tinfo, err := toulmin.Arg[map[string]any](ctx, backing, \"info\")\n\treq, _ := ctx.Get(\"req\")\n" +
 			"\tif err != nil || info[\"who\"] != req.(map[string]any)[\"pw\"] || info[\"seen\"].([]any)[0] != n {\n\t\tpanic(info)\n\t}\n" +
 			"\tctx.Set(\"marks\", n.(int)+1)\n" +
 			"\tctx.Set(\"req\", map[string]any{\"pw\": \"bad\"})\n\treturn nil\n}\n",

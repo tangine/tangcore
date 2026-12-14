@@ -3,13 +3,13 @@
 package validate
 
 import (
-	"github.com/toulminhq/toulmin/go/pkg/toulmin"
 	"github.com/toulminhq/tango/go/pkg/ast"
+	"github.com/toulminhq/toulmin/go/pkg/toulmin"
 )
 
 // listOrFileDefinition is an exception of termSpecGraph: a JSON string list
 // and a file-backed list always materialize to a Spec.
-func listOrFileDefinition(ctx toulmin.Context, _ toulmin.Specs) (float64, any) {
+func listOrFileDefinition(ctx toulmin.Context, _ toulmin.Backing) (float64, any) {
 	v, _ := ctx.Get("fact")
 	k := v.(ast.Definition).Kind
 	if k == ast.StringListDef || k == ast.FileSpecDef {

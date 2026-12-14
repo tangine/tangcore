@@ -1,5 +1,5 @@
 //ff:func feature=custom type=util control=sequence
-//ff:what addGetValue — 대입 하나가 p.Get(...)(p는 Context·Specs 매개변수)을 받으면 첫 왼쪽 이름을 vals에 넣는다
+//ff:what addGetValue — 대입 하나가 p.Get(...)(p는 Context·Backing 매개변수)을 받으면 첫 왼쪽 이름을 vals에 넣는다
 package custom
 
 import "go/ast"

@@ -49,7 +49,7 @@ combination (a case form judging each element of a list is decision pending).
 |---|---|
 | `tango:Subject` | names the package and the document (`this document is \`name\` of \`package\``) |
 | `tango:See` | imports (`see \`alias\` from \`pkg/path\``); a TANGO package directory relative to the document, or a Go package's language-neutral logical path (`tango/<pkg>`, `tangostd/<pkg>`, else relative to the project root) — a Go import path (`github.com/…`) is TGP-026 |
-| `tango:Definitions` | constants, struct types, inline JSON string-list Specs, and registry-loaded file Specs |
+| `tango:Definitions` | constants, struct types, inline JSON string-list Backing, and registry-loaded file Backing |
 | `tango:Rules` | named host rules (`` `n` uses `alias`.`F` ``, KO `` `n` 은 … `별칭`.`F` 쓰는 규칙이다 ``); owns `with` criteria and `{…}` arguments and `grounded on` fact contracts. The condition-rule (expression) grammar is removed (TGP-020) |
 | `tango:Cases` | binds named Rules to general/counter/except graph roles and case-specific qualifier/level; also owns attacks, supersedes, and checking. Cases only judge — a `do`/`undo`/`run` edge in a case is an error |
 | `tango:Provides` | external entry points (endpoints); the numbered body runs in order and holds only required inputs and `do` statements, each conditioned on a case (`when`/`unless`) or unconditional; `run`/`check` there is an error |
@@ -70,7 +70,7 @@ condition + `do`), and `` do `F` `` without a condition always fires (KO
 a condition is the judgment: a case is judged once per endpoint/Internal
 execution, when it first appears in a condition, and its verdict and evidence
 are reused until the execution ends, even if later `do`s change ctx. Likewise
-the same rule function with the same Specs is evaluated once per execution,
+the same rule function with the same Backing is evaluated once per execution,
 even when several cases use it; generated code remembers the result.
 `is required` is checked at its written position. A `do` that returns an error
 stops the execution, which returns that error. `once` guards a `do` (`tango.OnceDone` / `tango.OnceMark`)
@@ -79,10 +79,10 @@ longer accepted in a case, an endpoint or an Internal body, so the runtime's sag
 helpers (`tango.PushCompensation`, `tango.Compensate`,
 `tango.CommitCompensation`, `tango.Review`) have no source form for now —
 compensation is decision pending. In generated Go one case is one rule func
-`func(toulmin.Context, toulmin.Specs) (float64, any)` exported as
+`func(toulmin.Context, toulmin.Backing) (float64, any)` exported as
 `Checking<Case>` (the maximum verdict among its general rules, `−1` if none,
 and the `[]toulmin.EvalResult`), and one endpoint is one do func
-`func(toulmin.Context, toulmin.Specs) error`; the `once` key is
+`func(toulmin.Context, toulmin.Backing) error`; the `once` key is
 `once:<subject>.<endpoint>#<n>`. A See alias may be a Go keyword or predeclared
 identifier (`error`): `gen` imports it as `<alias>pkg` (`errorpkg`). Host
 functions such as `error`.`Response` are the application's; tango does not
@@ -92,8 +92,8 @@ create them.
 
 | Use | Go signature |
 |---|---|
-| rule (`uses`) | `func(toulmin.Context, toulmin.Specs) (float64, any)` — verdict in `[−1, 1]`, positive means the rule holds (the old `(bool, any)` is deprecated, removed in the next cleanup) |
-| `do` action | `func(ctx toulmin.Context, specs toulmin.Specs) error` — values through ctx, criteria and addresses through Specs |
+| rule (`uses`) | `func(toulmin.Context, toulmin.Backing) (float64, any)` — verdict in `[−1, 1]`, positive means the rule holds (the old `(bool, any)` is deprecated, removed in the next cleanup) |
+| `do` action | `func(ctx toulmin.Context, backing toulmin.Backing) error` — values through ctx, criteria and addresses through Backing |
 
 An endpoint's `do` statements are carried in `ast.Endpoint.Execs []ast.Exec`,
 an Internal trigger's in `ast.Internal.Execs` (source order; `Exec.Node` =
@@ -111,7 +111,7 @@ or any JSON literal — string (standard escapes), number, `true`/`false`, `null
 The output block has one or more `name: ctx[…]` entries
 (`` into {token: ctx["mt"], hash: ctx["mt-hash"]} ``, KO `해서 {…} 에 쓴다`); the
 old `into ctx["k"] as name` / `해서 맥락["k"] 에 name 을 쓴다` forms are errors.
-Such a `do` round-trips between EN and KO. `gen` passes them as `toulmin.Specs`
+Such a `do` round-trips between EN and KO. `gen` passes them as `toulmin.Backing`
 of `toulmin.InSpec` (ctx `Path`; string, `int64` for an integer, `float64` for any other number,
 `bool`, `nil` for `null`, or a `map[string]any`/`[]any`
 built at call time whose ctx references are read when the `do` runs, `nil` if
@@ -144,7 +144,7 @@ Provides and Internal bodies.
 | `validate` | structural checks + advisories, as coded diagnostics (`DIAGNOSTICS.ko.md`) | `Diagnose(doc *ast.Document) diag.List` (every TGV error, then every TGL warning, in one list), `Validate(doc *ast.Document) error` (the TGV errors as a `diag.List`, nil when none: malformed/duplicate names, See aliases that are not Go identifiers, dangling references, definition/rule/node binding conflicts, invalid `every` intervals, with terms, do/rule argument and output blocks, weights/forces outside `[0, 1]`, Go identifiers gen cannot emit, checking/don't/supersede cycles — and execution statements in a case, which only a `.geul` stream or a hand-built AST can still carry), `ValidateReferences(doc *ast.Document) error` (only the dangling-reference rules, in line order; `tango encode` runs it on the parsed `.md` so every reference error carries its `.md` line), `Lint(doc *ast.Document) []string` (the TGL warnings as text: a `do` without `once` in a `tango:Internal` body, certainty gates outside `(50%, 100%]`, time-of-day `every` schedules, which `gen` does not support) |
 | `diag` | the diagnostic type shared by the parsers and the validator | `Diagnostic{Code, Severity, Path, Pos, End, Message}`, `List` (implements `error`; text is one `path:line: message` per diagnostic), `FromError(err) (List, bool)`, `List.Locate(src)` (fill the statement span), code constants `Code*` (TGP parse, TGV validate, TGL lint — listed in `DIAGNOSTICS.ko.md`) |
 | `effects` | static effect-summary analyzer | `Closure(doc *ast.Document, endpoint string) ([]Entry, error)`, `List(doc *ast.Document) []Entry`; `Entry{Owner, Func, Once, Case, Unless, Certainty}` |
-| `gen` | AST → Go source | `Generate`, `GenerateWithOptions`, `GeneratePackage(docs []*ast.Document, opts []GenerateOptions) (files []string, helpers string, err error)` (the documents of one package: one Go file per document plus one shared helper file) (`GenerateOptions.Imports` maps a TANGO-package See alias to its generated Go import path; `tango gen` fills it from `registry.TangoImports`) — definitions and materialized list Specs, rules, case graphs, endpoints, internal triggers, `gofmt`-ed. A host function reached through a See alias is emitted with an upper-case first letter (`` `bank`.`withdraw` `` → `bank.Withdraw`); a See path is a language-neutral logical path (TANGEUL §Logical paths) resolved to a Go import path: `` see `x` from `tango/<pkg>` `` imports `github.com/toulminhq/tango/go/pkg/<pkg>`, `tangostd/<pkg>` imports `github.com/toulminhq/tangostd/go/<pkg>`, any other path goes under the module of the document's nearest `go.mod` (`internal/pay` → `<module>/internal/pay`) |
+| `gen` | AST → Go source | `Generate`, `GenerateWithOptions`, `GeneratePackage(docs []*ast.Document, opts []GenerateOptions) (files []string, helpers string, err error)` (the documents of one package: one Go file per document plus one shared helper file) (`GenerateOptions.Imports` maps a TANGO-package See alias to its generated Go import path; `tango gen` fills it from `registry.TangoImports`) — definitions and materialized list Backing, rules, case graphs, endpoints, internal triggers, `gofmt`-ed. A host function reached through a See alias is emitted with an upper-case first letter (`` `bank`.`withdraw` `` → `bank.Withdraw`); a See path is a language-neutral logical path (TANGEUL §Logical paths) resolved to a Go import path: `` see `x` from `tango/<pkg>` `` imports `github.com/toulminhq/tango/go/pkg/<pkg>`, `tangostd/<pkg>` imports `github.com/toulminhq/tangostd/go/<pkg>`, any other path goes under the module of the document's nearest `go.mod` (`internal/pay` → `<module>/internal/pay`) |
 | `tangeul/registry` | TANGO packages: See path kind (a directory of TANGO documents relative to the document, else a Go package's logical path), package loading and the package check | `CheckPackage(dir string) (docs []*ast.Document, diags diag.List)`, `DiagnosePackage(dir string) diag.List` (per document the TGV/TGL of `validate.DiagnoseInPackage`, then the package rules TGV-027…032, TGL-005), `TangoImports(doc *ast.Document) (map[string]string, error)`, `ReadDocument(path string) (*ast.Document, diag.List)` (one `.md`/`.geul` document, or its TGP / TGV-032 diagnostics), `PackageDirs(root string) []string` (every directory under root, root included, holding TANGO documents — `tango check md <dir>`) |
 | `translatego` | single entry point of the direct translation path `.md → .go` (not via `.geul`; the long-term canonical path is `.md → .geul → .go`) | `Translate(dirs []string, opts Options) (files []File, diags diag.List, err error)` — per package directory `registry.CheckPackage`, then `gen.CheckFuncs` and `gen.GeneratePackage` with `registry.TangoImports`; files `<doc>.go` beside each document plus `tango_helpers.go` per package, returned not written |
 | `materialize` | eagerly snapshots file-backed Definitions | `DefinitionLoaderRegistry`, `DefinitionLoadRequest`, `DefinitionSnapshot`, `Lists` |
@@ -232,7 +232,7 @@ case-attached model (`do`/`undo`/`run` inside cases) and are out of date. Under
 the current spec the `do` statements live in the endpoint and Internal bodies,
 `undo` is not accepted (decision pending), the effect summary is the endpoint's
 own `do` statements, and `tango gen` emits one do func per endpoint (arguments
-and outputs become `toulmin.InSpec`/`OutSpec` Specs). The updated outputs are pending.
+and outputs become `toulmin.InSpec`/`OutSpec` Backing). The updated outputs are pending.
 
 The fixture keeps `` see `log` from `tango/log` ``, which `gen` would import as
 `github.com/toulminhq/tango/go/pkg/log` — a package this module does not ship. A

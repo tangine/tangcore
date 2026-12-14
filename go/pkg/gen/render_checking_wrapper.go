@@ -8,7 +8,7 @@ import (
 )
 
 // renderCheckingWrapper writes the case's rule func
-// func(toulmin.Context, toulmin.Specs) (float64, any): it judges the target
+// func(toulmin.Context, toulmin.Backing) (float64, any): it judges the target
 // case's graph through tangoCaseVerdict and returns the case verdict (the
 // maximum general-rule Verdict, −1 when there is none) and the
 // []toulmin.EvalResult as evidence. Judging has no side effects. A failed
@@ -18,7 +18,7 @@ import (
 // silent). Endpoint and internal bodies judge cases through tangoCaseVerdict
 // directly and get the error as a value.
 func renderCheckingWrapper(w *strings.Builder, fnName, targetCase string) {
-	fmt.Fprintf(w, "func %s(ctx toulmin.Context, specs toulmin.Specs) (float64, any) {\n", fnName)
+	fmt.Fprintf(w, "func %s(ctx toulmin.Context, backing toulmin.Backing) (float64, any) {\n", fnName)
 	fmt.Fprintf(w, "\tv, results, err := tangoCaseVerdict(%sGraph, ctx)\n", goIdent(targetCase))
 	fmt.Fprintln(w, "\tif err != nil {")
 	fmt.Fprintln(w, "\t\tpanic(err) // surfaced by the engine as this rule's Evaluate/Run error")

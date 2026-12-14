@@ -6,7 +6,7 @@
 - 2026-12-05: (yongol) host 함수 판별을 시그니처 꼴에서 `var Funcs = toulmin.Registry{…}` 레지스트리(toulmin R2)로 바꿨다. `Func`는 `Funcs` 항목(`Name`, `Kind`, `In`, `Out`, `UsageKnown`, `Pos`), `Kind`는 `KindRule`·`KindDo`뿐(value 꼴 거절, undo 없음). CFV-004·CFV-005 은퇴, CFV-007~CFV-010 신설. Usage는 `toulmin.ParseUsage`로 읽는다
 - 2026-12-11: (yongol) 10번 SSOT "TS (tangostd·커스텀 함수)". 진단 접두사 `CFP`/`CFV` → `TSP`/`TSV`(번호 그대로, 옛 코드는 `codes.yaml`의 `legacy`). 커스텀 함수 I/O 금지 TSV-011 신설
 - 2026-12-11: yongol `pkg/custom`을 tango `pkg/custom`으로 옮겼다(사용자 결정, 이곳이 유일한 원본이고 yongol은 import한다). 진단 형식(`Diagnostic`, `Pos`, `Level`, `CodeInfo`, `Compare`, `Sort`, `String`)을 yongol `pkg/diagnostic` 규격대로 이 패키지에 두었다. 명령 `tango check custom [PATH]`. 검사 대상을 specs 폴더뿐 아니라 Go 패키지·패키지 트리로 넓히고, 가장 가까운 `go.mod`의 모듈로 tangostd(std)와 custom을 가른다: TSV-011은 custom만, 새 TSV-012(DB import, 직접·간접)·TSV-013(`interface.yaml` DB 계약)은 std만(tangostd 루트 시험 `TestNoDBImport`·`TestNoDBContract`가 하던 검사)
-- 2026-12-11: 레거시 XFF-40, PRV-10~PRV-16을 옮겼다. TSV-014(rule·do 함수 스텁, std·custom), custom만 TSV-015(`panic`)·TSV-016(`Context`·`Specs` `Get` 값의 comma-ok 없는 단언)·TSV-017(`Unmarshal` 오류 무시)·TSV-018(길이 확인 없는 `x[0]`)·TSV-019(포인터 값 맵 원소의 필드 읽기)·TSV-020(`Get*`·`Find*` 결과의 필드 읽기). PRV-13(`Scan`)·PRV-17(`defer Close`)은 TSV-011로 대상이 없어 옮기지 않았다
+- 2026-12-11: 레거시 XFF-40, PRV-10~PRV-16을 옮겼다. TSV-014(rule·do 함수 스텁, std·custom), custom만 TSV-015(`panic`)·TSV-016(`Context`·`Backing` `Get` 값의 comma-ok 없는 단언)·TSV-017(`Unmarshal` 오류 무시)·TSV-018(길이 확인 없는 `x[0]`)·TSV-019(포인터 값 맵 원소의 필드 읽기)·TSV-020(`Get*`·`Find*` 결과의 필드 읽기). PRV-13(`Scan`)·PRV-17(`defer Close`)은 TSV-011로 대상이 없어 옮기지 않았다
 
 ## 역할
 
@@ -80,7 +80,7 @@ std·custom은 PATH에서 위로 가장 가까운 `go.mod`의 `module`로 정한
 | TSV-013 | std | `interface.yaml`이 DB 계약을 적음(SQL 포트, canonical DDL·쿼리, SQL 문, postgres 구현) |
 | TSV-014 | 공통 | rule·do 꼴 함수가 스텁(빈 본문, `panic` 하나, 영값만 돌려주는 `return` 하나) |
 | TSV-015 | custom | `panic` 호출 |
-| TSV-016 | custom | `toulmin.Context`·`Specs`의 `Get` 값을 comma-ok 없이 단언 |
+| TSV-016 | custom | `toulmin.Context`·`Backing`의 `Get` 값을 comma-ok 없이 단언 |
 | TSV-017 | custom | `json`·`yaml`·`toml`·`xml` `Unmarshal` 오류를 확인하지 않음 |
 | TSV-018 | custom | 길이를 확인하지 않은 `x[0]` |
 | TSV-019 | custom | 포인터 값 맵 원소의 필드를 바로 읽음(`m[k].F`) |

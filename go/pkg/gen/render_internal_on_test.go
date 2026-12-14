@@ -14,7 +14,7 @@ func TestRenderInternalOn(t *testing.T) {
 		var w strings.Builder
 		renderInternalOn(&w, "s", ast.Internal{Kind: ast.OnEvent, Event: "sensor.press"}, 0)
 		want := "// onSSensorpress0 handles the \"sensor.press\" event. TODO: wire this to the event source.\n" +
-			"func onSSensorpress0(ctx toulmin.Context, specs toulmin.Specs) error {\n\treturn nil\n}\n\n"
+			"func onSSensorpress0(ctx toulmin.Context, backing toulmin.Backing) error {\n\treturn nil\n}\n\n"
 		if got := w.String(); got != want {
 			t.Errorf("got %q, want %q", got, want)
 		}
@@ -29,7 +29,7 @@ func TestRenderInternalOn(t *testing.T) {
 		renderInternalOn(&w, "s", in, 1)
 		out := w.String()
 		for _, want := range []string{
-			"func onSStart1(ctx toulmin.Context, specs toulmin.Specs) error {\n",
+			"func onSStart1(ctx toulmin.Context, backing toulmin.Backing) error {\n",
 			"\tif err := boot(ctx, nil); err != nil {\n",
 			"\treadyVerdict, _, err := tangoCaseVerdict(readyGraph, ctx)\n",
 			`tango.OnceDone(ctx, "once:s.onSStart1#1")`,

@@ -53,12 +53,12 @@ import "github.com/toulminhq/toulmin/go/pkg/toulmin"
 
 var calls []string
 
-func reserve(ctx toulmin.Context, specs toulmin.Specs) error {
+func reserve(ctx toulmin.Context, backing toulmin.Backing) error {
 	calls = append(calls, "reserve")
 	return nil
 }
 
-func reject(ctx toulmin.Context, specs toulmin.Specs) error {
+func reject(ctx toulmin.Context, backing toulmin.Backing) error {
 	calls = append(calls, "reject")
 	return nil
 }
@@ -102,7 +102,7 @@ import "github.com/toulminhq/toulmin/go/pkg/toulmin"
 
 var greeted int
 
-func greet(ctx toulmin.Context, specs toulmin.Specs) error {
+func greet(ctx toulmin.Context, backing toulmin.Backing) error {
 	greeted++
 	return nil
 }

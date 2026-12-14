@@ -1,5 +1,5 @@
 //ff:func feature=tango type=engine control=iteration dimension=1
-//ff:what TestMaterializeDefinition — lists and file definitions yield Specs; other kinds are skipped; load errors propagate
+//ff:what TestMaterializeDefinition — lists and file definitions yield Backing; other kinds are skipped; load errors propagate
 package materialize
 
 import (

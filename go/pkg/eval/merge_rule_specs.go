@@ -1,5 +1,5 @@
 //ff:func feature=tango type=engine control=iteration dimension=1
-//ff:what mergeRuleSpecs — merge rule-owned Specs with caller-supplied Specs, rejecting same-name conflicts
+//ff:what mergeRuleSpecs — merge rule-owned Backing with caller-supplied Backing, rejecting same-name conflicts
 package eval
 
 import (
@@ -12,8 +12,8 @@ import (
 // mergeRuleSpecs returns owned followed by every supplied Spec whose name is not
 // already present. A supplied Spec sharing a name with an existing one must be
 // deeply equal to it; otherwise the merge fails.
-func mergeRuleSpecs(owned, supplied toulmin.Specs) (toulmin.Specs, error) {
-	merged := append(toulmin.Specs(nil), owned...)
+func mergeRuleSpecs(owned, supplied toulmin.Backing) (toulmin.Backing, error) {
+	merged := append(toulmin.Backing(nil), owned...)
 	for _, candidate := range supplied {
 		existing := merged.Find(candidate.SpecName())
 		if existing == nil {

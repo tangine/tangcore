@@ -11,7 +11,7 @@ import (
 // doInSpecExpr renders one do or rule argument as a toulmin.InSpec literal
 // whose Value is argValueExpr(a): a top-level ctx reference and one nested in
 // an object or array alike are toulmin.CtxRef values, resolved by toulmin
-// against the current Context when the input is read (Specs.Get, Arg,
+// against the current Context when the input is read (Backing.Get, Arg,
 // OptArg) — a missing reference reads as nil.
 func doInSpecExpr(a ast.DoArg) string {
 	return "toulmin.InSpec{Name: " + strconv.Quote(a.Name) + ", Value: " + argValueExpr(a) + "}"

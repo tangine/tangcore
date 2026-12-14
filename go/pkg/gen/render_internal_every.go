@@ -25,7 +25,7 @@ func renderInternalEvery(w *strings.Builder, subject string, in ast.Internal, id
 	}
 	fnName := tickFuncName(subject, in, idx)
 	fmt.Fprintf(w, "func %s(ctx toulmin.Context) {\n", fnName)
-	fmt.Fprintln(w, "\ttick := func(ctx toulmin.Context, specs toulmin.Specs) error {")
+	fmt.Fprintln(w, "\ttick := func(ctx toulmin.Context, backing toulmin.Backing) error {")
 	writeDoBody(w, subject, fnName, orderBodySteps(nil, in.Execs))
 	fmt.Fprintln(w, "\t}")
 	fmt.Fprintf(w, "\tticker := time.NewTicker(time.Duration(%d)) // interval: %q\n", int64(d), in.Interval)

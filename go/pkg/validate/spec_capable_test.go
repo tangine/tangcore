@@ -1,5 +1,5 @@
 //ff:func feature=tango type=validator control=iteration dimension=1
-//ff:what TestSpecCapable — lists, files and constructor consts produce Specs; plain consts and structs do not
+//ff:what TestSpecCapable — lists, files and constructor consts produce Backing; plain consts and structs do not
 package validate
 
 import (

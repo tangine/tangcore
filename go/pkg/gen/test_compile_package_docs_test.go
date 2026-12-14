@@ -116,40 +116,40 @@ import (
 
 var calls []string
 
-func hasStock(ctx toulmin.Context, specs toulmin.Specs) (float64, any) {
-	sku, _ := toulmin.Arg[string](ctx, specs, "sku")
-	opts, _ := toulmin.Arg[map[string]any](ctx, specs, "opts")
+func hasStock(ctx toulmin.Context, backing toulmin.Backing) (float64, any) {
+	sku, _ := toulmin.Arg[string](ctx, backing, "sku")
+	opts, _ := toulmin.Arg[map[string]any](ctx, backing, "opts")
 	if sku == "A1" && opts["who"] == "kim" && opts["min"] == int64(1) {
 		return 1, nil
 	}
 	return -1, nil
 }
 
-func cardValid(ctx toulmin.Context, specs toulmin.Specs) (float64, any) {
-	card, _ := toulmin.Arg[string](ctx, specs, "card")
-	meta, _ := toulmin.Arg[map[string]any](ctx, specs, "meta")
-	list, _ := toulmin.Arg[[]any](ctx, specs, "list")
+func cardValid(ctx toulmin.Context, backing toulmin.Backing) (float64, any) {
+	card, _ := toulmin.Arg[string](ctx, backing, "card")
+	meta, _ := toulmin.Arg[map[string]any](ctx, backing, "meta")
+	list, _ := toulmin.Arg[[]any](ctx, backing, "list")
 	if card == "visa" && meta["who"] == "kim" && list[0] == "kim" {
 		return 1, nil
 	}
 	return -1, nil
 }
 
-func reserve(ctx toulmin.Context, specs toulmin.Specs) error {
-	item, _ := toulmin.Arg[map[string]any](ctx, specs, "item")
-	tags, _ := toulmin.Arg[[]any](ctx, specs, "tags")
+func reserve(ctx toulmin.Context, backing toulmin.Backing) error {
+	item, _ := toulmin.Arg[map[string]any](ctx, backing, "item")
+	tags, _ := toulmin.Arg[[]any](ctx, backing, "tags")
 	calls = append(calls, fmt.Sprint("reserve ", item["sku"], " ", tags))
 	return nil
 }
 
-func charge(ctx toulmin.Context, specs toulmin.Specs) error {
-	amount, _ := toulmin.Arg[int](ctx, specs, "amount")
-	meta, _ := toulmin.Arg[map[string]any](ctx, specs, "meta")
+func charge(ctx toulmin.Context, backing toulmin.Backing) error {
+	amount, _ := toulmin.Arg[int](ctx, backing, "amount")
+	meta, _ := toulmin.Arg[map[string]any](ctx, backing, "meta")
 	calls = append(calls, fmt.Sprint("charge ", amount, " ", meta["who"]))
 	return nil
 }
 
-func notify(ctx toulmin.Context, specs toulmin.Specs) error {
+func notify(ctx toulmin.Context, backing toulmin.Backing) error {
 	calls = append(calls, "notify")
 	return nil
 }

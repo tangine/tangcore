@@ -5,13 +5,13 @@ package eval
 import (
 	"testing"
 
-	"github.com/toulminhq/toulmin/go/pkg/toulmin"
 	"github.com/toulminhq/tango/go/pkg/ast"
+	"github.com/toulminhq/toulmin/go/pkg/toulmin"
 )
 
 func TestCompileHostRule(t *testing.T) {
-	res := fakeResolver{predicates: map[string]func(toulmin.Context, toulmin.Specs) (float64, any){
-		"check\x00bad": func(toulmin.Context, toulmin.Specs) (float64, any) { return 1, "host evidence" },
+	res := fakeResolver{predicates: map[string]func(toulmin.Context, toulmin.Backing) (float64, any){
+		"check\x00bad": func(toulmin.Context, toulmin.Backing) (float64, any) { return 1, "host evidence" },
 	}}
 	fn, err := Compile(ast.InlineRule{Name: "bad", Using: &ast.Ref{Alias: "check", Name: "bad"}}, res)
 	if err != nil {

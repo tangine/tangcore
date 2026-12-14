@@ -18,8 +18,8 @@ func TestWriteMemoHelper(t *testing.T) {
 		`const tangoMemoKey = "tango:memo"`,
 		"func tangoMemoScope(ctx toulmin.Context) func() {",
 		"return func() { ctx.Set(tangoMemoKey, prev) }",
-		"func tangoMemo[V float64 | bool](ctx toulmin.Context, specs toulmin.Specs, fn func(toulmin.Context, toulmin.Specs) (V, any)) (float64, any) {",
-		`key := fmt.Sprintf("%p#%#v", fn, specs)`,
+		"func tangoMemo[V float64 | bool](ctx toulmin.Context, backing toulmin.Backing, fn func(toulmin.Context, toulmin.Backing) (V, any)) (float64, any) {",
+		`key := fmt.Sprintf("%p#%#v", fn, backing)`,
 	} {
 		if !strings.Contains(got, want) {
 			t.Errorf("missing %q in:\n%s", want, got)

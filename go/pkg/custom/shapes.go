@@ -8,7 +8,7 @@ package custom
 // still takes it) and goes at the next cleanup. A
 // do returns error. The deprecated value form (any, error) is no kind.
 var shapes = map[string]Kind{
-	"toulmin.Context,toulmin.Specs->float64,any": KindRule,
-	"toulmin.Context,toulmin.Specs->bool,any":    KindRule, // deprecated, removed at the next cleanup
-	"toulmin.Context,toulmin.Specs->error":       KindDo,
+	"toulmin.Context,toulmin.Backing->float64,any": KindRule,
+	"toulmin.Context,toulmin.Backing->bool,any":    KindRule, // deprecated, removed at the next cleanup
+	"toulmin.Context,toulmin.Backing->error":       KindDo,
 }

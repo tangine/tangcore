@@ -13,7 +13,7 @@ func TestPkgBuilderPanics(t *testing.T) {
 		"import tm \"github.com/toulminhq/toulmin/go/pkg/toulmin\"\n\n" +
 		"func a(n int) int { if n < 0 { panic(\"neg\") }; return n }\n" + // 5
 		"func b() { f := func() { panic(1) }; f() }\n" + // 6
-		"func Do(c tm.Context, s tm.Specs) error { panic(\"TODO\") }\n" + // 7: stub, TSV-014
+		"func Do(c tm.Context, s tm.Backing) error { panic(\"TODO\") }\n" + // 7: stub, TSV-014
 		"func helper() { panic(\"TODO\") }\n" + // 8: not a host function
 		"func ok(n int) error { return nil }\n" // 9
 	got := eachFunc(t, src, func(b *pkgBuilder, f goFile, d *ast.FuncDecl) { b.panics(f, d, fileQualifiers(f.ast)) })

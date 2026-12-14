@@ -7,7 +7,7 @@ import "github.com/toulminhq/toulmin/go/pkg/toulmin"
 // intervalNotPositiveDuration is the general rule of intervalGraph: an
 // `every` interval must be a duration gen accepts (normalizeInterval) and
 // strictly positive.
-func intervalNotPositiveDuration(ctx toulmin.Context, _ toulmin.Specs) (float64, any) {
+func intervalNotPositiveDuration(ctx toulmin.Context, _ toulmin.Backing) (float64, any) {
 	v, _ := ctx.Get("fact")
 	d, ok := normalizeInterval(v.(string))
 	if !ok || d <= 0 {

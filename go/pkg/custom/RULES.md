@@ -73,7 +73,7 @@ tango로 옮기며(2026-12-11 사용자 결정) yongol specs 밖의 Go 코드도
 | TSV-013 | (std) `interface.yaml`에 DB 계약을 적지 않는다 | 파일 |
 | TSV-014 | rule·do 꼴의 패키지 함수는 스텁이 아니다(빈 본문, `panic` 하나, 영값만 돌려주는 `return` 하나) | 함수 |
 | TSV-015 | (custom) `panic`을 부르지 않는다 | 호출 |
-| TSV-016 | (custom) `Context`·`Specs`의 `Get`으로 읽은 값을 comma-ok 없이 단언하지 않는다 | 단언 |
+| TSV-016 | (custom) `Context`·`Backing`의 `Get`으로 읽은 값을 comma-ok 없이 단언하지 않는다 | 단언 |
 | TSV-017 | (custom) `Unmarshal`의 오류를 버리지 않는다 | 문장 |
 | TSV-018 | (custom) 길이를 보지 않은 `x[0]` 금지 | 인덱스 |
 | TSV-019 | (custom) 포인터 값 맵 원소의 필드를 바로 읽지 않는다 | 선택자 |
@@ -94,8 +94,8 @@ TANGO가 부를 수 있는 함수는 패키지가 export한 `var Funcs = toulmin
 
 | 종류 | 시그니처 | 근거 |
 |---|---|---|
-| rule | `func(toulmin.Context, toulmin.Specs) (float64, any)`, 옛 꼴 `(bool, any)`는 deprecated, 다음 정리 때 제거 | toulmin `kind_of.go` `KindOf`, `func_kind.go` `KindRule` |
-| do | `func(toulmin.Context, toulmin.Specs) error` | toulmin `KindOf` `KindDo`(do와 예전 undo가 같은 꼴, TANGO에서 undo는 없어졌다) |
+| rule | `func(toulmin.Context, toulmin.Backing) (float64, any)`, 옛 꼴 `(bool, any)`는 deprecated, 다음 정리 때 제거 | toulmin `kind_of.go` `KindOf`, `func_kind.go` `KindRule` |
+| do | `func(toulmin.Context, toulmin.Backing) error` | toulmin `KindOf` `KindDo`(do와 예전 undo가 같은 꼴, TANGO에서 undo는 없어졌다) |
 
 - 비교는 AST로 한다. 매개변수·결과를 이름 수만큼 펼쳐 타입 열쇠로 바꾼다: 식별자는 이름(`bool`, `any`, `error`), 메서드 없는 `interface{}`는 `any`, `X.Sel`은 X가 그 파일에서 `github.com/toulminhq/toulmin/go/pkg/toulmin`의 이름(별칭 또는 `toulmin`)이면 `toulmin.Sel`, 그 밖은 `?`.
 - value 꼴 `(any, error)`은 toulmin `KindOf`에서 `KindInvalid`(deprecated)라 rule·do가 아니다. 제네릭 함수도 아니다. `context.Context`를 더 받는 함수는 어느 꼴도 아니어서 따로 검사하지 않는다(TSV-005 은퇴).
@@ -127,7 +127,7 @@ TANGO가 부를 수 있는 함수는 패키지가 export한 `var Funcs = toulmin
 
 - **대상.** `safety`가 파일마다(`generated()` 파일 제외) 본문 있는 함수 선언(메서드 포함, 패키지 수준 `init` 제외)을 본다. `go/types` 없이 이름으로 맞추므로 가려진 이름·다른 함수의 같은 이름은 가려내지 않는다.
 - **TSV-015(PRV-10).** 본문의 `panic(…)` 호출마다. TSV-014가 낸 스텁 host 함수는 중복을 피해 건너뛴다.
-- **TSV-016(PRV-11).** 매개변수 중 `<toulmin>.Context`·`<toulmin>.Specs`의 `Get` 결과를 받은 변수(`v, _ := ctx.Get("k")`, `=` 대입, `var v, ok = specs.Get(…)`의 첫 이름)의 단언 `v.(T)`가 comma-ok 대입(`x, ok := v.(T)`, `var x, ok = …`)이 아니면 낸다. 타입 switch는 `Type`이 없어 해당하지 않는다. 옛 규칙의 `ctx.Value("currentUser").(T)`에 해당하는 신용골 꼴이다.
+- **TSV-016(PRV-11).** 매개변수 중 `<toulmin>.Context`·`<toulmin>.Backing`의 `Get` 결과를 받은 변수(`v, _ := ctx.Get("k")`, `=` 대입, `var v, ok = backing.Get(…)`의 첫 이름)의 단언 `v.(T)`가 comma-ok 대입(`x, ok := v.(T)`, `var x, ok = …`)이 아니면 낸다. 타입 switch는 `Type`이 없어 해당하지 않는다. 옛 규칙의 `ctx.Value("currentUser").(T)`에 해당하는 신용골 꼴이다.
 - **TSV-017(PRV-12).** `json`·`yaml`·`toml`·`xml` 이름(`unmarshalPkgs`)의 `Unmarshal` 호출이 문장 그 자체이거나, 그 결과를 받은 변수(`_` 아님)를 같은 문장 목록의 뒤(또는 `if` 머리라면 조건·본문·else)에서 읽지 않으면 낸다. `_ = json.Unmarshal(…)`은 버리겠다고 적은 것이라 옛 규칙대로 보지 않는다.
 - **TSV-018(PRV-14).** `x[0]`(`x`가 이름·선택자 사슬)인데 함수 안에 `len(x)`, `range x`, `x`와 `""` 비교가 없고 `x`가 맵·길이 있는 배열 매개변수도 아니면 낸다. 가드의 위치(인덱스보다 앞인지)는 보지 않는다.
 - **TSV-019(PRV-15).** 값이 포인터인 맵(매개변수, 함수 안 선언·대입, 같은 파일의 패키지 수준 선언에서 타입이 보이는 것)의 원소에서 필드를 읽는 `m[k].F`(부르는 `m[k].F()`는 제외). 다른 파일·구조체 필드의 맵은 타입을 몰라 판정하지 않는다.

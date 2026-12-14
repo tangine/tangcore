@@ -12,6 +12,7 @@ func TestSelectorKey(t *testing.T) {
 	q := qualifiers{toulmin: "tm"}
 	cases := map[string]string{
 		"tm.Context":  "toulmin.Context",
+		"tm.Backing":  "toulmin.Backing",
 		"ctx.Context": "?",
 		"x.Context":   "?",
 		"a.b.Context": "?",

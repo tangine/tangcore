@@ -32,7 +32,7 @@ func TestGenerateAccess(t *testing.T) {
 		access = access[:end]
 	}
 	for _, want := range []string{
-		"func Access(ctx toulmin.Context, specs toulmin.Specs) error {",
+		"func Access(ctx toulmin.Context, backing toulmin.Backing) error {",
 		`tango.Required(ctx, "user")`,
 		"canAccessVerdict, _, err := tangoCaseVerdict(canAccessGraph, ctx)",
 		"if canAccessVerdict > 0 {\n\t\tif err := policy.Allow(ctx, nil); err != nil {",

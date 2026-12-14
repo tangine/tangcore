@@ -9,6 +9,6 @@ type Kind string
 
 // Function kinds by signature.
 const (
-	KindRule Kind = "rule" // func(toulmin.Context, toulmin.Specs) (float64, any); (bool, any) is deprecated, removed at the next cleanup
-	KindDo   Kind = "do"   // func(toulmin.Context, toulmin.Specs) error
+	KindRule Kind = "rule" // func(toulmin.Context, toulmin.Backing) (float64, any); (bool, any) is deprecated, removed at the next cleanup
+	KindDo   Kind = "do"   // func(toulmin.Context, toulmin.Backing) error
 )

@@ -46,22 +46,22 @@ import "github.com/toulminhq/toulmin/go/pkg/toulmin"
 
 var calls []string
 
-func reserve(ctx toulmin.Context, specs toulmin.Specs) error {
+func reserve(ctx toulmin.Context, backing toulmin.Backing) error {
 	calls = append(calls, "reserve")
 	return nil
 }
 
-func charge(ctx toulmin.Context, specs toulmin.Specs) error {
+func charge(ctx toulmin.Context, backing toulmin.Backing) error {
 	calls = append(calls, "charge")
 	return nil
 }
 
-func audit(ctx toulmin.Context, specs toulmin.Specs) error {
+func audit(ctx toulmin.Context, backing toulmin.Backing) error {
 	calls = append(calls, "audit")
 	return nil
 }
 
-func refund(ctx toulmin.Context, specs toulmin.Specs) error {
+func refund(ctx toulmin.Context, backing toulmin.Backing) error {
 	calls = append(calls, "refund")
 	return nil
 }

@@ -5,14 +5,14 @@ package gen
 import goast "go/ast"
 
 // signatureKind mirrors toulmin.KindOf on the source signature: parameters
-// (Context, Specs); results (float64, any) make a rule, a single error makes
-// a do, anything else is invalid. Context and Specs match by type name with
+// (Context, Backing); results (float64, any) make a rule, a single error makes
+// a do, anything else is invalid. Context and Backing match by type name with
 // any package qualifier. The old rule results (bool, any) are still accepted
 // as the engine still accepts them (deprecated, removed in the next cleanup).
 func signatureKind(ft *goast.FuncType) funcKind {
 	params := fieldTypes(ft.Params)
 	results := fieldTypes(ft.Results)
-	if len(params) != 2 || !isNamedType(params[0], "Context") || !isNamedType(params[1], "Specs") {
+	if len(params) != 2 || !isNamedType(params[0], "Context") || !isNamedType(params[1], "Backing") {
 		return funcKindInvalid
 	}
 	switch {

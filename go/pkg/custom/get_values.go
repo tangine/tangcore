@@ -1,5 +1,5 @@
 //ff:func feature=custom type=util control=sequence
-//ff:what getValues — 본문에서 Context·Specs 매개변수의 Get 결과를 받은 변수 이름(v, ok := ctx.Get("k")의 v)
+//ff:what getValues — 본문에서 Context·Backing 매개변수의 Get 결과를 받은 변수 이름(v, ok := ctx.Get("k")의 v)
 package custom
 
 import "go/ast"

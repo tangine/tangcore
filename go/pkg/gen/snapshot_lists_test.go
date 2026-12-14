@@ -1,5 +1,5 @@
 //ff:func feature=tango type=codegen control=sequence
-//ff:what TestSnapshotLists — materialized list Specs become plain name → values snapshots
+//ff:what TestSnapshotLists — materialized list Backing become plain name → values snapshots
 package gen
 
 import (

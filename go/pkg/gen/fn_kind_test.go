@@ -10,7 +10,7 @@ import (
 )
 
 func TestFnKind(t *testing.T) {
-	src := "package p\n\nvar V = F\n\nfunc (T) F() {}\n\nfunc F(Context, Specs) error { return nil }\n"
+	src := "package p\n\nvar V = F\n\nfunc (T) F() {}\n\nfunc F(Context, Backing) error { return nil }\n"
 	f, err := parser.ParseFile(token.NewFileSet(), "p.go", src, 0)
 	if err != nil {
 		t.Fatal(err)

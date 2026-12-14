@@ -57,8 +57,8 @@ func writeGenTree(t *testing.T, module bool) string {
 			"  1. `funded` is a general rule\n",
 		"shop/host.go": "package shop\n\n" +
 			"import \"github.com/toulminhq/toulmin/go/pkg/toulmin\"\n\n" +
-			"func reserve(ctx toulmin.Context, specs toulmin.Specs) error { return nil }\n\n" +
-			"func charge(ctx toulmin.Context, specs toulmin.Specs) error { return nil }\n",
+			"func reserve(ctx toulmin.Context, backing toulmin.Backing) error { return nil }\n\n" +
+			"func charge(ctx toulmin.Context, backing toulmin.Backing) error { return nil }\n",
 	} {
 		writeCheckFile(t, filepath.Join(root, name), src)
 	}

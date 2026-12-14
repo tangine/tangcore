@@ -1,15 +1,15 @@
 //ff:func feature=tango type=engine control=iteration dimension=1
-//ff:what CompileDocument — materialize definitions, then compile every doc rule with derived rule Specs
+//ff:what CompileDocument — materialize definitions, then compile every doc rule with derived rule Backing
 package eval
 
 import (
-	"github.com/toulminhq/toulmin/go/pkg/toulmin"
 	"github.com/toulminhq/tango/go/pkg/ast"
 	"github.com/toulminhq/tango/go/pkg/materialize"
+	"github.com/toulminhq/toulmin/go/pkg/toulmin"
 )
 
 // CompileDocument compiles a document after eagerly materializing its definitions.
-func CompileDocument(doc *ast.Document, opts CompileOptions) (map[string]func(toulmin.Context, toulmin.Specs) (float64, any), error) {
+func CompileDocument(doc *ast.Document, opts CompileOptions) (map[string]func(toulmin.Context, toulmin.Backing) (float64, any), error) {
 	lists, err := materialize.Lists(doc, opts.Loaders)
 	if err != nil {
 		return nil, err

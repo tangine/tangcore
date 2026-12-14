@@ -8,7 +8,7 @@ import (
 )
 
 // writeDoBody writes the statements of a do func
-// func(ctx toulmin.Context, specs toulmin.Specs) error for a provides or
+// func(ctx toulmin.Context, backing toulmin.Backing) error for a provides or
 // internal body: each step in written order — an is-required declaration as a
 // tango.Required check at its position, a do statement as a gated call
 // (writeDoStep). A condition case is judged once, at its first reference

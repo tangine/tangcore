@@ -14,7 +14,7 @@ func hasDuplicateNames(locs []nameLoc) bool {
 	for i, loc := range locs {
 		names[i] = loc.Name
 	}
-	verdict, _ := expression.HasDuplicates(toulmin.NewContext(), toulmin.Specs{
+	verdict, _ := expression.HasDuplicates(toulmin.NewContext(), toulmin.Backing{
 		toulmin.InSpec{Name: "list", Value: names},
 	})
 	return verdict > 0

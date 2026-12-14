@@ -21,7 +21,7 @@ func checkSingleRunPerNode(doc *ast.Document) []error {
 			if e.Kind != ast.RunExec {
 				continue
 			}
-			seen, _ := expression.HasKey(nil, toulmin.Specs{
+			seen, _ := expression.HasKey(nil, toulmin.Backing{
 				toulmin.InSpec{Name: "value", Value: first},
 				toulmin.InSpec{Name: "key", Value: e.Node},
 			})

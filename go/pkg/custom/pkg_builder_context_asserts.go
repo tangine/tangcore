@@ -9,7 +9,7 @@ import (
 
 // contextAsserts reports a single-value type assertion v.(T) on a value
 // v the function read with Get from one of its toulmin.Context or
-// toulmin.Specs parameters (TSV-016, the old PRV-11 on
+// toulmin.Backing parameters (TSV-016, the old PRV-11 on
 // ctx.Value("currentUser")): the value is any and the assertion panics
 // when it has another type or is missing. The comma-ok form
 // (x, ok := v.(T)), a type switch and toulmin.Arg are safe. Variables are
@@ -26,7 +26,7 @@ func (b *pkgBuilder) contextAsserts(f goFile, d *ast.FuncDecl, q qualifiers) {
 			return true
 		}
 		if x, ok := ta.X.(*ast.Ident); ok && vals[x.Name] {
-			b.diags = append(b.diags, newDiagnostic(f.pos(ta.Pos()), CodeContextAssert, fmt.Sprintf("%s of %s asserts %s, read from Context or Specs, without comma-ok; write v, ok := %s.(T) and return an error when !ok, or use toulmin.Arg", d.Name.Name, b.pkg.Path, x.Name, x.Name)))
+			b.diags = append(b.diags, newDiagnostic(f.pos(ta.Pos()), CodeContextAssert, fmt.Sprintf("%s of %s asserts %s, read from Context or Backing, without comma-ok; write v, ok := %s.(T) and return an error when !ok, or use toulmin.Arg", d.Name.Name, b.pkg.Path, x.Name, x.Name)))
 		}
 		return true
 	})

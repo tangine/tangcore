@@ -6,7 +6,7 @@ import "github.com/toulminhq/toulmin/go/pkg/toulmin"
 
 // termUndefined is the general rule of undefinedTermGraph: a with term must
 // be defined in tango:Definitions.
-func termUndefined(ctx toulmin.Context, _ toulmin.Specs) (float64, any) {
+func termUndefined(ctx toulmin.Context, _ toulmin.Backing) (float64, any) {
 	v, _ := ctx.Get("fact")
 	if !v.(termFact).Defined {
 		return 1, nil
