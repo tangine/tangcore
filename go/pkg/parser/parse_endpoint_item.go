@@ -24,6 +24,10 @@ func parseEndpointItem(it item, path string) (ast.Endpoint, error) {
 	var errs []error
 	for _, child := range it.Children {
 		errs = appendError(errs, requireOrderedBody(child, "provides", path))
+		if m := eachEN.FindStringSubmatch(child.Text); m != nil {
+			errs = appendError(errs, applyEach(&ep, child, path, m))
+			continue
+		}
 		errs = appendError(errs, rejectChildren(child, path))
 		errs = appendError(errs, trailOrMiss(child, applyEndpointChild(&ep, child, path), func(x item) error {
 			return applyEndpointChild(&ast.Endpoint{}, x, path)

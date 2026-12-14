@@ -1,4 +1,4 @@
-//ff:func feature=tango type=util control=sequence
+//ff:func feature=tango type=util control=iteration dimension=1
 //ff:what stepCtxReads — the context keys a do statement reads: its arguments and, when it first judges its condition case, that case's reads
 package registry
 
@@ -17,6 +17,18 @@ import (
 // that cannot be found (an alias that names no TANGO package, a case that
 // is not declared) reads nothing here — the document rules report it.
 func stepCtxReads(p *tangoPackage, d *packageDoc, e *ast.Exec, judged map[string]bool) []ctxRead {
+	if len(e.Each) > 0 {
+		inner := *e
+		inner.Each = nil
+		key := fmt.Sprintf("each:%d:%s\x00%s", e.Each[len(e.Each)-1].Line, e.NodeAlias, e.Node)
+		local := map[string]bool{e.NodeAlias + "\x00" + e.Node: judged[key]}
+		judged[key] = true
+		reads := stepCtxReads(p, d, &inner, local)
+		for i := len(e.Each) - 1; i >= 0; i-- {
+			reads = bindingReads(reads, e.Each[i])
+		}
+		return reads
+	}
 	out := argCtxReads(e.Args, "a do argument")
 	if e.Node == "" || judged[e.NodeAlias+"\x00"+e.Node] {
 		return out

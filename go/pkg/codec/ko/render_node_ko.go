@@ -51,6 +51,7 @@ func renderNodeKo(n ast.Node) (string, error) {
 	if n.Using != nil {
 		s += renderRefKo(*n.Using) + " 쓰는 "
 	} else if n.Checking != nil {
+		s += renderQuantifierKo(n.Quantifier)
 		s += renderRefKo(*n.Checking) + " 판정 쓰는 "
 	}
 	return s + role + " 규칙이다", nil

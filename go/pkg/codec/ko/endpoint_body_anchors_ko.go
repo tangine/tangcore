@@ -25,6 +25,13 @@ func endpointBodyAnchorsKo(ep *ast.Endpoint, ei int, children []scan.Item, path 
 		if ch.Struck {
 			continue
 		}
+		if m := eachKo.FindStringSubmatch(ch.Text); m != nil {
+			nested, err := eachAnchorsKo(ep, ei, ch, path, m)
+			errs = append(errs, err)
+			anchors = append(anchors, nested...)
+			continue
+		}
+		errs = append(errs, noChildrenKo(ch, path))
 		req, exec, isReq, err := bodyChildKo(ch, owner, path)
 		err = trailOrMissKo(ch, err, func(x scan.Item) error {
 			_, _, _, err := bodyChildKo(x, owner, path)

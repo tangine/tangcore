@@ -166,7 +166,17 @@ qualifiers.
 
 (The See section declares `` see `expression` from `tangostd/expression` ``.) Every input of an `expression` function is `any`: `IsEmpty`/`IsNotEmpty` and `IsTrue`/`IsNotTrue` take `value`; `Equals`/`NotEquals`, `IsGreaterThan`/`IsNotGreaterThan`, `IsLessThan`/`IsNotLessThan`, `IsAtLeast`/`IsNotAtLeast` and `IsAtMost`/`IsNotAtMost` take `value` and `target`; `IsIn`/`IsNotIn` take `value` and `list`. How a Definitions list (`` `x` means ["a", "b"] ``) is passed as the `list` of `IsIn` is not decided yet — for now `list` is an array literal.
 
-**Combination belongs to cases.** Joining atomic judgments with "and / or / not" is written with a case's general, counter and except rules, its `don't` and `supersedes` edges, and `checking` another case (§Cases). Quantifiers ("any", "all") are also expressed as case combination (the toulmin graph). The form of a case that judges each element of a list is decision pending.
+**Combination belongs to cases.** Joining atomic judgments with "and / or / not" is written with a case's general, counter and except rules, its `don't` and `supersedes` edges, and `checking` another case (§Cases). Quantifiers ("any", "all") are also expressed as case combination (the toulmin graph). Use `` checking `good` for all `item` in ctx["items"] `` or `` checking `bad` for any `item` in ctx["items"] `` with any node role. All takes the minimum verdict (+1 on empty input), Any the maximum (−1 on empty input). Both retain ordered evidence, propagate errors and preserve the acyclic case graph.
+
+```markdown
+## tango:Provides
+
+- provides `inspect`
+  1. for each `item` in ctx["items"]
+    1. do `save` with {value: ctx["item"]} when `good`
+```
+
+Only Provides accepts ordered, nested each bodies. A single context key must hold an array or slice. Missing or invalid collections fail. Empty input executes no actions. Each iteration reads parent bindings and has local writes and its own case cache. Objects are shared by reference. The first error stops execution. Once guards persist by position, so preserve order on retries. GEUL stream encoding is unavailable for these constructs.
 
 **Removed forms.** The expression rule `` `n` when <condition> `` (KO `` <조건> `n` 이다 `` / `` 다음이면 `n` 이다 ``) and its whole expression grammar — the comparison operators (`is empty`, `is not empty`, `equals`, `is in`, `is greater than`, `is less than`, `is at least`, `is at most`), `and`/`or`/`either`/`not` inside a rule condition, dotted data paths, `` spec `X` ``, the host value call `` result of `f` ``, the host predicate `` `f` holds ``, and the `any of … as … satisfies` quantifier (with the reserved `all`/`count`/`sum`) — no longer exist. A Rules entry `` `n` when … `` is a parser error (TGP-020); any other Rules entry that is not `` `n` uses … `` is TGP-013.
 
@@ -354,7 +364,7 @@ expanded pairs.
 Like defeat edges, supersede edges must reference nodes registered in the same
 case and must not form a cycle (validated independently of the Attacks graph).
 
-> **Acyclicity constraint**: Cases must always be an **acyclic DAG** (enforced by the engine's `detectCycle`). `checking` composition must not form a cycle, and **repetition does not belong in Cases** — it is expressed via Internal's tick loop. `tango check md` reports every independent cycle, in document declaration order, with its path; a `don't` or `supersedes` cycle is prefixed with its case (`case "c": supersedes cycle detected at "z": "z" -> "w" -> "z"`).
+> **Acyclicity constraint**: Cases must always be an **acyclic DAG** (enforced by the engine's `detectCycle`). `checking` composition must not form a cycle, and **repetition does not belong in Cases** — Provides iterates lists and Internal handles ticks. `tango check md` reports every independent cycle, in document declaration order, with its path; a `don't` or `supersedes` cycle is prefixed with its case (`case "c": supersedes cycle detected at "z": "z" -> "w" -> "z"`).
 
 ## Provides (tango:Provides) — endpoints, executed in order
 

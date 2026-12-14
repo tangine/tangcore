@@ -2,7 +2,13 @@
 //ff:what applyNodeSource — parse a node's optional "using FUNC_REF ..." or "checking CASE_REF" source clause
 package parser
 
-import "github.com/toulminhq/tango/go/pkg/ast"
+import (
+	"github.com/toulminhq/tango/go/pkg/ast"
+	"regexp"
+	"strings"
+)
+
+var quantifierEN = regexp.MustCompile("^for (all|any) `([^`]+)` in ctx\\[\"([^\"\\\\]+)\"\\]( |,|$)")
 
 // applyNodeSource parses the optional predicate source of a node declaration —
 // "using FUNC_REF [with_clause] [qual_clause] [grounded_clause]" (legacy
@@ -25,6 +31,10 @@ func applyNodeSource(n *ast.Node, rest string, at textAt, path string) (string, 
 			return "", err
 		}
 		n.Checking, rest = &ref, tail
+		if m := quantifierEN.FindStringSubmatch(strings.TrimSpace(tail)); m != nil {
+			n.Quantifier = &ast.Iteration{Mode: m[1], Item: m[2], List: m[3], Line: n.Line}
+			rest = strings.TrimSpace(tail)[len(m[0])-len(m[4]):]
+		}
 	}
 	with, args, grounds, tail, err := parseNodeMods(rest, path, at)
 	if err != nil {

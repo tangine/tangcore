@@ -18,7 +18,13 @@ import (
 // is the once-key owner (onceKey); the body ends in "return nil".
 func writeDoBody(w *strings.Builder, subject, owner string, steps []bodyStep) {
 	verdicts := make(map[string]string)
-	for _, s := range steps {
+	for len(steps) > 0 {
+		s := steps[0]
+		if s.Exec != nil && len(s.Exec.Each) > 0 {
+			steps = writeEach(w, subject, owner, steps)
+			continue
+		}
+		steps = steps[1:]
 		if s.Require != nil {
 			writeRequiredGuard(w, []string{s.Require.Field}, false)
 			continue

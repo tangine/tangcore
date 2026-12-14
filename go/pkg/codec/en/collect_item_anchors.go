@@ -6,6 +6,7 @@ import (
 	"github.com/geul-org/gogeul/pkg/toulmin"
 	"github.com/toulminhq/tango/go/pkg/codec/scan"
 	"github.com/toulminhq/tango/go/pkg/tangeul/doc"
+	"strings"
 )
 
 // collectItemAnchors flattens a section's item tree (an explicit stack, order
@@ -19,6 +20,11 @@ func collectItemAnchors(items []scan.Item, code toulmin.SectionCode, refByLine m
 		it := stack[len(stack)-1]
 		stack = stack[:len(stack)-1]
 		if it.Struck {
+			continue
+		}
+		// Each headers stay in the source layout. Their children carry the binding.
+		if code == toulmin.SectionProvides && strings.HasPrefix(it.Text, "for each ") && len(it.Children) > 0 {
+			stack = append(stack, it.Children...)
 			continue
 		}
 		ref, err := itemRef(code, it.No, refByLine)

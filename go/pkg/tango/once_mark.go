@@ -8,5 +8,6 @@ import "github.com/toulminhq/toulmin/go/pkg/toulmin"
 // RunOn handlers) must call this only after the guarded action has succeeded,
 // so a failed or certainty-gated attempt is retried on the next tick.
 func OnceMark(ctx toulmin.Context, key string) {
+	ctx, key = onceScope(ctx, key)
 	ctx.Set(key, true)
 }

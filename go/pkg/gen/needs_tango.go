@@ -1,4 +1,4 @@
-//ff:func feature=tango type=codegen control=iteration dimension=1
+//ff:func feature=tango type=codegen control=iteration dimension=2
 //ff:what needsTango — reports whether the generated file calls the tango runtime
 package gen
 
@@ -10,6 +10,11 @@ import "github.com/toulminhq/tango/go/pkg/ast"
 // tango.OnceDone/OnceMark guard. Nothing else calls it (cases only judge).
 func needsTango(doc *ast.Document) bool {
 	for _, ep := range doc.Provides {
+		for _, e := range ep.Execs {
+			if len(e.Each) > 0 {
+				return true
+			}
+		}
 		if len(ep.Requires) > 0 || hasOnce(ep.Execs) {
 			return true
 		}

@@ -41,7 +41,11 @@ func renderNode(n ast.Node) (string, error) {
 	case n.Using != nil:
 		s += " using " + renderRef(*n.Using) + with + qual + grounds
 	case n.Checking != nil:
-		s += " checking " + renderRef(*n.Checking) + with + grounds + qual
+		s += " checking " + renderRef(*n.Checking)
+		if q := n.Quantifier; q != nil {
+			s += " for " + q.Mode + " `" + q.Item + "` in ctx[" + strconv.Quote(q.List) + "]"
+		}
+		s += with + grounds + qual
 	default:
 		s += with + grounds + qual
 	}

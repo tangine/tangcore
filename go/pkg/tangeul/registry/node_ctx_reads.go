@@ -4,6 +4,7 @@ package registry
 
 import (
 	"fmt"
+	"maps"
 
 	"github.com/toulminhq/tango/go/pkg/ast"
 )
@@ -20,6 +21,10 @@ func nodeCtxReads(p *tangoPackage, d *packageDoc, caseName string, n ast.Node, s
 		tp, owner, ok := caseTarget(p, d, n.Checking.Alias, n.Checking.Name)
 		if !ok {
 			return nil
+		}
+		if q := n.Quantifier; q != nil {
+			reads := caseCtxReads(tp, owner, n.Checking.Name, maps.Clone(seen))
+			return bindingReads(reads, *q)
 		}
 		return caseCtxReads(tp, owner, n.Checking.Name, seen)
 	}

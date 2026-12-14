@@ -33,6 +33,13 @@ func registerCaseNodes(w *strings.Builder, gc *genContext, c ast.Case) map[strin
 		for _, a := range ruleArgs(gc, n) {
 			fmt.Fprintf(w, ".With(%s)", doInSpecExpr(a))
 		}
+		if q := n.Quantifier; q != nil {
+			method := "All"
+			if q.Mode == "any" {
+				method = "Any"
+			}
+			fmt.Fprintf(w, ".%s(%q, %q)", method, q.List, q.Item)
+		}
 		if n.Qualified != nil {
 			fmt.Fprintf(w, ".Qualifier(%s)", formatFloat(*n.Qualified))
 		}

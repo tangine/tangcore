@@ -8,6 +8,7 @@ import "github.com/toulminhq/toulmin/go/pkg/toulmin"
 // marked (via OnceMark) on ctx. Keys follow the codegen convention
 // "once:<subject>.<case>.<node>#<n>".
 func OnceDone(ctx toulmin.Context, key string) bool {
+	ctx, key = onceScope(ctx, key)
 	v, ok := ctx.Get(key)
 	if !ok {
 		return false

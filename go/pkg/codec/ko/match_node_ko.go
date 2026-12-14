@@ -18,5 +18,17 @@ func matchNodeKo(toks []tokKo, it scan.Item, path string) (ast.Node, error) {
 	}
 	n, err := nodeFromCapsKo(caps, it, path)
 	n.Role, _ = parseRoleKo(caps["role"][0].Text)
-	return n, err
+	if err != nil || len(caps["list"]) == 0 {
+		return n, err
+	}
+	key, sub, _, err := parseCtxRefKo(caps["list"][0].Text, it.No, path)
+	if err != nil || sub != "" {
+		return n, errAtKo(path, it.No, diag.CodeSyntax, "한정사에는 한 단계의 목록 키가 필요합니다")
+	}
+	mode := "all"
+	if len(caps["any"]) != 0 {
+		mode = "any"
+	}
+	n.Quantifier = &ast.Iteration{Mode: mode, List: key, Item: caps[mode][0].Parts[0], Line: it.No}
+	return n, nil
 }

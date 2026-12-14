@@ -38,6 +38,9 @@ func emitRuleNode(e *enc, ref doc.StmtRef, n ast.Node, span toulmin.Span) ([]cor
 	if err := attachRuleAttrs(e, &pre, &body, n.Using, n.With, n.Grounds, span, &p); err != nil {
 		return nil, err
 	}
+	if n.Quantifier != nil {
+		return nil, fmt.Errorf("tangeul/stream: quantified checking cannot be encoded in GEUL")
+	}
 	if n.Checking != nil {
 		if n.Checking.Alias != "" {
 			return nil, fmt.Errorf("tangeul/stream: node %q: alias-qualified checking `%s`.`%s` cannot be encoded: GEUL TOULMIN F_CHECK carries a same-document case REF only", n.Name, n.Checking.Alias, n.Checking.Name)

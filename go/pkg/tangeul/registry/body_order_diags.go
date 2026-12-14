@@ -15,16 +15,20 @@ import (
 // condition for a case's reads; the statement when the parser gave no
 // position).
 func bodyOrderDiags(p *tangoPackage, d *packageDoc, label string, steps []bodyStep, host map[string]bool) diag.List {
-	writes, requires := firstSteps(steps)
+	writes, requires := firstSteps(visibleSteps(steps, nil))
 	judged := make(map[string]bool)
 	var out diag.List
 	for i, s := range steps {
 		if s.Exec == nil {
 			continue
 		}
+		visible := writes
+		if len(s.Exec.Each) > 0 {
+			visible, _ = firstSteps(visibleSteps(steps, s.Exec.Each))
+		}
 		done := make(map[string]bool)
 		for _, r := range stepCtxReads(p, d, s.Exec, judged) {
-			why := readProblem(r.Key, i+1, writes, requires, host)
+			why := readProblem(r.Key, i+1, visible, requires, host)
 			if why == "" || done[r.Key] {
 				continue
 			}

@@ -22,7 +22,7 @@ var (
 	// requirePatKo: `f` 는 필수다[, 타입 T].
 	requirePatKo = compilePatternKo("N:field 은/는? 필수다 (,? 타입 (R:type | W:type))?")
 	// nodePatKo: `X` 는 [관형절…] [FUNC 쓰는 | `Y` 판정 쓰는] (일반|반박|예외) 규칙이다.
-	nodePatKo = compilePatternKo("N:name 은/는? " + modsPatKo + "(R:fn 쓰는 | R:check 판정 쓰는)? 일반/반박/예외:role 규칙이다")
+	nodePatKo = compilePatternKo("N:name 은/는? " + modsPatKo + "(R:fn 쓰는 | (C:list 의 (모든 N:all 이/가 | N:any 중 하나라도))? R:check 판정 쓰는)? 일반/반박/예외:role 규칙이다")
 	// hostRulePatKo: `n` 은 [관형절…] (FUNC | `Y` 판정) 쓰는 규칙이다.
 	hostRulePatKo = compilePatternKo("N:name 은/는? " + modsPatKo + "(R:fn 쓰는 | R:check 판정 쓰는) 규칙이다")
 	// attackPatKo: `Y` 면 `X` 무효다.
