@@ -1,0 +1,224 @@
+# TANGEUL diagnostics. See DIAGNOSTICS.ko.md for conditions and exceptions.
+# TGP and TGV reject input. TGL reports warnings. Retired numbers stay reserved.
+
+# Parse
+- code: TGP-001
+  name: CodeSectionHeader
+  summary: "malformed `## tango:` header"
+- code: TGP-002
+  name: CodeUnknownSection
+  summary: "unknown section name (or the other locale's)"
+- code: TGP-003
+  name: CodeDuplicateSection
+  summary: "section written twice"
+- code: TGP-004
+  name: CodeSectionOrder
+  summary: "section out of order"
+- code: TGP-005
+  name: CodeRequiredSection
+  summary: "missing Subject, none of Cases/Provides/Internal, or a required item"
+- code: TGP-006
+  name: CodeUnreadableLine
+  summary: "a line in a section that is neither blank nor a list item"
+- code: TGP-007
+  name: CodeListIndent
+  summary: "sibling list items indented differently"
+- code: TGP-008
+  name: CodeListNumber
+  summary: "numbered list not 1, 2, 3, … without gaps"
+- code: TGP-009
+  name: CodeOrderedBody
+  summary: "`- ` item in a numbered (ordered) body"
+- code: TGP-010
+  name: CodeNoNestedItems
+  summary: "nested items under a statement that takes none"
+- code: TGP-011
+  name: CodeNestedItemsNeeded
+  summary: "block head without the nested items it needs"
+- code: TGP-012
+  name: CodeNameForm
+  summary: "backtick name with a bad form"
+- code: TGP-013
+  name: CodeUnknownStatement
+  summary: "item matches no statement form of its section"
+- code: TGP-014
+  name: CodeSyntax
+  summary: "a recognized statement misses or misplaces an element"
+- code: TGP-015
+  name: CodeTrailingText
+  summary: "text left over around a complete statement"
+- code: TGP-016
+  name: CodeNumber
+  summary: "number out of range or too precise (weight, force, percent)"
+- code: TGP-017
+  name: CodeLiteral
+  summary: "definition value literal breaks the quoting rule (KO)"
+- code: TGP-018
+  name: CodeDefinitionValue
+  summary: "JSON string list or file path of a definition is malformed"
+- code: TGP-019
+  name: CodeArgBlock
+  summary: "do argument/output block or rule argument block is malformed"
+- code: TGP-020
+  name: CodeRemovedForm
+  summary: "a removed form (do/run/undo in a case, run/check/undo in a body, old output form, condition rule)"
+- code: TGP-021
+  name: CodeGatePlace
+  summary: "certainty gate where it cannot go"
+- code: TGP-022
+  name: CodeSupersedeChain
+  summary: "supersede chain with too few or repeated names"
+- code: TGP-023
+  retired: true
+  summary: "reserved quantifier of the removed condition rule."
+- code: TGP-024
+  name: CodeOwnership
+  summary: "property written on the wrong owner (weight on a rule, checking in a rule)"
+- code: TGP-025
+  retired: true
+  summary: "host-call marker of the removed condition rule."
+- code: TGP-026
+  name: CodeSeePath
+  summary: "See path written as a Go import path (domain first element) instead of a logical path"
+
+# Validate
+- code: TGV-001
+  name: CodeNameProblem
+  summary: "a backtick name with a bad form"
+- code: TGV-002
+  name: CodeDuplicateName
+  summary: "the same name declared twice in one namespace"
+- code: TGV-003
+  name: CodeDefinitionFields
+  summary: "definition fields that do not fit its kind"
+- code: TGV-004
+  name: CodeRelativeFilePath
+  summary: "relative file path with no Document.Path"
+- code: TGV-005
+  name: CodeRuleForm
+  summary: "rule without a host function"
+- code: TGV-006
+  name: CodeCheckingVsRule
+  summary: "checking node that also has a same-name rule declaration"
+- code: TGV-007
+  name: CodeNodeRepeatsRule
+  summary: "case node repeating predicate properties of its rule declaration"
+- code: TGV-008
+  name: CodeEdgeNode
+  summary: "attack/supersede edge end that is not a node of the case"
+- code: TGV-009
+  name: CodeMissingCase
+  summary: "referenced case that does not exist"
+- code: TGV-010
+  name: CodeUndeclaredAlias
+  summary: "package alias not declared in tango:See"
+- code: TGV-011
+  name: CodeAliasIdent
+  summary: "See alias that cannot be a Go import name"
+- code: TGV-012
+  name: CodeInterval
+  summary: "every interval that is not a positive duration"
+- code: TGV-013
+  name: CodeUndefinedTerm
+  summary: "with term not defined in tango:Definitions"
+- code: TGV-014
+  name: CodeTermNotSpec
+  summary: "with term whose definition cannot produce a Spec"
+- code: TGV-015
+  retired: true
+  summary: "exists binder of the removed condition rule."
+- code: TGV-016
+  name: CodeUnitRange
+  summary: "weight or force outside [0, 1] or too precise"
+- code: TGV-017
+  name: CodeCaseExec
+  summary: "execution statement inside a case (and its legacy follow-ups)"
+- code: TGV-018
+  name: CodeBodyLegacy
+  summary: "run/check or a non-do statement in a body"
+- code: TGV-019
+  name: CodeDoCondition
+  summary: "unless/gate on an unconditional do, gate on unless"
+- code: TGV-020
+  name: CodeArgument
+  summary: "malformed do or rule argument block"
+- code: TGV-021
+  name: CodeOutput
+  summary: "malformed do output block"
+- code: TGV-022
+  name: CodeRuleArgPlace
+  summary: "rule arguments on a checking node"
+- code: TGV-023
+  name: CodeSubjectPackage
+  summary: "package name that is not a Go identifier, or is a keyword, main or _"
+- code: TGV-024
+  name: CodeNamelessIdentifier
+  summary: "name that leaves no Go identifier"
+- code: TGV-025
+  name: CodeIdentCollision
+  summary: "two names that become the same Go identifier"
+- code: TGV-026
+  name: CodeNodeShadow
+  summary: "node variable shadowing a later identifier in the case builder"
+- code: TGV-027
+  name: CodeCycle
+  summary: "checking, attack or supersede cycle"
+- code: TGV-028
+  name: CodeRefKind
+  summary: "a TANGO-package alias calls a function, or a Go-package alias judges a case"
+- code: TGV-029
+  name: CodePackageMismatch
+  summary: "documents of one directory declare different package names"
+- code: TGV-030
+  name: CodePackageDuplicate
+  summary: "a case, definition, rule or endpoint name declared by two documents of one package"
+- code: TGV-031
+  name: CodeDocumentDuplicate
+  summary: "a document name declared twice in one package"
+- code: TGV-032
+  name: CodePackageLoad
+  summary: "a referenced TANGO package directory or its documents cannot be read"
+- code: TGV-033
+  name: CodeFuncsMissing
+  summary: "a Go package called through a See alias declares no Funcs registry"
+- code: TGV-034
+  name: CodeFuncUnlisted
+  summary: "an alias-qualified function is not listed in its package's Funcs"
+- code: TGV-035
+  name: CodeFuncKind
+  summary: "a Funcs entry's kind (rule or do) is not the one its call site needs"
+- code: TGV-036
+  name: CodeFuncInName
+  summary: "an argument name is not an in: name of the function's Usage"
+- code: TGV-037
+  name: CodeFuncOutName
+  summary: "an output name is not an out: name of the function's Usage"
+- code: TGV-038
+  name: CodeReservedFileName
+  summary: "the Go file generated from a document would get a reserved name"
+- code: TGV-039
+  name: CodeIgnoredPackage
+  summary: "a See names a TANGO package that .tgignore leaves out of the directory walk"
+- code: TGV-040
+  name: CodeFuncsLoad
+  summary: "the Go package a See alias calls through cannot be located or parsed, or its Funcs cannot be read"
+- code: TGV-041
+  name: CodeContextReadOrder
+  summary: "a body step reads a context key no earlier step writes or requires (nor the host provides)"
+
+# Lint
+- code: TGL-001
+  name: CodeUnguardedInternalDo
+  summary: "do in a tango:Internal body without once"
+- code: TGL-002
+  name: CodeGateNeverPasses
+  summary: "certainty gate that never passes in (50%, 100%]"
+- code: TGL-003
+  name: CodeGateAlwaysPasses
+  summary: "certainty gate that always passes in (50%, 100%]"
+- code: TGL-004
+  name: CodeClockSchedule
+  summary: "time-of-day every schedule, unsupported by gen"
+- code: TGL-005
+  name: CodePackageDirName
+  summary: "package name differs from the document directory name"

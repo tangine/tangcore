@@ -50,7 +50,7 @@
 
 - 영어 파서와 한국어 파서는 같은 문제에 같은 TGP 코드를 낸다. 메시지 글은 다를 수 있다.
 - 번호는 한 번 쓰면 다른 뜻으로 다시 쓰지 않는다. 규칙을 없애면 번호는 비워 둔다 — 표에는 그 번호를 `~~TGP-NNN~~`으로 긋고 "은퇴"라 적어 남긴다(상수는 없다).
-- 코드 상수는 `pkg/diag`(`codes_parse.go`, `codes_validate.go`, `codes_lint.go`)에 있다. 이 문서와 상수가 어긋나지 않는지 `pkg/diag`의 시험이 확인한다.
+- 코드 상수는 `pkg/diag`(`codes_parse.go`, `codes_validate.go`, `codes_lint.go`)에 있다. 활성 코드와 상수 이름, 은퇴한 번호는 `go/pkg/diag/codes.yaml`에 등록한다. `pkg/diag` 시험은 이 문서의 코드표, 등록 목록, Go 상수가 일치하는지 확인한다.
 
 ## 구현 방식 기준
 

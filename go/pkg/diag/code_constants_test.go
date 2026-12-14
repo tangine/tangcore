@@ -11,8 +11,8 @@ import (
 
 // codeConstants reads codes_*.go and returns every quoted TG[PVL]-NNN code in
 // them, failing t when a code is defined twice or a file cannot be read.
-func codeConstants(t *testing.T) map[string]bool {
-	codeRe := regexp.MustCompile(`"(TG[PVL]-\d{3})"`)
+func codeConstants(t *testing.T) map[string]string {
+	codeRe := regexp.MustCompile(`(Code\w+)\s+=\s+"(TG[PVL]-\d{3})"`)
 	var all []byte
 	files, _ := filepath.Glob("codes_*.go")
 	for _, f := range files {
@@ -22,12 +22,12 @@ func codeConstants(t *testing.T) map[string]bool {
 		}
 		all = append(all, src...)
 	}
-	consts := map[string]bool{}
+	consts := map[string]string{}
 	for _, m := range codeRe.FindAllStringSubmatch(string(all), -1) {
-		if consts[m[1]] {
-			t.Errorf("code %s defined twice", m[1])
+		if consts[m[2]] != "" {
+			t.Errorf("code %s defined twice", m[2])
 		}
-		consts[m[1]] = true
+		consts[m[2]] = m[1]
 	}
 	return consts
 }
