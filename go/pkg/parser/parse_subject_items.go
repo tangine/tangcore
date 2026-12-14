@@ -5,6 +5,8 @@ package parser
 import (
 	"github.com/toulminhq/tango/go/pkg/ast"
 	"github.com/toulminhq/tango/go/pkg/diag"
+	"github.com/toulminhq/tangostd/go/expression"
+	"github.com/toulminhq/toulmin/go/pkg/toulmin"
 )
 
 // parseSubjectItems checks that the Subject section holds exactly one item
@@ -16,7 +18,11 @@ func parseSubjectItems(items []item, sec section, path string) (ast.Document, er
 	if len(items) == 0 {
 		return ast.Document{}, errAt(path, sec.HeaderLine, diag.CodeRequiredSection, "tango:Subject requires 'this document is `name` of `package`'")
 	}
-	if len(items) > 1 {
+	over, _ := expression.CountExceeds(nil, toulmin.Specs{
+		toulmin.InSpec{Name: "value", Value: items},
+		toulmin.InSpec{Name: "max", Value: int64(1)},
+	})
+	if over > 0 {
 		return ast.Document{}, errAt(path, items[1].Line, diag.CodeRequiredSection, "tango:Subject takes exactly one item ('this document is `name` of `package`'), found another: %q", items[1].Text)
 	}
 	it := items[0]

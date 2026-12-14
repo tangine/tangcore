@@ -18,13 +18,13 @@ func checkExecFuncAliasRefs(doc *ast.Document) []error {
 			if e.Func == nil || e.Func.Alias == "" {
 				continue
 			}
-			if !aliases[e.Func.Alias] {
+			if !aliasDeclared(aliases, e.Func.Alias) {
 				errs = append(errs, errAt(doc.Path, orStmt(e.Func.Span, execAt(e)), diag.CodeCaseExec, "case %q: exec references undeclared package alias %q", c.Name, e.Func.Alias))
 			}
 		}
 	}
 	for _, o := range bodyExecs(doc) {
-		if f := o.Exec.Func; f != nil && f.Alias != "" && !aliases[f.Alias] {
+		if f := o.Exec.Func; f != nil && f.Alias != "" && !aliasDeclared(aliases, f.Alias) {
 			errs = append(errs, errAt(doc.Path, orStmt(f.Span, execAt(o.Exec)), diag.CodeUndeclaredAlias, "%s: do references undeclared package alias %q", o.Owner, f.Alias))
 		}
 	}

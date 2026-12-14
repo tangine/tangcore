@@ -10,6 +10,10 @@ import "github.com/toulminhq/tango/go/pkg/diag"
 // when non-empty, prefixes it (e.g. `case "c1": `). The "(first declared at
 // line N)" tail is dropped when N is 0 (a .geul-loaded AST has no lines).
 func checkDuplicates(path, scope, kind string, locs []nameLoc) []error {
+	if !hasDuplicateNames(locs) {
+		return nil
+	}
+	// Recover all duplicate locations in a single pass only on a violation.
 	first := make(map[string]int)
 	reported := make(map[string]bool)
 	var errs []error

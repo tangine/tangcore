@@ -14,7 +14,7 @@ func checkSpecRefAliasRefs(doc *ast.Document) []error {
 	aliases := seeAliasSet(doc)
 	var errs []error
 	for _, d := range doc.Defs {
-		if r := d.SpecRef; r != nil && r.Alias != "" && !aliases[r.Alias] {
+		if r := d.SpecRef; r != nil && r.Alias != "" && !aliasDeclared(aliases, r.Alias) {
 			errs = append(errs, errAt(doc.Path, orStmt(r.Span, defAt(d)), diag.CodeUndeclaredAlias, "definition %q: spec reference names undeclared package alias %q", d.Name, r.Alias))
 		}
 	}

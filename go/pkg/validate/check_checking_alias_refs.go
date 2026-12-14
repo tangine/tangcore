@@ -17,7 +17,7 @@ func checkCheckingAliasRefs(doc *ast.Document) []error {
 			if n.Checking == nil || n.Checking.Alias == "" {
 				continue
 			}
-			if !aliases[n.Checking.Alias] {
+			if !aliasDeclared(aliases, n.Checking.Alias) {
 				errs = append(errs, errAt(doc.Path, orStmt(n.Checking.Span, nodeAt(n)), diag.CodeUndeclaredAlias, "case %q: node %q checks undeclared package alias %q", c.Name, n.Name, n.Checking.Alias))
 			}
 		}

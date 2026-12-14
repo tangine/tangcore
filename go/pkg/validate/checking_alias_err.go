@@ -14,7 +14,7 @@ import (
 // case set, TGV-032 from the package check) is not looked into; otherwise the
 // case must be declared by that package (TGV-009).
 func checkingAliasErr(path, caseName string, n ast.Node, declared map[string]bool, tangoCases map[string]map[string]bool) error {
-	if n.Checking == nil || n.Checking.Alias == "" || !declared[n.Checking.Alias] {
+	if n.Checking == nil || n.Checking.Alias == "" || !aliasDeclared(declared, n.Checking.Alias) {
 		return nil
 	}
 	cases, isTango := tangoCases[n.Checking.Alias]

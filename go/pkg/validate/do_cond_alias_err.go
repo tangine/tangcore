@@ -15,7 +15,7 @@ import (
 // otherwise the case must be declared by that package (TGV-009).
 func doCondAliasErr(path string, o ownedExec, declared map[string]bool, tangoCases map[string]map[string]bool) error {
 	e := o.Exec
-	if e.NodeAlias == "" || !declared[e.NodeAlias] {
+	if e.NodeAlias == "" || !aliasDeclared(declared, e.NodeAlias) {
 		return nil
 	}
 	cases, isTango := tangoCases[e.NodeAlias]

@@ -14,7 +14,7 @@ func checkDoCondAliasRefs(doc *ast.Document) []error {
 	aliases := seeAliasSet(doc)
 	var errs []error
 	for _, o := range bodyExecs(doc) {
-		if o.Exec.NodeAlias != "" && !aliases[o.Exec.NodeAlias] {
+		if o.Exec.NodeAlias != "" && !aliasDeclared(aliases, o.Exec.NodeAlias) {
 			errs = append(errs, errAt(doc.Path, orStmt(o.Exec.CondSpan, execAt(o.Exec)), diag.CodeUndeclaredAlias, "%s: do condition case %q names undeclared package alias %q", o.Owner, o.Exec.Node, o.Exec.NodeAlias))
 		}
 	}
