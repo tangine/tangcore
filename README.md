@@ -7,6 +7,13 @@ TANGEUL is a markdown policy language compiled onto the [toulmin](https://github
 
 This repository holds the TANGEUL toolchain, one folder per language, together with the grammar and diagnostic references they share. Each folder has its own README for installation, usage and API details.
 
+> [!IMPORTANT]
+> **Start with the question the application must answer.** For example, “Does this file violate any rule?” can be a parent case. Give each independent reason its own child case and express rebuttals and exceptions where they apply.
+>
+> Before adding a loop, a callback, or new syntax, check whether composing existing cases answers the question. Use `for each` when the workflow needs to act on each item.
+>
+> [Worked example for agents](go/MANUAL.md#design-a-judgment-from-the-top-down)
+
 ## Languages
 
 | Language | Folder | Contents |

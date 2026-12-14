@@ -4,6 +4,26 @@ tango is TANGEUL, a markdown policy language compiled onto the toulmin rule engi
 
 Module: `github.com/toulminhq/tango/go`. Install the CLI: `go install github.com/toulminhq/tango/go/cmd/tango@latest`.
 
+> [!IMPORTANT]
+> **Start with the question the application must answer.** For example, “Does this file violate any rule?” can be a parent case. Give each independent reason its own child case and express rebuttals and exceptions where they apply.
+>
+> Before adding a loop, a callback, or new syntax, check whether composing existing cases answers the question. Use `for each` when the workflow needs to act on each item.
+
+## Design a judgment from the top down
+
+Suppose a file validator already defines `F1`, `F2` and `Q1`. The following fragment of `tango:Cases` answers “Does this file fail any of these checks?”
+
+```md
+- in case of `file validation failed`
+  1. `too many functions` is a general rule checking `F1`
+  2. `too many types` is a general rule checking `F2`
+  3. `excessive nesting` is a general rule checking `Q1`
+```
+
+Each reason can establish failure on its own. Requiring all three would miss a file that violates only `F1`. Measure the file once in the workflow and make the facts available to the child cases. Reuse existing rule functions for the individual questions.
+
+**Check what the caller needs to know.** A workflow can use the parent verdict to decide whether to report a failure. A diagnostic tool also needs to identify every violation. Test a file that violates two rules at once and verify that both findings and their evidence survive. Check separately that an evaluation error does not hide later findings. A positive parent verdict alone cannot establish either property.
+
 ## Packages
 
 | Package | Description | README |
