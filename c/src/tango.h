@@ -169,6 +169,7 @@ void db_import_diags(const target *t, pkg **pkgs, size_t n, diags *d);
 void check_custom(const char *root, diags *d);
 
 /* --- cli.c --- */
+int tango_gen(int argc, char **argv, FILE *out, FILE *err);
 int tango_main(int argc, char **argv, FILE *out, FILE *err);
 
 #endif

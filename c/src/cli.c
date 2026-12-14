@@ -15,6 +15,7 @@ static const char *const root_usage =
     "\n"
     "Available Commands:\n"
     "  check       Check host functions\n"
+    "  gen         Generate C from TANGEUL Markdown\n"
     "\n"
     "Flags:\n"
     "  -h, --help   help for tango\n";
@@ -107,6 +108,7 @@ static int run(const char *path, FILE *out, FILE *err) {
 }
 
 int tango_main(int argc, char **argv, FILE *out, FILE *err) {
+    if (argc >= 2 && !strcmp(argv[1], "gen")) return tango_gen(argc, argv, out, err);
     if (argc < 2 || is_help(argv[1])) {
         fprintf(out, "tango checks host functions against the toulmin function contract.\n\n%s", root_usage);
         return 0;

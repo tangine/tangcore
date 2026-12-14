@@ -1,3 +1,4 @@
+import { gen } from "./gen.js";
 import { statSync } from "node:fs";
 import { formatDiagnostic } from "./diagnostic.js";
 import { parseDir } from "./parse-dir.js";
@@ -11,6 +12,7 @@ const rootUsage = `Usage:
   tango [command]
 
 Available Commands:
+  gen         Generate TypeScript from a TANGEUL document
   check       Check TypeScript host functions (custom)
 `;
 
@@ -89,6 +91,7 @@ function checkCustom(path: string, out: Writer, err: Writer): number {
 
 /** dispatch runs the command line args; usage mistakes throw UsageError. */
 function dispatch(args: string[], out: Writer, err: Writer): number {
+  if (args[0] === "gen") return gen(args.slice(1), out, err);
   const help = args.some((a) => a === "-h" || a === "--help");
   const flag = args.find((a) => a.startsWith("-") && a !== "-" && a !== "-h" && a !== "--help");
   const words = args.filter((a) => !a.startsWith("-") || a === "-");

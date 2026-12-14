@@ -1,13 +1,61 @@
-# tango (Rust): `check custom`
+# tango (Rust) — `gen`, `check custom`
 
 [한국어](README.ko.md)
 
-A Rust port of Go's `tango check custom`. It checks that Rust host
+The CLI generates Rust from TANGEUL and checks Rust host functions. It checks that Rust host
 functions (rule and do) follow the toulmin/rust function contract. It has
 two uses: checking tangostd/rust, and checking your own custom functions.
 
 It only reads source, using [syn](https://docs.rs/syn). It never builds,
 runs or imports the checked code.
+
+## Rust generation
+
+```sh
+tango gen ./rules -t rust -o rules.rs
+tango gen example.tango.md > example.rs
+```
+
+The generator reads one English or Korean TANGEUL document or the `*.tango.md`
+files directly under a directory. A directory produces one Rust module for
+one package. The Rust CLI defaults to `-t rust`. When `-o` names an existing
+directory the module uses the input stem or `tango.rs` for package input.
+
+The generated module requires `toulmin` and, for standard calls, `tangostd`.
+Include it with `mod rules;`. Pass a `toulmin::Registry` for host functions,
+keyed by the written name or `alias.name`. An empty registry suffices for
+standard functions. At generation time the CLI reads the adjacent
+`tangostd/rust/src` registries when present to check function names, kinds and
+argument names. At execution time it checks registry lookups and propagates
+evaluation and action errors.
+
+```rust
+let ctx = toulmin::MapContext::new();
+let hosts = toulmin::Registry::default();
+let (verdict, evidence) = rules::evaluate("gate", &ctx, &hosts)?;
+rules::execute("inspect", &ctx, &hosts)?;
+```
+
+Cases support rule composition, attacks, supersession, qualifiers, and
+`for all` / `for any`. Endpoints support required inputs, `when`, `unless`,
+certainty gates, `once`, input/output blocks, and nested `for each`. A case
+condition is evaluated once per execution scope. Each item has local writes
+and reads through to its parent. Successful once guards persist in the root context
+by nested position, from the innermost index to the outermost one. Required inputs
+in cases are documentation. Endpoints enforce them when the step is reached. Use `Vec<Rc<dyn Any>>` for mixed items and
+`HashMap<String, Rc<dyn Any>>` for records. Primitive vectors also work.
+
+For Internal, `INTERNAL` lists (document, event or interval text, optional
+period) in source order. The host delivers one event or tick by calling
+`internal(index, &ctx, &hosts)`. Retain the context across ticks for `once`.
+A true result means `until` is satisfied and the timer can stop. Errors
+propagate to the host. The host schedules ticks and chooses whether to retry.
+Loops are only valid under Provides.
+
+This version rejects cross-package case calls, ground contracts, reporting
+levels, typed requirements, clock-of-day schedules and definitions beyond
+literal string lists. The CLI emits Rust directly and checks its syntax
+with syn. Compile generated modules in the host crate to check Rust types.
 
 ## Install
 

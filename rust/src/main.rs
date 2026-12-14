@@ -1,12 +1,13 @@
-//! `tango check custom [PATH]` for Rust: checks the Rust host functions
+//! Native TANGEUL code generation and `tango check custom [PATH]` for Rust: checks the Rust host functions
 //! (rule and do) under PATH against the toulmin function contract, as Go's
-//! `tango check custom` checks Go host functions. Only syn reads the
+//! Native TANGEUL code generation and `tango check custom` checks Go host functions. Only syn reads the
 //! sources: nothing is built or run.
 
 mod check;
 mod codes;
 mod diag;
 mod funcs;
+mod generate;
 mod io;
 mod paths;
 mod source;
@@ -21,7 +22,11 @@ use std::process::ExitCode;
 use std::sync::Mutex;
 
 const USAGE: &str = "Usage:
+  tango gen PATH [-t rust] [-o OUT]
   tango check custom [PATH]
+
+Generate a Rust module from a .tango.md file or package directory.
+The target defaults to rust and the output defaults to stdout.
 
 Check the Rust host functions (rule and do) under PATH (\".\" when omitted)
 against the toulmin function contract: Rust syntax (syn), the
@@ -46,10 +51,15 @@ unreadable PATH, 2 on a usage error, 3 on an internal error.
 enum Command {
     Help,
     CheckCustom(String),
+    Generate(generate::Options),
 }
 
 /// Reads the arguments (without the program name). Err is a usage error.
 fn parse_args(args: &[String]) -> Result<Command, String> {
+    if args.first().is_some_and(|s| s == "gen") && !args.iter().any(|s| s == "--help" || s == "-h")
+    {
+        return generate::options(&args[1..]).map(Command::Generate);
+    }
     let mut pos = Vec::new();
     let mut flags_done = false;
     for a in args {
@@ -110,6 +120,13 @@ fn execute(args: &[String], out: &mut dyn Write, err: &mut dyn Write) -> i32 {
             let _ = write!(out, "{USAGE}");
             0
         }
+        Ok(Command::Generate(opt)) => match generate::run(opt, out) {
+            Ok(()) => 0,
+            Err(e) => {
+                let _ = writeln!(err, "Error: {e}");
+                1
+            }
+        },
         Ok(Command::CheckCustom(path)) => run_check_custom(&path, out, err),
         Err(msg) => {
             let _ = write!(err, "Error: {msg}\n{USAGE}");
@@ -202,10 +219,7 @@ mod tests {
                 vec!["check", "md"],
                 "Error: unknown command \"md\" for \"tango check\"\n",
             ),
-            (
-                vec!["gen"],
-                "Error: unknown command \"gen\" for \"tango\"\n",
-            ),
+            (vec!["gen"], "Error: missing input path\n"),
             (
                 vec!["check", "custom", "--std"],
                 "Error: unknown flag: --std\n",

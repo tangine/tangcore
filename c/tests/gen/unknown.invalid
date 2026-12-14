@@ -1,0 +1,7 @@
+## tango:Subject
+- this document is `Test` of `demo`
+## tango:Rules
+- `a` uses `score`
+## tango:Cases
+- in case of `x`
+  1. `b` is a general rule checking `missing`

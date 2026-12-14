@@ -2,7 +2,7 @@
 name = "tango"
 version = "0.10.0"
 edition = "2021"
-description = "tango check custom for Rust: checks Rust host functions (rule, do) against the toulmin function contract"
+description = "Rust TANGO code generation and host function checking"
 license = "MIT"
 readme = "README.md"
 
@@ -12,6 +12,4 @@ quote = "1.0.47"
 regex = "1.13.2"
 syn = { version = "2.0.119", features = ["full", "visit"] }
 toulmin = { path = "../../toulmin/rust" }
-
-[dev-dependencies]
 yaml-rust2 = "0.13.2"

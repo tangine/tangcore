@@ -1,4 +1,20 @@
-# tango (Python) — `check custom`
+# tango (Python) — `gen`, `check custom`
+
+## Native Python generation
+
+```sh
+python -m tango gen ./policies -t py -o ./generated
+```
+
+One directory of English and Korean Markdown files generates one `<package>_tango.py`. A Python file is also accepted as the output. Install tangostd/py for standard registry references. The generator runs without Go.
+
+Instantiate `Program(host)` with a dictionary mapping local names or external `path.name` references to Python callables. Use `checking_case_name(ctx)` for a verdict and evidence, and `endpoint_name(ctx)` for ordered actions. Spaces in names become underscores.
+
+Quantified checking handles all and any. Nested each blocks are confined to Provides. Each item has local bindings and cached conditions. Once guards persist by position. Call `on_event` for event bodies. Each `tick_N` method runs a blocking periodic loop with an optional pre-tick until check. Exceptions propagate to the caller.
+
+The input is Markdown. GEUL input and reporting levels are unavailable. External host functions, referenced case wrappers and typed constructors are supplied by the caller.
+
+## Host checks
 
 A Python port of Go's `tango check custom`. It checks that Python host
 functions (rule and do) are written to the toulmin/py function contract.

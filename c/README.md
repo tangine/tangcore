@@ -1,4 +1,4 @@
-# tango (C) — `check custom`
+# tango (C) — `gen`, `check custom`
 
 [한국어](README.ko.md)
 
@@ -11,6 +11,17 @@ It only reads source. It never preprocesses, builds or runs the checked
 code. libclang is not used: the parser is a small hand-written C reader
 (comments, strings, `#include` lines and brackets, then top-level
 declarations and function definitions), enough for the shapes below.
+
+## Generate C
+
+Run `build/tango gen PATH -t c -o OUT`. The target defaults to C. PATH is a Markdown document or a directory of sibling `*.tango.md` documents. OUT is a directory for `tango_gen.c` or an explicit `.c` path. Omit OUT for stdout. The compiler runs entirely in C. Link the generated unit against the referenced tangostd packages and toulmin. See `tests/gen/run.c` for the calling convention.
+
+- `tango_checking(name, ctx, host, &verdict)` calculates the maximum active warrant verdict or −1. Composition preserves graded verdicts, including All and Any.
+- `tango_provide(name, ctx, host)` runs ordered actions. Nested each steps have per-item local writes and a fresh judgment cache. A successful once action records its position on the root context.
+- `tango_internal(kind, name, ctx, host, &done)` handles one event (`on`) or tick (`every`). The host schedules ticks. The until case is evaluated before the body and sets done when it prevails.
+- Use a map context owning `toulmin_value` pointers. Host functions are entries of a `toulmin_registry`. A qualified custom function uses the name `alias.function`. To supply user_data, set a pointer value whose tag and key match, for example `ctx->set(ctx, "tangostd/mail", toulmin_value_ptr("tangostd/mail", &transport, NULL))`. For custom functions use `host/function`. Host evidence must be a transferred `toulmin_value`. Release a returned error with `toulmin_error_free`.
+
+The compiler supports the ordinary Korean and English rule, case and action forms with named input/output blocks. Definitions support inline JSON string lists, JSON list files loaded relative to their document at generation time and named list criteria combined with argument blocks. It rejects unsupported forms including constructor-backed definitions, level/grounds metadata, typed requirements and cross-package case references. Host functions resolve at execution. Each compiled package exports the same entry points and should be linked separately.
 
 ## Install
 

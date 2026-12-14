@@ -1,0 +1,35 @@
+
+struct Item<'a> {
+    local: toulmin::MapContext,
+    parent: &'a dyn Context,
+}
+impl Context for Item<'_> {
+    fn get(&self, key: &str) -> Option<Rc<dyn Any>> {
+        self.local.get(key).or_else(|| self.parent.get(key))
+    }
+    fn set(&self, key: &str, v: Rc<dyn Any>) { self.local.set(key, v); }
+}
+
+fn each(ctx: &dyn Context, list: &str, item: &str,
+        body: impl Fn(&dyn Context, usize) -> Result<(), Failure>) -> Result<(), Failure> {
+    let raw = ctx.get(list).ok_or_else(|| format!("each: missing {list}"))?;
+    let visit = |i: usize, value: Rc<dyn Any>| -> Result<(), Failure> {
+        let child = Item { local: toulmin::MapContext::new(), parent: ctx };
+        child.set(item, value);
+        body(&child, i).map_err(|e| format!("each {list}[{i}]: {e}").into())
+    };
+    type List = Vec<Rc<dyn Any>>;
+    type Map = std::collections::HashMap<String, Rc<dyn Any>>;
+    if let Some(xs) = raw.downcast_ref::<List>() {
+        return xs.iter().enumerate().try_for_each(|(i, x)| visit(i, x.clone()));
+    }
+    macro_rules! vectors {
+        ($($t:ty),*) => {$(
+            if let Some(xs) = raw.downcast_ref::<Vec<$t>>() {
+                return xs.iter().enumerate().try_for_each(|(i, x)| visit(i, Rc::new(x.clone())));
+            }
+        )*}
+    }
+    vectors!(bool,i8,i16,i32,i64,isize,u8,u16,u32,u64,usize,f32,f64,String,&'static str,Map,List);
+    Err(format!("each: {list} must be a list").into())
+}

@@ -1,13 +1,57 @@
-# tango (Rust): `check custom`
+# tango (Rust) — `gen`, `check custom`
 
 [English](README.md)
 
-Go `tango check custom`을 Rust로 옮긴 검사기다. Rust 호스트 함수(rule, do)가
+TANGEUL 문서를 Rust로 변환하고 호스트 함수를 검사한다. Rust 호스트 함수(rule, do)가
 toulmin/rust 함수 계약을 따르는지 검사한다. 쓰임은 둘이다. tangostd/rust를
 검사하고, 사용자의 custom 함수를 검사한다.
 
 소스는 [syn](https://docs.rs/syn)으로 읽기만 한다. 검사 대상을 빌드하거나
 실행하거나 가져오지 않는다.
+
+## Rust 코드 생성
+
+```sh
+tango gen ./rules -t rust -o rules.rs
+tango gen example.tango.md > example.rs
+```
+
+영어 또는 한국어 TANGEUL 문서 하나나 폴더 바로 아래의 `*.tango.md`를 읽는다.
+폴더 안의 문서는 같은 패키지에 속해야 하며 Rust 모듈 하나를 생성한다.
+대상의 기본값은 `rust`다. 출력 경로를 생략하면 표준 출력에 쓴다.
+기존 폴더에 출력할 때는 입력 파일 이름에 `.rs` 확장자를 붙이고, 입력이 폴더면
+`tango.rs`에 쓴다.
+
+생성한 모듈은 `toulmin`을 사용한다. 표준 함수를 호출하면 `tangostd`도 필요하다.
+`mod rules;`로 모듈을 읽고, 직접 작성한 함수는 `toulmin::Registry`에
+문서에 쓴 함수명이나 `별칭.함수명`으로 등록한다. 표준 함수만 쓰면 빈 레지스트리로 충분하다.
+생성 시 이웃 저장소의 `tangostd/rust/src`가 있으면 함수명, 종류, 인자명을 대조한다.
+실행 시 등록된 함수의 종류를 확인하고 사안 판정과 업무 실행 오류를 호출자에게 돌려준다.
+
+```rust
+let ctx = toulmin::MapContext::new();
+let hosts = toulmin::Registry::default();
+let (verdict, evidence) = rules::evaluate("판정", &ctx, &hosts)?;
+rules::execute("검증", &ctx, &hosts)?;
+```
+
+사안은 규칙 조합, 공격, 배제, 가중치, 전체·존재 판정을 지원한다.
+업무는 필수값, 조건과 부정 조건, 확신, 한 번만, 입출력 블록, 중첩 반복을 지원한다.
+같은 조건 사안은 실행 범위마다 한 번 평가한다. 항목별 맥락에서 상위 값을 읽을 수 있고
+쓰기 결과는 해당 항목에만 남는다. 한 번만 실행하는 단계의 성공 기록은 가장 안쪽 항목부터
+바깥 항목까지의 위치를 키로 삼아 루트 맥락에 남긴다. 사안의 필수값은 주석으로 기록하고
+업무의 필수값은 해당 단계에 도달할 때 검사한다. 목록은 기본형 벡터 또는 `Vec<Rc<dyn Any>>`로,
+레코드는 `HashMap<String, Rc<dyn Any>>`로 전달한다.
+
+내부 업무가 있으면 `INTERNAL`에 문서명, 이벤트명 또는 간격 원문, 선택적 주기가
+선언 순서로 담긴다. 호스트가 이벤트나 틱마다 `internal(index, &ctx, &hosts)`를
+호출한다. 틱 사이에 같은 맥락을 유지하면 한 번만 실행한 기록도 유지된다.
+종료 조건이 성립하면 `true`가 반환된다. 오류는 호스트에 전달하며 주기 실행과
+재시도는 호스트가 관리한다. 항목별 반복은 업무에서만 허용한다.
+
+다른 패키지 사안 호출, 근거 계약, 보고 수준, 타입이 명시된 필수값,
+시각 기반 일정과 문자열 목록 리터럴 이외의 정의는 생성 단계에서 거부한다.
+Rust로 직접 생성하고 syn으로 문법을 검사한다. 타입 검증은 호스트 크레이트에서 빌드할 때 이뤄진다.
 
 ## 설치
 

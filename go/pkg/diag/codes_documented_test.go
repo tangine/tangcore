@@ -47,11 +47,10 @@ func TestCodesDocumented(t *testing.T) {
 		}
 		delete(rows, code)
 		name, live := consts[code]
-		if entry.Retired {
-			if live || entry.Name != "" {
-				t.Errorf("retired %s must have no constant", code)
-			}
-		} else if !live || name != entry.Name || strings.TrimSpace(entry.Summary) == "" {
+		if entry.Retired && (live || entry.Name != "") {
+			t.Errorf("retired %s must have no constant", code)
+		}
+		if !entry.Retired && (!live || name != entry.Name || strings.TrimSpace(entry.Summary) == "") {
 			t.Errorf("%s needs a summary and matching constant (Go %q, catalog %q)", code, name, entry.Name)
 		}
 		delete(consts, code)

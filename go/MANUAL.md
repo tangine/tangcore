@@ -40,8 +40,9 @@ your host function or the comparisons of tangostd's `expression` package
 (`` see `expression` from `tangostd/expression` ``) such as `IsAtLeast`,
 `IsIn`, `IsNotEmpty`, declared through See and a `tango:Rules` host rule with `{…}` arguments); combining judgments
 (warrants, rebuttals, exceptions, `checking` another case) is a case; the
-conclusion is the toulmin evaluation. Quantifiers are expressed by case
-combination (a case form judging each element of a list is decision pending).
+conclusion is the toulmin evaluation. Use `all` or `any` to judge a case for each list item.
+An empty list gives +1 for `all` and −1 for `any`. In Provides, use
+`for each` to run a numbered block in list order.
 
 ### Document Shape (7 sections, in order)
 
@@ -52,7 +53,7 @@ combination (a case form judging each element of a list is decision pending).
 | `tango:Definitions` | constants, struct types, inline JSON string-list Backing, and registry-loaded file Backing |
 | `tango:Rules` | named host rules (`` `n` uses `alias`.`F` ``, KO `` `n` 은 … `별칭`.`F` 쓰는 규칙이다 ``); owns `with` criteria and `{…}` arguments and `grounded on` fact contracts. The condition-rule (expression) grammar is removed (TGP-020) |
 | `tango:Cases` | binds named Rules to general/counter/except graph roles and case-specific qualifier/level; also owns attacks, supersedes, and checking. Cases only judge — a `do`/`undo`/`run` edge in a case is an error |
-| `tango:Provides` | external entry points (endpoints); the numbered body runs in order and holds only required inputs and `do` statements, each conditioned on a case (`when`/`unless`) or unconditional; `run`/`check` there is an error |
+| `tango:Provides` | external entry points (endpoints); the numbered body runs in order and supports required inputs, `for each` blocks and conditional or unconditional `do` statements; `run`/`check` there is an error |
 | `tango:Internal` | event/tick-driven triggers with no external caller; the numbered body holds only `do` statements, run in order; `run`/`check` there is an error |
 
 Only `tango:Subject` is required. `tango:Cases`, `tango:Provides` and `tango:Internal` are each optional, but a document needs at least one of them (TGP-005), and a `tango:Cases` section, when present, needs at least one case. A document without cases (an operation document with only Provides and/or Internal) conditions its `do` statements on cases of other documents of the same package; a case of another TANGO package is a `do` condition as `` `alias`.`case` `` (the alias declared in See, TGV-010; a TANGO-package alias, TGV-028; the case present there, TGV-009), and `gen` calls that package's `alias.Checking<Case>`.

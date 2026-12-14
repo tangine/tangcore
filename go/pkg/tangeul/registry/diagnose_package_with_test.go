@@ -1,4 +1,4 @@
-//ff:func feature=tango type=validator control=sequence
+//ff:func feature=tango type=validator control=iteration dimension=1
 //ff:what TestDiagnosePackageWith — reads before a later write, through do arguments and first-judged condition cases of this and a referenced package; unwritten keys only with host keys
 package registry
 

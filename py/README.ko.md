@@ -1,4 +1,20 @@
-# tango (Python) — `check custom`
+# tango (Python) — `gen`, `check custom`
+
+## Python 코드 생성
+
+```sh
+python -m tango gen ./policies -t py -o ./generated
+```
+
+한 폴더의 한글·영문 Markdown 문서를 읽어 패키지 하나를 `<패키지명>_tango.py`로 생성한다. `-o`에 Python 파일을 직접 지정할 수도 있다. Go 도구 없이 동작한다. 표준 함수 참조를 사용하면 tangostd/py가 필요하다.
+
+생성된 `Program(host)`에 로컬 함수 이름과 호출 가능한 객체의 사전을 넘긴다. 외부 패키지의 함수와 사안은 `경로.이름`으로 주입한다. `checking_사안명(ctx)`은 판정값과 근거를 반환한다. `업무명(ctx)`은 선언 순서대로 실행한다. 이름의 공백은 밑줄로 바꾼다.
+
+`모든`과 `하나라도`는 원소마다 판정한다. `각 … 에 대하여`는 업무에서만 가능하다. 반복 안의 맥락 쓰기와 판정 캐시는 한 원소 안에서만 공유한다. `한 번만`은 반복 위치별로 기록한다. 내부 이벤트는 `on_이벤트명`으로 호출하고 `tick_N`은 주기마다 종료 사안을 확인하는 동기 실행 함수다. 호출자가 시작하며 오류는 예외로 전달한다.
+
+생성기는 Markdown을 받는다. GEUL 입력과 보고 레벨은 지원하지 않는다. 외부 패키지의 호스트와 생성자 연결은 호출자가 제공한다.
+
+## 호스트 검사
 
 Go `tango check custom`의 Python 포트다. Python으로 쓴 host 함수(rule·do)가
 toulmin/py 함수 계약대로 쓰였는지 검사한다. tangostd/py 검사와 사용자 커스텀

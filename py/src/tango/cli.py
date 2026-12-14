@@ -1,7 +1,8 @@
-"""The command line: `python -m tango check custom [PATH]` (Go `tango check custom`).
+"""The command line for gen and check custom.
 
 Exit status: 0 success (lint only too), 1 check diagnostics or a path that
 cannot be read, 2 usage mistake, 3 internal error (a tango bug)."""
+
 from __future__ import annotations
 
 import os
@@ -15,6 +16,7 @@ ROOT_USAGE = """Usage:
   tango [command]
 
 Available Commands:
+  gen         Generate Python from TANGEUL Markdown
   check       Check documents and host functions
 
 Flags:
@@ -71,7 +73,11 @@ class UsageError(Exception):
         self.usage = usage
 
 
-def main(argv: list[str] | None = None, stdout: TextIO | None = None, stderr: TextIO | None = None) -> int:
+def main(
+    argv: list[str] | None = None,
+    stdout: TextIO | None = None,
+    stderr: TextIO | None = None,
+) -> int:
     out = stdout or sys.stdout
     err = stderr or sys.stderr
     args = sys.argv[1:] if argv is None else argv
@@ -81,7 +87,9 @@ def main(argv: list[str] | None = None, stdout: TextIO | None = None, stderr: Te
         err.write(f"Error: {e}\n{e.usage}")
         return 2
     except Exception as e:  # a tango bug
-        err.write(f"tango: internal error (please report this bug): {e}\n{traceback.format_exc()}")
+        err.write(
+            f"tango: internal error (please report this bug): {e}\n{traceback.format_exc()}"
+        )
         return 3
 
 
@@ -98,7 +106,12 @@ def _split(args: list[str], usage: str) -> tuple[bool, list[str]]:
         elif a in ("-h", "--help"):
             help_ = True
         else:
-            raise UsageError(f"unknown flag: {a}" if a.startswith("--") else f"unknown shorthand flag: {a!r} in {a}", usage)
+            raise UsageError(
+                f"unknown flag: {a}"
+                if a.startswith("--")
+                else f"unknown shorthand flag: {a!r} in {a}",
+                usage,
+            )
     return help_, pos
 
 
@@ -106,6 +119,8 @@ def _run(args: list[str], out: TextIO, err: TextIO) -> int:
     if not args or args[0] in ("-h", "--help"):
         out.write(ROOT_USAGE)
         return 0
+    if args[0] == "gen":
+        return _generate(args[1:], out, err)
     if args[0] != "check":
         raise UsageError(f'unknown command "{args[0]}" for "tango"', ROOT_USAGE)
     if len(args) == 1 or args[1] in ("-h", "--help"):
@@ -140,4 +155,37 @@ def check_custom(path: str, out: TextIO, err: TextIO) -> int:
     if checks:
         err.write(f"{path}: {checks} check diagnostics\n")
         return 1
+    return 0
+
+
+def _generate(args, out, err):
+    from pathlib import Path
+    from .generate import generate
+
+    usage = "Usage: tango gen PATH [-t py] -o OUT\n"
+    if "-h" in args or "--help" in args:
+        out.write(usage)
+        return 0
+    options, pos = {}, []
+    it = iter(args)
+    for token in it:
+        if token in ("-t", "--target", "-o", "--out"):
+            key = "out" if token in ("-o", "--out") else "target"
+            options[key] = next(it, None)
+        elif token.startswith("-"):
+            raise UsageError(f"unknown flag {token}", usage)
+        else:
+            pos.append(token)
+    if (
+        len(pos) != 1
+        or not options.get("out")
+        or options.get("target", "py") not in ("py", "python")
+    ):
+        raise UsageError("expected one input, Python target and output path", usage)
+    try:
+        output = generate(Path(pos[0]), Path(options["out"]))
+    except (OSError, ValueError, SyntaxError) as e:
+        err.write(f"{e}\n")
+        return 1
+    out.write(f"{output}\n")
     return 0

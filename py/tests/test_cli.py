@@ -93,7 +93,7 @@ def test_file_path_exit_1(tmp_path):
     (["check", "custom", "a", "b"], "Error: accepts at most 1 arg(s), received 2\n"),
     (["check", "custom", "--strict"], "Error: unknown flag: --strict\n"),
     (["check", "md"], 'Error: unknown command "md" for "tango check"\n'),
-    (["gen"], 'Error: unknown command "gen" for "tango"\n'),
+    (["gen"], 'Error: expected one input, Python target and output path\n'),
 ])
 def test_usage_errors_exit_2(args, msg):
     code, out, err = run(args)

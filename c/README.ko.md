@@ -1,4 +1,4 @@
-# tango (C) — `check custom`
+# tango (C) — `gen`, `check custom`
 
 [English](README.md)
 
@@ -10,6 +10,17 @@ C 호스트 함수(rule, do)가 toulmin/c 함수 계약대로 쓰였는지 검�
 libclang은 쓰지 않는다. 파서는 손으로 쓴 작은 C 읽개다(주석, 문자열,
 `#include` 줄, 괄호를 읽고, 그다음 최상위 선언과 함수 정의를 읽는다). 아래
 모양을 가리는 데 필요한 만큼만 읽는다.
+
+## C 생성
+
+`build/tango gen PATH -t c -o OUT`에서 대상 언어 기본값은 C다. PATH는 마크다운 파일 또는 같은 폴더의 `*.tango.md` 문서 묶음이다. OUT이 폴더면 `tango_gen.c`를 쓰고, `.c` 경로면 해당 파일을 쓴다. 생략하면 표준 출력에 쓴다. Go 도구 없이 실행한다. 생성한 C 파일은 참조하는 tangostd 패키지와 toulmin에 링크한다. 호출 예시는 `tests/gen/run.c`에 있다.
+
+- `tango_checking(name, ctx, host, &verdict)`는 활성 일반 규칙의 최댓값을 반환한다. 없으면 −1이다. 다른 사안의 연속 판정값을 All과 Any에서도 그대로 쓴다.
+- `tango_provide(name, ctx, host)`는 업무를 순서대로 실행한다. 중첩 반복의 각 원소는 쓰기 영역과 사안 캐시를 따로 갖는다. 한 번만 실행하는 단계는 성공했을 때만 루트 맥락에 위치별로 기록한다.
+- `tango_internal(kind, name, ctx, host, &done)`은 이벤트(`on`) 또는 틱(`every`) 한 번을 처리한다. 주기 호출은 호스트가 담당한다. 각 틱 시작 전에 종료 사안을 판정하고 성립하면 done을 켠다.
+- 맥락에 `toulmin_value_release` 소멸자를 등록한다. host는 사용자 함수 레지스트리이며 별칭이 붙은 함수 이름은 `별칭.함수명`이다. user_data는 키와 태그가 일치하는 포인터로 주입한다. 예를 들어 `ctx->set(ctx, "tangostd/mail", toulmin_value_ptr("tangostd/mail", &transport, NULL))`이다. 사용자 함수는 `host/함수명`을 쓴다. 규칙의 근거는 소유권을 넘기는 `toulmin_value`이며 반환 오류는 `toulmin_error_free`로 해제한다.
+
+한국어·영어 규칙, 사안, 업무와 이름 붙인 입력·출력 블록을 지원한다. 정의는 JSON 문자열 목록과 문서 상대 경로의 JSON 목록 파일을 지원한다. 목록은 생성할 때 읽어 내장하며 기준절에 이름과 인자 블록을 함께 쓸 수 있다. 생성자형 정의, 보고 수준·근거 메타데이터, 타입이 붙은 필수 입력, 다른 패키지 사안 참조는 지원하지 않는다. 호스트 함수는 실행 시 찾는다. 생성된 패키지들은 같은 진입점 이름을 쓰므로 별도로 링크한다.
 
 ## 설치
 

@@ -578,6 +578,36 @@ fn func_variant(e: &Expr) -> Option<(Kind, String)> {
     }
 }
 
+/// Extract the same literal registry as check custom, for generator call validation.
+pub(crate) fn signatures(src: &str) -> Result<HashMap<String, (Kind, toulmin::Usage)>, String> {
+    let file = syn::parse_file(src).map_err(|e| e.to_string())?;
+    let entries = file
+        .items
+        .iter()
+        .find_map(|i| match i {
+            Item::Static(item) if item.ident == "FUNCS" => registry_elems(&item.expr),
+            _ => None,
+        })
+        .ok_or("missing or unsupported FUNCS")?;
+    let mut result = HashMap::new();
+    for entry in entries {
+        let Expr::Tuple(tuple) = strip(entry) else {
+            return Err("invalid FUNCS entry".into());
+        };
+        if tuple.elems.len() != 2 {
+            return Err("invalid FUNCS entry length".into());
+        }
+        let name = str_lit(&tuple.elems[0]).ok_or("invalid function name")?;
+        let (func, usage) = read_entry(&tuple.elems[1])?;
+        let (kind, _) = func.and_then(func_variant).ok_or("invalid function kind")?;
+        let usage = toulmin::parse_usage(&usage).map_err(|e| e.to_string())?;
+        if result.insert(name.clone(), (kind, usage)).is_some() {
+            return Err(format!("duplicate FUNCS entry {name}"));
+        }
+    }
+    Ok(result)
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;

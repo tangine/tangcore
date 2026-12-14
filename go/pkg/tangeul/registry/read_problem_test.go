@@ -1,4 +1,4 @@
-//ff:func feature=tango type=rule control=sequence
+//ff:func feature=tango type=rule control=iteration dimension=1
 //ff:what TestReadProblem — a read is fine after a write, at or after a required line or for a host key; early or unknown reads are problems
 package registry
 

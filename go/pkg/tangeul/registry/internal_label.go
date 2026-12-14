@@ -1,4 +1,4 @@
-//ff:func feature=tango type=util control=selection
+//ff:func feature=tango type=util control=sequence
 //ff:what internalLabel — how a message names an internal body: its event or its interval
 package registry
 

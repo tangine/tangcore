@@ -1,0 +1,216 @@
+use super::*;
+
+pub(super) fn parse(src: &str) -> Res<Document> {
+    let names = [
+        "Subject",
+        "See",
+        "Definitions",
+        "Rules",
+        "Cases",
+        "Provides",
+        "Internal",
+        "주제",
+        "참조",
+        "정의",
+        "규칙",
+        "사안",
+        "업무",
+        "내부",
+    ];
+    let mut doc = Document::default();
+    let mut locale = None;
+    let mut fence = None;
+    let mut section = None;
+    let mut sections = BTreeSet::new();
+    let mut current = String::new();
+    let mut numbers = Vec::new();
+    for (i, line) in src.lines().enumerate() {
+        let number = i + 1;
+        let line = line.trim_end();
+        if line.is_empty() {
+            continue;
+        }
+        if line.starts_with("\x60\x60\x60") || line.starts_with("~~~") {
+            let mark = &line[..3];
+            if fence == Some(mark) {
+                fence = None
+            } else if fence.is_none() {
+                fence = Some(mark)
+            }
+            continue;
+        }
+        if fence.is_some() {
+            continue;
+        }
+        if line.starts_with('#') {
+            current.clear();
+            section = None;
+            if let Some(name) = line.strip_prefix("## tango:") {
+                let index = names
+                    .iter()
+                    .position(|n| *n == name)
+                    .ok_or_else(|| format!("{number}: unknown section {name}"))?;
+                if !sections.insert(index) {
+                    return Err(format!("{number}: duplicate section {name}"));
+                }
+                doc.ko = index >= 7;
+                if locale.replace(doc.ko).is_some_and(|prev| prev != doc.ko) {
+                    return Err(format!("{number}: mixed document locales"));
+                }
+                section = Some(index % 7);
+            }
+            continue;
+        }
+        let Some(sec) = section else { continue };
+        let k = doc.ko;
+        let at = |msg: &str| format!("{number}: {msg}: {line}");
+        if let Some(s) = line.strip_prefix("- ") {
+            numbers.clear();
+            if s.starts_with("~~") && s.ends_with("~~") {
+                continue;
+            }
+            let result = match sec {
+                0 => {
+                    let c = pair("this document is %N of %N", "이 문서는 %N 의 %N 이다", s, k)
+                        .ok_or_else(|| at("invalid subject"))?;
+                    if !doc.subject.is_empty() {
+                        return Err(at("duplicate subject"));
+                    }
+                    doc.package = c[if k { 1 } else { 2 }].clone();
+                    doc.subject = c[if k { 2 } else { 1 }].clone();
+                    Ok(())
+                }
+                1 => {
+                    let c = pair("see %N from %N", "%N (?:은|는) %N 에서 참조한다", s, k)
+                        .ok_or_else(|| at("invalid reference"))?;
+                    if c[2]
+                        .split('/')
+                        .next()
+                        .is_some_and(|x| x.contains('.') && x != "." && x != "..")
+                    {
+                        return Err(at("expected logical path"));
+                    }
+                    insert(&mut doc.aliases, &c[1], c[2].clone())
+                }
+                2 => {
+                    let c = pair(
+                        r"%N means (\[.*\])",
+                        r"%N (?:은|는) (\[.*\]) (?:을|를) 뜻한다",
+                        s,
+                        k,
+                    )
+                    .ok_or_else(|| at("expected a string-list definition"))?;
+                    let strings = values::list(&c[2]).map_err(|e| at(&e))?;
+                    let items = strings
+                        .iter()
+                        .map(|s| format!("{s:?}.to_string()"))
+                        .collect::<Vec<_>>()
+                        .join(",");
+                    insert(
+                        &mut doc.definitions,
+                        &c[1],
+                        format!("toulmin::StringListSpec::new({:?},&[{items}])", c[1]),
+                    )
+                }
+                3 => {
+                    let c = pair(
+                        r"%N uses %F(?: with (.+?))?",
+                        r"%N (?:은|는) (?:(.+?) (?:을|를) 기준으로 하는 )?%F 쓰는 규칙이다",
+                        s,
+                        k,
+                    )
+                    .ok_or_else(|| at("invalid predicate or unsupported ground contract"))?;
+                    let (name, args) = if k { (&c[3], &c[2]) } else { (&c[2], &c[3]) };
+                    insert(
+                        &mut doc.rules,
+                        &c[1],
+                        Call {
+                            name: reference(name),
+                            inputs: args.clone(),
+                        },
+                    )
+                }
+                4 | 5 => {
+                    let c = if sec == 4 {
+                        pair("in case of %N", "%N 의 경우에", s, k)
+                    } else {
+                        pair("provides %N", "%N (?:을|를) 한다면", s, k)
+                    }
+                    .ok_or_else(|| at("invalid declaration"))?;
+                    current = c[1].clone();
+                    insert(
+                        if sec == 4 {
+                            &mut doc.cases
+                        } else {
+                            &mut doc.endpoints
+                        },
+                        &current,
+                        vec![],
+                    )
+                }
+                _ => {
+                    doc.internal
+                        .push(internal::parse(s, k).map_err(|e| at(&e))?);
+                    current = doc.internal.len().to_string();
+                    Ok(())
+                }
+            };
+            result.map_err(|e| at(&e))?;
+        } else {
+            let c = captures(r"( +)([1-9][0-9]*)\. (.+)", line)
+                .ok_or_else(|| at("expected list item"))?;
+            let d = c[1].len() / 2;
+            if current.is_empty()
+                || c[1].len() % 2 != 0
+                || d > numbers.len() + 1
+                || sec != 5 && d != 1
+            {
+                return Err(at("invalid body indentation"));
+            }
+            numbers.resize(d, 0usize);
+            numbers[d - 1] += 1;
+            if c[2] != numbers[d - 1].to_string() {
+                return Err(at("nonconsecutive step number"));
+            }
+            if c[3].starts_with("~~") && c[3].ends_with("~~") {
+                continue;
+            }
+            if sec == 6 {
+                if c[3].starts_with("for each ")
+                    || c[3].ends_with("에 대하여")
+                    || c[3].ends_with("is required")
+                    || c[3].ends_with("필수다")
+                {
+                    return Err(at("expected internal action"));
+                }
+                doc.internal
+                    .last_mut()
+                    .ok_or_else(|| at("missing internal declaration"))?
+                    .lines
+                    .push(Line {
+                        number,
+                        depth: d,
+                        text: c[3].clone(),
+                    });
+                continue;
+            }
+            let groups = if sec == 4 {
+                &mut doc.cases
+            } else {
+                &mut doc.endpoints
+            };
+            groups
+                .get_mut(&current)
+                .ok_or_else(|| at("missing declaration"))?
+                .push(Line {
+                    number,
+                    depth: d,
+                    text: c[3].clone(),
+                });
+        }
+    }
+    if doc.subject.is_empty() {
+        return Err("missing subject".into());
+    }
+    Ok(doc)
+}

@@ -1,4 +1,4 @@
-# tango (TypeScript) — `check custom`
+# tango (TypeScript) — `gen`, `check custom`
 
 A TypeScript port of Go's `tango check custom`. It checks that TypeScript
 host functions (rule and do) are written to the toulmin/ts function
@@ -20,6 +20,22 @@ npm link        # optional: puts the `tango` command on PATH
 
 It was tested with Node.js 22. toulmin/ts must be built (`dist/`) because
 `parseUsage` is taken from it.
+
+## Generate TypeScript
+
+```sh
+tango gen rules.tango.md -t ts -o generated/rules.ts
+tango gen ./documents -o ./generated
+```
+
+The generator runs entirely in TypeScript. A single file defaults to stdout. Directory input requires an output directory and processes the immediate `*.tango.md` files, parsing them all before writing one module per document. Install `toulmin` and the modules named in See. Each host module must export `Funcs`.
+
+Documents in one directory must name the same package and use distinct subject, rule, case and endpoint names. A document can refer to another document's rules and cases, including in conditions and timer termination checks. References to a rule resolve its imports and definitions in the declaring document. Generate the whole directory to resolve sibling names. Case `is required` fields are descriptive. Endpoint requirements are checked at execution time.
+
+- `cases["gate"](ctx, local)` returns the active evaluation results. Nested judgments and conditions take their maximum verdict, or -1 for an empty result. Pass a `Registry` as `local` for unqualified functions.
+- `await provides["inspect"](ctx, local)` executes ordered steps. Each iteration has a fresh scope with parent reads. Successful `once` calls persist by outer context and nested position.
+- `internal` lists triggers in source order. Wire events in the host. Call `await internal[i].run(ctx, local)` for an event or timer. Timers accept an optional third `AbortSignal`, test the termination case before each tick, and continue after a failed tick. Intervals must be whole milliseconds in 1–2147483647.
+- English and Korean support general, counter and except rules, attacks, supersession, local case composition, all/any, nested endpoint loops, events and timers. Cross-package cases, file/structure/typed definitions, grounds, reporting levels, legacy `using` and time-of-day schedules are unsupported. Host lookup and kind checks run when the generated functions execute. The generator does not implement Go's complete document checker or effect summaries.
 
 ## Usage
 
