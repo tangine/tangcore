@@ -3,8 +3,7 @@
 package custom
 
 // isIOImport reports whether a custom function may not import path: it is
-// one of ioImports or below one, and not one of ioImportsAllowed (pgx's
-// value types) or below one.
+// a database import or an I/O package listed in ioImports or below one.
 func isIOImport(path string) bool {
-	return underPath(path, ioImports) && !underPath(path, ioImportsAllowed)
+	return isDBImport(path) || underPath(path, ioImports)
 }

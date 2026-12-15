@@ -19,7 +19,11 @@ func dbImportDiags(pkgs []Package) []Diagnostic {
 	}
 	var diags []Diagnostic
 	for _, p := range pkgs {
+		model := isDuckDBModel(p)
 		for _, imp := range p.Imports {
+			if model && (imp.Path == "database/sql" || imp.Path == duckDBDriver) {
+				continue
+			}
 			chain := []string{p.Path, imp.Path}
 			if _, read := imports[imp.Path]; read && !isDBImport(imp.Path) {
 				chain = append([]string{p.Path}, dbImportChain(imp.Path, imports, map[string]bool{})...)

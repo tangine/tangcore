@@ -26,7 +26,8 @@ func newTarget(path string) (root string, t target, ok bool) {
 	t.module = module
 	for _, base := range []string{tangostdModule, "github.com/toulminhq/tangomodel/go", "github.com/toulminhq/tangoauth/go", "github.com/toulminhq/tangoweb/go", "github.com/toulminhq/tangobiz/go", "github.com/toulminhq/tangoinfra/go", "github.com/toulminhq/tangoast/go"} {
 		if module == base || strings.HasPrefix(module, base+"/") {
-			t.std = true
+			// A specs/internal tree always contains custom host functions.
+			t.std = !layout
 			break
 		}
 	}

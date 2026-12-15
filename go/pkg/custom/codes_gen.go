@@ -20,8 +20,8 @@ const (
 	CodeFuncsEntry    = "TSV-008" // Funcs entry of a checked package is not a rule or do function of that package
 	CodeFuncsUsage    = "TSV-009" // Usage of a Funcs entry in a checked package is invalid (toulmin.ParseUsage rejects it, or a rule has out:)
 	CodeUnregistered  = "TSV-010" // exported rule or do function of a checked package is missing from its var Funcs
-	CodeIO            = "TSV-011" // custom Go code (not the tangostd module) does I/O (imports a database, network, process or file I/O package, or calls a file function of os)
-	CodeDBImport      = "TSV-012" // tangostd code imports a SQL database access package (database/sql, pgx but pgx/v5/pgtype, lib/pq), directly or through another package read in the same run
+	CodeIO            = "TSV-011" // custom Go code does I/O (imports a database, network, process or file I/O package, or calls a file function of os)
+	CodeDBImport      = "TSV-012" // standard Go code imports a SQL package outside its model boundary, directly or through another package read in the same run
 	CodeDBContract    = "TSV-013" // interface.yaml of a tangostd package declares a database contract (SQL port, canonical DDL or queries, SQL statement or postgres implementation)
 	CodeStub          = "TSV-014" // rule or do function of a checked package is a stub (its body is empty, a lone panic, or a single return of zero values)
 	CodePanic         = "TSV-015" // custom Go code calls panic outside an init function

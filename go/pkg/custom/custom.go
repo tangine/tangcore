@@ -6,8 +6,8 @@
 // for the user's own functions under specs/internal.
 //
 // Two targets share the contract rules (placement, Go syntax, the Funcs
-// registry and Usage): the tangostd module (std, found from the nearest
-// go.mod) may not access a database (TSV-012, TSV-013), and custom
+// registry and Usage): standard modules use the SQL model boundary
+// (TSV-012, TSV-013), and custom
 // functions (everything else, yongol specs/internal among them) may not
 // do I/O (TSV-011). The parsed packages are the model yongol's cross
 // checks use (TANGO references, Usage names, binding fields, imports).

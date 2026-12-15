@@ -21,10 +21,11 @@ PATH ("." when omitted) is a folder: one Go package, or a tree of packages
 read recursively. A yongol specs folder (it holds manifest.yaml) stands for
 its internal/ folder, which gets the specs layout rules too.
 
-The target is decided by the nearest go.mod above PATH, with no flag: the
-tangostd module (github.com/toulminhq/tangostd/go or a module below it) may
-not access a database (TSV-012 imports, TSV-013 interface.yaml contracts);
-any other code is custom and may not do I/O (TSV-011).
+Standard modules are identified by the nearest go.mod above PATH. Their
+functions may not access SQL databases (TSV-012 imports, TSV-013
+interface.yaml contracts). Only the separate tangomodel/go/duckdb SQL
+model may import database/sql and its DuckDB driver. Custom functions,
+including specs/internal, may not do I/O (TSV-011).
 
 Every diagnostic is one line on stdout, sorted by file, line, column and
 code, followed by a count:

@@ -13,7 +13,7 @@
 TANGO가 부르는 Go host 함수(rule, do — 패키지의 `var Funcs = toulmin.Registry{…}`에 등록한 것)와 그 보조 코드를 읽어 함수 계약으로 검사한다. 대상은 둘이다:
 
 - **custom**: 사용자가 쓴 커스텀 함수(yongol specs의 `specs/internal/**`, 또는 아무 Go 모듈). 받은 값만 처리하고 I/O를 하지 않는다(TSV-011).
-- **std**: tangostd 모듈(`github.com/toulminhq/tangostd/go`와 그 아래 모듈). 파일·세션·캐시 같은 I/O는 하지만 DB에는 닿지 않는다(TSV-012, TSV-013).
+- **std** 그룹은 tangostd, tangomodel, tangoauth, tangoweb, tangobiz, tangoinfra, tangoast의 Go 모듈과 하위 모듈이다. SQL 접근은 TSV-012·TSV-013으로 제한한다. 별도 `tangomodel/go/duckdb` 모듈의 루트 패키지에만 `database/sql`과 DuckDB Go 드라이버 직접 참조를 허용한다.
 
 파싱 결과는 모델(`[]Package`)이고, yongol은 `yongol.Fullstack.Custom`에 담아 교차 검사에 쓴다.
 
@@ -76,7 +76,7 @@ std·custom은 PATH에서 위로 가장 가까운 `go.mod`의 `module`로 정한
 | TSV-009 | 공통 | `Funcs` 항목의 Usage 무효(`toulmin.ParseUsage` 오류, rule의 `out:`) |
 | TSV-010 | 공통 | rule·do 꼴의 공개 함수가 `Funcs`에 없음 |
 | TSV-011 | custom | I/O 패키지 import나 `os` 파일 함수(`yongl import` 생성 파일 제외) |
-| TSV-012 | std | SQL DB 패키지 import(`database/sql`, `pgx`(`pgx/v5/pgtype` 제외), `lib/pq`), 직접 또는 같은 실행에서 읽은 패키지를 거쳐 |
+| TSV-012 | std | SQL Model 경계 밖의 DB 패키지·DuckDB 모델 직접 참조와 같은 실행에서 발견한 간접 참조 |
 | TSV-013 | std | `interface.yaml`이 DB 계약을 적음(SQL 포트, canonical DDL·쿼리, SQL 문, postgres 구현) |
 | TSV-014 | 공통 | rule·do 꼴 함수가 스텁(빈 본문, `panic` 하나, 영값만 돌려주는 `return` 하나) |
 | TSV-015 | custom | `panic` 호출 |

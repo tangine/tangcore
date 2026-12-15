@@ -12,8 +12,8 @@ package custom
 // other files are not looked at, and a package's Path is its import path
 // (module + folder) or, outside a module, its slash path below PATH.
 //
-// std is true when the nearest go.mod above PATH declares the tangostd
-// module or a module below it: the database rules (TSV-012, TSV-013) run
+// std is true outside the specs layout when the nearest go.mod declares a
+// standard module or a module below it. The database rules (TSV-012, TSV-013) run
 // and the custom I/O rule (TSV-011) does not. module is that go.mod's
 // module path ("" when none) and modRel the slash path of the root
 // below the module folder ("" at the module folder).

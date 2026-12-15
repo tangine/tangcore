@@ -4,7 +4,7 @@
 # legacy of each code is its old CF code (CFP-/CFV-, before the user code
 # became the SSOT TS, or the old yongol XFF/PRV rule a code took over).
 # TSV-011 and TSV-015 to TSV-020 hold for custom code only, TSV-012 and
-# TSV-013 for the tangostd module only; the rest hold for both.
+# TSV-013 for standard modules only. The rest hold for both.
 # Examples written as "-- <path> --" blocks are file trees under specs/internal/,
 # or, when they hold a go.mod, a module tree; the package tests write them out
 # and parse them (bad gives the code, good gives none).
@@ -389,7 +389,7 @@
 
 - code: TSV-011
   name: CodeIO
-  summary: custom Go code (not the tangostd module) does I/O (imports a database, network, process or file I/O package, or calls a file function of os)
+  summary: custom Go code does I/O (imports a database, network, process or file I/O package, or calls a file function of os)
   explain: |
     A custom function only computes on the values TANGO passes in and
     returns: each layer owns its I/O. The database is read and written
@@ -401,7 +401,10 @@
     generated wiring.
     Forbidden imports, with their sub-paths: database/sql,
     github.com/jackc/pgx (but github.com/jackc/pgx/v5/pgtype and below,
-    value types only, are allowed), github.com/lib/pq, net/http, net/rpc,
+    value types only, are allowed), github.com/lib/pq,
+    github.com/toulminhq/tangomodel/go/duckdb, github.com/duckdb/duckdb-go,
+    github.com/duckdb/duckdb-go-bindings, go.duckdb.org/libduckdb,
+    net/http, net/rpc,
     net/smtp, google.golang.org/grpc, os/exec, io/ioutil,
     github.com/redis/go-redis, github.com/go-redis/redis,
     github.com/aws/aws-sdk-go, github.com/aws/aws-sdk-go-v2. Package os
@@ -434,19 +437,19 @@
 
 - code: TSV-012
   name: CodeDBImport
-  summary: tangostd code imports a SQL database access package (database/sql, pgx but pgx/v5/pgtype, lib/pq), directly or through another package read in the same run
+  summary: standard Go code imports a SQL package outside its model boundary, directly or through another package read in the same run
   explain: |
-    The database belongs to yongol models, which TANGO documents call;
-    tangostd functions do not access a database (tangostd README "No
-    Database Access"). An import of database/sql, github.com/jackc/pgx
-    (but github.com/jackc/pgx/v5/pgtype and below, value types only) or
-    github.com/lib/pq, each with its sub-paths, is reported at the import;
-    so is an import of another package read in the same run (under the
-    checked folder) that reaches one of them, with the chain of imports in
-    the message. Only the tangostd module (the nearest go.mod declares
-    github.com/toulminhq/tangostd/go or a module below it) is checked;
-    _test.go files are not read. This was the tangostd root test
-    TestNoDBImport.
+    Standard functions pass SQL access to models called from TANGO.
+    Checked imports include database/sql, github.com/jackc/pgx (except
+    pgx/v5/pgtype value types), github.com/lib/pq, github.com/duckdb/duckdb-go,
+    github.com/duckdb/duckdb-go-bindings, go.duckdb.org/libduckdb,
+    github.com/toulminhq/tangomodel/go/duckdb and their subpackages.
+    An import reaching one through packages read in the same run is
+    reported with its import chain. Test files are ignored.
+    Only package duckdb at the root of its own module declared as
+    github.com/toulminhq/tangomodel/go/duckdb may directly import
+    database/sql and github.com/duckdb/duckdb-go/v2. This exception does
+    not extend to its subpackages, callers, or interface.yaml contracts.
   example:
     bad: |
       -- go.mod --
@@ -466,7 +469,7 @@
       import "github.com/jackc/pgx/v5/pgtype"
 
       var Zero pgtype.Text
-  fix: Remove the database access from tangostd; read and write the database through a yongol model called from the TANGO document and pass the values in.
+  fix: Pass SQL results to standard functions through a model called from TANGO.
 
 - code: TSV-013
   name: CodeDBContract

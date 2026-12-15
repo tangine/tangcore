@@ -2,6 +2,11 @@ package custom
 
 import "regexp"
 
+const (
+	duckDBModule = "github.com/toulminhq/tangomodel/go/duckdb"
+	duckDBDriver = "github.com/duckdb/duckdb-go/v2"
+)
+
 // dbImports are the import paths a tangostd function may not use, each
 // with its sub-paths (TSV-012): the SQL database access packages. pgx's
 // value types (ioImportsAllowed) stay allowed. The database belongs to
@@ -11,6 +16,10 @@ var dbImports = []string{
 	"database/sql",
 	"github.com/jackc/pgx",
 	"github.com/lib/pq",
+	duckDBModule,
+	"github.com/duckdb/duckdb-go",
+	"github.com/duckdb/duckdb-go-bindings",
+	"go.duckdb.org/libduckdb",
 }
 
 // dbContractSigns are the independent signs that an interface.yaml makes
@@ -29,4 +38,4 @@ var dbContractSigns = []struct {
 }
 
 // dbRoute is the way out every TSV-012 and TSV-013 message ends with.
-const dbRoute = "tangostd does not access a database: the database belongs to yongol models called by TANGO documents"
+const dbRoute = "keep SQL access in the model called from TANGO and pass its results to standard functions"

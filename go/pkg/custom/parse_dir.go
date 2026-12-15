@@ -26,8 +26,8 @@ import (
 // not an import path element (TSP-006) are reported and not read, and
 // hidden entries, .md notes, _test.go files and testdata/ folders are
 // ignored. Every package gets the function contract rules (TSV-001 …
-// TSV-010). When the nearest go.mod declares the tangostd module (or one
-// below it) the target is std: no database access (TSV-012 imports,
+// TSV-010). Outside the specs layout, standard modules enforce the
+// database boundary (TSV-012 imports,
 // TSV-013 interface.yaml contracts) instead of the custom no-I/O rule
 // (TSV-011). Packages come in path order (a folder before the folders
 // inside it); diagnostics are sorted by position.
