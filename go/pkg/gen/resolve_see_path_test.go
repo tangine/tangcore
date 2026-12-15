@@ -13,6 +13,7 @@ func TestResolveSeePath(t *testing.T) {
 	}{
 		{"tango prefix maps to the tango module's pkg", "tango/orders", "example.com/m", "github.com/toulminhq/tango/go/pkg/orders"},
 		{"tangostd prefix maps to the tangostd module", "tangostd/errors", "example.com/m", "github.com/toulminhq/tangostd/go/errors"},
+		{"source", "tangostd/source", "", "github.com/toulminhq/tangoast/go/source"},
 		{"file", "tangostd/file", "example.com/app", "github.com/toulminhq/tangomodel/go/file"},
 		{"policy", "tangostd/policy", "example.com/app", "github.com/toulminhq/tangobiz/go/policy"},
 		{"mail", "tangostd/mail", "example.com/app", "github.com/toulminhq/tangoinfra/go/mail"},

@@ -4,6 +4,8 @@ package gen
 
 func standardModule(name string) string {
 	switch name {
+	case "source":
+		return "tangoast/"
 	case "file", "storage", "session", "cache", "pgtypex":
 		return "tangomodel/"
 	case "auth", "authz", "mfa", "crypto", "redact":
