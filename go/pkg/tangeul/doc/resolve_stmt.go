@@ -56,8 +56,11 @@ func ResolveStmt(d *Doc, ref StmtRef) (any, error) {
 		}
 		return a.Rules[ref.Path[0]], nil
 	case toulmin.SectionCases:
+		if len(ref.Path) == 2 && ref.Path[1] == 0 && ref.Path[0] >= 0 && ref.Path[0] < len(a.AbstractCases) {
+			return a.AbstractCases[ref.Path[0]], nil
+		}
 		if len(ref.Path) != 1 && len(ref.Path) != 3 {
-			return nil, fmt.Errorf("tangeul/doc: Cases Path must be [i] or [i,sk,si], got %v", ref.Path)
+			return nil, fmt.Errorf("tangeul/doc: Cases Path must be [i], [i,0] (abstract) or [i,sk,si], got %v", ref.Path)
 		}
 		if ref.Path[0] < 0 || ref.Path[0] >= len(a.Cases) {
 			return nil, fmt.Errorf("tangeul/doc: Cases index %d out of range (%d)", ref.Path[0], len(a.Cases))

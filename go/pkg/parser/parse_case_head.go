@@ -15,7 +15,10 @@ import (
 func parseCaseHead(it item, path string) (ast.Case, error) {
 	rest, ok := takeKeyword(it.Text, "in case of")
 	if !ok {
-		return ast.Case{}, errAt(path, it.Line, diag.CodeUnknownStatement, "expected 'in case of `name`', got %q", it.Text)
+		rest, ok = takeKeyword(it.Text, "define the case of")
+	}
+	if !ok {
+		return ast.Case{}, errAt(path, it.Line, diag.CodeUnknownStatement, "expected 'in case of `name`' or 'define the case of `name`', got %q", it.Text)
 	}
 	name, rest, nameSpan, ok := takeBacktickAt(rest, it.at())
 	if !ok {

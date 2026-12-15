@@ -42,6 +42,9 @@ func (KoCodec) RenderStmt(d *doc.Doc, ref doc.StmtRef) (string, error) {
 	case ast.InlineRule:
 		return renderInlineRuleKo(v)
 	case ast.Case:
+		if len(ref.Path) == 2 {
+			return "`" + v.Name + "` 의 경우를 정하라", nil
+		}
 		return renderCaseKo(v), nil
 	case ast.Require:
 		return renderRequireKo(v), nil

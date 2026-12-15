@@ -16,7 +16,10 @@ func parseCaseItem(it item, path string) (ast.Case, error) {
 		return ast.Case{}, trailOrMiss(it, err, func(x item) error {
 			_, err := parseCaseHead(x, path)
 			return err
-		}, "case")
+		}, "case", "define")
+	}
+	if _, required := takeKeyword(it.Text, "define the case of"); required {
+		return c, rejectChildren(it, path)
 	}
 	var errs []error
 	for _, child := range it.Children {

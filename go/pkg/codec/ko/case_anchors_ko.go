@@ -4,6 +4,7 @@ package ko
 
 import (
 	"errors"
+	"strings"
 
 	"github.com/geul-org/gogeul/pkg/toulmin"
 
@@ -30,7 +31,14 @@ func caseAnchorsKo(a *ast.Document, items []scan.Item, path string) ([]doc.Block
 			errs = append(errs, trailOrMissKo(it, err, func(x scan.Item) error {
 				_, err := caseHeadKo(x, path)
 				return err
-			}, "경우에"))
+			}, "경우에", "정하라"))
+			continue
+		}
+		if strings.HasSuffix(strings.TrimSpace(it.Text), "정하라") {
+			errs = append(errs, noChildrenKo(it, path))
+			i := len(a.AbstractCases)
+			a.AbstractCases = append(a.AbstractCases, c)
+			anchors = append(anchors, doc.Block{Kind: doc.StmtBlock, Span: it.Span.Doc(), Ref: doc.StmtRef{Sec: toulmin.SectionCases, Path: []int{i, 0}}})
 			continue
 		}
 		errs = append(errs, orderedBodyKo(it.Children, "사안", path)...)

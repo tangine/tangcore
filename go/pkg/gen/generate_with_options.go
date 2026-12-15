@@ -10,5 +10,8 @@ import "github.com/toulminhq/tangocore/go/pkg/ast"
 // than one document are generated together with GeneratePackage, which writes
 // the helpers once.
 func GenerateWithOptions(doc *ast.Document, opts GenerateOptions) (string, error) {
+	if err := checkCaseBindings([]*ast.Document{doc}); err != nil {
+		return "", err
+	}
 	return generateDocument(doc, opts, true)
 }

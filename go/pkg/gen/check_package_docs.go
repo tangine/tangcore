@@ -24,5 +24,5 @@ func checkPackageDocs(docs []*ast.Document, opts []GenerateOptions) error {
 			return fmt.Errorf("gen: package: %s declares package %q, %s declares %q", d.Path, d.Package, docs[0].Path, docs[0].Package)
 		}
 	}
-	return nil
+	return checkCaseBindings(docs)
 }

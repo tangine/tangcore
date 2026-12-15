@@ -2,7 +2,11 @@
 //ff:what renderBlock — render one Block for mode 2 (prose verbatim, section header, or codec statement)
 package doc
 
-import "fmt"
+import (
+	"fmt"
+
+	"github.com/geul-org/gogeul/pkg/toulmin"
+)
 
 // renderBlock renders a single Block for mode 2 (README contract §3): a
 // ProseBlock is replayed verbatim from Source, a SectionBlock heading is
@@ -31,7 +35,7 @@ func renderBlock(d *Doc, c Codec, b Block, i int) ([]byte, error) {
 			return nil, err
 		}
 		level, marker := 0, "- "
-		if len(b.Ref.Path) >= 2 {
+		if len(b.Ref.Path) >= 2 && !(b.Ref.Sec == toulmin.SectionCases && len(b.Ref.Path) == 2) {
 			level, marker = 1, sourceMarker(d.Source, b.Span.Off)
 		}
 		return renderStmtBlock(stmt, level, marker), nil

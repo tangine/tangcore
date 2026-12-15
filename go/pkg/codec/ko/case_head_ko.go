@@ -14,9 +14,13 @@ func caseHeadKo(it scan.Item, path string) (ast.Case, error) {
 	if err != nil {
 		return ast.Case{}, err
 	}
-	caps, ok := matchPatternKo(caseHeadPatKo, toks)
+	pattern, final, form := caseHeadPatKo, "경우에", "`X` 의 경우에"
+	if lastWordKo(toks) == "정하라" {
+		pattern, final, form = abstractCasePatKo, "정하라", "`X` 의 경우를 정하라"
+	}
+	caps, ok := matchPatternKo(pattern, toks)
 	if !ok {
-		return ast.Case{}, formMissKo(toks, "경우에", "`X` 의 경우에", it.No, path)
+		return ast.Case{}, formMissKo(toks, final, form, it.No, path)
 	}
 	c := ast.Case{Name: caps["name"][0].Parts[0], NameSpan: tokSpanKo(it, caps["name"][0])}
 	c.Line, c.Col, c.EndLine, c.EndCol = stmtPosKo(it)

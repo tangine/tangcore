@@ -34,11 +34,12 @@ func applySection(doc *ast.Document, sec section, path string) error {
 		}
 		doc.Rules = append(doc.Rules, rules...)
 	case "Cases":
-		cases, err := parseCasesSection(sec, path)
+		cases, abstract, err := parseCasesSection(sec, path)
 		if err != nil {
 			return err
 		}
 		doc.Cases = append(doc.Cases, cases...)
+		doc.AbstractCases = append(doc.AbstractCases, abstract...)
 	case "Provides":
 		eps, err := parseProvidesSection(sec, path)
 		if err != nil {

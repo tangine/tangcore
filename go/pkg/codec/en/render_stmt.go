@@ -39,6 +39,9 @@ func (ENCodec) RenderStmt(d *doc.Doc, ref doc.StmtRef) (string, error) {
 	case ast.InlineRule:
 		return renderRule(v)
 	case ast.Case:
+		if len(ref.Path) == 2 {
+			return "define the case of `" + v.Name + "`", nil
+		}
 		return renderCase(v), nil
 	case ast.Require:
 		return renderRequire(v), nil

@@ -30,6 +30,9 @@ func buildRefIndex(a *ast.Document) map[int]doc.StmtRef {
 	for ri, r := range a.Rules {
 		idx[r.Line] = doc.StmtRef{Sec: toulmin.SectionRules, Path: []int{ri}}
 	}
+	for i, c := range a.AbstractCases {
+		idx[c.Line] = doc.StmtRef{Sec: toulmin.SectionCases, Path: []int{i, 0}}
+	}
 	for ci, c := range a.Cases {
 		indexCaseRefs(idx, ci, c)
 	}

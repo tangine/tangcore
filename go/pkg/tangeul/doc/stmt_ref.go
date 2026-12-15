@@ -17,6 +17,7 @@ import (
 //	Definitions [defIdx]          definition declaration itself
 //	Definitions [defIdx, fldIdx]  struct `has` field
 //	Rules       [ruleIdx]         inline rule subtree in full (never deeper)
+//	Cases       [i, 0]            abstract case declaration (AbstractCases[i])
 //	Cases       [caseIdx]         case declaration itself
 //	Cases       [caseIdx, sk, si] case body: sk 0 Require 1 Node 2 Attack 3 Exec
 //	Provides    [epIdx]           endpoint declaration itself

@@ -14,6 +14,9 @@ func declaredNames(d *ast.Document) []declaredName {
 	for _, r := range d.Rules {
 		out = append(out, declaredName{Kind: "rule", Name: r.Name, At: nameAt(r.NameSpan, r.Line, r.Col, r.EndLine, r.EndCol)})
 	}
+	for _, c := range d.AbstractCases {
+		out = append(out, declaredName{Kind: "abstract case", Name: c.Name, At: caseNameAt(c)})
+	}
 	for _, c := range d.Cases {
 		out = append(out, declaredName{Kind: "case", Name: c.Name, At: caseNameAt(c)})
 	}

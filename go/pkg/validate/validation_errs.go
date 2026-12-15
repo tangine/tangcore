@@ -17,7 +17,11 @@ func validationErrs(doc *ast.Document, pkgCases map[string]bool) []error {
 	var out []error
 	actions["checkNameForms"] = func() error { out = append(out, checkNameForms(doc)...); return nil }
 	actions["checkReservedFileName"] = func() error { out = append(out, checkReservedFileName(doc)...); return nil }
-	actions["checkDuplicateCaseNames"] = func() error { out = append(out, checkDuplicateCaseNames(doc)...); return nil }
+	actions["checkDuplicateCaseNames"] = func() error {
+		out = append(out, checkDuplicateCaseNames(doc)...)
+		out = append(out, checkAbstractCases(doc, pkgCases)...)
+		return nil
+	}
 	actions["checkDuplicateNodeNames"] = func() error { out = append(out, checkDuplicateNodeNames(doc)...); return nil }
 	actions["checkDuplicateSeeAlias"] = func() error { out = append(out, checkDuplicateSeeAlias(doc)...); return nil }
 	actions["checkSeeAliasIdents"] = func() error { out = append(out, checkSeeAliasIdents(doc)...); return nil }

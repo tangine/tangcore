@@ -55,7 +55,7 @@ A backtick name must be non-empty, with no leading or trailing whitespace, no ru
 
 Order: Subject → See → Definitions → Rules → Cases → Provides → Internal. Each statement type belongs only to its designated section — in particular, an execution statement (`do`, `do … once`, a certainty-gated `do`, `run C when X`, `undo`) inside a case is an error, and `run`/`check` (removed) inside an endpoint or Internal body is an error (TGP-020).
 
-Only `tango:Subject` is required. `tango:Cases`, `tango:Provides` and `tango:Internal` are each optional, but **a document needs at least one of the three** — a document with none of them is an error (TGP-005). A `tango:Cases` section, when present, needs at least one case (`` in case of `X` ``, TGP-005). A document without cases — an operation document with only Provides and/or Internal — names in its `do` conditions the cases of other documents of the same package (§Subject). A case of another TANGO package is a `do` condition as `` `alias`.`case` `` (§Provides). `gen` emits no `Checking<Case>` wrapper and no graph for a document without cases.
+Only `tango:Subject` is required. `tango:Cases`, `tango:Provides` and `tango:Internal` are each optional, but **a document needs at least one of the three** — a document with none of them is an error (TGP-005). A `tango:Cases` section, when present, needs at least one concrete or abstract case (TGP-005). A document without cases — an operation document with only Provides and/or Internal — names in its `do` conditions the cases of other documents of the same package (§Subject). A case of another TANGO package is a `do` condition as `` `alias`.`case` `` (§Provides). `gen` emits no `Checking<Case>` wrapper and no graph for a document without cases.
 
 Each section appears at most once; a repeated section is an error that names the line of the first declaration. `tango:Subject` holds exactly one item. A `provides` endpoint and an `on`/`every` trigger need at least one nested item, and a struct `means` at least one `has` field (the `+` in §Parsing grammar).
 
@@ -211,6 +211,16 @@ A host rule (`uses`) takes named arguments — values read from ctx when the rul
 - **`Funcs` check**: a block name that is not an `in:` name of the function's Usage is an error (TGV-036, §Go code generation, Callable functions).
 
 ## Cases (tango:Cases) — judgment
+
+An **abstract case** requires a judgment from the consumer. Declare it without a body under `tango:Cases` in the framework document.
+
+```md
+- define the case of `SubmissionPassed`
+```
+
+The consumer supplies `` in case of `SubmissionPassed` `` and its judgment body in the same package. A document may contain only abstract cases. Each abstract name may be declared once and must have exactly one concrete case in that package, even when unused. A case in an imported package cannot satisfy it.
+
+Use the name as usual in `checking` clauses and endpoint conditions. Check and generate the documents together. Only the implementation emits a graph. Abstract cases currently require Markdown and cannot be saved to `.geul`.
 
 **Cases only judge.** A case body holds only required inputs, node registration, and defeat/supersede edges. Execution statements — `do` (with or without arguments/output), `do … once`, a certainty-gated `do`, `run C when X`, and `undo` (compensation) — are an error inside a case (TGP-020). Whatever is done after a judgment, and whatever is done to obtain information a judgment needs, is written as a `do` statement in a `tango:Provides` endpoint body or a `tango:Internal` body (§Provides, §Internal).
 

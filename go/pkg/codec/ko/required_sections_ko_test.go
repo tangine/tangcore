@@ -26,7 +26,7 @@ func TestRequiredSectionsKo(t *testing.T) {
 		{"internal only", &ast.Document{}, []scan.Section{subj, internal}, ""},
 		{"no subject", withCase, []scan.Section{cases}, "t.md:1: tango:주제 section is required"},
 		{"none of 사안/업무/내부", withCase, []scan.Section{subj}, "t.md:1: at least one of tango:사안, tango:업무, tango:내부 sections is required"},
-		{"empty cases", &ast.Document{}, []scan.Section{subj, cases, provides}, "t.md:6: tango:사안 requires at least one '`이름` 의 경우에' item"},
+		{"empty cases", &ast.Document{}, []scan.Section{subj, cases, provides}, "t.md:6: tango:사안 requires at least one '`이름` 의 경우에' or '`이름` 의 경우를 정하라' item"},
 	}
 	for _, c := range tests {
 		err := requiredSectionsKo(c.a, c.secs, "t.md")

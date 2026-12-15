@@ -9,7 +9,7 @@ import (
 
 // checkRequiredSections reports a missing tango:Subject section and a document
 // with none of tango:Cases, tango:Provides, tango:Internal (both at line 1),
-// and a present Cases section without any "in case of" item (at its header).
+// and a present Cases section without a concrete or abstract case (at its header).
 // Cases itself is optional. It judges by section presence, not by parsed
 // values, so a Subject whose item failed to parse is never misreported as
 // missing.
@@ -23,8 +23,8 @@ func checkRequiredSections(doc *ast.Document, secs []section, path string) error
 	if !hasCases && !hasProvides && !hasInternal {
 		return errAt(path, 1, diag.CodeRequiredSection, "at least one of tango:Cases, tango:Provides, tango:Internal sections is required")
 	}
-	if hasCases && len(doc.Cases) == 0 {
-		return errAt(path, casesSec.HeaderLine, diag.CodeRequiredSection, "tango:Cases requires at least one 'in case of `name`' item")
+	if hasCases && len(doc.Cases) == 0 && len(doc.AbstractCases) == 0 {
+		return errAt(path, casesSec.HeaderLine, diag.CodeRequiredSection, "tango:Cases requires at least one 'in case of `name`' or 'define the case of `name`' item")
 	}
 	return nil
 }

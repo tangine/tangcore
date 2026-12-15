@@ -38,7 +38,8 @@ var (
 	// oldSubjectPatKo: the removed one-name form 이 문서는 `x` 이다.
 	oldSubjectPatKo = compilePatternKo("이_문서는 N:name 이다")
 	// caseHeadPatKo: `X` 의 경우에.
-	caseHeadPatKo = compilePatternKo("N:name 의? 경우에")
+	caseHeadPatKo     = compilePatternKo("N:name 의? 경우에")
+	abstractCasePatKo = compilePatternKo("N:name 의? 경우를 정하라")
 	// endpointHeadPatKo: `X` 를 한다면.
 	endpointHeadPatKo = compilePatternKo("N:name 을/를? 한다면")
 	// fieldPatKo: `f` 를 가진다, 타입 T.

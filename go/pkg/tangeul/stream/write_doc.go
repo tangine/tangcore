@@ -21,6 +21,9 @@ func WriteDoc(d *doc.Doc) ([]byte, error) {
 	if d == nil || d.AST == nil {
 		return nil, errors.New("tangeul/stream: WriteDoc on nil Doc or AST")
 	}
+	if len(d.AST.AbstractCases) > 0 {
+		return nil, errors.New("tangeul/stream: abstract case declarations require Markdown package generation")
+	}
 	if err := checkChains(d.AST); err != nil {
 		return nil, err
 	}

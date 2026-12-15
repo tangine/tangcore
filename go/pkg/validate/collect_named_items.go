@@ -15,6 +15,9 @@ func collectNamedItems(doc *ast.Document) []namedItem {
 	}
 	items = append(items, defNamedItems(doc.Defs)...)
 	items = append(items, ruleNamedItems(doc.Rules)...)
+	for _, c := range doc.AbstractCases {
+		items = append(items, caseNamedItems(c)...)
+	}
 	for _, c := range doc.Cases {
 		items = append(items, caseNamedItems(c)...)
 	}

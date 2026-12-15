@@ -10,7 +10,7 @@ import (
 
 // requiredSectionsKo mirrors the EN checkRequiredSections: a missing 주제
 // section and a document with none of 사안, 업무, 내부 are reported at line 1,
-// and a present 사안 section without any '`X` 의 경우에' item at its header.
+// and a present 사안 section without a concrete or abstract case at its header.
 // 사안 itself is optional. It judges by section presence, not by parsed values,
 // so a 주제 whose statement failed is never misreported as missing.
 func requiredSectionsKo(a *ast.Document, secs []scan.Section, path string) error {
@@ -27,8 +27,8 @@ func requiredSectionsKo(a *ast.Document, secs []scan.Section, path string) error
 	if !hasCases && !hasProvides && !hasInternal {
 		return errAtKo(path, 1, diag.CodeRequiredSection, "at least one of tango:사안, tango:업무, tango:내부 sections is required")
 	}
-	if hasCases && len(a.Cases) == 0 {
-		return errAtKo(path, casesLine, diag.CodeRequiredSection, "tango:사안 requires at least one '`이름` 의 경우에' item")
+	if hasCases && len(a.Cases) == 0 && len(a.AbstractCases) == 0 {
+		return errAtKo(path, casesLine, diag.CodeRequiredSection, "tango:사안 requires at least one '`이름` 의 경우에' or '`이름` 의 경우를 정하라' item")
 	}
 	return nil
 }
