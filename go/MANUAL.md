@@ -2,7 +2,7 @@
 
 tango is TANGEUL, a markdown policy language compiled onto the toulmin rule engine (`github.com/toulminhq/toulmin/go/pkg/toulmin`, imported as a dependency, v0.10.0). For engine concepts (Graph, Rule, Spec, Ground, h-Categoriser, evaluation flow), see the toulmin Go MANUAL: https://github.com/toulminhq/toulmin/blob/main/go/MANUAL.md
 
-Module: `github.com/toulminhq/tangocore/go`. Install the CLI: `go install github.com/toulminhq/tangocore/go/cmd/tango@latest`.
+Module `github.com/toulminhq/tangocore/go`. See the [build instructions](README.md#install) for the generated CLI.
 
 > [!IMPORTANT]
 > **Start with the question the application must answer.** For example, “Does this file violate any rule?” can be a parent case. Give each independent reason its own child case and express rebuttals and exceptions where they apply.
@@ -33,7 +33,7 @@ Each reason can establish failure on its own. Requiring all three would miss a f
 | `pkg/codec/en`, `pkg/codec/ko`, `pkg/codec/scan` | EN/KO surface codecs over a shared locale-blind span scanner | `TANGEUL.en.md`, `TANGEUL.ko.md` |
 | `pkg/tangeul` | TANGEUL binary stream: the `.geul` SSOT the CLI operates on (load/save, AST+prose tiling) | `pkg/tangeul/README.md` |
 | `pkg/custom` | Go host functions against the function contract (`tango check custom`), with its own yongol-spec diagnostics and `codes.yaml` | `pkg/custom/README.md` |
-| `cmd/tango`, `internal/tangocli` | CLI entry point and implementation | `test/README.md` |
+| `pkg/check` | Host functions used by the generated CLI | `test/README.md` |
 
 ## How to Navigate
 
@@ -362,7 +362,7 @@ See logical path resolved by the Go rule — whose Funcs cannot be read: not loc
 the others.
 
 The directory walk of `tango check md <dir>` and `tango gen <dir>` is one
-function (`walkPackages` in `internal/tangocli`) and reads `<dir>/.tgignore` —
+function (`walkPackages` in `pkg/check`) and reads `<dir>/.tgignore` —
 that file only, no parent directory's; without it nothing is left out, and
 there are no default exclusions (`defaultIgnorePatterns`, empty, is the one
 place that would add them). The syntax and matching are gitignore's, ported

@@ -34,5 +34,9 @@ func newTarget(path string) (root string, t target, ok bool) {
 	if rel, err := filepath.Rel(modDir, abs); err == nil && module != "" && rel != "." {
 		t.modRel = filepath.ToSlash(rel)
 	}
+	// Only the engine host package has a standard library contract.
+	if !layout && module == "github.com/toulminhq/tangocore/go" && t.modRel == "pkg/check" {
+		t.std = true
+	}
 	return root, t, true
 }

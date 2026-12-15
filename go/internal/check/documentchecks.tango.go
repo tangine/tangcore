@@ -129,18 +129,6 @@ func CheckingControlname(ctx toulmin.Context, backing toulmin.Backing) (float64,
 	return v, results
 }
 
-func CheckingCustomfailure(ctx toulmin.Context, backing toulmin.Backing) (float64, any) {
-	v, results, err := tangoCaseVerdict(customfailureGraph, ctx)
-	if err != nil {
-		collect, _ := toulmin.GoContext(ctx).Value(tangoCaseErrorKey{}).(func(toulmin.Context, string, error) bool)
-		if collect != nil && collect(ctx, "custom-failure", err) {
-			return -1, err
-		}
-		panic(err) // surfaced by the engine as this rule's Evaluate/Run error
-	}
-	return v, results
-}
-
 func CheckingDeclaredalias(ctx toulmin.Context, backing toulmin.Backing) (float64, any) {
 	v, results, err := tangoCaseVerdict(declaredaliasGraph, ctx)
 	if err != nil {
@@ -158,18 +146,6 @@ func CheckingDohttpstatus(ctx toulmin.Context, backing toulmin.Backing) (float64
 	if err != nil {
 		collect, _ := toulmin.GoContext(ctx).Value(tangoCaseErrorKey{}).(func(toulmin.Context, string, error) bool)
 		if collect != nil && collect(ctx, "do-http-status", err) {
-			return -1, err
-		}
-		panic(err) // surfaced by the engine as this rule's Evaluate/Run error
-	}
-	return v, results
-}
-
-func CheckingDocumentfile(ctx toulmin.Context, backing toulmin.Backing) (float64, any) {
-	v, results, err := tangoCaseVerdict(documentfileGraph, ctx)
-	if err != nil {
-		collect, _ := toulmin.GoContext(ctx).Value(tangoCaseErrorKey{}).(func(toulmin.Context, string, error) bool)
-		if collect != nil && collect(ctx, "document-file", err) {
 			return -1, err
 		}
 		panic(err) // surfaced by the engine as this rule's Evaluate/Run error
@@ -513,18 +489,6 @@ func CheckingOrphanfile(ctx toulmin.Context, backing toulmin.Backing) (float64, 
 	return v, results
 }
 
-func CheckingPackagetree(ctx toulmin.Context, backing toulmin.Backing) (float64, any) {
-	v, results, err := tangoCaseVerdict(packagetreeGraph, ctx)
-	if err != nil {
-		collect, _ := toulmin.GoContext(ctx).Value(tangoCaseErrorKey{}).(func(toulmin.Context, string, error) bool)
-		if collect != nil && collect(ctx, "package-tree", err) {
-			return -1, err
-		}
-		panic(err) // surfaced by the engine as this rule's Evaluate/Run error
-	}
-	return v, results
-}
-
 func CheckingPaddedname(ctx toulmin.Context, backing toulmin.Backing) (float64, any) {
 	v, results, err := tangoCaseVerdict(paddednameGraph, ctx)
 	if err != nil {
@@ -783,26 +747,6 @@ func newUnresolvedtargetGraph() *toulmin.Graph {
 
 var unresolvedtargetGraph = newUnresolvedtargetGraph()
 
-func newDocumentfileGraph() *toulmin.Graph {
-	g := toulmin.NewGraph("document-file")
-	directoryAbsent := g.Rule(expression.IsNotTrue).With(toulmin.InSpec{Name: "value", Value: toulmin.CtxRef{Path: []string{"directory"}}})
-
-	_ = directoryAbsent
-	return g
-}
-
-var documentfileGraph = newDocumentfileGraph()
-
-func newPackagetreeGraph() *toulmin.Graph {
-	g := toulmin.NewGraph("package-tree")
-	directoryPresent := g.Rule(expression.IsTrue).With(toulmin.InSpec{Name: "value", Value: toulmin.CtxRef{Path: []string{"directory"}}})
-
-	_ = directoryPresent
-	return g
-}
-
-var packagetreeGraph = newPackagetreeGraph()
-
 func newHostreadyGraph() *toulmin.Graph {
 	g := toulmin.NewGraph("host-ready")
 	noErrors := g.Rule(expression.Equals).With(toulmin.InSpec{Name: "value", Value: toulmin.CtxRef{Path: []string{"errors"}}}).With(toulmin.InSpec{Name: "target", Value: int64(0)})
@@ -812,16 +756,6 @@ func newHostreadyGraph() *toulmin.Graph {
 }
 
 var hostreadyGraph = newHostreadyGraph()
-
-func newCustomfailureGraph() *toulmin.Graph {
-	g := toulmin.NewGraph("custom-failure")
-	checksAbove0 := g.Rule(expression.IsGreaterThan).With(toulmin.InSpec{Name: "value", Value: toulmin.CtxRef{Path: []string{"checks"}}}).With(toulmin.InSpec{Name: "target", Value: int64(0)})
-
-	_ = checksAbove0
-	return g
-}
-
-var customfailureGraph = newCustomfailureGraph()
 
 func newStandardlibraryGraph() *toulmin.Graph {
 	g := toulmin.NewGraph("standard-library")
@@ -1452,31 +1386,6 @@ func newCertaingateGraph() *toulmin.Graph {
 
 var certaingateGraph = newCertaingateGraph()
 
-func InspectTarget(ctx toulmin.Context, backing toulmin.Backing) error {
-	packagetreeVerdict, _, err := tangoCaseVerdict(packagetreeGraph, ctx)
-	if err != nil {
-		return err
-	}
-	if packagetreeVerdict > 0 {
-		if err := ground.Apply(ctx, toulmin.Backing{toulmin.InSpec{Name: "action", Value: toulmin.CtxRef{Path: []string{"actions", "tree"}}}}); err != nil {
-			return err
-		}
-	}
-	documentfileVerdict, _, err := tangoCaseVerdict(documentfileGraph, ctx)
-	if err != nil {
-		return err
-	}
-	if documentfileVerdict > 0 {
-		if err := ground.Apply(ctx, toulmin.Backing{toulmin.InSpec{Name: "action", Value: toulmin.CtxRef{Path: []string{"actions", "file"}}}}); err != nil {
-			return err
-		}
-	}
-	if err := ground.Apply(ctx, toulmin.Backing{toulmin.InSpec{Name: "action", Value: toulmin.CtxRef{Path: []string{"actions", "report"}}}}); err != nil {
-		return err
-	}
-	return nil
-}
-
 func InspectPackages(ctx toulmin.Context, backing toulmin.Backing) error {
 	if err := tango.Each(ctx, "folders", "folder", func(ctx toulmin.Context) error {
 		if err := ground.Apply(ctx, toulmin.Backing{toulmin.InSpec{Name: "action", Value: toulmin.CtxRef{Path: []string{"folder"}}}}); err != nil {
@@ -1503,25 +1412,6 @@ func InspectHosts(ctx toulmin.Context, backing toulmin.Backing) error {
 		return nil
 	}); err != nil {
 		return err
-	}
-	return nil
-}
-
-func InspectCustom(ctx toulmin.Context, backing toulmin.Backing) error {
-	if err := ground.Apply(ctx, toulmin.Backing{toulmin.InSpec{Name: "action", Value: toulmin.CtxRef{Path: []string{"actions", "parse"}}}}); err != nil {
-		return err
-	}
-	if err := ground.Apply(ctx, toulmin.Backing{toulmin.InSpec{Name: "action", Value: toulmin.CtxRef{Path: []string{"actions", "report"}}}}); err != nil {
-		return err
-	}
-	customfailureVerdict, _, err := tangoCaseVerdict(customfailureGraph, ctx)
-	if err != nil {
-		return err
-	}
-	if customfailureVerdict > 0 {
-		if err := ground.Apply(ctx, toulmin.Backing{toulmin.InSpec{Name: "action", Value: toulmin.CtxRef{Path: []string{"actions", "fail"}}}}); err != nil {
-			return err
-		}
 	}
 	return nil
 }

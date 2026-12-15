@@ -9,10 +9,7 @@
 
 ## tango:Rules
 
-- `directory absent` uses `expression`.`IsNotTrue` with {value: ctx["directory"]}
-- `directory present` uses `expression`.`IsTrue` with {value: ctx["directory"]}
 - `no errors` uses `expression`.`Equals` with {value: ctx["errors"], target: 0}
-- `checks above 0` uses `expression`.`IsGreaterThan` with {value: ctx["checks"], target: 0}
 - `standard present` uses `expression`.`IsTrue` with {value: ctx["standard"]}
 - `using absent` uses `expression`.`IsNotTrue` with {value: ctx["using"]}
 - `checking present` uses `expression`.`IsTrue` with {value: ctx["checking"]}
@@ -110,17 +107,8 @@
   2. `alias provided` is an except rule
   3. don't `known absent` when `alias provided`
 
-- in case of `document-file`
-  1. `directory absent` is a general rule
-
-- in case of `package-tree`
-  1. `directory present` is a general rule
-
 - in case of `host-ready`
   1. `no errors` is a general rule
-
-- in case of `custom-failure`
-  1. `checks above 0` is a general rule
 
 - in case of `standard-library`
   1. `standard present` is a general rule
@@ -401,11 +389,6 @@
 
 ## tango:Provides
 
-- provides `inspect target`
-  1. do `ground`.`Apply` with {action: ctx["actions"]["tree"]} when `package-tree`
-  2. do `ground`.`Apply` with {action: ctx["actions"]["file"]} when `document-file`
-  3. do `ground`.`Apply` with {action: ctx["actions"]["report"]}
-
 - provides `inspect packages`
   1. for each `folder` in ctx["folders"]
     1. do `ground`.`Apply` with {action: ctx["folder"]}
@@ -413,11 +396,6 @@
 - provides `inspect hosts`
   1. for each `document` in ctx["documents"]
     1. do `ground`.`Apply` with {action: ctx["document"]} when `host-ready`
-
-- provides `inspect custom`
-  1. do `ground`.`Apply` with {action: ctx["actions"]["parse"]}
-  2. do `ground`.`Apply` with {action: ctx["actions"]["report"]}
-  3. do `ground`.`Apply` with {action: ctx["actions"]["fail"]} when `custom-failure`
 
 - provides `validate document`
   1. do `ground`.`Apply` with {action: ctx["actions"]["checkNameForms"]}

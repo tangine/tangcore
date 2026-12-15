@@ -4,7 +4,7 @@
 
 [한국어](README.ko.md)
 
-TANGEUL is a markdown policy language compiled onto the [toulmin](https://github.com/toulminhq/toulmin) rule engine, which this module imports as a dependency (`github.com/toulminhq/toulmin/go/pkg/toulmin`, v0.10.0). A `tango:Cases` block compiles straight to a `toulmin.Graph` and only judges; execution is the ordered `do` statements of a `tango:Provides` endpoint body or a `tango:Internal` trigger body, each conditioned on a case (`when`/`unless`) or unconditional, with a static effect summary for audit (compensation via `undo` is decision pending). This repository holds the TANGEUL toolchain: parser, validator, evaluator, Go code generator, EN/KO codecs, the `.geul` binary stream, and the `tango` CLI.
+TANGEUL is a markdown policy language compiled onto the [toulmin](https://github.com/toulminhq/toulmin) rule engine, which this module imports as a dependency (`github.com/toulminhq/toulmin/go/pkg/toulmin`, v0.10.0). A `tango:Cases` block compiles straight to a `toulmin.Graph` and only judges; execution is the ordered `do` statements of a `tango:Provides` endpoint body or a `tango:Internal` trigger body, each conditioned on a case (`when`/`unless`) or unconditional, with a static effect summary for audit (compensation via `undo` is decision pending). This repository holds the TANGEUL toolchain: parser, validator, evaluator, Go code generator, EN/KO codecs, the `.geul` binary stream, and the host functions for the `tango` CLI.
 
 Judgment has three layers: an atomic judgment is a rule function (a Go host function, or a comparison of tangostd's `expression` package such as `IsAtLeast`, `IsIn`, `IsNotEmpty`, declared as a `tango:Rules` host rule); combination (warrants, rebuttals, exceptions, `don't`/`supersede` edges, `checking` another case) is a case; the conclusion is the toulmin evaluation. The expression-rule grammar (`` `n` when <condition> ``) is removed (TGP-020).
 
@@ -18,7 +18,11 @@ Judgment has three layers: an atomic judgment is a rule function (a Go host func
 ## Install
 
 ```bash
-go install github.com/toulminhq/tangocore/go/cmd/tango@latest
+cd ../../tango
+yongl check yongol
+yongl gen yongol artifacts
+(cd artifacts/backend && GOWORK=off go build -o ../tango ./cmd/tango)
+export PATH="$PWD/artifacts:$PATH"
 ```
 
 ## Usage
@@ -77,7 +81,7 @@ This output was produced under the previous case-attached model and is out of da
 | `pkg/tangeul/registry` | TANGO packages: See path kind, package loading, the package check | `registry.DiagnosePackage`, `registry.DiagnosePackageWith`, `registry.CheckPackage`, `registry.TangoImports`, `registry.ReadDocument`, `registry.PackageDirs` |
 | `pkg/custom` | Go host functions against the function contract (`tango check custom`): parsing, registration, std/custom target rules; its own yongol-spec diagnostics, codes in [codes.yaml](pkg/custom/codes.yaml) | `custom.ParseDir`, `custom.Sort`, `custom.CodeInfos` |
 | `pkg/translatego` | Single entry point of the direct translation path (`.md` → `.go`, not via `.geul`) | `translatego.Translate` |
-| `cmd/tango`, `internal/tangocli` | CLI entry point and implementation | |
+| `pkg/check` | Host functions used by the generated CLI | |
 
 ## translatego — the direct translation path
 

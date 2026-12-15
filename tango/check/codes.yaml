@@ -1,11 +1,5 @@
-- code: document-file
-  summary: "Check a single document when the target is a file."
-- code: package-tree
-  summary: "Visit the packages below a directory."
 - code: host-ready
   summary: "Check host function contracts after successful structural validation."
-- code: custom-failure
-  summary: "Fail custom checks when a check level diagnostic exists."
 - code: standard-library
   summary: "Check database imports in tangostd."
 - code: missing-host

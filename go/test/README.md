@@ -1,14 +1,11 @@
 # test/ — TANGEUL v0.3 검증용 예제 문서
 
-`pkg/{ast,parser,validate,effects,gen}` + `cmd/tango`(`internal/tangocli`)
+`pkg/{ast,parser,validate,effects,gen}` + `pkg/check`
 구현을 스펙(`files/TANGO문법v0.3.md`, 읽기 전용)에 없는 새 도메인으로 검증하는
 예제 모음이다. `pkg/parser/testdata/{americano,access,transfer}.md`의
 예시는 재사용하지 않았다.
 
-모든 명령은 저장소 루트에서 실행한다. Go 모듈이 저장소 루트이므로 CLI는 먼저
-`go install ./cmd/tango`로 설치한다. **Phase 007부터 CLI는 `.geul`
-전용**이므로, 각 문서는 먼저 `encode`로 `.geul` 스트림에 흡수한 뒤 그 위에서
-`check`/`effects`/`gen`/`decode`를 돌린다:
+아래 명령은 `tangocore/go`에서 실행한다. [CLI 빌드 방법](../README.ko.md#설치)에 따라 `tango`를 먼저 빌드한다. `check md`와 `gen`은 마크다운을 직접 읽을 수 있다. 스트림 예제는 `encode`로 변환한 뒤 실행한다.
 
 ```
 $ tango encode test/<file>.md -o /tmp/<file>.geul
@@ -49,7 +46,7 @@ message` 꼴이다(MANUAL.md §Commands). 아래 기록의 `check` 출력은 그
   `tango encode`가 `tangeul/stream: provides "X": a do statement cannot be
   encoded: GEUL TOULMIN has no slot for a provides do statement`로 거부한다.
   따라서 `.geul` 위의 `check`/`effects`/`gen`/`decode`는 지금 이 문서들
-  그대로는 돌릴 수 없다. 시험(`internal/tangocli`의 `TestEncodeDecodeEN`,
+  그대로는 돌릴 수 없다. 시험(`pkg/check`의 `TestEncodeDecodeEN`,
   `TestKoE2E`)은 이 거부를 확인한 뒤, 업무 본문의 `do`만 뺀 판정 부분으로
   encode → check → (effects) → gen → decode 바이트 항등을 확인한다.
   `pkg/gen`의 `TestCompileExampleDocs`는 메모리 AST에서 정상 문서 전부(업무 `do`

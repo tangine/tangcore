@@ -101,7 +101,7 @@ END
 
 Surface codecs live outside this tree: the EN codec is `codec/en`
 (`ENCodec.Encode`/`.RenderStmt`) and the KO codec is `codec/ko` (`KoCodec`). The
-CLI wires them in `internal/tangocli/register_codecs.go`.
+CLI wires them in `pkg/check/register_codecs.go`.
 
 ## Key API
 
@@ -134,4 +134,4 @@ CLI wires them in `internal/tangocli/register_codecs.go`.
   to `Line`) and the same ordered sequence of statement/section blocks (`StmtRef`
   coordinates). Prose spans differ by design (placeholder vs real), so byte equality
   is *not* the criterion; mode-1 byte identity is verified on the encoder's own
-  output by the CLI e2e (`TestEncodeDecodeEN` in `internal/tangocli`).
+  output by the CLI e2e (`TestEncodeDecodeEN` in `pkg/check`).
