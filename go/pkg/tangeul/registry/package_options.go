@@ -12,4 +12,7 @@ package registry
 // a key outside it that no earlier step writes or requires is reported too.
 type PackageOptions struct {
 	HostKeys []string
+	// Files maps each composed package directory (absolute path) to the
+	// ordered source files supplied by its caller. Unlisted directories use disk.
+	Files map[string][]string
 }

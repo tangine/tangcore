@@ -15,12 +15,8 @@ func readPackage(dir, abs string) *tangoPackage {
 		p.Err = err
 		return p
 	}
-	for _, name := range names {
-		d, diags := ReadDocument(filepath.Join(dir, name))
-		p.Diags = append(p.Diags, diags...)
-		if d != nil {
-			p.Docs = append(p.Docs, &packageDoc{Path: d.Path, AST: d, Tango: make(map[string]*tangoPackage)})
-		}
+	for i, name := range names {
+		names[i] = filepath.Join(dir, name)
 	}
-	return p
+	return readSources(dir, abs, names)
 }

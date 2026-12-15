@@ -19,7 +19,11 @@ import (
 // package is loaded (load) and linked under the alias.
 func (l *packageLoader) linkSee(p *tangoPackage, d *packageDoc, s ast.See) {
 	dir, abs := filepath.Join(p.Dir, s.Package), filepath.Join(p.Abs, s.Package)
-	isTango, err := isTangoPackageDir(abs)
+	_, isTango := l.files[abs]
+	var err error
+	if !isTango {
+		isTango, err = isTangoPackageDir(abs)
+	}
 	if !isTango {
 		return
 	}

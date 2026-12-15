@@ -12,7 +12,12 @@ func (l *packageLoader) load(dir, abs string) *tangoPackage {
 	if p, ok := l.pkgs[abs]; ok {
 		return p
 	}
-	p := readPackage(dir, abs)
+	var p *tangoPackage
+	if files, ok := l.files[abs]; ok {
+		p = readSources(dir, abs, files)
+	} else {
+		p = readPackage(dir, abs)
+	}
 	l.pkgs[abs] = p
 	l.stack = append(l.stack, p)
 	l.linkSees(p)

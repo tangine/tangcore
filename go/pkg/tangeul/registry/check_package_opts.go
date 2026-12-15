@@ -19,7 +19,7 @@ func checkPackage(dir string, opts PackageOptions) (docs []*ast.Document, diags 
 	if err != nil {
 		return nil, diag.List{diag.Errorf(diag.CodePackageLoad, dir, 0, "cannot read TANGO package directory: %v", err)}
 	}
-	l := &packageLoader{pkgs: make(map[string]*tangoPackage)}
+	l := &packageLoader{files: opts.Files, pkgs: make(map[string]*tangoPackage)}
 	root := l.load(filepath.Clean(dir), abs)
 	if root.Err != nil {
 		return nil, diag.List{diag.Errorf(diag.CodePackageLoad, root.Dir, 0, "cannot read TANGO package directory: %v", root.Err)}

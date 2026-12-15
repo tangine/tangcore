@@ -10,6 +10,7 @@ import "github.com/toulminhq/tangocore/go/pkg/diag"
 // stack is the active reference path, so a reference back onto it is a load
 // cycle, recorded in cycles (TGV-032) at the See that closes it.
 type packageLoader struct {
+	files  map[string][]string
 	pkgs   map[string]*tangoPackage
 	stack  []*tangoPackage
 	cycles diag.List
