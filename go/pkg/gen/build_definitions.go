@@ -5,7 +5,7 @@ package gen
 import (
 	"strings"
 
-	"github.com/toulminhq/tango/go/pkg/ast"
+	"github.com/toulminhq/tangocore/go/pkg/ast"
 )
 
 // buildDefinitions renders every tango:Definitions entry (consts, derived

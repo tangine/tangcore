@@ -5,8 +5,8 @@ package ko
 import (
 	"fmt"
 
-	"github.com/toulminhq/tango/go/pkg/ast"
-	"github.com/toulminhq/tango/go/pkg/codec/scan"
+	"github.com/toulminhq/tangocore/go/pkg/ast"
+	"github.com/toulminhq/tangocore/go/pkg/codec/scan"
 )
 
 // endpointExecKo parses it as a do statement (bodyDoKo — 진행한다·판정한다 and

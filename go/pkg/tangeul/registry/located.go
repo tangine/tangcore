@@ -3,8 +3,8 @@
 package registry
 
 import (
-	"github.com/toulminhq/tango/go/pkg/ast"
-	"github.com/toulminhq/tango/go/pkg/diag"
+	"github.com/toulminhq/tangocore/go/pkg/ast"
+	"github.com/toulminhq/tangocore/go/pkg/diag"
 )
 
 // located returns d placed at sub, the span of the part of a statement the

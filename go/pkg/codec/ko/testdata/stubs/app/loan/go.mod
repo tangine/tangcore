@@ -1,3 +1,3 @@
-module github.com/toulminhq/tango/go/app/loan
+module github.com/toulminhq/tangocore/go/app/loan
 
 go 1.27.4

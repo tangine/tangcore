@@ -6,7 +6,7 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/toulminhq/tango/go/pkg/ast"
+	"github.com/toulminhq/tangocore/go/pkg/ast"
 )
 
 // renderNodeKo renders a case node in the adnominal canonical form: the subject,

@@ -6,7 +6,7 @@ import (
 	"reflect"
 	"testing"
 
-	"github.com/toulminhq/tango/go/pkg/ast"
+	"github.com/toulminhq/tangocore/go/pkg/ast"
 )
 
 // TestExpandChain checks the expansion of chains of 0, 1, 3 and 4 names.

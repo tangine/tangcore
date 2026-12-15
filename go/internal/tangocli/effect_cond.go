@@ -5,7 +5,7 @@ package tangocli
 import (
 	"fmt"
 
-	"github.com/toulminhq/tango/go/pkg/effects"
+	"github.com/toulminhq/tangocore/go/pkg/effects"
 )
 
 // effectCond renders an effect entry's condition: "always" for an

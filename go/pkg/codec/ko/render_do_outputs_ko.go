@@ -6,7 +6,7 @@ import (
 	"fmt"
 	"strings"
 
-	"github.com/toulminhq/tango/go/pkg/ast"
+	"github.com/toulminhq/tangocore/go/pkg/ast"
 )
 
 // renderDoOutputsKo renders a do statement's outputs as '{name: 맥락["k"], …}'

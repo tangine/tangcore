@@ -5,7 +5,7 @@ package en
 import (
 	"testing"
 
-	"github.com/toulminhq/tango/go/pkg/ast"
+	"github.com/toulminhq/tangocore/go/pkg/ast"
 )
 
 // TestRenderAttack checks both defeat edge forms: a nil Force renders the

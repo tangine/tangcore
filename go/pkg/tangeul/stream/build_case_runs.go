@@ -6,7 +6,7 @@ import (
 	"fmt"
 
 	"github.com/geul-org/gogeul/pkg/toulmin"
-	"github.com/toulminhq/tango/go/pkg/tangeul/doc"
+	"github.com/toulminhq/tangocore/go/pkg/tangeul/doc"
 )
 
 // buildCaseRuns routes a runs edge (endpoint owner, PropRuns) or a triggers

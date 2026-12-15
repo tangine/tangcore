@@ -2,7 +2,7 @@
 //ff:what checkCheckingCycle — rejects circular case->case "checking" composition
 package validate
 
-import "github.com/toulminhq/tango/go/pkg/ast"
+import "github.com/toulminhq/tangocore/go/pkg/ast"
 
 // checkCheckingCycle rejects a cyclic `checking <case>` composition graph
 // (case A checking case B checking ... case A).

@@ -5,7 +5,7 @@ package stream
 import (
 	"testing"
 
-	"github.com/toulminhq/tango/go/pkg/ast"
+	"github.com/toulminhq/tangocore/go/pkg/ast"
 )
 
 // TestCheckChainAt checks the chain head at index 1 of a case against its expansion.

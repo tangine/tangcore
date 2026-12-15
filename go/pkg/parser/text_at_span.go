@@ -2,7 +2,7 @@
 //ff:what textAt.span — the source span of a token, given the item-text suffixes starting at it and right after it
 package parser
 
-import "github.com/toulminhq/tango/go/pkg/ast"
+import "github.com/toulminhq/tangocore/go/pkg/ast"
 
 // span returns the span of the token between from (the suffix of the item
 // text that starts at the token) and to (the suffix right after it): its

@@ -3,8 +3,8 @@
 package registry
 
 import (
-	"github.com/toulminhq/tango/go/pkg/diag"
-	"github.com/toulminhq/tango/go/pkg/validate"
+	"github.com/toulminhq/tangocore/go/pkg/diag"
+	"github.com/toulminhq/tangocore/go/pkg/validate"
 )
 
 // memberDiags returns, document by document of p, the TGV-032 of each

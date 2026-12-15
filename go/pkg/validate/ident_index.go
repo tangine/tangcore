@@ -2,7 +2,7 @@
 //ff:what identIndex — document lookups needed to predict the identifiers a generated case builder references
 package validate
 
-import "github.com/toulminhq/tango/go/pkg/ast"
+import "github.com/toulminhq/tangocore/go/pkg/ast"
 
 // identIndex holds the document-wide lookups needed to predict which
 // identifiers a generated case builder references: each Definition's `with`

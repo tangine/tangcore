@@ -1,3 +1,3 @@
-module github.com/toulminhq/tango/go/factory/sensor
+module github.com/toulminhq/tangocore/go/factory/sensor
 
 go 1.27.4

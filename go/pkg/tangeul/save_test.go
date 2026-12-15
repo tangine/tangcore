@@ -8,7 +8,7 @@ import (
 	"path/filepath"
 	"testing"
 
-	"github.com/toulminhq/tango/go/pkg/tangeul/stream"
+	"github.com/toulminhq/tangocore/go/pkg/tangeul/stream"
 )
 
 // TestSave checks that Save writes the .geul file atomically with exactly the

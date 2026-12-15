@@ -2,7 +2,7 @@
 //ff:what funcSiteErrs — checks one call site against its package's Funcs: listed, kind, usage names
 package gen
 
-import "github.com/toulminhq/tango/go/pkg/diag"
+import "github.com/toulminhq/tangocore/go/pkg/diag"
 
 // funcSiteErrs checks one call site against t (none when t has a Problem —
 // CheckFuncs reports that once, TGV-040): the

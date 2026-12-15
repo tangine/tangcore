@@ -2,7 +2,7 @@
 //ff:what buildItems — recursively build a nested item tree from list-item entries, reporting misindented siblings
 package parser
 
-import "github.com/toulminhq/tango/go/pkg/diag"
+import "github.com/toulminhq/tangocore/go/pkg/diag"
 
 // buildItems consumes entries at their first item's indent level as siblings,
 // recursively parsing each item's deeper-indented follower lines as Children.

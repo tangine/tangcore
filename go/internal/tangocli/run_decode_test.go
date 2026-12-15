@@ -8,7 +8,7 @@ import (
 	"path/filepath"
 	"testing"
 
-	"github.com/toulminhq/tango/go/pkg/tangeul/doc"
+	"github.com/toulminhq/tangocore/go/pkg/tangeul/doc"
 )
 
 // TestRunDecode covers runDecode's branches: a load error is propagated; the

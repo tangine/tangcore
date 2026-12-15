@@ -2,7 +2,7 @@
 //ff:what parseSupersedeChainItem — parse and desugar an English supersede priority chain
 package parser
 
-import "github.com/toulminhq/tango/go/pkg/ast"
+import "github.com/toulminhq/tangocore/go/pkg/ast"
 
 // parseSupersedeChainItem parses "supersede in order: `A` > `B` > `C`" and
 // expands every earlier-to-later pair in canonical order.

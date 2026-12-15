@@ -6,7 +6,7 @@ import (
 	"bytes"
 	"testing"
 
-	"github.com/toulminhq/tango/go/pkg/tangeul/doc"
+	"github.com/toulminhq/tangocore/go/pkg/tangeul/doc"
 )
 
 func TestSupersedeChainRoundTripKo(t *testing.T) {

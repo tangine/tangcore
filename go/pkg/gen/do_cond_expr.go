@@ -2,7 +2,7 @@
 //ff:what doCondExpr — the Go condition under which a do statement fires, from its case verdict variable
 package gen
 
-import "github.com/toulminhq/tango/go/pkg/ast"
+import "github.com/toulminhq/tangocore/go/pkg/ast"
 
 // doCondExpr returns the Go condition under which do statement e fires, given
 // its condition case's verdict variable v: "" (always fires) for an

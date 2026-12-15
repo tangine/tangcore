@@ -3,8 +3,8 @@
 package tangeul
 
 import (
-	"github.com/toulminhq/tango/go/pkg/ast"
-	"github.com/toulminhq/tango/go/pkg/validate"
+	"github.com/toulminhq/tangocore/go/pkg/ast"
+	"github.com/toulminhq/tangocore/go/pkg/validate"
 )
 
 // validateMsg runs validate.Validate and returns its error text with every

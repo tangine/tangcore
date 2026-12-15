@@ -3,9 +3,9 @@
 package registry
 
 import (
-	"github.com/toulminhq/tango/go/pkg/ast"
-	"github.com/toulminhq/tango/go/pkg/codec/ko"
-	"github.com/toulminhq/tango/go/pkg/parser"
+	"github.com/toulminhq/tangocore/go/pkg/ast"
+	"github.com/toulminhq/tangocore/go/pkg/codec/ko"
+	"github.com/toulminhq/tangocore/go/pkg/parser"
 )
 
 // parseMarkdown parses the markdown text src of the document at path: with

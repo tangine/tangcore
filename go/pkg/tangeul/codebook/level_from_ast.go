@@ -7,7 +7,7 @@ import (
 
 	"github.com/geul-org/gogeul/pkg/toulmin"
 
-	"github.com/toulminhq/tango/go/pkg/ast"
+	"github.com/toulminhq/tangocore/go/pkg/ast"
 )
 
 // LevelFromAST maps an ast.Level to its codebook LevelCode (§5.5). It preserves

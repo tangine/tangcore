@@ -2,7 +2,7 @@
 //ff:what formMissKo — the error for a statement that matches no pattern of its form (TGP-013 without the final keyword, else TGP-014)
 package ko
 
-import "github.com/toulminhq/tango/go/pkg/diag"
+import "github.com/toulminhq/tangocore/go/pkg/diag"
 
 // formMissKo reports a statement that matched no pattern of the one form its
 // section allows (canon is the canonical form, final its sentence-final

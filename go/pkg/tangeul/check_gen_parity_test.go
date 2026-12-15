@@ -6,7 +6,7 @@ import (
 	"go/format"
 	"testing"
 
-	"github.com/toulminhq/tango/go/pkg/gen"
+	"github.com/toulminhq/tangocore/go/pkg/gen"
 )
 
 // checkGenParity generates Go source from both the text-parse AST and the reloaded

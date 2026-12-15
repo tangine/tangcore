@@ -5,7 +5,7 @@ package parser
 import (
 	"testing"
 
-	"github.com/toulminhq/tango/go/pkg/ast"
+	"github.com/toulminhq/tangocore/go/pkg/ast"
 )
 
 // TestParseRefAt covers both branches of parseRefAt.

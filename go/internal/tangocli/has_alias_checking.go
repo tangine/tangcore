@@ -2,7 +2,7 @@
 //ff:what hasAliasChecking — reports whether any node checks an alias-qualified (cross-document) case
 package tangocli
 
-import "github.com/toulminhq/tango/go/pkg/ast"
+import "github.com/toulminhq/tangocore/go/pkg/ast"
 
 // hasAliasChecking reports whether any case node in d uses an alias-qualified
 // "checking" clause (n.Checking.Alias != ""). Only such documents pull in the

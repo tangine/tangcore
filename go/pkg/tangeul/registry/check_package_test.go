@@ -7,7 +7,7 @@ import (
 	"path/filepath"
 	"testing"
 
-	"github.com/toulminhq/tango/go/pkg/diag"
+	"github.com/toulminhq/tangocore/go/pkg/diag"
 )
 
 func TestCheckPackage(t *testing.T) {

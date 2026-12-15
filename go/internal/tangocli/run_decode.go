@@ -7,8 +7,8 @@ import (
 	"os"
 
 	"github.com/spf13/cobra"
-	"github.com/toulminhq/tango/go/pkg/tangeul"
-	"github.com/toulminhq/tango/go/pkg/tangeul/doc"
+	"github.com/toulminhq/tangocore/go/pkg/tangeul"
+	"github.com/toulminhq/tangocore/go/pkg/tangeul/doc"
 )
 
 // runDecode loads the .geul at args[0] and renders it. With no --locale it is

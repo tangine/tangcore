@@ -3,7 +3,7 @@
 package validate
 
 import (
-	"github.com/toulminhq/tango/go/pkg/ast"
+	"github.com/toulminhq/tangocore/go/pkg/ast"
 )
 
 // nodeFnRoot mirrors gen's nodeFn and returns the identifier the node's

@@ -2,7 +2,7 @@
 //ff:what parseRefAt — parseRef that also records the reference's source span (the whole `alias`.`name` as written)
 package parser
 
-import "github.com/toulminhq/tango/go/pkg/ast"
+import "github.com/toulminhq/tangocore/go/pkg/ast"
 
 // parseRefAt parses a FUNC_REF or CASE_REF like parseRef and sets its Span to
 // the reference as written, backticks included; s must be a suffix of the

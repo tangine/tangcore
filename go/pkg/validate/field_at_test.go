@@ -5,7 +5,7 @@ package validate
 import (
 	"testing"
 
-	"github.com/toulminhq/tango/go/pkg/ast"
+	"github.com/toulminhq/tangocore/go/pkg/ast"
 )
 
 // TestFieldAt checks the span fieldAt builds from the statement position.

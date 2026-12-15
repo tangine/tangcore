@@ -2,7 +2,7 @@
 //ff:what checkUndoRequiresDo — verifies an undo edge's node has a preceding do in the same case
 package validate
 
-import "github.com/toulminhq/tango/go/pkg/ast"
+import "github.com/toulminhq/tangocore/go/pkg/ast"
 
 // checkUndoRequiresDo verifies that every `undo <func> when <node>` edge is
 // preceded, in document order within the same case, by at least one

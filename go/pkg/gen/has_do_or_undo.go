@@ -2,7 +2,7 @@
 //ff:what hasDoOrUndo — reports whether execs contains any do or undo edge
 package gen
 
-import "github.com/toulminhq/tango/go/pkg/ast"
+import "github.com/toulminhq/tangocore/go/pkg/ast"
 
 // hasDoOrUndo reports whether execs contains any do or undo edge (as
 // opposed to only a run edge), which decides whether a node needs a

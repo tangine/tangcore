@@ -5,7 +5,7 @@ package en
 import (
 	"testing"
 
-	"github.com/toulminhq/tango/go/pkg/ast"
+	"github.com/toulminhq/tangocore/go/pkg/ast"
 )
 
 // TestRenderInternal checks the on-event, plain every, and every-until trigger heads.

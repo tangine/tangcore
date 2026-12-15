@@ -2,7 +2,7 @@
 //ff:what internalReachableCases — the run-cascade closure of every case an Internal trigger runs directly
 package validate
 
-import "github.com/toulminhq/tango/go/pkg/ast"
+import "github.com/toulminhq/tangocore/go/pkg/ast"
 
 // internalReachableCases returns the set of case names reachable from
 // tango:Internal's direct `run` targets, closed over the run-cascade edges

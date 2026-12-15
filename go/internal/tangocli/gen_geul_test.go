@@ -10,8 +10,8 @@ import (
 	"testing"
 
 	"github.com/spf13/cobra"
-	"github.com/toulminhq/tango/go/pkg/ast"
-	"github.com/toulminhq/tango/go/pkg/tangeul/registry"
+	"github.com/toulminhq/tangocore/go/pkg/ast"
+	"github.com/toulminhq/tangocore/go/pkg/tangeul/registry"
 )
 
 // TestGenGeul calls genGeul on the transfer fixture (stdout and -o folder)

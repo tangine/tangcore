@@ -5,7 +5,7 @@ package ko
 import (
 	"fmt"
 
-	"github.com/toulminhq/tango/go/pkg/ast"
+	"github.com/toulminhq/tangocore/go/pkg/ast"
 )
 
 // renderExecKo renders an execution edge back to its KO surface form by kind:

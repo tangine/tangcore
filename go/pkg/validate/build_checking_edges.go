@@ -2,7 +2,7 @@
 //ff:what buildCheckingEdges — the case->case graph induced by checking clauses
 package validate
 
-import "github.com/toulminhq/tango/go/pkg/ast"
+import "github.com/toulminhq/tangocore/go/pkg/ast"
 
 // buildCheckingEdges returns, for every case, the list of target case names
 // referenced by its nodes' `checking <case>` clauses (document order).

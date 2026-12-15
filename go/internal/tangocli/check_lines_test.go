@@ -6,7 +6,7 @@ import (
 	"path/filepath"
 	"testing"
 
-	"github.com/toulminhq/tango/go/pkg/diag"
+	"github.com/toulminhq/tangocore/go/pkg/diag"
 )
 
 // TestCheckLines formats a warning alone (not failed) and a warning with an

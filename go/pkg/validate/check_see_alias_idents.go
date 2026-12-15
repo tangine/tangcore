@@ -5,8 +5,8 @@ package validate
 import (
 	"go/token"
 
-	"github.com/toulminhq/tango/go/pkg/ast"
-	"github.com/toulminhq/tango/go/pkg/diag"
+	"github.com/toulminhq/tangocore/go/pkg/ast"
+	"github.com/toulminhq/tangocore/go/pkg/diag"
 )
 
 // checkSeeAliasIdents reports a See alias whose Go import name (importName:

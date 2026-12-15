@@ -2,7 +2,7 @@
 //ff:what knownCases — the case names an unqualified case reference may name: the document's own plus its package's
 package validate
 
-import "github.com/toulminhq/tango/go/pkg/ast"
+import "github.com/toulminhq/tangocore/go/pkg/ast"
 
 // knownCases returns the case names an unqualified case reference of doc may
 // name: doc's own cases (caseNameSet) plus pkgCases, the cases of the other

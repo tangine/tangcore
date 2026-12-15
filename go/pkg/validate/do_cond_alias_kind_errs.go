@@ -2,7 +2,7 @@
 //ff:what doCondAliasKindErrs — every alias-qualified body do condition judged against its reference kind and package cases
 package validate
 
-import "github.com/toulminhq/tango/go/pkg/ast"
+import "github.com/toulminhq/tangocore/go/pkg/ast"
 
 // doCondAliasKindErrs reports, for every provides or internal body do
 // statement of doc with an alias-qualified condition case, the violation

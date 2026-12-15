@@ -9,7 +9,7 @@ import (
 	"testing"
 
 	"github.com/spf13/cobra"
-	"github.com/toulminhq/tango/go/pkg/tangeul"
+	"github.com/toulminhq/tangocore/go/pkg/tangeul"
 )
 
 // TestRunEncodeENCodec drives runEncode's post-lookup branches in the default

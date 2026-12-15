@@ -2,7 +2,7 @@
 //ff:what nodeFn — the rule function identifier a case node registers
 package gen
 
-import "github.com/toulminhq/tango/go/pkg/ast"
+import "github.com/toulminhq/tangocore/go/pkg/ast"
 
 // nodeFn resolves the rule function a case node registers: a using function
 // (nodeUsing — the node's own, or its same-named tango:Rules entry's) is

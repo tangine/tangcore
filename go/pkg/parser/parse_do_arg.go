@@ -5,8 +5,8 @@ package parser
 import (
 	"strings"
 
-	"github.com/toulminhq/tango/go/pkg/ast"
-	"github.com/toulminhq/tango/go/pkg/diag"
+	"github.com/toulminhq/tangocore/go/pkg/ast"
+	"github.com/toulminhq/tangocore/go/pkg/diag"
 )
 
 // parseDoArg parses one named do argument at the start of s: an unquoted name

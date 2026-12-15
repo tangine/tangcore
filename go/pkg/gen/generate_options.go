@@ -2,7 +2,7 @@
 //ff:what GenerateOptions — file-definition loaders and the resolved TANGO-package imports used at generation time
 package gen
 
-import "github.com/toulminhq/tango/go/pkg/materialize"
+import "github.com/toulminhq/tangocore/go/pkg/materialize"
 
 // GenerateOptions supplies what generation needs from outside the document:
 // Loaders resolves file definitions; Imports maps every See alias that names

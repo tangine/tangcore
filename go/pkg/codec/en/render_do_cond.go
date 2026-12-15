@@ -5,7 +5,7 @@ package en
 import (
 	"fmt"
 
-	"github.com/toulminhq/tango/go/pkg/ast"
+	"github.com/toulminhq/tangocore/go/pkg/ast"
 )
 
 // renderDoCond renders the condition that ends a do statement: nothing for an

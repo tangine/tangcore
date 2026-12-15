@@ -8,8 +8,8 @@ import (
 	"github.com/geul-org/gogeul/pkg/core"
 	"github.com/geul-org/gogeul/pkg/toulmin"
 
-	"github.com/toulminhq/tango/go/pkg/ast"
-	"github.com/toulminhq/tango/go/pkg/tangeul/doc"
+	"github.com/toulminhq/tangocore/go/pkg/ast"
+	"github.com/toulminhq/tangocore/go/pkg/tangeul/doc"
 )
 
 // TestInterpretStmt exercises every branch of interpretStmt: the decodeBody,

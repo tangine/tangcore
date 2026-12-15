@@ -5,7 +5,7 @@ package parser
 import (
 	"strings"
 
-	"github.com/toulminhq/tango/go/pkg/ast"
+	"github.com/toulminhq/tangocore/go/pkg/ast"
 )
 
 // parseWithClause parses a "with `term1` and {name: value, …} and `term2` ..."

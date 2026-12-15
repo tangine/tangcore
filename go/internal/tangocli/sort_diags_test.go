@@ -5,7 +5,7 @@ package tangocli
 import (
 	"testing"
 
-	"github.com/toulminhq/tango/go/pkg/diag"
+	"github.com/toulminhq/tangocore/go/pkg/diag"
 )
 
 // TestSortDiags sorts diagnostics that differ by path, by line and by column,

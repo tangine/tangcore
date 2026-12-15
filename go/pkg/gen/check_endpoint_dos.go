@@ -5,7 +5,7 @@ package gen
 import (
 	"fmt"
 
-	"github.com/toulminhq/tango/go/pkg/ast"
+	"github.com/toulminhq/tangocore/go/pkg/ast"
 )
 
 // checkEndpointDos returns an error when ep's body holds do statements. A

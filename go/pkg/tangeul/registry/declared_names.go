@@ -2,7 +2,7 @@
 //ff:what declaredNames — every case, definition, rule and endpoint name a document declares, in document order
 package registry
 
-import "github.com/toulminhq/tango/go/pkg/ast"
+import "github.com/toulminhq/tangocore/go/pkg/ast"
 
 // declaredNames lists the definition, rule, case and endpoint names d
 // declares, in the order of their sections.

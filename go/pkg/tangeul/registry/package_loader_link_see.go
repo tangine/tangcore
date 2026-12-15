@@ -5,7 +5,7 @@ package registry
 import (
 	"path/filepath"
 
-	"github.com/toulminhq/tango/go/pkg/ast"
+	"github.com/toulminhq/tangocore/go/pkg/ast"
 )
 
 // linkSee resolves See s of document d of package p (if-else, one level).

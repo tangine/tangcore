@@ -9,8 +9,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/toulminhq/tango/go/pkg/ast"
-	"github.com/toulminhq/tango/go/pkg/tangeul/registry"
+	"github.com/toulminhq/tangocore/go/pkg/ast"
+	"github.com/toulminhq/tangocore/go/pkg/tangeul/registry"
 )
 
 // TestASTJSONPositions reads writeGenTree's English shop/order.md and Korean

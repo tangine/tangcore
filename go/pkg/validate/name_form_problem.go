@@ -7,7 +7,7 @@ import (
 	"unicode"
 	"unicode/utf8"
 
-	"github.com/toulminhq/tango/go/internal/check"
+	"github.com/toulminhq/tangocore/go/internal/check"
 )
 
 // nameFormProblem returns why name is not a well-formed tango name, or "":

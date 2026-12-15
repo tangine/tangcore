@@ -5,9 +5,9 @@ package ko
 import (
 	"strings"
 
-	"github.com/toulminhq/tango/go/pkg/diag"
+	"github.com/toulminhq/tangocore/go/pkg/diag"
 
-	"github.com/toulminhq/tango/go/pkg/ast"
+	"github.com/toulminhq/tangocore/go/pkg/ast"
 )
 
 // parseRunExecKo parses the body of a run cascade edge (진행한다 already consumed):

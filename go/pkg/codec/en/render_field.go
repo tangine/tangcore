@@ -2,7 +2,7 @@
 //ff:what renderField — render a struct definition field (`has `f` as <Type>`)
 package en
 
-import "github.com/toulminhq/tango/go/pkg/ast"
+import "github.com/toulminhq/tangocore/go/pkg/ast"
 
 // renderField renders a struct Definition field back to "has `<field>` as <Type>",
 // the inverse of the parser's parseFieldItem.

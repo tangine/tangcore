@@ -5,7 +5,7 @@ package validate
 import (
 	"fmt"
 
-	"github.com/toulminhq/tango/go/pkg/ast"
+	"github.com/toulminhq/tangocore/go/pkg/ast"
 )
 
 // seeImportEntries lists the import name gen binds for every tango:See alias

@@ -5,7 +5,7 @@ package en
 import (
 	"fmt"
 
-	"github.com/toulminhq/tango/go/pkg/ast"
+	"github.com/toulminhq/tangocore/go/pkg/ast"
 )
 
 // renderRule renders a tango:Rules entry, a host rule declaration. Its with

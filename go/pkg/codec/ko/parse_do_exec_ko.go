@@ -5,9 +5,9 @@ package ko
 import (
 	"strings"
 
-	"github.com/toulminhq/tango/go/pkg/diag"
+	"github.com/toulminhq/tangocore/go/pkg/diag"
 
-	"github.com/toulminhq/tango/go/pkg/ast"
+	"github.com/toulminhq/tangocore/go/pkg/ast"
 )
 
 // parseDoExecKo parses the body of a do statement whose verb (한다, or 쓴다 when

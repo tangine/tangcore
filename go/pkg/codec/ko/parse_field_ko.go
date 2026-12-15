@@ -5,10 +5,10 @@ package ko
 import (
 	"strings"
 
-	"github.com/toulminhq/tango/go/pkg/diag"
+	"github.com/toulminhq/tangocore/go/pkg/diag"
 
-	"github.com/toulminhq/tango/go/pkg/ast"
-	"github.com/toulminhq/tango/go/pkg/codec/scan"
+	"github.com/toulminhq/tangocore/go/pkg/ast"
+	"github.com/toulminhq/tangocore/go/pkg/codec/scan"
 )
 
 // parseFieldKo parses "`field` 를 가진다, 타입 <Type>". 가진다 is followed by a comma

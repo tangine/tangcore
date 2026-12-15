@@ -3,7 +3,7 @@
 package validate
 
 import (
-	"github.com/toulminhq/tango/go/pkg/ast"
+	"github.com/toulminhq/tangocore/go/pkg/ast"
 )
 
 // packageReservedEntries lists every identifier a tango name must not turn

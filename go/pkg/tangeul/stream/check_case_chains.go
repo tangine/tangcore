@@ -2,7 +2,7 @@
 //ff:what checkCaseChains — check every supersede chain head of one case against its expansion
 package stream
 
-import "github.com/toulminhq/tango/go/pkg/ast"
+import "github.com/toulminhq/tangocore/go/pkg/ast"
 
 // checkCaseChains checks, for each supersede edge carrying Chain (a chain
 // head), that the case's Supersedes from that index on hold the chain's

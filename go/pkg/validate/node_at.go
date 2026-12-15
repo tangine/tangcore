@@ -2,7 +2,7 @@
 //ff:what nodeAt — the source span of a node statement
 package validate
 
-import "github.com/toulminhq/tango/go/pkg/ast"
+import "github.com/toulminhq/tangocore/go/pkg/ast"
 
 // nodeAt returns the span of a node statement: its Line, Col, EndLine and EndCol.
 func nodeAt(x ast.Node) ast.Span {

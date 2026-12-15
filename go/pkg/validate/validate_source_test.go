@@ -5,7 +5,7 @@ package validate
 import (
 	"testing"
 
-	"github.com/toulminhq/tango/go/pkg/parser"
+	"github.com/toulminhq/tangocore/go/pkg/parser"
 )
 
 // validateSource parses src as "iv.md" (failing the test on a parse error)

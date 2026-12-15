@@ -5,7 +5,7 @@ package validate
 import (
 	"fmt"
 
-	"github.com/toulminhq/tango/go/pkg/ast"
+	"github.com/toulminhq/tangocore/go/pkg/ast"
 )
 
 // caseIdentEntries lists, for every case with a usable name, the three

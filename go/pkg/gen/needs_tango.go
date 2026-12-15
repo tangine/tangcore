@@ -2,7 +2,7 @@
 //ff:what needsTango — reports whether the generated file calls the tango runtime
 package gen
 
-import "github.com/toulminhq/tango/go/pkg/ast"
+import "github.com/toulminhq/tangocore/go/pkg/ast"
 
 // needsTango reports whether any generated code will call the tango
 // runtime: an endpoint's is-required declarations become tango.Required

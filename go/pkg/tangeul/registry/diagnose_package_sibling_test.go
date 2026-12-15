@@ -5,8 +5,8 @@ package registry
 import (
 	"testing"
 
-	"github.com/toulminhq/tango/go/pkg/diag"
-	"github.com/toulminhq/tango/go/pkg/validate"
+	"github.com/toulminhq/tangocore/go/pkg/diag"
+	"github.com/toulminhq/tangocore/go/pkg/validate"
 )
 
 func TestDiagnosePackageSibling(t *testing.T) {

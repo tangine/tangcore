@@ -3,9 +3,9 @@
 package ko
 
 import (
-	"github.com/toulminhq/tango/go/pkg/ast"
-	"github.com/toulminhq/tango/go/pkg/codec/scan"
-	"github.com/toulminhq/tango/go/pkg/diag"
+	"github.com/toulminhq/tangocore/go/pkg/ast"
+	"github.com/toulminhq/tangocore/go/pkg/codec/scan"
+	"github.com/toulminhq/tangocore/go/pkg/diag"
 )
 
 // defItemKo parses a 정의 entry. An entry ending in 읽는다 is a file definition

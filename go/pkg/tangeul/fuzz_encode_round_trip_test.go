@@ -5,8 +5,8 @@ package tangeul
 import (
 	"testing"
 
-	"github.com/toulminhq/tango/go/pkg/codec/en"
-	"github.com/toulminhq/tango/go/pkg/codec/ko"
+	"github.com/toulminhq/tangocore/go/pkg/codec/en"
+	"github.com/toulminhq/tangocore/go/pkg/codec/ko"
 )
 
 // FuzzEncodeRoundTrip runs every input through both codecs (fuzzRoundTrip):

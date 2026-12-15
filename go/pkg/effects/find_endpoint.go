@@ -2,7 +2,7 @@
 //ff:what findEndpoint — looks up a tango:Provides endpoint by name
 package effects
 
-import "github.com/toulminhq/tango/go/pkg/ast"
+import "github.com/toulminhq/tangocore/go/pkg/ast"
 
 // findEndpoint returns the endpoint named name in doc, or nil if absent.
 func findEndpoint(doc *ast.Document, name string) *ast.Endpoint {

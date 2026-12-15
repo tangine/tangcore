@@ -7,8 +7,8 @@ import (
 	"reflect"
 	"testing"
 
-	"github.com/toulminhq/tango/go/pkg/ast"
-	"github.com/toulminhq/tango/go/pkg/parser"
+	"github.com/toulminhq/tangocore/go/pkg/ast"
+	"github.com/toulminhq/tangocore/go/pkg/parser"
 )
 
 // TestList checks List on the newsletter fixture (one provides body and one

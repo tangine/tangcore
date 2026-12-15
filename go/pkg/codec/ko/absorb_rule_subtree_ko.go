@@ -2,7 +2,7 @@
 //ff:what absorbRuleSubtreeKo — compute the past-the-end offset of a Rules head plus its condition subtree
 package ko
 
-import "github.com/toulminhq/tango/go/pkg/codec/scan"
+import "github.com/toulminhq/tangocore/go/pkg/codec/scan"
 
 // absorbRuleSubtreeKo returns the past-the-end byte offset of a Rules inline-rule
 // head together with its whole nested condition subtree (README contract §2 — the

@@ -5,10 +5,10 @@ package ko
 import (
 	"strings"
 
-	"github.com/toulminhq/tango/go/pkg/diag"
+	"github.com/toulminhq/tangocore/go/pkg/diag"
 
-	"github.com/toulminhq/tango/go/pkg/ast"
-	"github.com/toulminhq/tango/go/pkg/codec/scan"
+	"github.com/toulminhq/tangocore/go/pkg/ast"
+	"github.com/toulminhq/tangocore/go/pkg/codec/scan"
 )
 
 func parseSupersedeChainKo(it scan.Item, path string) ([]ast.Supersede, bool, error) {

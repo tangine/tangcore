@@ -2,7 +2,7 @@
 //ff:what execAt — the source span of an exec (do) statement
 package validate
 
-import "github.com/toulminhq/tango/go/pkg/ast"
+import "github.com/toulminhq/tangocore/go/pkg/ast"
 
 // execAt returns the span of an exec (do) statement: its Line, Col, EndLine and EndCol.
 func execAt(x ast.Exec) ast.Span {

@@ -5,7 +5,7 @@ package gen
 import (
 	"slices"
 
-	"github.com/toulminhq/tango/go/pkg/ast"
+	"github.com/toulminhq/tangocore/go/pkg/ast"
 )
 
 // ruleArgs returns the `{…}` arguments registered on case node n: the node's

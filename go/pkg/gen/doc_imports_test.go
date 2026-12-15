@@ -6,7 +6,7 @@ import (
 	"reflect"
 	"testing"
 
-	"github.com/toulminhq/tango/go/pkg/ast"
+	"github.com/toulminhq/tangocore/go/pkg/ast"
 )
 
 func TestDocImports(t *testing.T) {
@@ -25,7 +25,7 @@ func TestDocImports(t *testing.T) {
 		Provides: []ast.Endpoint{{Name: "pay", Execs: []ast.Exec{{Kind: ast.DoExec, Func: &ast.Ref{Alias: "bank", Name: "charge"}}}}},
 	}
 	got := paths(docImports(&genContext{Doc: doc, Flags: genFlags{NeedsTango: true, NeedsTime: true}}))
-	want := []string{"github.com/toulminhq/toulmin/go/pkg/toulmin", "github.com/toulminhq/tango/go/pkg/tango", "time", "shop/bank"}
+	want := []string{"github.com/toulminhq/toulmin/go/pkg/toulmin", "github.com/toulminhq/tangocore/go/pkg/tango", "time", "shop/bank"}
 	if !reflect.DeepEqual(got, want) {
 		t.Errorf("all = %v, want %v", got, want)
 	}

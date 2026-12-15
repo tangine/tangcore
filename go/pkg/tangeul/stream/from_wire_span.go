@@ -8,7 +8,7 @@ import (
 
 	"github.com/geul-org/gogeul/pkg/toulmin"
 
-	"github.com/toulminhq/tango/go/pkg/tangeul/doc"
+	"github.com/toulminhq/tangocore/go/pkg/tangeul/doc"
 )
 
 // fromWireSpan converts a wire toulmin.Span back to a logical doc.Span. doc.Span is

@@ -2,7 +2,7 @@
 //ff:what Lint — non-fatal advisories as text (tick-idempotency guards, unreachable/redundant certainty gates, time-of-day schedules)
 package validate
 
-import "github.com/toulminhq/tango/go/pkg/ast"
+import "github.com/toulminhq/tangocore/go/pkg/ast"
 
 // Lint returns the TGL warnings of doc (lintDiagnostics) as text, one
 // "path:line: warning: message" each: a missing `once` guard on a do in a

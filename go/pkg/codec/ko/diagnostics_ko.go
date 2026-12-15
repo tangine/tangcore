@@ -3,7 +3,7 @@
 package ko
 
 import (
-	"github.com/toulminhq/tango/go/pkg/diag"
+	"github.com/toulminhq/tangocore/go/pkg/diag"
 )
 
 // diagnosticsKo converts err — a *posErrorKo or an errors.Join of them, as the

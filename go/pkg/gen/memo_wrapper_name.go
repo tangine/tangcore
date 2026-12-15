@@ -5,7 +5,7 @@
 
 package gen
 
-import "github.com/toulminhq/tango/go/pkg/ast"
+import "github.com/toulminhq/tangocore/go/pkg/ast"
 
 // memoWrapperName returns the name of the memo wrapper (renderMemoWrapper) of
 // using function ref: "tangoRule" followed by the exported forms of the alias

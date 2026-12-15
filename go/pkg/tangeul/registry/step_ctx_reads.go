@@ -5,7 +5,7 @@ package registry
 import (
 	"fmt"
 
-	"github.com/toulminhq/tango/go/pkg/ast"
+	"github.com/toulminhq/tangocore/go/pkg/ast"
 )
 
 // stepCtxReads returns the context keys do statement e of document d of

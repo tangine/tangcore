@@ -5,7 +5,7 @@ package gen
 import (
 	"sort"
 
-	"github.com/toulminhq/tango/go/pkg/ast"
+	"github.com/toulminhq/tangocore/go/pkg/ast"
 )
 
 // buildAliasImports resolves every See alias the document actually uses

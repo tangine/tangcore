@@ -3,7 +3,7 @@
 package custom
 
 import (
-	"github.com/toulminhq/tango/go/internal/check"
+	"github.com/toulminhq/tangocore/go/internal/check"
 	"github.com/toulminhq/toulmin/go/pkg/toulmin"
 )
 

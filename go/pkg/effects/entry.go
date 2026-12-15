@@ -2,7 +2,7 @@
 //ff:what Entry — one do statement of a provides or internal body in the effect summary
 package effects
 
-import "github.com/toulminhq/tango/go/pkg/ast"
+import "github.com/toulminhq/tangocore/go/pkg/ast"
 
 // Entry is one do statement in the static effect summary: the statement of a
 // provides endpoint or internal trigger body, with its owner, its function,

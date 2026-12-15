@@ -2,7 +2,7 @@
 //ff:what checkPackageIdents — rejects names whose generated package-level Go identifiers collide or hit reserved ones
 package validate
 
-import "github.com/toulminhq/tango/go/pkg/ast"
+import "github.com/toulminhq/tangocore/go/pkg/ast"
 
 // checkPackageIdents predicts every package-level identifier gen emits
 // (cases, Definitions, expression rules, endpoints, Internal runners —

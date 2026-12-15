@@ -5,7 +5,7 @@ package ko
 import (
 	"testing"
 
-	"github.com/toulminhq/tango/go/pkg/ast"
+	"github.com/toulminhq/tangocore/go/pkg/ast"
 )
 
 // TestRenderSupersedeKo checks the supersede edge form: the superseder leads with a

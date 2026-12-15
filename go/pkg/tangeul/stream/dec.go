@@ -4,8 +4,8 @@ package stream
 
 import (
 	"github.com/geul-org/gogeul/pkg/toulmin"
-	"github.com/toulminhq/tango/go/pkg/ast"
-	"github.com/toulminhq/tango/go/pkg/tangeul/doc"
+	"github.com/toulminhq/tangocore/go/pkg/ast"
+	"github.com/toulminhq/tangocore/go/pkg/tangeul/doc"
 )
 
 // dec is the state threaded through the Reader. ast and blocks are the Doc under

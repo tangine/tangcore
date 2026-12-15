@@ -5,7 +5,7 @@ package validate
 import (
 	"errors"
 
-	"github.com/toulminhq/tango/go/pkg/diag"
+	"github.com/toulminhq/tangocore/go/pkg/diag"
 )
 
 // errLine returns the line of a violation built by errAt for the given path.

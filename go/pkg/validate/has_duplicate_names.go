@@ -2,7 +2,7 @@
 //ff:what hasDuplicateNames — check a declaration namespace once for repeated names
 package validate
 
-import "github.com/toulminhq/tango/go/internal/check"
+import "github.com/toulminhq/tangocore/go/internal/check"
 
 // hasDuplicateNames projects declarations to their names for the standard
 // rule. The validator owns the source spans and the reporting policy.

@@ -2,7 +2,7 @@
 //ff:what collectUsedAliases — scans the whole Document for every See alias actually referenced
 package gen
 
-import "github.com/toulminhq/tango/go/pkg/ast"
+import "github.com/toulminhq/tangocore/go/pkg/ast"
 
 // collectUsedAliases scans the whole Document for every See alias
 // actually referenced — by a Definitions SpecRef, a case node's "using"

@@ -2,7 +2,7 @@
 //ff:what parseDefinitionItem — parse a definition (parseDefinitionForm) and give it its statement position and name span
 package parser
 
-import "github.com/toulminhq/tango/go/pkg/ast"
+import "github.com/toulminhq/tangocore/go/pkg/ast"
 
 // parseDefinitionItem parses one definition entry (parseDefinitionForm) and,
 // when it parses, sets its statement position (stmtPos) and the span of its

@@ -2,7 +2,7 @@
 //ff:what renderSubjectKo — render the Subject declaration (`이 문서는 `p` 의 `d` 이다`)
 package ko
 
-import "github.com/toulminhq/tango/go/pkg/tangeul/doc"
+import "github.com/toulminhq/tangocore/go/pkg/tangeul/doc"
 
 // renderSubjectKo renders the tango:주제 statement in its canonical form
 // '이 문서는 `p` 의 `d` 이다' (의 spaced), from the package and document name

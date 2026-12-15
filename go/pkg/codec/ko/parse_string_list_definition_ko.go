@@ -7,9 +7,9 @@ import (
 	"io"
 	"strings"
 
-	"github.com/toulminhq/tango/go/pkg/diag"
+	"github.com/toulminhq/tangocore/go/pkg/diag"
 
-	"github.com/toulminhq/tango/go/pkg/ast"
+	"github.com/toulminhq/tangocore/go/pkg/ast"
 )
 
 func parseStringListDefinitionKo(name, source, path string, line int) (ast.Definition, bool, error) {

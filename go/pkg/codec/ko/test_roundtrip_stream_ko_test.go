@@ -9,8 +9,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/toulminhq/tango/go/pkg/tangeul"
-	"github.com/toulminhq/tango/go/pkg/tangeul/doc"
+	"github.com/toulminhq/tangocore/go/pkg/tangeul"
+	"github.com/toulminhq/tangocore/go/pkg/tangeul/doc"
 )
 
 // TestRoundtripStreamKo pins mode-1 byte identity across a full .geul

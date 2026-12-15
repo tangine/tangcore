@@ -2,7 +2,7 @@
 //ff:what parseCaseItem — parse one "in case of `name`" block with its body
 package parser
 
-import "github.com/toulminhq/tango/go/pkg/ast"
+import "github.com/toulminhq/tangocore/go/pkg/ast"
 
 // parseCaseItem parses the "in case of `<name>`" head (parseCaseHead, its
 // error settled by trailOrMiss) and dispatches its children to requires, node

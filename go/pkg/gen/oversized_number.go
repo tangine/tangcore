@@ -2,7 +2,7 @@
 //ff:what oversizedNumber — the first number literal in an argument value (nested values included) that has no Go value (int64 range, finite float64)
 package gen
 
-import "github.com/toulminhq/tango/go/pkg/ast"
+import "github.com/toulminhq/tangocore/go/pkg/ast"
 
 // oversizedNumber returns the reason for the first number literal of a's value
 // — a itself, or any element/field of an object or array, depth first in source

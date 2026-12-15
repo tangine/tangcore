@@ -3,7 +3,7 @@
 package validate
 
 import (
-	"github.com/toulminhq/tango/go/pkg/ast"
+	"github.com/toulminhq/tangocore/go/pkg/ast"
 )
 
 // defIdent returns the identifier a `with` clause naming d resolves to and,

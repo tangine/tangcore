@@ -2,7 +2,7 @@
 //ff:what renderSee — render a See declaration (`see `alias` from `package``)
 package en
 
-import "github.com/toulminhq/tango/go/pkg/ast"
+import "github.com/toulminhq/tangocore/go/pkg/ast"
 
 // renderSee renders a tango:See entry back to "see `<alias>` from `<package>`",
 // the inverse of the parser's parseSeeItem.

@@ -2,7 +2,7 @@
 //ff:what genContext — shared state threaded through one Generate call
 package gen
 
-import "github.com/toulminhq/tango/go/pkg/ast"
+import "github.com/toulminhq/tangocore/go/pkg/ast"
 
 // genContext carries the state a single Generate call threads through its
 // render functions: the source Document, the resolved Definitions index

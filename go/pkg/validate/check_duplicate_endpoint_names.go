@@ -2,7 +2,7 @@
 //ff:what checkDuplicateEndpointNames — reports repeated tango:Provides endpoint names
 package validate
 
-import "github.com/toulminhq/tango/go/pkg/ast"
+import "github.com/toulminhq/tangocore/go/pkg/ast"
 
 // checkDuplicateEndpointNames reports every `provides` endpoint name
 // declared more than once.

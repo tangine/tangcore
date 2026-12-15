@@ -1,3 +1,3 @@
-module github.com/toulminhq/tango/go/robot/sensor
+module github.com/toulminhq/tangocore/go/robot/sensor
 
 go 1.27.4

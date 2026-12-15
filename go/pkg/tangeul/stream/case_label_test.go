@@ -5,7 +5,7 @@ package stream
 import (
 	"testing"
 
-	"github.com/toulminhq/tango/go/pkg/ast"
+	"github.com/toulminhq/tangocore/go/pkg/ast"
 )
 
 // TestCaseLabel covers the named case and the "#index" fallbacks.

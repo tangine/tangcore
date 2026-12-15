@@ -5,7 +5,7 @@ package ko
 import (
 	"testing"
 
-	"github.com/toulminhq/tango/go/pkg/diag"
+	"github.com/toulminhq/tangocore/go/pkg/diag"
 )
 
 func TestDoMissKo(t *testing.T) {

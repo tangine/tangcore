@@ -5,10 +5,10 @@ package ko
 import (
 	"strings"
 
-	"github.com/toulminhq/tango/go/pkg/diag"
+	"github.com/toulminhq/tangocore/go/pkg/diag"
 
-	"github.com/toulminhq/tango/go/pkg/ast"
-	"github.com/toulminhq/tango/go/pkg/codec/scan"
+	"github.com/toulminhq/tangocore/go/pkg/ast"
+	"github.com/toulminhq/tangocore/go/pkg/codec/scan"
 )
 
 // parseCaseKo parses the tango:사안 case head "`X` 의 경우에", returning an ast.Case

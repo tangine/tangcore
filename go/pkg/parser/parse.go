@@ -5,7 +5,7 @@ package parser
 import (
 	"os"
 
-	"github.com/toulminhq/tango/go/pkg/ast"
+	"github.com/toulminhq/tangocore/go/pkg/ast"
 )
 
 // Parse reads the file at path and parses it into an ast.Document.

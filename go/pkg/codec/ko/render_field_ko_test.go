@@ -5,7 +5,7 @@ package ko
 import (
 	"testing"
 
-	"github.com/toulminhq/tango/go/pkg/ast"
+	"github.com/toulminhq/tangocore/go/pkg/ast"
 )
 
 // TestRenderFieldKo checks the struct field form on a 받침 name (연소득→을) and an open

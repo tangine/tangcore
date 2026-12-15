@@ -6,7 +6,7 @@ import (
 	"fmt"
 
 	"github.com/geul-org/gogeul/pkg/toulmin"
-	"github.com/toulminhq/tango/go/pkg/ast"
+	"github.com/toulminhq/tangocore/go/pkg/ast"
 )
 
 // supersedePacket resolves s's superseder and superseded through the pass-1

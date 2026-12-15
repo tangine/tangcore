@@ -2,7 +2,7 @@
 //ff:what buildRunEdges — the case->case graph induced by run cascade edges
 package validate
 
-import "github.com/toulminhq/tango/go/pkg/ast"
+import "github.com/toulminhq/tangocore/go/pkg/ast"
 
 // buildRunEdges returns, for every case, the list of target case names
 // reached by its `run <case> when <node>` edges (document order).

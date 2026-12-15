@@ -2,7 +2,7 @@
 //ff:what renderRefKo — render an ast.Ref as `alias`.`name` or a bare `name` (the inverse of parseRefKo)
 package ko
 
-import "github.com/toulminhq/tango/go/pkg/ast"
+import "github.com/toulminhq/tangocore/go/pkg/ast"
 
 // renderRefKo renders a FUNC_REF back to its KO surface form: a qualified
 // `alias`.`name` when Alias is set, or a bare `name` otherwise. It is the exact

@@ -4,7 +4,7 @@
 //ff:what fakeEncodeCodec.Encode — a forced error, or a tiling-valid/tiling-broken transfer fixture Doc
 package tangocli
 
-import "github.com/toulminhq/tango/go/pkg/tangeul/doc"
+import "github.com/toulminhq/tangocore/go/pkg/tangeul/doc"
 
 // Encode returns f.encodeErr when set (driving runEncode's Encode-error branch);
 // otherwise it returns the transfer fixture Doc, with its Blocks emptied when

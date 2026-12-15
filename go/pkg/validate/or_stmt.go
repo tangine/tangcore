@@ -2,7 +2,7 @@
 //ff:what orStmt — a sub-element's span, or its statement's when the sub-element has none
 package validate
 
-import "github.com/toulminhq/tango/go/pkg/ast"
+import "github.com/toulminhq/tangocore/go/pkg/ast"
 
 // orStmt returns sub when it is known (the parser filled it) and stmt, the
 // span of the statement holding it, otherwise — so a diagnostic about a name,

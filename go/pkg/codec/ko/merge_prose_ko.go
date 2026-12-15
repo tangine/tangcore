@@ -5,7 +5,7 @@ package ko
 import (
 	"sort"
 
-	"github.com/toulminhq/tango/go/pkg/tangeul/doc"
+	"github.com/toulminhq/tangocore/go/pkg/tangeul/doc"
 )
 
 // mergeProseKo assembles the final stream-order tiling: it sorts the anchor blocks

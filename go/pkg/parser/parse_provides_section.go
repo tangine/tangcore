@@ -2,7 +2,7 @@
 //ff:what parseProvidesSection — parse the tango:Provides section's endpoints
 package parser
 
-import "github.com/toulminhq/tango/go/pkg/ast"
+import "github.com/toulminhq/tangocore/go/pkg/ast"
 
 // parseProvidesSection parses each "provides `name`" endpoint entry. Errors are collected per item (each item is
 // independent), so one run reports every bad item in line order.

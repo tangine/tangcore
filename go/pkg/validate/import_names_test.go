@@ -5,9 +5,9 @@ package validate
 import (
 	"testing"
 
-	"github.com/toulminhq/tango/go/pkg/ast"
-	"github.com/toulminhq/tango/go/pkg/gen"
-	"github.com/toulminhq/tango/go/pkg/parser"
+	"github.com/toulminhq/tangocore/go/pkg/ast"
+	"github.com/toulminhq/tangocore/go/pkg/gen"
+	"github.com/toulminhq/tangocore/go/pkg/parser"
 )
 
 // TestImportNames checks that validate's importNames is a superset of

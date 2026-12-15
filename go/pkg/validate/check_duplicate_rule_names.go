@@ -2,7 +2,7 @@
 //ff:what checkDuplicateRuleNames — reports repeated tango:Rules entry names
 package validate
 
-import "github.com/toulminhq/tango/go/pkg/ast"
+import "github.com/toulminhq/tangocore/go/pkg/ast"
 
 // checkDuplicateRuleNames reports every tango:Rules entry name declared more
 // than once. The gen path already catches these as Go duplicate-identifier

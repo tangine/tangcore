@@ -5,7 +5,7 @@ package tangocli
 import (
 	"testing"
 
-	"github.com/toulminhq/tango/go/pkg/translatego"
+	"github.com/toulminhq/tangocore/go/pkg/translatego"
 )
 
 // TestWriteGenFiles covers writeGenFiles's filepath.Rel error: a relative

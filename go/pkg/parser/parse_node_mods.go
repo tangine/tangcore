@@ -5,7 +5,7 @@ package parser
 import (
 	"strings"
 
-	"github.com/toulminhq/tango/go/pkg/ast"
+	"github.com/toulminhq/tangocore/go/pkg/ast"
 )
 
 // parseNodeMods parses the optional modifier clauses of a node declaration

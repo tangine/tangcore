@@ -5,7 +5,7 @@ package main
 import (
 	"os"
 
-	"github.com/toulminhq/tango/go/internal/tangocli"
+	"github.com/toulminhq/tangocore/go/internal/tangocli"
 )
 
 // main runs the tango CLI and exits with its status: 0 success (warnings

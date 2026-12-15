@@ -2,7 +2,7 @@
 //ff:what checkAliasKinds — the package-check alias rules: reference kind against use (TGV-028), qualified checking target and do condition (TGV-009)
 package validate
 
-import "github.com/toulminhq/tango/go/pkg/ast"
+import "github.com/toulminhq/tangocore/go/pkg/ast"
 
 // checkAliasKinds runs the alias rules that need the kind of each See
 // reference, which only the package check knows (tangoCases, see

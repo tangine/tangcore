@@ -5,7 +5,7 @@ package parser
 import (
 	"strconv"
 
-	"github.com/toulminhq/tango/go/pkg/diag"
+	"github.com/toulminhq/tangocore/go/pkg/diag"
 )
 
 // atoiRest parses the first width bytes of s as an integer and returns the

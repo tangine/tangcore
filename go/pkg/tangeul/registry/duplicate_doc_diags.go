@@ -2,7 +2,7 @@
 //ff:what duplicateDocDiags — a document name declared twice in one package (TGV-031)
 package registry
 
-import "github.com/toulminhq/tango/go/pkg/diag"
+import "github.com/toulminhq/tangocore/go/pkg/diag"
 
 // duplicateDocDiags reports every document of p whose document name (the
 // subject's document part) an earlier document of p already declared

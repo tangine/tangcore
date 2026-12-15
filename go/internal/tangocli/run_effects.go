@@ -6,7 +6,7 @@ import (
 	"fmt"
 
 	"github.com/spf13/cobra"
-	"github.com/toulminhq/tango/go/pkg/effects"
+	"github.com/toulminhq/tangocore/go/pkg/effects"
 )
 
 // runEffects resolves the (Document, endpoint) target named by args (see

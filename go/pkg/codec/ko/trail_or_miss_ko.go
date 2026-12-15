@@ -3,8 +3,8 @@
 package ko
 
 import (
-	"github.com/toulminhq/tango/go/pkg/codec/scan"
-	"github.com/toulminhq/tango/go/pkg/diag"
+	"github.com/toulminhq/tangocore/go/pkg/codec/scan"
+	"github.com/toulminhq/tangocore/go/pkg/diag"
 )
 
 // trailOrMissKo settles the code of err, the error parsing it gave, when that

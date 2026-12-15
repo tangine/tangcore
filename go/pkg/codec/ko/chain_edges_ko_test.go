@@ -6,7 +6,7 @@ import (
 	"fmt"
 	"testing"
 
-	"github.com/toulminhq/tango/go/pkg/codec/scan"
+	"github.com/toulminhq/tangocore/go/pkg/codec/scan"
 )
 
 // TestChainEdgesKo desugars `가` > `나나` > `C` (text at column 6 of line 7):

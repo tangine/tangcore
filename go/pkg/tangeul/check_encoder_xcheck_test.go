@@ -8,7 +8,7 @@ import (
 	"reflect"
 	"testing"
 
-	"github.com/toulminhq/tango/go/pkg/codec/en"
+	"github.com/toulminhq/tangocore/go/pkg/codec/en"
 )
 
 // checkEncoderXCheck runs the Phase 008 step-2 cross-check for one fixture. It builds

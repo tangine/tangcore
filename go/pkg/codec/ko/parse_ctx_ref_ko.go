@@ -5,7 +5,7 @@ package ko
 import (
 	"strings"
 
-	"github.com/toulminhq/tango/go/pkg/diag"
+	"github.com/toulminhq/tangocore/go/pkg/diag"
 )
 
 // parseCtxRefKo parses a ctx reference at the start of s (after spaces/tabs): the

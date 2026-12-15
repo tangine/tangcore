@@ -2,7 +2,7 @@
 //ff:what ruleNamedItems — Rules entries with their uses / with / grounds names as namedItems
 package validate
 
-import "github.com/toulminhq/tango/go/pkg/ast"
+import "github.com/toulminhq/tangocore/go/pkg/ast"
 
 // ruleNamedItems returns every tango:Rules entry name with its `uses`
 // reference, `with` terms and grounds as namedItems.

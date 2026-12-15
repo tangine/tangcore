@@ -6,10 +6,10 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/toulminhq/tango/go/pkg/diag"
-	"github.com/toulminhq/tango/go/pkg/parser"
-	"github.com/toulminhq/tango/go/pkg/tangeul"
-	"github.com/toulminhq/tango/go/pkg/tangeul/doc"
+	"github.com/toulminhq/tangocore/go/pkg/diag"
+	"github.com/toulminhq/tangocore/go/pkg/parser"
+	"github.com/toulminhq/tangocore/go/pkg/tangeul"
+	"github.com/toulminhq/tangocore/go/pkg/tangeul/doc"
 )
 
 // TestRenderRuleRoundtrip drives the Rules renderer over host declarations — a

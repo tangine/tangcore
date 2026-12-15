@@ -2,7 +2,7 @@
 //ff:what parseInternalSection — parse the tango:Internal section's triggers
 package parser
 
-import "github.com/toulminhq/tango/go/pkg/ast"
+import "github.com/toulminhq/tangocore/go/pkg/ast"
 
 // parseInternalSection parses each `on <event>` / `every <interval>` trigger. Errors are collected per item (each item is
 // independent), so one run reports every bad item in line order.

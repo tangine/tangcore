@@ -5,7 +5,7 @@ package ko
 import (
 	"testing"
 
-	"github.com/toulminhq/tango/go/pkg/ast"
+	"github.com/toulminhq/tangocore/go/pkg/ast"
 )
 
 // TestRenderExecKo checks the do statement (plain, 한 번만, 한 번만+확신, with

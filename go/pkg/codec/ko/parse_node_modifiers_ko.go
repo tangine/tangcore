@@ -5,7 +5,7 @@ package ko
 import (
 	"strings"
 
-	"github.com/toulminhq/tango/go/pkg/ast"
+	"github.com/toulminhq/tangocore/go/pkg/ast"
 )
 
 // parseNodeModifiersKo consumes a node declaration's optional adnominal modifiers

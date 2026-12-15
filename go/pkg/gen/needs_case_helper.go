@@ -2,7 +2,7 @@
 //ff:what needsCaseHelper — reports whether the file needs the shared tangoCaseVerdict helper
 package gen
 
-import "github.com/toulminhq/tango/go/pkg/ast"
+import "github.com/toulminhq/tangocore/go/pkg/ast"
 
 // needsCaseHelper reports whether the generated file needs the shared
 // tangoCaseVerdict helper. Every case emits an exported rule func

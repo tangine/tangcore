@@ -2,7 +2,7 @@
 //ff:what DiagnosePackage — the package check: a directory's documents read as one TANGO package, with the packages they refer to
 package registry
 
-import "github.com/toulminhq/tango/go/pkg/diag"
+import "github.com/toulminhq/tangocore/go/pkg/diag"
 
 // DiagnosePackage checks the TANGO documents of directory dir (.md with a
 // `## tango:` section header, Korean or English, and .geul — a .geul beside

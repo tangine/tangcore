@@ -5,7 +5,7 @@ package validate
 import (
 	"testing"
 
-	"github.com/toulminhq/tango/go/pkg/ast"
+	"github.com/toulminhq/tangocore/go/pkg/ast"
 )
 
 // TestArgNestingAllowed checks every depth/parent/kind combination that

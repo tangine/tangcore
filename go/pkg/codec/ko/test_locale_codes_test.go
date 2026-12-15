@@ -7,7 +7,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/toulminhq/tango/go/pkg/codec/en"
+	"github.com/toulminhq/tangocore/go/pkg/codec/en"
 )
 
 // TestLocaleCodes writes each fault once per locale — removed forms (the old

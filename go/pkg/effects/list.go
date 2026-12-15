@@ -5,7 +5,7 @@ package effects
 import (
 	"fmt"
 
-	"github.com/toulminhq/tango/go/pkg/ast"
+	"github.com/toulminhq/tangocore/go/pkg/ast"
 )
 
 // List returns the static effect summary of doc: the do statements of every

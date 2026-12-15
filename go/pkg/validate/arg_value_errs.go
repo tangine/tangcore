@@ -3,8 +3,8 @@
 package validate
 
 import (
-	"github.com/toulminhq/tango/go/pkg/ast"
-	"github.com/toulminhq/tango/go/pkg/diag"
+	"github.com/toulminhq/tangocore/go/pkg/ast"
+	"github.com/toulminhq/tangocore/go/pkg/diag"
 )
 
 // argValueErrs checks the value of the entry a written at entry path p, at

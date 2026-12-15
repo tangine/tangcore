@@ -5,7 +5,7 @@ package stream
 import (
 	"github.com/geul-org/gogeul/pkg/core"
 	"github.com/geul-org/gogeul/pkg/toulmin"
-	"github.com/toulminhq/tango/go/pkg/tangeul/doc"
+	"github.com/toulminhq/tangocore/go/pkg/tangeul/doc"
 )
 
 // ReadDoc parses b, which must be exactly one GEUL t002 document, into a Doc —

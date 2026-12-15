@@ -5,7 +5,7 @@ package gen
 import (
 	"testing"
 
-	"github.com/toulminhq/tango/go/pkg/ast"
+	"github.com/toulminhq/tangocore/go/pkg/ast"
 )
 
 func TestResolveAliasImport(t *testing.T) {
@@ -20,14 +20,14 @@ func TestResolveAliasImport(t *testing.T) {
 	t.Run("Go package alias with a See uses its package path", func(t *testing.T) {
 		doc := &ast.Document{Sees: []ast.See{{Alias: "log", Package: "tango/log"}}}
 		spec := resolveAliasImport(doc, "log", map[string]string{"other": "x"})
-		if want := "github.com/toulminhq/tango/go/pkg/log"; spec.Path != want {
+		if want := "github.com/toulminhq/tangocore/go/pkg/log"; spec.Path != want {
 			t.Errorf("path = %q, want %q", spec.Path, want)
 		}
 	})
 
 	t.Run("alias without a See falls back to tango/<alias>", func(t *testing.T) {
 		spec := resolveAliasImport(&ast.Document{}, "foo", nil)
-		if want := "github.com/toulminhq/tango/go/pkg/foo"; spec.Path != want {
+		if want := "github.com/toulminhq/tangocore/go/pkg/foo"; spec.Path != want {
 			t.Errorf("path = %q, want %q", spec.Path, want)
 		}
 	})

@@ -4,7 +4,7 @@ package stream
 
 import (
 	"github.com/geul-org/gogeul/pkg/toulmin"
-	"github.com/toulminhq/tango/go/pkg/tangeul/doc"
+	"github.com/toulminhq/tangocore/go/pkg/tangeul/doc"
 )
 
 // nodeTT returns a TID table whose only entry maps ref to id (pass id 0x10000 to

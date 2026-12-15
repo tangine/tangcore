@@ -5,7 +5,7 @@ package registry
 import (
 	"path/filepath"
 
-	"github.com/toulminhq/tango/go/pkg/diag"
+	"github.com/toulminhq/tangocore/go/pkg/diag"
 )
 
 // packageNameDiags checks the package names the documents of p declare

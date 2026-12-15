@@ -2,7 +2,7 @@
 //ff:what groupExecsByNode — partitions a case's Execs by their trigger node
 package gen
 
-import "github.com/toulminhq/tango/go/pkg/ast"
+import "github.com/toulminhq/tangocore/go/pkg/ast"
 
 // groupExecsByNode partitions a case's Execs by their trigger Node,
 // preserving each node's original relative document order — the basis for

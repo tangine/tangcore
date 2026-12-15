@@ -2,7 +2,7 @@
 //ff:what ruleAt — the source span of a rule statement
 package validate
 
-import "github.com/toulminhq/tango/go/pkg/ast"
+import "github.com/toulminhq/tangocore/go/pkg/ast"
 
 // ruleAt returns the span of a rule statement: its Line, Col, EndLine and EndCol.
 func ruleAt(x ast.InlineRule) ast.Span {

@@ -2,7 +2,7 @@
 //ff:what checkingAliasKindErrs — every alias-qualified checking target judged against its reference kind and package cases
 package validate
 
-import "github.com/toulminhq/tango/go/pkg/ast"
+import "github.com/toulminhq/tangocore/go/pkg/ast"
 
 // checkingAliasKindErrs reports, for every case node of doc with an
 // alias-qualified `checking` clause, the violation checkingAliasErr finds, in

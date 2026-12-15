@@ -3,8 +3,8 @@
 package translatego
 
 import (
-	"github.com/toulminhq/tango/go/pkg/diag"
-	"github.com/toulminhq/tango/go/pkg/tangeul/registry"
+	"github.com/toulminhq/tangocore/go/pkg/diag"
+	"github.com/toulminhq/tangocore/go/pkg/tangeul/registry"
 )
 
 // checkPackages runs registry.CheckPackage on every directory of dirs, in

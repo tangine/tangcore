@@ -2,7 +2,7 @@
 //ff:what caseNodeNames — every node name of one case in declaration order
 package validate
 
-import "github.com/toulminhq/tango/go/pkg/ast"
+import "github.com/toulminhq/tangocore/go/pkg/ast"
 
 // caseNodeNames returns every node name registered in c in declaration
 // order (the deterministic DFS root order of the per-case cycle checks).

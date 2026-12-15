@@ -8,9 +8,9 @@ import (
 	"path/filepath"
 	"testing"
 
-	"github.com/toulminhq/tango/go/pkg/parser"
-	"github.com/toulminhq/tango/go/pkg/tangeul"
-	"github.com/toulminhq/tango/go/pkg/tangeul/doc"
+	"github.com/toulminhq/tangocore/go/pkg/parser"
+	"github.com/toulminhq/tangocore/go/pkg/tangeul"
+	"github.com/toulminhq/tangocore/go/pkg/tangeul/doc"
 )
 
 // TestFixtureParity encodes each shared example document (아메리카노/접근 제어/계좌 이체

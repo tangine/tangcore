@@ -5,7 +5,7 @@ package tangocli
 import (
 	"testing"
 
-	"github.com/toulminhq/tango/go/pkg/ast"
+	"github.com/toulminhq/tangocore/go/pkg/ast"
 )
 
 // TestRefString covers both branches of refString: an empty Alias renders

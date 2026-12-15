@@ -5,8 +5,8 @@ package ko
 import (
 	"testing"
 
-	"github.com/toulminhq/tango/go/pkg/gen"
-	"github.com/toulminhq/tango/go/pkg/validate"
+	"github.com/toulminhq/tangocore/go/pkg/gen"
+	"github.com/toulminhq/tangocore/go/pkg/validate"
 )
 
 // compareToolchainKo encodes fixture name's KO and EN sources (encodePairKo) and

@@ -8,7 +8,7 @@ import (
 	"reflect"
 	"testing"
 
-	"github.com/toulminhq/tango/go/pkg/materialize"
+	"github.com/toulminhq/tangocore/go/pkg/materialize"
 )
 
 func TestJSONListLoaderLoadDefinition(t *testing.T) {

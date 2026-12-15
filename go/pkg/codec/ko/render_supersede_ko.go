@@ -2,7 +2,7 @@
 //ff:what renderSupersedeKo — render a supersede edge (`` `X` 면 `Y` 배제한다 ``, superseder-first)
 package ko
 
-import "github.com/toulminhq/tango/go/pkg/ast"
+import "github.com/toulminhq/tangocore/go/pkg/ast"
 
 // renderSupersedeKo renders a supersede edge back to "`<superseder>` 면 `<superseded>` 배제한다".
 // Unlike renderAttackKo the order is NOT reversed: the first backtick is the superseder

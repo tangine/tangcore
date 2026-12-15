@@ -9,8 +9,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/toulminhq/tango/go/internal/demomod"
-	"github.com/toulminhq/tango/go/pkg/tangeul/registry"
+	"github.com/toulminhq/tangocore/go/internal/demomod"
+	"github.com/toulminhq/tangocore/go/pkg/tangeul/registry"
 )
 
 // TestTranslateNoCases lays out noCasesTree in a throwaway module demo: the

@@ -2,7 +2,7 @@
 //ff:what usedNodeNames — collects every node name referenced by a case's Attacks
 package gen
 
-import "github.com/toulminhq/tango/go/pkg/ast"
+import "github.com/toulminhq/tangocore/go/pkg/ast"
 
 // usedNodeNames collects every node name a case's Attacks (as target or
 // attacker) actually reference. A node var absent from this set has no

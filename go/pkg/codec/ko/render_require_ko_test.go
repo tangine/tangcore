@@ -5,7 +5,7 @@ package ko
 import (
 	"testing"
 
-	"github.com/toulminhq/tango/go/pkg/ast"
+	"github.com/toulminhq/tangocore/go/pkg/ast"
 )
 
 // TestRenderRequireKo checks the required-field form with 받침-selected 은/는 and an

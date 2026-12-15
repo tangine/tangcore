@@ -2,7 +2,7 @@
 //ff:what Options — what Translate needs from outside the documents: the file-definition loaders
 package translatego
 
-import "github.com/toulminhq/tango/go/pkg/materialize"
+import "github.com/toulminhq/tangocore/go/pkg/materialize"
 
 // Options tunes Translate. The zero value is valid.
 type Options struct {

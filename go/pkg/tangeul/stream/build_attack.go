@@ -6,8 +6,8 @@ import (
 	"errors"
 
 	"github.com/geul-org/gogeul/pkg/toulmin"
-	"github.com/toulminhq/tango/go/pkg/ast"
-	"github.com/toulminhq/tango/go/pkg/tangeul/doc"
+	"github.com/toulminhq/tangocore/go/pkg/ast"
+	"github.com/toulminhq/tangocore/go/pkg/tangeul/doc"
 )
 
 // buildAttack appends the defeat edge e to the open case: attacker (Src) and

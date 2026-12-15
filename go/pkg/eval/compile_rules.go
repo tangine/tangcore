@@ -2,7 +2,7 @@
 //ff:what compileRules — compiles rules in document order into the compiled map
 package eval
 
-import "github.com/toulminhq/tango/go/pkg/ast"
+import "github.com/toulminhq/tangocore/go/pkg/ast"
 
 // compileRules compiles each rule in document order with the document
 // resolver, writing the resulting closure into compiled. A sibling rule named

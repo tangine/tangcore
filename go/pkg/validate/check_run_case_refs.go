@@ -3,9 +3,9 @@
 package validate
 
 import (
-	"github.com/toulminhq/tango/go/internal/check"
-	"github.com/toulminhq/tango/go/pkg/ast"
-	"github.com/toulminhq/tango/go/pkg/diag"
+	"github.com/toulminhq/tangocore/go/internal/check"
+	"github.com/toulminhq/tangocore/go/pkg/ast"
+	"github.com/toulminhq/tangocore/go/pkg/diag"
 )
 
 // checkRunCaseRefs verifies that every `run <case> when <node>` edge's

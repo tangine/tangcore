@@ -3,8 +3,8 @@
 package registry
 
 import (
-	"github.com/toulminhq/tango/go/pkg/ast"
-	"github.com/toulminhq/tango/go/pkg/tangeul"
+	"github.com/toulminhq/tangocore/go/pkg/ast"
+	"github.com/toulminhq/tangocore/go/pkg/tangeul"
 )
 
 // loadDocAST reads the .geul file at path (extension check, tiling gate

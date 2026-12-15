@@ -3,7 +3,7 @@
 package registry
 
 import (
-	"github.com/toulminhq/tango/go/pkg/diag"
+	"github.com/toulminhq/tangocore/go/pkg/diag"
 )
 
 // seePackageCases returns, for every See of d whose path names a TANGO

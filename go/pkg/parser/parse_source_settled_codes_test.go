@@ -5,7 +5,7 @@ package parser
 import (
 	"testing"
 
-	"github.com/toulminhq/tango/go/pkg/diag"
+	"github.com/toulminhq/tangocore/go/pkg/diag"
 )
 
 func TestParseSourceSettledCodes(t *testing.T) {

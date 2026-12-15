@@ -2,7 +2,7 @@
 //ff:what requireAt — the source span of a required-field statement
 package validate
 
-import "github.com/toulminhq/tango/go/pkg/ast"
+import "github.com/toulminhq/tangocore/go/pkg/ast"
 
 // requireAt returns the span of a required-field statement: its Line, Col, EndLine and EndCol.
 func requireAt(x ast.Require) ast.Span {

@@ -6,7 +6,7 @@ import (
 	"bytes"
 	"testing"
 
-	"github.com/toulminhq/tango/go/pkg/tangeul/doc"
+	"github.com/toulminhq/tangocore/go/pkg/tangeul/doc"
 )
 
 // TestEncodeStruckKo pins the v0.1 struck contract: a `~~...~~` list item is absent

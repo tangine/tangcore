@@ -2,7 +2,7 @@
 //ff:what seeAliasSet — the set of all tango:See package aliases
 package validate
 
-import "github.com/toulminhq/tango/go/pkg/ast"
+import "github.com/toulminhq/tangocore/go/pkg/ast"
 
 // seeAliasSet returns the set of every package alias declared in doc's
 // tango:See section.

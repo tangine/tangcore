@@ -5,7 +5,7 @@ package validate
 import (
 	"testing"
 
-	"github.com/toulminhq/tango/go/pkg/parser"
+	"github.com/toulminhq/tangocore/go/pkg/parser"
 )
 
 // TestValidateReferences pins B9's validate half: only the reference checks

@@ -3,7 +3,7 @@
 package validate
 
 import (
-	"github.com/toulminhq/tango/go/pkg/ast"
+	"github.com/toulminhq/tangocore/go/pkg/ast"
 )
 
 // nodeRegRefs returns the identifiers the node's `v := g.Rule(fn).With(...)

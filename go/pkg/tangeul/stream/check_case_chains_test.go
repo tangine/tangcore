@@ -5,7 +5,7 @@ package stream
 import (
 	"testing"
 
-	"github.com/toulminhq/tango/go/pkg/ast"
+	"github.com/toulminhq/tangocore/go/pkg/ast"
 )
 
 // TestCheckCaseChains walks a case's Supersedes, checking only chain heads.

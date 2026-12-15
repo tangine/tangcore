@@ -2,7 +2,7 @@
 //ff:what collectCheckingTargets — returns the set of every case name, each an externally-addressable checking target
 package gen
 
-import "github.com/toulminhq/tango/go/pkg/ast"
+import "github.com/toulminhq/tangocore/go/pkg/ast"
 
 // collectCheckingTargets returns the set of every case name in the document.
 // Every case is an externally-addressable checking target (TANGEUL.en.md §Cases

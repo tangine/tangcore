@@ -8,7 +8,7 @@ import (
 	"reflect"
 	"testing"
 
-	"github.com/toulminhq/tango/go/pkg/ast"
+	"github.com/toulminhq/tangocore/go/pkg/ast"
 )
 
 func TestTangoImports(t *testing.T) {
@@ -16,7 +16,7 @@ func TestTangoImports(t *testing.T) {
 	if diags != nil {
 		t.Fatal(diags)
 	}
-	const base = "github.com/toulminhq/tango/go/pkg/tangeul/registry/testdata/"
+	const base = "github.com/toulminhq/tangocore/go/pkg/tangeul/registry/testdata/"
 	got, err := TangoImports(d)
 	want := map[string]string{"adm": base + "admin", "log": base + "shop/log"}
 	if err != nil || !reflect.DeepEqual(got, want) {

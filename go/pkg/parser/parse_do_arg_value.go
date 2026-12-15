@@ -2,7 +2,7 @@
 //ff:what parseDoArgValue — parse an argument value (parseDoArgKind) and record its source span as written
 package parser
 
-import "github.com/toulminhq/tango/go/pkg/ast"
+import "github.com/toulminhq/tangocore/go/pkg/ast"
 
 // parseDoArgValue parses the value of one do or rule argument after leading
 // spaces/tabs (parseDoArgKind) and sets its ValueSpan to the value as

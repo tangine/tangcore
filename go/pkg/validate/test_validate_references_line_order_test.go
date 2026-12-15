@@ -6,8 +6,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/toulminhq/tango/go/pkg/diag"
-	"github.com/toulminhq/tango/go/pkg/parser"
+	"github.com/toulminhq/tangocore/go/pkg/diag"
+	"github.com/toulminhq/tangocore/go/pkg/parser"
 )
 
 // TestValidateReferencesLineOrder pins that ValidateReferences sorts its

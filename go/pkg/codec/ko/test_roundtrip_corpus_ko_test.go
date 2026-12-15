@@ -8,10 +8,10 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/toulminhq/tango/go/pkg/codec/en"
-	"github.com/toulminhq/tango/go/pkg/tangeul"
-	"github.com/toulminhq/tango/go/pkg/tangeul/doc"
-	"github.com/toulminhq/tango/go/pkg/validate"
+	"github.com/toulminhq/tangocore/go/pkg/codec/en"
+	"github.com/toulminhq/tangocore/go/pkg/tangeul"
+	"github.com/toulminhq/tangocore/go/pkg/tangeul/doc"
+	"github.com/toulminhq/tangocore/go/pkg/validate"
 )
 
 // TestRoundtripCorpusKo encodes each positive example with its authoring codec

@@ -6,7 +6,7 @@ import (
 	"reflect"
 	"testing"
 
-	"github.com/toulminhq/tango/go/pkg/effects"
+	"github.com/toulminhq/tangocore/go/pkg/effects"
 )
 
 // checkEffectsParity computes effects.Closure over both the text-parse AST and the

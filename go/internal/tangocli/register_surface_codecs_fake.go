@@ -5,8 +5,8 @@
 package tangocli
 
 import (
-	"github.com/toulminhq/tango/go/pkg/codec/en"
-	"github.com/toulminhq/tango/go/pkg/tangeul/doc"
+	"github.com/toulminhq/tangocore/go/pkg/codec/en"
+	"github.com/toulminhq/tangocore/go/pkg/tangeul/doc"
 )
 
 // registerSurfaceCodecs registers only the EN codec under the `fakecodec` build

@@ -5,7 +5,7 @@ package eval
 import (
 	"fmt"
 
-	"github.com/toulminhq/tango/go/pkg/ast"
+	"github.com/toulminhq/tangocore/go/pkg/ast"
 )
 
 // compileRule binds a tango:Rules host declaration to the predicate res

@@ -7,7 +7,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/toulminhq/tango/go/pkg/ast"
+	"github.com/toulminhq/tangocore/go/pkg/ast"
 )
 
 // TestParseDoOutputKo checks that parseDoOutputKo reads 해서 {name: 맥락["k"], …} 에

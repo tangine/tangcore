@@ -2,7 +2,7 @@
 //ff:what DiagnosePackageWith — the package check of DiagnosePackage, told what the host provides (PackageOptions)
 package registry
 
-import "github.com/toulminhq/tango/go/pkg/diag"
+import "github.com/toulminhq/tangocore/go/pkg/diag"
 
 // DiagnosePackageWith is DiagnosePackage with opts: opts.HostKeys are the
 // context keys the host puts in before a body runs, which the context read

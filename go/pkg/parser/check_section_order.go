@@ -2,7 +2,7 @@
 //ff:what checkSectionOrder — reject unknown, out-of-order, and duplicate tango sections
 package parser
 
-import "github.com/toulminhq/tango/go/pkg/diag"
+import "github.com/toulminhq/tangocore/go/pkg/diag"
 
 // checkSectionOrder verifies every section name is one of the seven known
 // sections, that they appear in the required order, and that none appears

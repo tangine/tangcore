@@ -2,7 +2,7 @@
 //ff:what parseDefinitionsSection — parse the tango:Definitions section's terms
 package parser
 
-import "github.com/toulminhq/tango/go/pkg/ast"
+import "github.com/toulminhq/tangocore/go/pkg/ast"
 
 // parseDefinitionsSection parses each constant, string-list, file, or struct term Definition. Errors are collected per item (each item is
 // independent), so one run reports every bad item in line order.

@@ -2,7 +2,7 @@
 //ff:what checkDuplicateDefNames — reports repeated tango:Definitions terms
 package validate
 
-import "github.com/toulminhq/tango/go/pkg/ast"
+import "github.com/toulminhq/tangocore/go/pkg/ast"
 
 // checkDuplicateDefNames reports every Definitions term name declared more
 // than once.

@@ -2,7 +2,7 @@
 //ff:what stripProvides — clear the provides do statements of a document, keeping its judgment part and require-only endpoints
 package gen
 
-import "github.com/toulminhq/tango/go/pkg/ast"
+import "github.com/toulminhq/tangocore/go/pkg/ast"
 
 // stripProvides clears the do statements of every provides endpoint of doc
 // and reports whether there were any. gen refuses a provides body with do

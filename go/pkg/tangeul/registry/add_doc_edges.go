@@ -2,7 +2,7 @@
 //ff:what addDocEdges — records the cross-document checking edges contributed by one document
 package registry
 
-import "github.com/toulminhq/tango/go/pkg/ast"
+import "github.com/toulminhq/tangocore/go/pkg/ast"
 
 // addDocEdges records into edges/lines the checking edges of every case in d,
 // keyed by "<docPath>#<case>". Node-level resolution is delegated to

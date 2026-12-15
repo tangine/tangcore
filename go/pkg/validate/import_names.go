@@ -5,7 +5,7 @@ package validate
 import (
 	"sort"
 
-	"github.com/toulminhq/tango/go/pkg/ast"
+	"github.com/toulminhq/tangocore/go/pkg/ast"
 )
 
 // importNames returns a sorted superset of gen.ImportNames(doc): the fixed

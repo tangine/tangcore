@@ -5,7 +5,7 @@ package tangeul
 import (
 	"reflect"
 
-	"github.com/toulminhq/tango/go/pkg/ast"
+	"github.com/toulminhq/tangocore/go/pkg/ast"
 )
 
 // equalStructIgnoringLine compares two structs of identical type field by field,

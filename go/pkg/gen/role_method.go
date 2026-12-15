@@ -2,7 +2,7 @@
 //ff:what roleMethod — maps a Node's Role to its toulmin.Graph registration method
 package gen
 
-import "github.com/toulminhq/tango/go/pkg/ast"
+import "github.com/toulminhq/tangocore/go/pkg/ast"
 
 // roleMethod maps a Node's Role to the toulmin.Graph registration method
 // it codegens to: general maps to Rule, counter maps to Counter, except

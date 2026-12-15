@@ -8,11 +8,11 @@ import (
 	"path/filepath"
 	"testing"
 
-	"github.com/toulminhq/tango/go/internal/demomod"
-	"github.com/toulminhq/tango/go/pkg/ast"
-	"github.com/toulminhq/tango/go/pkg/codec/ko"
-	"github.com/toulminhq/tango/go/pkg/parser"
-	"github.com/toulminhq/tango/go/pkg/tangeul/registry"
+	"github.com/toulminhq/tangocore/go/internal/demomod"
+	"github.com/toulminhq/tangocore/go/pkg/ast"
+	"github.com/toulminhq/tangocore/go/pkg/codec/ko"
+	"github.com/toulminhq/tangocore/go/pkg/parser"
+	"github.com/toulminhq/tangocore/go/pkg/tangeul/registry"
 )
 
 // TestCompilePackageDocs writes two documents of package shop into one

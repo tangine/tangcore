@@ -2,7 +2,7 @@
 //ff:what termsNamedItems — a list of with / grounds terms as namedItems
 package validate
 
-import "github.com/toulminhq/tango/go/pkg/ast"
+import "github.com/toulminhq/tangocore/go/pkg/ast"
 
 // termsNamedItems returns every term in terms as a namedItem of the given
 // kind at line.

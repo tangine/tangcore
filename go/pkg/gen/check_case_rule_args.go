@@ -5,7 +5,7 @@ package gen
 import (
 	"fmt"
 
-	"github.com/toulminhq/tango/go/pkg/ast"
+	"github.com/toulminhq/tangocore/go/pkg/ast"
 )
 
 // checkCaseRuleArgs runs checkRuleArgs on the `{…}` arguments of every node of

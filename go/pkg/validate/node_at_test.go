@@ -5,7 +5,7 @@ package validate
 import (
 	"testing"
 
-	"github.com/toulminhq/tango/go/pkg/ast"
+	"github.com/toulminhq/tangocore/go/pkg/ast"
 )
 
 // TestNodeAt checks the span nodeAt builds from the statement position.

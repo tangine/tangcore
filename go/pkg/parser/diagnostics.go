@@ -3,7 +3,7 @@
 package parser
 
 import (
-	"github.com/toulminhq/tango/go/pkg/diag"
+	"github.com/toulminhq/tangocore/go/pkg/diag"
 )
 
 // diagnostics converts err — a *lineError or an *errorList of them, as

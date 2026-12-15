@@ -4,7 +4,7 @@ package stream
 
 import (
 	"github.com/geul-org/gogeul/pkg/toulmin"
-	"github.com/toulminhq/tango/go/pkg/tangeul/doc"
+	"github.com/toulminhq/tangocore/go/pkg/tangeul/doc"
 )
 
 // assignTIDs is the Writer's first pass: it walks Blocks in stream order and, via

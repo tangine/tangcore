@@ -5,7 +5,7 @@ package gen
 import (
 	"strconv"
 
-	"github.com/toulminhq/tango/go/pkg/ast"
+	"github.com/toulminhq/tangocore/go/pkg/ast"
 )
 
 // doInSpecExpr renders one do or rule argument as a toulmin.InSpec literal

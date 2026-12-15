@@ -5,7 +5,7 @@ package gen
 import (
 	"testing"
 
-	"github.com/toulminhq/tango/go/pkg/ast"
+	"github.com/toulminhq/tangocore/go/pkg/ast"
 )
 
 func TestBuildAliasImports(t *testing.T) {
@@ -41,7 +41,7 @@ func TestBuildAliasImports(t *testing.T) {
 		if specs[0].Alias != "known" || specs[0].Path != "external/pkg" {
 			t.Errorf("expected known alias with See path, got %+v", specs[0])
 		}
-		if specs[1].Alias != "unseen" || specs[1].Path != "github.com/toulminhq/tango/go/pkg/unseen" {
+		if specs[1].Alias != "unseen" || specs[1].Path != "github.com/toulminhq/tangocore/go/pkg/unseen" {
 			t.Errorf("expected unseen alias with default tango/ path, got %+v", specs[1])
 		}
 	})

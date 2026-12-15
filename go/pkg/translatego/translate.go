@@ -12,7 +12,7 @@
 package translatego
 
 import (
-	"github.com/toulminhq/tango/go/pkg/diag"
+	"github.com/toulminhq/tangocore/go/pkg/diag"
 )
 
 // Translate checks and generates the TANGO packages dirs (each a directory,

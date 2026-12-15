@@ -7,5 +7,5 @@ package tangeul
 // call there.
 var transferStubs = map[string][]string{
 	"bank/core":                          {"deposit", "hasBalance", "isFrozen", "isValidAccount", "withdraw"},
-	"github.com/toulminhq/tango/go/pkg/log": {"TransferComplete"},
+	"github.com/toulminhq/tangocore/go/pkg/log": {"TransferComplete"},
 }

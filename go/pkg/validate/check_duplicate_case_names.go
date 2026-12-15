@@ -2,7 +2,7 @@
 //ff:what checkDuplicateCaseNames — reports repeated `in case of` names
 package validate
 
-import "github.com/toulminhq/tango/go/pkg/ast"
+import "github.com/toulminhq/tangocore/go/pkg/ast"
 
 // checkDuplicateCaseNames reports every case name declared more than once
 // across the document.

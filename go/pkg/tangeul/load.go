@@ -7,8 +7,8 @@ import (
 	"os"
 	"path/filepath"
 
-	"github.com/toulminhq/tango/go/pkg/tangeul/doc"
-	"github.com/toulminhq/tango/go/pkg/tangeul/stream"
+	"github.com/toulminhq/tangocore/go/pkg/tangeul/doc"
+	"github.com/toulminhq/tangocore/go/pkg/tangeul/stream"
 )
 
 // Load reads the .geul file at path and returns its Doc. The extension is

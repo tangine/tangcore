@@ -7,8 +7,8 @@ import (
 	"path/filepath"
 	"testing"
 
-	"github.com/toulminhq/tango/go/pkg/codec/en"
-	"github.com/toulminhq/tango/go/pkg/tangeul/doc"
+	"github.com/toulminhq/tangocore/go/pkg/codec/en"
+	"github.com/toulminhq/tangocore/go/pkg/tangeul/doc"
 )
 
 // encodePairKo reads the KO and EN sources for fixture name and encodes each with

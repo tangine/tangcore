@@ -5,7 +5,7 @@ package custom
 import (
 	"go/ast"
 
-	"github.com/toulminhq/tango/go/internal/check"
+	"github.com/toulminhq/tangocore/go/internal/check"
 )
 
 // valueShape is the signature key of the deprecated value form.

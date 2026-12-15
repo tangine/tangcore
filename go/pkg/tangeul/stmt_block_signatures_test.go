@@ -5,7 +5,7 @@ package tangeul
 import (
 	"fmt"
 
-	"github.com/toulminhq/tango/go/pkg/tangeul/doc"
+	"github.com/toulminhq/tangocore/go/pkg/tangeul/doc"
 )
 
 // stmtBlockSignatures reduces a Block tiling to the ordered structural signature the

@@ -2,7 +2,7 @@
 //ff:what caseVertex — one case of the package check's checking graph: its label, location, document and whether it is in the checked package
 package registry
 
-import "github.com/toulminhq/tango/go/pkg/ast"
+import "github.com/toulminhq/tangocore/go/pkg/ast"
 
 // caseVertex is one case in the checking graph of a package check: Label
 // names it in messages ("<document path>#<case>"), Path and At locate its

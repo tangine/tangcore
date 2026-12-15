@@ -5,7 +5,7 @@ package en
 import (
 	"fmt"
 
-	"github.com/toulminhq/tango/go/pkg/ast"
+	"github.com/toulminhq/tangocore/go/pkg/ast"
 )
 
 // renderInternal renders a tango:Internal trigger head back to "on <event>" or

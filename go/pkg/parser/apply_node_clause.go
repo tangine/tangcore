@@ -5,8 +5,8 @@ package parser
 import (
 	"strings"
 
-	"github.com/toulminhq/tango/go/pkg/ast"
-	"github.com/toulminhq/tango/go/pkg/diag"
+	"github.com/toulminhq/tangocore/go/pkg/ast"
+	"github.com/toulminhq/tangocore/go/pkg/diag"
 )
 
 // applyNodeClause parses the optional trailing clauses of a node declaration,

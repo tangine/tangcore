@@ -2,7 +2,7 @@
 //ff:what refString — formats an ast.Ref as "alias.name" or "name"
 package validate
 
-import "github.com/toulminhq/tango/go/pkg/ast"
+import "github.com/toulminhq/tangocore/go/pkg/ast"
 
 // refString formats r as "alias.name" when aliased, or as "name" for a
 // local (unaliased) reference.

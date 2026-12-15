@@ -5,9 +5,9 @@ package tangeul
 import (
 	"testing"
 
-	"github.com/toulminhq/tango/go/pkg/tangeul/doc"
-	"github.com/toulminhq/tango/go/pkg/tangeul/stream"
-	"github.com/toulminhq/tango/go/pkg/validate"
+	"github.com/toulminhq/tangocore/go/pkg/tangeul/doc"
+	"github.com/toulminhq/tangocore/go/pkg/tangeul/stream"
+	"github.com/toulminhq/tangocore/go/pkg/validate"
 )
 
 // FuzzLoad feeds bytes through the Load path (stream.ReadDoc then

@@ -2,7 +2,7 @@
 //ff:what renderCase — render a case declaration head (`in case of `X``)
 package en
 
-import "github.com/toulminhq/tango/go/pkg/ast"
+import "github.com/toulminhq/tangocore/go/pkg/ast"
 
 // renderCase renders a tango:Cases entry's declaration head back to
 // "in case of `<name>`" (its Require/Node/Attack/Exec body items render as

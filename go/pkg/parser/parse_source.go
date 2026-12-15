@@ -5,7 +5,7 @@ package parser
 import (
 	"strings"
 
-	"github.com/toulminhq/tango/go/pkg/ast"
+	"github.com/toulminhq/tangocore/go/pkg/ast"
 )
 
 // ParseSource parses TANGEUL v0.3 markdown source (src) into an ast.Document.

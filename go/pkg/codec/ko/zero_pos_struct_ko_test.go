@@ -5,7 +5,7 @@ package ko
 import (
 	"reflect"
 
-	"github.com/toulminhq/tango/go/pkg/ast"
+	"github.com/toulminhq/tangocore/go/pkg/ast"
 )
 
 // zeroPosStructKo zeroes the column and span fields of the struct v (when

@@ -2,7 +2,7 @@
 //ff:what caseNameAt — the span of a case's name, or of its head statement
 package registry
 
-import "github.com/toulminhq/tango/go/pkg/ast"
+import "github.com/toulminhq/tangocore/go/pkg/ast"
 
 // caseNameAt returns the span of c's name (nameAt over its head statement).
 func caseNameAt(c ast.Case) ast.Span {

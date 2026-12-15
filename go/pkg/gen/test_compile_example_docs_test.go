@@ -8,7 +8,7 @@ import (
 	"path/filepath"
 	"testing"
 
-	"github.com/toulminhq/tango/go/internal/demomod"
+	"github.com/toulminhq/tangocore/go/internal/demomod"
 )
 
 // TestCompileExampleDocs generates Go for every valid example document

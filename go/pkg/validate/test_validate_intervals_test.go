@@ -6,7 +6,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/toulminhq/tango/go/pkg/parser"
+	"github.com/toulminhq/tangocore/go/pkg/parser"
 )
 
 // TestValidateIntervals pins B8: Validate rejects an `every` interval gen

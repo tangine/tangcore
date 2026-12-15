@@ -5,7 +5,7 @@ package tangeul
 import (
 	"testing"
 
-	"github.com/toulminhq/tango/go/pkg/validate"
+	"github.com/toulminhq/tangocore/go/pkg/validate"
 )
 
 // checkValidateParity compares validate.Validate and validate.Lint output between

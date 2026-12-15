@@ -3,8 +3,8 @@
 package tangeul
 
 import (
-	"github.com/toulminhq/tango/go/pkg/ast"
-	"github.com/toulminhq/tango/go/pkg/tangeul/doc"
+	"github.com/toulminhq/tangocore/go/pkg/ast"
+	"github.com/toulminhq/tangocore/go/pkg/tangeul/doc"
 )
 
 // assembleDoc pairs a parsed AST with a flat, hand-tiled Block layout for the named

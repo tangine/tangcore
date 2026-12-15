@@ -6,7 +6,7 @@ import (
 	"sort"
 	"strings"
 
-	"github.com/toulminhq/tango/go/pkg/ast"
+	"github.com/toulminhq/tangocore/go/pkg/ast"
 )
 
 // buildCheckingWrappers renders one exported rule func (renderCheckingWrapper) per case

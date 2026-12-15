@@ -2,7 +2,7 @@
 //ff:what argNestingAllowed — whether an object/array value may stand at its depth (nestingGraph does not find a violation)
 package validate
 
-import "github.com/toulminhq/tango/go/pkg/ast"
+import "github.com/toulminhq/tangocore/go/pkg/ast"
 
 // argNestingAllowed reports whether an object or array value of kind may stand
 // at depth (the argument block is depth 1, so an argument's own value is depth

@@ -5,9 +5,9 @@ package en
 import (
 	"testing"
 
-	"github.com/toulminhq/tango/go/pkg/parser"
-	"github.com/toulminhq/tango/go/pkg/tangeul"
-	"github.com/toulminhq/tango/go/pkg/tangeul/doc"
+	"github.com/toulminhq/tangocore/go/pkg/parser"
+	"github.com/toulminhq/tangocore/go/pkg/tangeul"
+	"github.com/toulminhq/tangocore/go/pkg/tangeul/doc"
 )
 
 // TestRenderStmtExtra covers statement forms the fixtures do not exercise — struct

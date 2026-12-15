@@ -7,8 +7,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/toulminhq/tango/go/pkg/parser"
-	"github.com/toulminhq/tango/go/pkg/validate"
+	"github.com/toulminhq/tangocore/go/pkg/parser"
+	"github.com/toulminhq/tangocore/go/pkg/validate"
 )
 
 func TestGenerateHostRuleBinding(t *testing.T) {

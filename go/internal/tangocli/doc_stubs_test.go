@@ -10,7 +10,7 @@ var docStubs = map[string][]string{
 	"app/loan":                           {"creditLow", "creditOK", "hasArrears", "isPreferred", "isStaff"},
 	"bank/core":                          {"deposit", "hasBalance", "isFrozen", "isValidAccount", "withdraw"},
 	"bank/policy":                        {"Allow", "Deny", "HasLicense", "IsIPBlocked", "IsInternalIP", "IsOverdrawn", "IsPending"},
-	"github.com/toulminhq/tango/go/pkg/log": {"AccessResult", "OrderComplete", "TransferComplete"},
+	"github.com/toulminhq/tangocore/go/pkg/log": {"AccessResult", "OrderComplete", "TransferComplete"},
 	"github.com/toulminhq/tangostd/go/expression": {"IsAtLeast", "IsAtMost", "IsGreaterThan", "IsLessThan", "NotEquals"},
 	"shop/inventory": {"hasStock", "isDiscontinued", "reserve"},
 	"shop/payment":   {"charge", "isCardBlocked", "isValidMethod"},

@@ -2,7 +2,7 @@
 //ff:what packageDeclEntries — every package-level identifier gen declares for a document (definitions, cases, endpoints, internals)
 package validate
 
-import "github.com/toulminhq/tango/go/pkg/ast"
+import "github.com/toulminhq/tangocore/go/pkg/ast"
 
 // packageDeclEntries lists, in this order, the package-level identifiers gen
 // declares for doc: its Definitions, cases, endpoints and

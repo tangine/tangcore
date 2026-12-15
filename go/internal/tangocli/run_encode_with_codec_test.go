@@ -12,8 +12,8 @@ import (
 	"testing"
 
 	"github.com/spf13/cobra"
-	"github.com/toulminhq/tango/go/pkg/tangeul"
-	"github.com/toulminhq/tango/go/pkg/tangeul/doc"
+	"github.com/toulminhq/tangocore/go/pkg/tangeul"
+	"github.com/toulminhq/tangocore/go/pkg/tangeul/doc"
 )
 
 // TestRunEncodeCodec covers runEncode's branches reachable only once a codec is

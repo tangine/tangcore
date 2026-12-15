@@ -2,7 +2,7 @@
 //ff:what ValidateReferences — only the dangling-reference checks, for encode to run on the freshly parsed .md AST
 package validate
 
-import "github.com/toulminhq/tango/go/pkg/ast"
+import "github.com/toulminhq/tangocore/go/pkg/ast"
 
 // ValidateReferences runs only the reference checks (referenceErrs) and
 // returns every violation in one error, nil when all references resolve.

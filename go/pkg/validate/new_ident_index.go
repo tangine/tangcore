@@ -2,7 +2,7 @@
 //ff:what newIdentIndex — builds the identIndex lookups for one document
 package validate
 
-import "github.com/toulminhq/tango/go/pkg/ast"
+import "github.com/toulminhq/tangocore/go/pkg/ast"
 
 // newIdentIndex indexes doc's Definitions (term -> `with` identifier, the
 // first declaration winning), its tango:Rules entries and its case names.

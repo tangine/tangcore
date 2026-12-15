@@ -4,7 +4,7 @@ package stream
 
 import (
 	"github.com/geul-org/gogeul/pkg/toulmin"
-	"github.com/toulminhq/tango/go/pkg/ast"
+	"github.com/toulminhq/tangocore/go/pkg/ast"
 )
 
 // supersedeAt appends a Supersede to case ci and fills its Superseder (src) and

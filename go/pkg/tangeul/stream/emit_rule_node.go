@@ -8,9 +8,9 @@ import (
 	"github.com/geul-org/gogeul/pkg/toulmin"
 
 	"github.com/geul-org/gogeul/pkg/core"
-	"github.com/toulminhq/tango/go/pkg/ast"
-	"github.com/toulminhq/tango/go/pkg/tangeul/codebook"
-	"github.com/toulminhq/tango/go/pkg/tangeul/doc"
+	"github.com/toulminhq/tangocore/go/pkg/ast"
+	"github.com/toulminhq/tangocore/go/pkg/tangeul/codebook"
+	"github.com/toulminhq/tangocore/go/pkg/tangeul/doc"
 )
 
 // emitRuleNode encodes a case rule node: its role, its crisp reporting level, an

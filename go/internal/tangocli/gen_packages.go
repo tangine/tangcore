@@ -6,7 +6,7 @@ import (
 	"fmt"
 	"path/filepath"
 
-	"github.com/toulminhq/tango/go/pkg/translatego"
+	"github.com/toulminhq/tangocore/go/pkg/translatego"
 )
 
 // genPackages generates the input of tango gen package by package with

@@ -2,7 +2,7 @@
 //ff:what CheckFuncs — checks every alias-qualified call against the referenced package's Funcs registry
 package gen
 
-import "github.com/toulminhq/tango/go/pkg/ast"
+import "github.com/toulminhq/tangocore/go/pkg/ast"
 
 // CheckFuncs reports every alias-qualified TANGO call that the referenced Go
 // package does not list in its Funcs registry. It checks tango:Rules entries

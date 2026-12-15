@@ -2,7 +2,7 @@
 //ff:what indexRulesByName — map each inline rule by its name (a later duplicate overwrites)
 package gen
 
-import "github.com/toulminhq/tango/go/pkg/ast"
+import "github.com/toulminhq/tangocore/go/pkg/ast"
 
 // indexRulesByName indexes rules by name for case-binding lookup.
 func indexRulesByName(rules []ast.InlineRule) map[string]ast.InlineRule {

@@ -2,7 +2,7 @@
 //ff:what bodyStep — one step of a provides/internal body in written order: an is-required check or a do statement
 package gen
 
-import "github.com/toulminhq/tango/go/pkg/ast"
+import "github.com/toulminhq/tangocore/go/pkg/ast"
 
 // bodyStep is one step of a provides or internal body, in the order the
 // document writes it (orderBodySteps): exactly one of Require and Exec is set.

@@ -2,7 +2,7 @@
 //ff:what fieldAt — the source span of a field statement
 package validate
 
-import "github.com/toulminhq/tango/go/pkg/ast"
+import "github.com/toulminhq/tangocore/go/pkg/ast"
 
 // fieldAt returns the span of a field statement: its Line, Col, EndLine and EndCol.
 func fieldAt(x ast.Field) ast.Span {

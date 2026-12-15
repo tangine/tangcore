@@ -8,8 +8,8 @@ import (
 	"path/filepath"
 	"testing"
 
-	"github.com/toulminhq/tango/go/internal/demomod"
-	"github.com/toulminhq/tango/go/pkg/parser"
+	"github.com/toulminhq/tangocore/go/internal/demomod"
+	"github.com/toulminhq/tangocore/go/pkg/parser"
 )
 
 // TestCompileSyntheticDoc generates a synthetic document whose only `see`
@@ -66,7 +66,7 @@ func TestCompileSyntheticDoc(t *testing.T) {
 			"func audit(ctx toulmin.Context, backing toulmin.Backing) error {\n\tcalls = append(calls, \"audit\")\n" +
 			"\tif failAudit {\n\t\treturn errors.New(\"audit failed\")\n\t}\n\treturn nil\n}\n",
 		"demo_test.go": "package demo\n\nimport (\n\t\"errors\"\n\t\"reflect\"\n\t\"testing\"\n\n" +
-			"\t\"github.com/toulminhq/tango/go/pkg/tango\"\n\t\"github.com/toulminhq/toulmin/go/pkg/toulmin\"\n)\n\n" +
+			"\t\"github.com/toulminhq/tangocore/go/pkg/tango\"\n\t\"github.com/toulminhq/toulmin/go/pkg/toulmin\"\n)\n\n" +
 			"func run(t *testing.T, ctx toulmin.Context, want []string) error {\n\tt.Helper()\n\tcalls = nil\n" +
 			"\terr := Approve(ctx, nil)\n\tif !reflect.DeepEqual(calls, want) {\n\t\tt.Fatalf(\"calls = %v, want %v\", calls, want)\n\t}\n\treturn err\n}\n\n" +
 			"func TestApprove(t *testing.T) {\n" +

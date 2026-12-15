@@ -3,8 +3,8 @@
 package ko
 
 import (
-	"github.com/toulminhq/tango/go/pkg/codec/scan"
-	"github.com/toulminhq/tango/go/pkg/diag"
+	"github.com/toulminhq/tangocore/go/pkg/codec/scan"
+	"github.com/toulminhq/tangocore/go/pkg/diag"
 )
 
 // blockToksKo tokenizes a statement whose form takes {…} blocks — a do

@@ -7,7 +7,7 @@ import (
 	"fmt"
 	"os"
 
-	"github.com/toulminhq/tango/go/pkg/materialize"
+	"github.com/toulminhq/tangocore/go/pkg/materialize"
 )
 
 // LoadDefinition reads req.ResolvedPath and decodes it as exactly one JSON

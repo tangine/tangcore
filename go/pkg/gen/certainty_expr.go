@@ -5,7 +5,7 @@ package gen
 import (
 	"fmt"
 
-	"github.com/toulminhq/tango/go/pkg/ast"
+	"github.com/toulminhq/tangocore/go/pkg/ast"
 )
 
 // certaintyExpr converts an "if <op> N% certain" clause into a comparison of

@@ -5,7 +5,7 @@ package gen
 import (
 	"path/filepath"
 
-	"github.com/toulminhq/tango/go/pkg/ast"
+	"github.com/toulminhq/tangocore/go/pkg/ast"
 )
 
 // docModulePath returns the module path declared by the nearest go.mod at or

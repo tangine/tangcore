@@ -2,7 +2,7 @@
 //ff:what docImportEntries — the import names a document's generated file binds (fixed imports and See aliases)
 package validate
 
-import "github.com/toulminhq/tango/go/pkg/ast"
+import "github.com/toulminhq/tangocore/go/pkg/ast"
 
 // docImportEntries lists the import names the generated file of doc may bind
 // — the fixed imports (fixedImportNames, a superset that also covers what the

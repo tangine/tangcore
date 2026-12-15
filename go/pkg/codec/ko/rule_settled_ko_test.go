@@ -5,8 +5,8 @@ package ko
 import (
 	"testing"
 
-	"github.com/toulminhq/tango/go/pkg/codec/scan"
-	"github.com/toulminhq/tango/go/pkg/diag"
+	"github.com/toulminhq/tangocore/go/pkg/codec/scan"
+	"github.com/toulminhq/tangocore/go/pkg/diag"
 )
 
 // TestRuleSettledKo parses a host rule and the same line with trailing text

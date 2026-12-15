@@ -2,7 +2,7 @@
 //ff:what GenerateWithOptions — emit the document as one self-contained formatted Go file (a one-document package)
 package gen
 
-import "github.com/toulminhq/tango/go/pkg/ast"
+import "github.com/toulminhq/tangocore/go/pkg/ast"
 
 // GenerateWithOptions generates the Go file of doc as a one-document package:
 // the file carries the shared tango* helpers it needs itself

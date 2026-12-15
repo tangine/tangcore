@@ -2,7 +2,7 @@
 //ff:what parseExecForm — dispatch a case-body item to do/undo/run edge parsing
 package parser
 
-import "github.com/toulminhq/tango/go/pkg/ast"
+import "github.com/toulminhq/tangocore/go/pkg/ast"
 
 // parseExecForm dispatches exec_decl to do_edge, undo_edge, or run_edge. A
 // "do" immediately followed by "not" is a don't-edge, not a do-edge, and is

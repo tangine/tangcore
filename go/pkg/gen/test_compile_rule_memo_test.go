@@ -8,8 +8,8 @@ import (
 	"path/filepath"
 	"testing"
 
-	"github.com/toulminhq/tango/go/internal/demomod"
-	"github.com/toulminhq/tango/go/pkg/ast"
+	"github.com/toulminhq/tangocore/go/internal/demomod"
+	"github.com/toulminhq/tangocore/go/pkg/ast"
 )
 
 // TestCompileRuleMemo generates, from a hand-built document, three cases whose

@@ -5,7 +5,7 @@ package en
 import (
 	"strings"
 
-	"github.com/toulminhq/tango/go/pkg/ast"
+	"github.com/toulminhq/tangocore/go/pkg/ast"
 )
 
 // renderWith renders a node's or host rule's with clause: the first part

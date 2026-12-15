@@ -3,8 +3,8 @@
 package check
 
 import (
-	ground "github.com/toulminhq/tango/go/internal/ground"
-	tango "github.com/toulminhq/tango/go/pkg/tango"
+	ground "github.com/toulminhq/tangocore/go/internal/ground"
+	tango "github.com/toulminhq/tangocore/go/pkg/tango"
 	expression "github.com/toulminhq/tangostd/go/expression"
 	toulmin "github.com/toulminhq/toulmin/go/pkg/toulmin"
 )

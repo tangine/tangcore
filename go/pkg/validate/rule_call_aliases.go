@@ -2,7 +2,7 @@
 //ff:what ruleCallAliases — the package alias a tango:Rules entry calls through: its uses function
 package validate
 
-import "github.com/toulminhq/tango/go/pkg/ast"
+import "github.com/toulminhq/tangocore/go/pkg/ast"
 
 // ruleCallAliases returns the alias of r's `uses` function, skipping an
 // unqualified reference and a rule without a host function.

@@ -2,7 +2,7 @@
 //ff:what stmtSpanKo — test helper: a statement's Line/Col/EndLine/EndCol as one ast.Span
 package ko
 
-import "github.com/toulminhq/tango/go/pkg/ast"
+import "github.com/toulminhq/tangocore/go/pkg/ast"
 
 // stmtSpanKo packs the four statement position fields into an ast.Span so
 // they compare with wantSpanKo's result.

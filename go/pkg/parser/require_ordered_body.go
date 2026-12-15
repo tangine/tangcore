@@ -2,7 +2,7 @@
 //ff:what requireOrderedBody — error when a case/provides/internal body item is not a numbered list item
 package parser
 
-import "github.com/toulminhq/tango/go/pkg/diag"
+import "github.com/toulminhq/tangocore/go/pkg/diag"
 
 // requireOrderedBody reports an error when child, a body item of a case,
 // provides endpoint, or internal trigger (owner names which), uses the `- `

@@ -2,7 +2,7 @@
 //ff:what applySection — parse one section and append its result onto a Document
 package parser
 
-import "github.com/toulminhq/tango/go/pkg/ast"
+import "github.com/toulminhq/tangocore/go/pkg/ast"
 
 // applySection dispatches sec by name to its section parser and appends the
 // parsed result onto doc.

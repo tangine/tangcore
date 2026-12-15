@@ -5,7 +5,7 @@ package validate
 import (
 	"strings"
 
-	"github.com/toulminhq/tango/go/internal/check"
+	"github.com/toulminhq/tangocore/go/internal/check"
 )
 
 // reservedFileProblem returns why the go tool or generation gives the Go file

@@ -5,7 +5,7 @@ package tangocli
 import (
 	"path/filepath"
 
-	"github.com/toulminhq/tango/go/internal/tgignore"
+	"github.com/toulminhq/tangocore/go/internal/tgignore"
 )
 
 // ignoreRules compiles defaultIgnorePatterns followed by the lines of

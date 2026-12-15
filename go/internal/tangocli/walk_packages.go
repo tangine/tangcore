@@ -3,8 +3,8 @@
 package tangocli
 
 import (
-	"github.com/toulminhq/tango/go/internal/tgignore"
-	"github.com/toulminhq/tango/go/pkg/tangeul/registry"
+	"github.com/toulminhq/tangocore/go/internal/tgignore"
+	"github.com/toulminhq/tangocore/go/pkg/tangeul/registry"
 )
 
 // walkPackages is the one directory walk of `tango check md <dir>` and `tango

@@ -5,7 +5,7 @@ package parser
 import (
 	"strings"
 
-	"github.com/toulminhq/tango/go/pkg/diag"
+	"github.com/toulminhq/tangocore/go/pkg/diag"
 )
 
 // parseEveryClause parses the interval and optional "until `case`" clause

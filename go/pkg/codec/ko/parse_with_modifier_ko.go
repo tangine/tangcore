@@ -3,7 +3,7 @@
 package ko
 
 import (
-	"github.com/toulminhq/tango/go/pkg/ast"
+	"github.com/toulminhq/tangocore/go/pkg/ast"
 )
 
 // parseWithModifierKo tentatively parses a leading 기준 adnominal modifier: terms

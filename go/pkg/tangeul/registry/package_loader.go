@@ -2,7 +2,7 @@
 //ff:what packageLoader — the DFS state of one package check: every package read, the active reference path, the load cycles found
 package registry
 
-import "github.com/toulminhq/tango/go/pkg/diag"
+import "github.com/toulminhq/tangocore/go/pkg/diag"
 
 // packageLoader reads a package and, following the See references that name
 // TANGO packages, every package it reaches. pkgs caches each package by its

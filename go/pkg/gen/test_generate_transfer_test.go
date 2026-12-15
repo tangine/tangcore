@@ -7,7 +7,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/toulminhq/tango/go/pkg/parser"
+	"github.com/toulminhq/tangocore/go/pkg/parser"
 )
 
 // TestGenerateTransfer checks the spec's "계좌 이체" example: the transfer

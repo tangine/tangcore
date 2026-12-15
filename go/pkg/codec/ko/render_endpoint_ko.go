@@ -2,7 +2,7 @@
 //ff:what renderEndpointKo — render an endpoint declaration head (`` `X` 를 한다면 ``)
 package ko
 
-import "github.com/toulminhq/tango/go/pkg/ast"
+import "github.com/toulminhq/tangocore/go/pkg/ast"
 
 // renderEndpointKo renders a tango:업무 entry's declaration head back to "`<name>` 를 한다면"
 // (its 필수다/진행한다/판정한다 body items render as separate StmtBlocks). It is the inverse

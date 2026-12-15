@@ -2,7 +2,7 @@
 //ff:what requireFields — extracts ctx field names from is-required clauses
 package gen
 
-import "github.com/toulminhq/tango/go/pkg/ast"
+import "github.com/toulminhq/tangocore/go/pkg/ast"
 
 // requireFields extracts the ctx field names from an endpoint's or
 // internal's "is required" clauses, in document order.

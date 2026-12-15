@@ -5,7 +5,7 @@ package ko
 import (
 	"strconv"
 
-	"github.com/toulminhq/tango/go/pkg/ast"
+	"github.com/toulminhq/tangocore/go/pkg/ast"
 )
 
 // renderAttackKo renders a defeat edge back to "`<attacker>` 면 `<target>` 무효다"

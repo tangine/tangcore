@@ -5,7 +5,7 @@ package stream
 import (
 	"github.com/geul-org/gogeul/pkg/core"
 	"github.com/geul-org/gogeul/pkg/toulmin"
-	"github.com/toulminhq/tango/go/pkg/ast"
+	"github.com/toulminhq/tangocore/go/pkg/ast"
 )
 
 // emitRequire encodes an ast.Require shared by case and endpoint bodies: a Field

@@ -5,7 +5,7 @@ package stream
 import (
 	"fmt"
 
-	"github.com/toulminhq/tango/go/pkg/ast"
+	"github.com/toulminhq/tangocore/go/pkg/ast"
 )
 
 // checkChainAt requires the chain head c.Supersedes[si] to name at least three

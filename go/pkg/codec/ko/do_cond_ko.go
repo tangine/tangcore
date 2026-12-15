@@ -5,7 +5,7 @@ package ko
 import (
 	"fmt"
 
-	"github.com/toulminhq/tango/go/pkg/ast"
+	"github.com/toulminhq/tangocore/go/pkg/ast"
 )
 
 // doCondKo renders the condition clause that opens a do statement: nothing for

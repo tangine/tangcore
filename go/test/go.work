@@ -4,7 +4,7 @@ use (
 	..
 	./stubs/factory/plc
 	./stubs/factory/sensor
-	./stubs/github.com/toulminhq/tango/go/pkg/log
+	./stubs/github.com/toulminhq/tangocore/go/pkg/log
 	./stubs/library/catalog
 	./stubs/newsletter/mailer
 	./stubs/shop/inventory

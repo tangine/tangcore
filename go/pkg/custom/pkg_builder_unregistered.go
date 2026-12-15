@@ -6,7 +6,7 @@ import (
 	"go/ast"
 	"slices"
 
-	"github.com/toulminhq/tango/go/internal/check"
+	"github.com/toulminhq/tangocore/go/internal/check"
 )
 
 // unregistered reports every exported package function with a rule or

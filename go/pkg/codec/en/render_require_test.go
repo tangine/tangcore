@@ -5,7 +5,7 @@ package en
 import (
 	"testing"
 
-	"github.com/toulminhq/tango/go/pkg/ast"
+	"github.com/toulminhq/tangocore/go/pkg/ast"
 )
 
 // TestRenderRequire checks the required-field form with and without a type.

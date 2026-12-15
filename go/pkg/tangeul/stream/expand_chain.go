@@ -2,7 +2,7 @@
 //ff:what expandChain — the canonical pair expansion of a supersede priority chain (head carries Chain)
 package stream
 
-import "github.com/toulminhq/tango/go/pkg/ast"
+import "github.com/toulminhq/tangocore/go/pkg/ast"
 
 // expandChain returns every N[i] supersedes N[j] (i < j) edge of the priority
 // chain names in canonical order — the same expansion the parsers produce — with

@@ -2,7 +2,7 @@
 //ff:what resolveAliasImport — resolves one See alias into its importSpec: a TANGO package by the registry's path, a Go package by its See path
 package gen
 
-import "github.com/toulminhq/tango/go/pkg/ast"
+import "github.com/toulminhq/tangocore/go/pkg/ast"
 
 // resolveAliasImport resolves a single See alias into an importSpec bound to
 // the alias's Go import name (goImportName). An alias in tango names a TANGO

@@ -2,7 +2,7 @@
 //ff:what renderDoTail — render a do edge's ' with {…}' and ' into {…}' clauses
 package en
 
-import "github.com/toulminhq/tango/go/pkg/ast"
+import "github.com/toulminhq/tangocore/go/pkg/ast"
 
 // renderDoTail renders the clauses between a do edge's once and its condition:
 // renderDoWith's " with {…}" then renderDoInto's " into {name: ctx[…], …}". It

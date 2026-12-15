@@ -2,7 +2,7 @@
 //ff:what renderRequireKo — render a required-field declaration (`` `f` 는 필수다[, 타입 T] ``)
 package ko
 
-import "github.com/toulminhq/tango/go/pkg/ast"
+import "github.com/toulminhq/tangocore/go/pkg/ast"
 
 // renderRequireKo renders a required context field back to "`<field>` 는 필수다", with
 // an optional ", 타입 <Type>" clause. It serves both 사안 and 업무 bodies (identical

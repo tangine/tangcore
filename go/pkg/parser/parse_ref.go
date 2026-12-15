@@ -5,7 +5,7 @@ package parser
 import (
 	"strings"
 
-	"github.com/toulminhq/tango/go/pkg/ast"
+	"github.com/toulminhq/tangocore/go/pkg/ast"
 )
 
 // parseRef parses a FUNC_REF: either a qualified `alias`.`name` reference or

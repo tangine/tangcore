@@ -5,7 +5,7 @@ package stream
 import (
 	"errors"
 
-	"github.com/toulminhq/tango/go/pkg/tangeul/doc"
+	"github.com/toulminhq/tangocore/go/pkg/tangeul/doc"
 )
 
 // interpretStmt decodes one collected statement (its prefix payloads and

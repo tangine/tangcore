@@ -5,7 +5,7 @@ package en
 import (
 	"testing"
 
-	"github.com/toulminhq/tango/go/pkg/ast"
+	"github.com/toulminhq/tangocore/go/pkg/ast"
 )
 
 // TestRenderExec checks the do (plain, once, once+certainty, with/into incl. nested

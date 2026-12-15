@@ -2,7 +2,7 @@
 //ff:what collectNamedItems — every name written in a document, in section order
 package validate
 
-import "github.com/toulminhq/tango/go/pkg/ast"
+import "github.com/toulminhq/tangocore/go/pkg/ast"
 
 // collectNamedItems gathers every name a document writes — declarations
 // (Subject, See, Definitions and fields, Rules, cases, nodes, required

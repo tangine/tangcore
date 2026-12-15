@@ -5,8 +5,8 @@ package tangocli
 import (
 	"testing"
 
-	"github.com/toulminhq/tango/go/pkg/tangeul"
-	"github.com/toulminhq/tango/go/pkg/tangeul/doc"
+	"github.com/toulminhq/tangocore/go/pkg/tangeul"
+	"github.com/toulminhq/tangocore/go/pkg/tangeul/doc"
 )
 
 // saveTangeul serializes d to path via tangeul.Save (path must end in .geul)

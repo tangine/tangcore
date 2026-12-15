@@ -2,7 +2,7 @@
 //ff:what hasRuleArgs — test-only: whether any tango:Rules entry of a document carries `{…}` rule arguments
 package tangeul
 
-import "github.com/toulminhq/tango/go/pkg/ast"
+import "github.com/toulminhq/tangocore/go/pkg/ast"
 
 // hasRuleArgs reports whether a tango:Rules entry of a carries `{…}` rule
 // arguments, which the .geul stream cannot encode.

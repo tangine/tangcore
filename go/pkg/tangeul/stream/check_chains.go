@@ -2,7 +2,7 @@
 //ff:what checkChains — reject a document whose supersede chain heads are not followed by their expansion
 package stream
 
-import "github.com/toulminhq/tango/go/pkg/ast"
+import "github.com/toulminhq/tangocore/go/pkg/ast"
 
 // checkChains runs checkCaseChains over every case. The writer encodes a chain
 // head as its full pair expansion and the reader rebuilds the head plus that

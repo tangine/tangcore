@@ -2,7 +2,7 @@
 //ff:what parseDefinitionFields — parse a Definitions struct's "has `f` as Type" child fields
 package parser
 
-import "github.com/toulminhq/tango/go/pkg/ast"
+import "github.com/toulminhq/tangocore/go/pkg/ast"
 
 // parseDefinitionFields parses each StructDef child field in order,
 // collecting the error of every bad field.

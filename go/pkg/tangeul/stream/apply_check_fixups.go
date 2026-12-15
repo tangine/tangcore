@@ -2,7 +2,7 @@
 //ff:what applyCheckFixups — fill each deferred `checking` target case name once all names are known
 package stream
 
-import "github.com/toulminhq/tango/go/pkg/ast"
+import "github.com/toulminhq/tangocore/go/pkg/ast"
 
 // applyCheckFixups resolves every deferred `checking` reference: verdict
 // composition can target a case declared later, so the node's Checking field is

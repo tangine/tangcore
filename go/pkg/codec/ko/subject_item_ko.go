@@ -3,9 +3,9 @@
 package ko
 
 import (
-	"github.com/toulminhq/tango/go/pkg/ast"
-	"github.com/toulminhq/tango/go/pkg/codec/scan"
-	"github.com/toulminhq/tango/go/pkg/diag"
+	"github.com/toulminhq/tangocore/go/pkg/ast"
+	"github.com/toulminhq/tangocore/go/pkg/codec/scan"
+	"github.com/toulminhq/tangocore/go/pkg/diag"
 )
 
 // subjectItemKo matches the 주제 statement against subjectPatKo and sets on a

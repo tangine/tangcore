@@ -2,7 +2,7 @@
 //ff:what stubEncodeCodec.Encode — forced error, broken tiling, or the inner codec's Doc
 package tangocli
 
-import "github.com/toulminhq/tango/go/pkg/tangeul/doc"
+import "github.com/toulminhq/tangocore/go/pkg/tangeul/doc"
 
 // Encode returns s.err when set; otherwise the inner codec's result, with the
 // Blocks dropped when s.badTiling is set.

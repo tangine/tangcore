@@ -2,7 +2,7 @@
 //ff:what defNamedItems — Definition terms, their fields and `as` SpecRefs as namedItems
 package validate
 
-import "github.com/toulminhq/tango/go/pkg/ast"
+import "github.com/toulminhq/tangocore/go/pkg/ast"
 
 // defNamedItems returns every Definition term, its struct fields and its
 // `as` SpecRef as namedItems.

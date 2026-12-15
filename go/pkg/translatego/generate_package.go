@@ -6,8 +6,8 @@ import (
 	"fmt"
 	"path/filepath"
 
-	"github.com/toulminhq/tango/go/pkg/gen"
-	"github.com/toulminhq/tango/go/pkg/validate"
+	"github.com/toulminhq/tangocore/go/pkg/gen"
+	"github.com/toulminhq/tangocore/go/pkg/validate"
 )
 
 // generatePackage generates the documents of p with gen.GeneratePackage (the

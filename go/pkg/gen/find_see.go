@@ -2,7 +2,7 @@
 //ff:what findSee — looks up a tango:See entry by alias
 package gen
 
-import "github.com/toulminhq/tango/go/pkg/ast"
+import "github.com/toulminhq/tangocore/go/pkg/ast"
 
 // findSee looks up the tango:See entry declaring alias, if any.
 func findSee(doc *ast.Document, alias string) (ast.See, bool) {

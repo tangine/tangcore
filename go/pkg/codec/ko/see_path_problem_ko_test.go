@@ -6,14 +6,14 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/toulminhq/tango/go/pkg/codec/scan"
-	"github.com/toulminhq/tango/go/pkg/diag"
+	"github.com/toulminhq/tangocore/go/pkg/codec/scan"
+	"github.com/toulminhq/tangocore/go/pkg/diag"
 )
 
 func TestSeePathProblemKo(t *testing.T) {
 	bad := []struct{ path, want string }{
 		{"github.com/toulminhq/tangostd/go/errors", `write the logical path "tangostd/errors"`},
-		{"github.com/toulminhq/tango/go/pkg/log", `write the logical path "tango/log"`},
+		{"github.com/toulminhq/tangocore/go/pkg/log", `write the logical path "tango/log"`},
 		{"example.com/app/internal/pay", "relative to the project root, without the module path"},
 	}
 	for _, c := range bad {

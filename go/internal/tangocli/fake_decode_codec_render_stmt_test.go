@@ -5,7 +5,7 @@ package tangocli
 import (
 	"errors"
 
-	"github.com/toulminhq/tango/go/pkg/tangeul/doc"
+	"github.com/toulminhq/tangocore/go/pkg/tangeul/doc"
 )
 
 // RenderStmt returns a canned statement, or a forced error when f.fail is set —

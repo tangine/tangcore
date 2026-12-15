@@ -5,7 +5,7 @@ package validate
 import (
 	"fmt"
 
-	"github.com/toulminhq/tango/go/pkg/ast"
+	"github.com/toulminhq/tangocore/go/pkg/ast"
 )
 
 // checkStructFieldIdents rejects two fields of one struct Definition whose

@@ -2,7 +2,7 @@
 //ff:what ownedExec — one provides/internal body do statement with its owner's message prefix
 package validate
 
-import "github.com/toulminhq/tango/go/pkg/ast"
+import "github.com/toulminhq/tangocore/go/pkg/ast"
 
 // ownedExec is one execution statement of a provides endpoint or an internal
 // trigger body, paired with its owner's message prefix (`provides "x"` or

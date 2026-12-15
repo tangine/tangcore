@@ -2,7 +2,7 @@
 //ff:what doCallExpr — the Go call expression of a do/undo statement: fn(<ctx>, <backing>)
 package gen
 
-import "github.com/toulminhq/tango/go/pkg/ast"
+import "github.com/toulminhq/tangocore/go/pkg/ast"
 
 // doCallExpr renders a do or undo statement's host call in the do signature
 // func(toulmin.Context, toulmin.Backing) error: the function selector applied to

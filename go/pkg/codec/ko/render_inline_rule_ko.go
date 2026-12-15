@@ -5,7 +5,7 @@ package ko
 import (
 	"fmt"
 
-	"github.com/toulminhq/tango/go/pkg/ast"
+	"github.com/toulminhq/tangocore/go/pkg/ast"
 )
 
 // renderInlineRuleKo renders a tango:규칙 entry, a host rule declaration: the

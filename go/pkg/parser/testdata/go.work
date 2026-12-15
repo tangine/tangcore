@@ -5,7 +5,7 @@ use (
 	./stubs/audit
 	./stubs/bank/core
 	./stubs/bank/policy
-	./stubs/github.com/toulminhq/tango/go/pkg/log
+	./stubs/github.com/toulminhq/tangocore/go/pkg/log
 	./stubs/mail/check
 	./stubs/robot/arm
 	./stubs/robot/sensor

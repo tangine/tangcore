@@ -2,7 +2,7 @@
 //ff:what renderWithKo — render the '`a` 그리고 `b` [그리고 {…}] 을 기준으로 하는' adnominal With modifier
 package ko
 
-import "github.com/toulminhq/tango/go/pkg/ast"
+import "github.com/toulminhq/tangocore/go/pkg/ast"
 
 // renderWithKo renders a node's or host rule's 기준 modifier: the backtick terms
 // chained by 그리고, then — when there are rule arguments — the {…} block

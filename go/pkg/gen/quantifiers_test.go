@@ -3,7 +3,7 @@
 package gen
 
 import (
-	"github.com/toulminhq/tango/go/pkg/codec/en"
+	"github.com/toulminhq/tangocore/go/pkg/codec/en"
 	"strings"
 	"testing"
 )

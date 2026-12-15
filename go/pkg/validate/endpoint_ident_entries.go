@@ -5,7 +5,7 @@ package validate
 import (
 	"fmt"
 
-	"github.com/toulminhq/tango/go/pkg/ast"
+	"github.com/toulminhq/tangocore/go/pkg/ast"
 )
 
 // endpointIdentEntries lists the exported function identifier gen emits for

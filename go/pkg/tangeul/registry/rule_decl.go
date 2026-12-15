@@ -2,7 +2,7 @@
 //ff:what ruleDecl — the rule declaration of a package with a name
 package registry
 
-import "github.com/toulminhq/tango/go/pkg/ast"
+import "github.com/toulminhq/tangocore/go/pkg/ast"
 
 // ruleDecl returns the first rule declaration (tango:Rules) named name among
 // the documents of p, in file name order, or nil. Rule names are package

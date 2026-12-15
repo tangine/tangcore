@@ -6,7 +6,7 @@ import (
 	"testing"
 
 	"github.com/toulminhq/toulmin/go/pkg/toulmin"
-	"github.com/toulminhq/tango/go/pkg/ast"
+	"github.com/toulminhq/tangocore/go/pkg/ast"
 )
 
 func TestListOrFileDefinition(t *testing.T) {

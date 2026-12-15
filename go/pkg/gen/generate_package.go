@@ -2,7 +2,7 @@
 //ff:what GeneratePackage — emit the documents of one TANGO package as one Go package: one file per document plus one shared helper file
 package gen
 
-import "github.com/toulminhq/tango/go/pkg/ast"
+import "github.com/toulminhq/tangocore/go/pkg/ast"
 
 // GeneratePackage generates the documents of one TANGO package (the documents
 // of one directory, declaring one package — registry.DiagnosePackage checks

@@ -2,7 +2,7 @@
 //ff:what Doc — convert a scanner Span into the equivalent doc.Span
 package scan
 
-import "github.com/toulminhq/tango/go/pkg/tangeul/doc"
+import "github.com/toulminhq/tangocore/go/pkg/tangeul/doc"
 
 // Doc converts a scanner Span into the equivalent doc.Span, letting a consuming
 // codec hand scanner byte ranges straight to the tiling layer without copying.

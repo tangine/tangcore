@@ -5,7 +5,7 @@ package en
 import (
 	"testing"
 
-	"github.com/toulminhq/tango/go/pkg/ast"
+	"github.com/toulminhq/tangocore/go/pkg/ast"
 )
 
 // TestRenderRef checks both the qualified `alias`.`name` and bare `name` forms.

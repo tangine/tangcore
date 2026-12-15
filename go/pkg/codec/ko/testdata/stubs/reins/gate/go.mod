@@ -1,3 +1,3 @@
-module github.com/toulminhq/tango/go/reins/gate
+module github.com/toulminhq/tangocore/go/reins/gate
 
 go 1.27.4

@@ -6,8 +6,8 @@ import (
 	"reflect"
 	"testing"
 
-	"github.com/toulminhq/tango/go/pkg/effects"
-	"github.com/toulminhq/tango/go/pkg/tangeul/doc"
+	"github.com/toulminhq/tangocore/go/pkg/effects"
+	"github.com/toulminhq/tangocore/go/pkg/tangeul/doc"
 )
 
 // compareEffectsKo walks every declared endpoint and asserts effects.Closure over

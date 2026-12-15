@@ -4,7 +4,7 @@ package tangocli
 
 import (
 	"github.com/spf13/cobra"
-	"github.com/toulminhq/tango/go/pkg/tangeul/doc"
+	"github.com/toulminhq/tangocore/go/pkg/tangeul/doc"
 )
 
 // runEncode is the `tango encode` RunE: runEncodeWith over the process-wide

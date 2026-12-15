@@ -5,7 +5,7 @@ package gen
 import (
 	"slices"
 
-	"github.com/toulminhq/tango/go/pkg/diag"
+	"github.com/toulminhq/tangocore/go/pkg/diag"
 )
 
 // usageNameErrs reports each top-level argument name (a do argument or a

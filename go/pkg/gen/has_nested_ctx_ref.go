@@ -5,7 +5,7 @@
 
 package gen
 
-import "github.com/toulminhq/tango/go/pkg/ast"
+import "github.com/toulminhq/tangocore/go/pkg/ast"
 
 // hasNestedCtxRef reports whether any element or field of a's object/array
 // value (at any depth) is a ctx reference. A top-level ctx reference (a

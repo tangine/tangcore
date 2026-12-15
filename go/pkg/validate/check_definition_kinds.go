@@ -5,9 +5,9 @@ package validate
 import (
 	"path/filepath"
 
-	"github.com/toulminhq/tango/go/internal/check"
-	"github.com/toulminhq/tango/go/pkg/ast"
-	"github.com/toulminhq/tango/go/pkg/diag"
+	"github.com/toulminhq/tangocore/go/internal/check"
+	"github.com/toulminhq/tangocore/go/pkg/ast"
+	"github.com/toulminhq/tangocore/go/pkg/diag"
 )
 
 // checkDefinitionKinds reports one error per definition whose fields are invalid

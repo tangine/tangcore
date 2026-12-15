@@ -2,7 +2,7 @@
 //ff:what checkDuplicates — reports every repeated name in locs, keyed to its first occurrence
 package validate
 
-import "github.com/toulminhq/tango/go/pkg/diag"
+import "github.com/toulminhq/tangocore/go/pkg/diag"
 
 // checkDuplicates walks locs in declaration order and reports every name seen
 // more than once, referencing the line of its first declaration. kind labels

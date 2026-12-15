@@ -5,7 +5,7 @@ package translatego
 import (
 	"errors"
 
-	"github.com/toulminhq/tango/go/pkg/gen"
+	"github.com/toulminhq/tangocore/go/pkg/gen"
 )
 
 // checkFuncs runs gen.CheckFuncs on every document of pkgs and joins what

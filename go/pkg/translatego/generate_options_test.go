@@ -7,7 +7,7 @@ import (
 	"reflect"
 	"testing"
 
-	"github.com/toulminhq/tango/go/pkg/tangeul/registry"
+	"github.com/toulminhq/tangocore/go/pkg/tangeul/registry"
 )
 
 func TestGenerateOptions(t *testing.T) {

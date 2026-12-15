@@ -6,9 +6,9 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/toulminhq/tango/go/pkg/tangeul/doc"
-	"github.com/toulminhq/tango/go/pkg/tangeul/stream"
-	"github.com/toulminhq/tango/go/pkg/validate"
+	"github.com/toulminhq/tangocore/go/pkg/tangeul/doc"
+	"github.com/toulminhq/tangocore/go/pkg/tangeul/stream"
+	"github.com/toulminhq/tangocore/go/pkg/validate"
 )
 
 // fuzzRoundTrip encodes src with c. Source the codec rejects, or whose AST

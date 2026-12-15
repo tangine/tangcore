@@ -5,7 +5,7 @@ package parser
 import (
 	"testing"
 
-	"github.com/toulminhq/tango/go/pkg/ast"
+	"github.com/toulminhq/tangocore/go/pkg/ast"
 )
 
 // TestParsePositions parses a document covering every statement kind — the

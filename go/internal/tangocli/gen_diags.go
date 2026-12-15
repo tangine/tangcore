@@ -5,9 +5,9 @@ package tangocli
 import (
 	"path/filepath"
 
-	"github.com/toulminhq/tango/go/pkg/ast"
-	"github.com/toulminhq/tango/go/pkg/diag"
-	"github.com/toulminhq/tango/go/pkg/tangeul/registry"
+	"github.com/toulminhq/tangocore/go/pkg/ast"
+	"github.com/toulminhq/tangocore/go/pkg/diag"
+	"github.com/toulminhq/tangocore/go/pkg/tangeul/registry"
 )
 
 // genDiags runs the check that gates generation, with the Funcs check: a

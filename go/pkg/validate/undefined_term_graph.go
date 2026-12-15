@@ -3,7 +3,7 @@
 package validate
 
 import (
-	"github.com/toulminhq/tango/go/internal/check"
+	"github.com/toulminhq/tangocore/go/internal/check"
 )
 
 func undefinedTermGraph(f termFact) bool {

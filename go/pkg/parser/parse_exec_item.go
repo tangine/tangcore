@@ -2,7 +2,7 @@
 //ff:what parseExecItem — parse an exec statement (parseExecForm) and give it the statement position of its item
 package parser
 
-import "github.com/toulminhq/tango/go/pkg/ast"
+import "github.com/toulminhq/tangocore/go/pkg/ast"
 
 // parseExecItem parses exec_decl (parseExecForm) and, for a parsed statement,
 // sets its Col, EndLine and EndCol from the item (stmtPos).

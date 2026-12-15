@@ -3,8 +3,8 @@
 package eval
 
 import (
-	"github.com/toulminhq/tango/go/pkg/ast"
-	"github.com/toulminhq/tango/go/pkg/materialize"
+	"github.com/toulminhq/tangocore/go/pkg/ast"
+	"github.com/toulminhq/tangocore/go/pkg/materialize"
 	"github.com/toulminhq/toulmin/go/pkg/toulmin"
 )
 

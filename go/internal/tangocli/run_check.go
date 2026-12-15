@@ -6,8 +6,8 @@ import (
 	"os"
 
 	"github.com/spf13/cobra"
-	"github.com/toulminhq/tango/go/internal/check"
-	"github.com/toulminhq/tango/go/pkg/diag"
+	"github.com/toulminhq/tangocore/go/internal/check"
+	"github.com/toulminhq/tangocore/go/pkg/diag"
 	"github.com/toulminhq/toulmin/go/pkg/toulmin"
 )
 

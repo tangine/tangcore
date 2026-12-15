@@ -6,7 +6,7 @@ package materialize
 
 import (
 	"github.com/toulminhq/toulmin/go/pkg/toulmin"
-	"github.com/toulminhq/tango/go/pkg/ast"
+	"github.com/toulminhq/tangocore/go/pkg/ast"
 )
 
 // Lists eagerly materializes every syntax-directed list Definition exactly once.

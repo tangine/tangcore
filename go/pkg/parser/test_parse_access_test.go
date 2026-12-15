@@ -5,7 +5,7 @@ package parser
 import (
 	"testing"
 
-	"github.com/toulminhq/tango/go/pkg/ast"
+	"github.com/toulminhq/tangocore/go/pkg/ast"
 )
 
 // TestParseAccess parses the spec's "접근 제어" example verbatim and checks

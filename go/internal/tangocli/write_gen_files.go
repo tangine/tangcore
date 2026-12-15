@@ -6,7 +6,7 @@ import (
 	"os"
 	"path/filepath"
 
-	"github.com/toulminhq/tango/go/pkg/translatego"
+	"github.com/toulminhq/tangocore/go/pkg/translatego"
 )
 
 // writeGenFiles writes each generated file under out at its path relative to

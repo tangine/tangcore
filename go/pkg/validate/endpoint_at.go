@@ -2,7 +2,7 @@
 //ff:what endpointAt — the source span of an endpoint statement
 package validate
 
-import "github.com/toulminhq/tango/go/pkg/ast"
+import "github.com/toulminhq/tangocore/go/pkg/ast"
 
 // endpointAt returns the span of an endpoint statement: its Line, Col, EndLine and EndCol.
 func endpointAt(x ast.Endpoint) ast.Span {

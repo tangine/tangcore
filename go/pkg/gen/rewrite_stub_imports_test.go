@@ -16,7 +16,7 @@ func rewriteStubImports(src string, stubs exampleStubs) string {
 	imp := regexp.MustCompile(`(?m)^\t(\w+) "([^"]+)"$`)
 	for _, m := range imp.FindAllStringSubmatch(src, -1) {
 		alias, path := m[1], m[2]
-		if path == "github.com/toulminhq/tango/go/pkg/tango" || strings.HasPrefix(path, "github.com/toulminhq/toulmin/go/") {
+		if path == "github.com/toulminhq/tangocore/go/pkg/tango" || strings.HasPrefix(path, "github.com/toulminhq/toulmin/go/") {
 			continue
 		}
 		src = strings.Replace(src, m[0], "\t"+alias+" "+strconv.Quote(exampleModule+"/stubs/"+path), 1)

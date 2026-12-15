@@ -5,7 +5,7 @@ package ko
 import (
 	"strings"
 
-	"github.com/toulminhq/tango/go/pkg/diag"
+	"github.com/toulminhq/tangocore/go/pkg/diag"
 )
 
 // parseEveryClauseKo parses the every-tick clause after 매: the interval (split

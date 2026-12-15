@@ -2,7 +2,7 @@
 //ff:what checkDuplicateSeeAlias — reports repeated tango:See aliases
 package validate
 
-import "github.com/toulminhq/tango/go/pkg/ast"
+import "github.com/toulminhq/tangocore/go/pkg/ast"
 
 // checkDuplicateSeeAlias reports every `see` alias declared more than once.
 func checkDuplicateSeeAlias(doc *ast.Document) []error {

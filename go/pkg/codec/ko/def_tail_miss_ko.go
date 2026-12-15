@@ -3,8 +3,8 @@
 package ko
 
 import (
-	"github.com/toulminhq/tango/go/pkg/codec/scan"
-	"github.com/toulminhq/tango/go/pkg/diag"
+	"github.com/toulminhq/tangocore/go/pkg/codec/scan"
+	"github.com/toulminhq/tangocore/go/pkg/diag"
 )
 
 // defTailMissKo reports tail, the tokens after a definition's 뜻한다 that do

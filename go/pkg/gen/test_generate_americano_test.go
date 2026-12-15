@@ -7,7 +7,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/toulminhq/tango/go/pkg/parser"
+	"github.com/toulminhq/tangocore/go/pkg/parser"
 )
 
 // TestGenerateAmericano checks that the spec's "아메리카노 제조" example

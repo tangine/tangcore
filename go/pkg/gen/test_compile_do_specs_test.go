@@ -9,8 +9,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/toulminhq/tango/go/internal/demomod"
-	"github.com/toulminhq/tango/go/pkg/parser"
+	"github.com/toulminhq/tangocore/go/internal/demomod"
+	"github.com/toulminhq/tangocore/go/pkg/parser"
 )
 
 // TestCompileDoSpecs generates a provides body whose do carries a number, a

@@ -6,7 +6,7 @@ import (
 	"fmt"
 
 	"github.com/toulminhq/toulmin/go/pkg/toulmin"
-	"github.com/toulminhq/tango/go/pkg/ast"
+	"github.com/toulminhq/tangocore/go/pkg/ast"
 )
 
 // loadFileDefinition materializes one FileSpecDef: a registry and a registered

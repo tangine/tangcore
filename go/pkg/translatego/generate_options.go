@@ -3,9 +3,9 @@
 package translatego
 
 import (
-	"github.com/toulminhq/tango/go/pkg/ast"
-	"github.com/toulminhq/tango/go/pkg/gen"
-	"github.com/toulminhq/tango/go/pkg/tangeul/registry"
+	"github.com/toulminhq/tangocore/go/pkg/ast"
+	"github.com/toulminhq/tangocore/go/pkg/gen"
+	"github.com/toulminhq/tangocore/go/pkg/tangeul/registry"
 )
 
 // generateOptions returns, per document of docs, the gen.GenerateOptions

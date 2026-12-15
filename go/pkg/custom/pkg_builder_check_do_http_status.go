@@ -5,7 +5,7 @@ package custom
 import (
 	"fmt"
 
-	"github.com/toulminhq/tango/go/internal/check"
+	"github.com/toulminhq/tangocore/go/internal/check"
 )
 
 func (b *pkgBuilder) checkDoHTTPStatus(files []goFile) {

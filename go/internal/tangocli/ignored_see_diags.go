@@ -5,8 +5,8 @@ package tangocli
 import (
 	"path/filepath"
 
-	"github.com/toulminhq/tango/go/pkg/ast"
-	"github.com/toulminhq/tango/go/pkg/diag"
+	"github.com/toulminhq/tangocore/go/pkg/ast"
+	"github.com/toulminhq/tangocore/go/pkg/diag"
 )
 
 // ignoredSeeDiags reports, per document of docs and per See in it, a See

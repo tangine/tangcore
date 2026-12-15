@@ -1,4 +1,4 @@
-module github.com/toulminhq/tango/go
+module github.com/toulminhq/tangocore/go
 
 go 1.27.4
 

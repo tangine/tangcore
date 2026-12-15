@@ -5,7 +5,7 @@ package tangocli
 import (
 	"sort"
 
-	"github.com/toulminhq/tango/go/pkg/diag"
+	"github.com/toulminhq/tangocore/go/pkg/diag"
 )
 
 // sortDiags orders l in place by path, then line, then column, keeping the

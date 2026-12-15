@@ -7,7 +7,7 @@ import (
 	"path/filepath"
 	"testing"
 
-	"github.com/toulminhq/tango/go/pkg/tangeul/stream"
+	"github.com/toulminhq/tangocore/go/pkg/tangeul/stream"
 )
 
 // TestLoadErrors exercises the two I/O-adjacent error branches that

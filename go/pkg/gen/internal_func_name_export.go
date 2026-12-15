@@ -2,7 +2,7 @@
 //ff:what InternalFuncName — the package-level function name gen emits for the idx-th Internal entry of document subject
 package gen
 
-import "github.com/toulminhq/tango/go/pkg/ast"
+import "github.com/toulminhq/tangocore/go/pkg/ast"
 
 // InternalFuncName returns the unexported function name gen emits for the
 // idx-th tango:Internal entry of the document named subject (its

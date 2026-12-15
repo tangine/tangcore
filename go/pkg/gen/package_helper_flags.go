@@ -2,7 +2,7 @@
 //ff:what packageHelperFlags — the shared-helper flags of a package: what any of its documents needs
 package gen
 
-import "github.com/toulminhq/tango/go/pkg/ast"
+import "github.com/toulminhq/tangocore/go/pkg/ast"
 
 // packageHelperFlags returns the flags of the shared helpers the documents of
 // one package need together: collectFlags over one document holding every

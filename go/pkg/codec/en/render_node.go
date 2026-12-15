@@ -5,7 +5,7 @@ package en
 import (
 	"strconv"
 
-	"github.com/toulminhq/tango/go/pkg/ast"
+	"github.com/toulminhq/tangocore/go/pkg/ast"
 )
 
 // renderNode renders a case node back to "`<name>` is <a|an> <role> rule" plus its

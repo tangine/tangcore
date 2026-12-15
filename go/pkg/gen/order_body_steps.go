@@ -5,7 +5,7 @@ package gen
 import (
 	"sort"
 
-	"github.com/toulminhq/tango/go/pkg/ast"
+	"github.com/toulminhq/tangocore/go/pkg/ast"
 )
 
 // orderBodySteps merges a body's is-required declarations and do statements

@@ -2,7 +2,7 @@
 //ff:what takeDoCondKeyword — consume a do statement's 'when' or 'unless' keyword
 package parser
 
-import "github.com/toulminhq/tango/go/pkg/diag"
+import "github.com/toulminhq/tangocore/go/pkg/diag"
 
 // takeDoCondKeyword consumes the keyword that introduces a do statement's
 // condition: "when" (unless=false) or "unless" (unless=true, a negated

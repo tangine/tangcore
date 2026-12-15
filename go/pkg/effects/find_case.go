@@ -2,7 +2,7 @@
 //ff:what findCase — looks up a tango:Cases entry by name
 package effects
 
-import "github.com/toulminhq/tango/go/pkg/ast"
+import "github.com/toulminhq/tangocore/go/pkg/ast"
 
 // findCase returns the case named name in doc, or nil if absent.
 func findCase(doc *ast.Document, name string) *ast.Case {

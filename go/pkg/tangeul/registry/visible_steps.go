@@ -3,7 +3,7 @@
 package registry
 
 import (
-	"github.com/toulminhq/tango/go/pkg/ast"
+	"github.com/toulminhq/tangocore/go/pkg/ast"
 	"slices"
 )
 

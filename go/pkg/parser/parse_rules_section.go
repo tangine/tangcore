@@ -2,7 +2,7 @@
 //ff:what parseRulesSection — parse the tango:Rules section's inline rules
 package parser
 
-import "github.com/toulminhq/tango/go/pkg/ast"
+import "github.com/toulminhq/tangocore/go/pkg/ast"
 
 // parseRulesSection parses each "`name` when <condition>" / "`name` uses" rule. Errors are collected per item (each item is
 // independent), so one run reports every bad item in line order.

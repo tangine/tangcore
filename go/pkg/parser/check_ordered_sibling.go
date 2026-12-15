@@ -2,7 +2,7 @@
 //ff:what checkOrderedSibling — verify one sibling's ordered-list number matches the running counter
 package parser
 
-import "github.com/toulminhq/tango/go/pkg/diag"
+import "github.com/toulminhq/tangocore/go/pkg/diag"
 
 // checkOrderedSibling checks a single sibling item's ordered-list number (if
 // any) against the running expect counter, returning the counter to use for

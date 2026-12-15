@@ -2,7 +2,7 @@
 //ff:what defAt — the source span of a definition statement
 package validate
 
-import "github.com/toulminhq/tango/go/pkg/ast"
+import "github.com/toulminhq/tangocore/go/pkg/ast"
 
 // defAt returns the span of a definition statement: its Line, Col, EndLine and EndCol.
 func defAt(x ast.Definition) ast.Span {

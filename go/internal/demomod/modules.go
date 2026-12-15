@@ -3,7 +3,7 @@
 package demomod
 
 const (
-	tangoModule    = "github.com/toulminhq/tango/go"
+	tangoModule    = "github.com/toulminhq/tangocore/go"
 	toulminModule  = "github.com/toulminhq/toulmin/go"
 	tangostdModule = "github.com/toulminhq/tangostd/go"
 )

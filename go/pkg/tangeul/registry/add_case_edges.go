@@ -2,7 +2,7 @@
 //ff:what addCaseEdges — appends one case's checking-target edges under its source key
 package registry
 
-import "github.com/toulminhq/tango/go/pkg/ast"
+import "github.com/toulminhq/tangocore/go/pkg/ast"
 
 // addCaseEdges appends, for every node in c, the "<path>#<case>" key of its
 // checking target (resolved by checkingEdgeTarget) to edges[srcKey]. A node

@@ -5,7 +5,7 @@ package tangocli
 import (
 	"testing"
 
-	"github.com/toulminhq/tango/go/pkg/tangeul/doc"
+	"github.com/toulminhq/tangocore/go/pkg/tangeul/doc"
 )
 
 // TestENCodecRegistered pins the Phase 004 §1 registration wiring: after

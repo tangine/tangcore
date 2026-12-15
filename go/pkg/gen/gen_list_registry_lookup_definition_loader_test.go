@@ -2,7 +2,7 @@
 //ff:what LookupDefinitionLoader — genListRegistry resolves any loader type to genListLoader
 package gen
 
-import "github.com/toulminhq/tango/go/pkg/materialize"
+import "github.com/toulminhq/tangocore/go/pkg/materialize"
 
 func (genListRegistry) LookupDefinitionLoader(string) (materialize.DefinitionLoader, bool) {
 	return genListLoader{}, true

@@ -3,7 +3,7 @@
 package tangocli
 
 import (
-	"github.com/toulminhq/tango/go/pkg/ast"
+	"github.com/toulminhq/tangocore/go/pkg/ast"
 )
 
 // resolveEffectsTarget resolves args into a loaded Document and an

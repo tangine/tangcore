@@ -6,7 +6,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/toulminhq/tango/go/pkg/codec/scan"
+	"github.com/toulminhq/tangocore/go/pkg/codec/scan"
 )
 
 func TestParseSupersedeChainKoErrors(t *testing.T) {

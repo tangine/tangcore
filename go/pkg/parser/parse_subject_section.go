@@ -2,7 +2,7 @@
 //ff:what parseSubjectSection — parse the tango:Subject section's document and package names
 package parser
 
-import "github.com/toulminhq/tango/go/pkg/ast"
+import "github.com/toulminhq/tangocore/go/pkg/ast"
 
 // parseSubjectSection parses "this document is `<document>` of `<package>`":
 // exactly one item, without nested items, returning a Document holding the

@@ -5,7 +5,7 @@ package tangocli
 import (
 	"fmt"
 
-	"github.com/toulminhq/tango/go/pkg/diag"
+	"github.com/toulminhq/tangocore/go/pkg/diag"
 )
 
 // formatDiag renders d as one line of `tango check md` output:

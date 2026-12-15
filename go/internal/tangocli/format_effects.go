@@ -7,7 +7,7 @@ import (
 	"fmt"
 	"text/tabwriter"
 
-	"github.com/toulminhq/tango/go/pkg/effects"
+	"github.com/toulminhq/tangocore/go/pkg/effects"
 )
 
 // formatEffects renders entries as a column-aligned table ("do", func,

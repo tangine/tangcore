@@ -2,7 +2,7 @@
 //ff:what defInfo — how one Definitions entry compiled to Go (const/Spec identifiers, kind)
 package gen
 
-import "github.com/toulminhq/tango/go/pkg/ast"
+import "github.com/toulminhq/tangocore/go/pkg/ast"
 
 // defInfo records how a tango:Definitions entry was compiled to Go: its
 // constant identifier (ConstDef only), its derived Spec variable

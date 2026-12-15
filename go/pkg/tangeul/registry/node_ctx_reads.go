@@ -6,7 +6,7 @@ import (
 	"fmt"
 	"maps"
 
-	"github.com/toulminhq/tango/go/pkg/ast"
+	"github.com/toulminhq/tangocore/go/pkg/ast"
 )
 
 // nodeCtxReads returns the context keys node n of case caseName (document d

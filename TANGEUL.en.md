@@ -117,13 +117,13 @@ A See path is a **language-neutral logical path** — elements separated by `/`;
 | Document | Go | Python | TS | Rust | C |
 |---|---|---|---|---|---|
 | `tangostd/<pkg>` | `github.com/toulminhq/tangostd/go/<pkg>` | `tangostd.<pkg>` | `tangostd/<pkg>` | `tangostd::<pkg>` | prefix `tangostd_<pkg>_` |
-| `tango/<pkg>` | `github.com/toulminhq/tango/go/pkg/<pkg>` | `tango.<pkg>` | `tango/<pkg>` | `tango::<pkg>` | `tango_<pkg>_` |
+| `tango/<pkg>` | `github.com/toulminhq/tangocore/go/pkg/<pkg>` | `tango.<pkg>` | `tango/<pkg>` | `tango::<pkg>` | `tango_<pkg>_` |
 | any other `a/b` | `<module root>/a/b` | `<package root>.a.b` | `<package root>/a/b` | `<crate>::a::b` | `<prefix>_a_b_` |
 
 - Go resolves by the Go column. The native C, Python, Rust and TypeScript generators document supported references in their respective READMEs.
 - `tango/<pkg>` names a package inside the tango module (the module ships `tango/types`). `tangostd/<pkg>` names a package of tangostd, the standard function packages — e.g. `` see `error` from `tangostd/errors` `` becomes `import errorpkg "github.com/toulminhq/tangostd/go/errors"`.
 - **The project root is not written in the document; the tool obtains it.** The tango CLI uses the module path of the nearest `go.mod` at or above the document (its package directory); yongol uses the manifest's `backend.module`. An application's own packages are therefore written relative to the root, without the module path — with module `example.com/shop`, `bank/core` in `` see `bank` from `bank/core` `` resolves to `example.com/shop/bank/core` and `app/log` to `example.com/shop/app/log`. When the root is unknown (an AST without a path, no enclosing `go.mod`) the path is used as written.
-- **Domain-form paths are rejected.** A path whose first element (before the first `/`) holds a `.` — a Go import path such as `github.com/…` — is a parser error (TGP-026). The message names the logical path to write: `tangostd/errors` for `github.com/toulminhq/tangostd/go/errors`, `tango/log` for `github.com/toulminhq/tango/go/pkg/log`, and otherwise the path relative to the project root without the module path (`internal/pay` for `<module>/internal/pay`). Relative paths starting with `.` or `..` (`./admin`, `../admin`, `..`) are not affected.
+- **Domain-form paths are rejected.** A path whose first element (before the first `/`) holds a `.` — a Go import path such as `github.com/…` — is a parser error (TGP-026). The message names the logical path to write: `tangostd/errors` for `github.com/toulminhq/tangostd/go/errors`, `tango/log` for `github.com/toulminhq/tangocore/go/pkg/log`, and otherwise the path relative to the project root without the module path (`internal/pay` for `<module>/internal/pay`). Relative paths starting with `.` or `..` (`./admin`, `../admin`, `..`) are not affected.
 - A TANGO package reference (above) is still **relative to the document's directory** — the root-relative rule applies only when the path does not name a TANGO document directory from the document's directory, i.e. to a Go package's logical path.
 - A Go standard library package (`fmt`, …) cannot be named by See — `fmt` too resolves under the root (`<module root>/fmt`). Only functions of a package with `Funcs` are callable (TGV-033), so there is no reason to name the standard library.
 
@@ -820,7 +820,7 @@ CASE_REF = NAME | NAME "." NAME        # same grammar as FUNC_REF: bare local ca
 | TANGEUL | Go |
 |---|---|
 | `` this document is `d` of `p` `` | `package p` (the generated file of document `d`) |
-| `` see `p` from `path` `` | `import p "…"` — the logical path `path` resolved by the Go rule of §References: `tango/<pkg>` → `import p "github.com/toulminhq/tango/go/pkg/<pkg>"`, `tangostd/<pkg>` → `import p "github.com/toulminhq/tangostd/go/<pkg>"`, any other `a/b` → `import p "<module root>/a/b"`. A TANGO package reference imports the path the registry derives from its directory |
+| `` see `p` from `path` `` | `import p "…"` — the logical path `path` resolved by the Go rule of §References: `tango/<pkg>` → `import p "github.com/toulminhq/tangocore/go/pkg/<pkg>"`, `tangostd/<pkg>` → `import p "github.com/toulminhq/tangostd/go/<pkg>"`, any other `a/b` → `import p "<module root>/a/b"`. A TANGO package reference imports the path the registry derives from its directory |
 | `` `x` means ["a", "b"] `` | `toulmin.NewStringListSpec("x", []string{"a", "b"})` |
 | `` `x` reads `loader` from "./x.json" `` | loader snapshot at compile/generate time, then the same `NewStringListSpec` |
 | `` in case of `x` `` | `x := toulmin.NewGraph("subject.x")` |

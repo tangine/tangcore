@@ -2,7 +2,7 @@
 //ff:what malformedHeaderErrors — report every line that looks like a tango section header but is malformed
 package parser
 
-import "github.com/toulminhq/tango/go/pkg/diag"
+import "github.com/toulminhq/tangocore/go/pkg/diag"
 
 // malformedHeaderErrors returns one error per line that isMalformedTangoHeader
 // flags, in line order, wherever it sits (inside or outside a section).

@@ -2,7 +2,7 @@
 //ff:what execEntries — the Entries of one body's do statements, in source order
 package effects
 
-import "github.com/toulminhq/tango/go/pkg/ast"
+import "github.com/toulminhq/tangocore/go/pkg/ast"
 
 // execEntries returns one Entry per do statement of execs, owned by owner, in
 // source order. A statement of another kind (undo/run, which only a legacy

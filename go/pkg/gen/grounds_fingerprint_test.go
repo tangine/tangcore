@@ -5,7 +5,7 @@ package gen
 import (
 	"strings"
 
-	"github.com/toulminhq/tango/go/pkg/ast"
+	"github.com/toulminhq/tangocore/go/pkg/ast"
 )
 
 // groundsFingerprint renders every node's Grounds slice, in document order,

@@ -5,7 +5,7 @@ package registry
 import (
 	"fmt"
 
-	"github.com/toulminhq/tango/go/pkg/ast"
+	"github.com/toulminhq/tangocore/go/pkg/ast"
 )
 
 // internalLabel names internal body in for a message: "internal on <event>"

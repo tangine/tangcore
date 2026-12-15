@@ -2,7 +2,7 @@
 //ff:what renderQuantifierKo — render the list binding before a checking reference
 package ko
 
-import "github.com/toulminhq/tango/go/pkg/ast"
+import "github.com/toulminhq/tangocore/go/pkg/ast"
 
 func renderQuantifierKo(q *ast.Iteration) string {
 	if q == nil {

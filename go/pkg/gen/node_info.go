@@ -2,7 +2,7 @@
 //ff:what nodeInfo — a registered case node's Go variable identifier plus its AST definition
 package gen
 
-import "github.com/toulminhq/tango/go/pkg/ast"
+import "github.com/toulminhq/tangocore/go/pkg/ast"
 
 // nodeInfo records a registered case node's Go variable identifier
 // alongside its AST definition, keyed by node name in the enclosing

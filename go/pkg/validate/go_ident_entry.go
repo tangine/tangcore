@@ -2,7 +2,7 @@
 //ff:what goIdentEntry — one Go identifier gen will emit in a scope, with the tango name it came from
 package validate
 
-import "github.com/toulminhq/tango/go/pkg/ast"
+import "github.com/toulminhq/tangocore/go/pkg/ast"
 
 // goIdentEntry is one Go identifier gen will declare (or reserve) in a single
 // Go scope: Ident is the identifier, Owner names its origin for diagnostics

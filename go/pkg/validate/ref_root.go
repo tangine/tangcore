@@ -2,7 +2,7 @@
 //ff:what refRoot — the Go identifier a Ref's generated selector starts with (alias, or the bare name)
 package validate
 
-import "github.com/toulminhq/tango/go/pkg/ast"
+import "github.com/toulminhq/tangocore/go/pkg/ast"
 
 // refRoot returns the identifier gen's refSelector output starts with: the
 // package's import name (importName) for `alias`.`Name`, the verbatim name

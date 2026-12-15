@@ -5,7 +5,7 @@ package stream
 import (
 	"github.com/geul-org/gogeul/pkg/core"
 	"github.com/geul-org/gogeul/pkg/toulmin"
-	"github.com/toulminhq/tango/go/pkg/ast"
+	"github.com/toulminhq/tangocore/go/pkg/ast"
 )
 
 // attachRuleAttrs fills p's judgment attributes shared by Rules-section rules and

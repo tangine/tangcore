@@ -2,7 +2,7 @@
 //ff:what checkingTarget — the checking-graph key of the case a node checks, across documents and packages
 package registry
 
-import "github.com/toulminhq/tango/go/pkg/ast"
+import "github.com/toulminhq/tangocore/go/pkg/ast"
 
 // checkingTarget returns the checking-graph key (caseKey) of the case node n
 // of document d of package p checks (if-else, one level): an unqualified case

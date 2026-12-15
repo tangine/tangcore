@@ -9,7 +9,7 @@ package gen
 func docImports(gc *genContext) []importSpec {
 	specs := []importSpec{{Alias: "toulmin", Path: "github.com/toulminhq/toulmin/go/pkg/toulmin"}}
 	if gc.Flags.NeedsTango {
-		specs = append(specs, importSpec{Alias: "tango", Path: "github.com/toulminhq/tango/go/pkg/tango"})
+		specs = append(specs, importSpec{Alias: "tango", Path: "github.com/toulminhq/tangocore/go/pkg/tango"})
 	}
 	if gc.Flags.NeedsTime {
 		specs = append(specs, importSpec{Path: "time"})

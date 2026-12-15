@@ -2,7 +2,7 @@
 //ff:what packageIdentIndex.addDoc — reports a document's identifiers colliding with earlier documents' of the package, then records them
 package validate
 
-import "github.com/toulminhq/tango/go/pkg/ast"
+import "github.com/toulminhq/tangocore/go/pkg/ast"
 
 // addDoc checks doc against the documents walked before it and records its
 // identifiers: each package-level declaration (packageDeclEntries) that equals

@@ -8,7 +8,7 @@ import (
 	"sort"
 	"strings"
 
-	"github.com/toulminhq/tango/go/pkg/diag"
+	"github.com/toulminhq/tangocore/go/pkg/diag"
 )
 
 // localeAt returns the sorted distinct codes of diags, space-joined, and

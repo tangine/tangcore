@@ -5,7 +5,7 @@ package stream
 import (
 	"fmt"
 
-	"github.com/toulminhq/tango/go/pkg/tangeul/doc"
+	"github.com/toulminhq/tangocore/go/pkg/tangeul/doc"
 )
 
 // checkUniqueRefs requires every StmtBlock to carry a distinct StmtRef. Two

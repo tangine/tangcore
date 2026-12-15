@@ -5,7 +5,7 @@ package parser
 import (
 	"fmt"
 
-	"github.com/toulminhq/tango/go/pkg/ast"
+	"github.com/toulminhq/tangocore/go/pkg/ast"
 )
 
 // applyEndpointExec parses child as a do statement (parseBodyDo: run/check

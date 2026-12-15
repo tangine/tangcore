@@ -2,7 +2,7 @@
 //ff:what declaredName — one case, definition or rule name a document declares, with its kind and line
 package registry
 
-import "github.com/toulminhq/tango/go/pkg/ast"
+import "github.com/toulminhq/tangocore/go/pkg/ast"
 
 // declaredName is one name a document declares in a package-wide namespace:
 // Kind is "case", "definition", "rule" or "endpoint", At the declared name's

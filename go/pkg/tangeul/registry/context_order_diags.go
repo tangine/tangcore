@@ -5,7 +5,7 @@ package registry
 import (
 	"fmt"
 
-	"github.com/toulminhq/tango/go/pkg/diag"
+	"github.com/toulminhq/tangocore/go/pkg/diag"
 )
 
 // contextOrderDiags runs the context read order check (bodyOrderDiags,

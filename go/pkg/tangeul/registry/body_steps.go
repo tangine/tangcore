@@ -5,7 +5,7 @@ package registry
 import (
 	"sort"
 
-	"github.com/toulminhq/tango/go/pkg/ast"
+	"github.com/toulminhq/tangocore/go/pkg/ast"
 )
 
 // bodySteps merges reqs and execs into the order the body runs them: the

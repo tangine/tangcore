@@ -4,7 +4,7 @@ package en
 
 import (
 	"github.com/geul-org/gogeul/pkg/toulmin"
-	"github.com/toulminhq/tango/go/pkg/ast"
+	"github.com/toulminhq/tangocore/go/pkg/ast"
 )
 
 // bodySlices returns the Runs/Checks slices and declaration index of the Provides

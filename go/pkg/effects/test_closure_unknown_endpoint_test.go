@@ -5,7 +5,7 @@ package effects
 import (
 	"testing"
 
-	"github.com/toulminhq/tango/go/pkg/parser"
+	"github.com/toulminhq/tangocore/go/pkg/parser"
 )
 
 // TestClosureUnknownEndpoint verifies that Closure rejects an endpoint name

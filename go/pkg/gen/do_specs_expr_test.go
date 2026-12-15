@@ -5,7 +5,7 @@ package gen
 import (
 	"testing"
 
-	"github.com/toulminhq/tango/go/pkg/ast"
+	"github.com/toulminhq/tangocore/go/pkg/ast"
 )
 
 // TestDoSpecsExpr checks the nil form, an arguments-only form and the full

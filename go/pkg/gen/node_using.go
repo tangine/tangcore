@@ -2,7 +2,7 @@
 //ff:what nodeUsing — the using function Ref a case node registers (none when a checking clause resolves it)
 package gen
 
-import "github.com/toulminhq/tango/go/pkg/ast"
+import "github.com/toulminhq/tangocore/go/pkg/ast"
 
 // nodeUsing returns the using function Ref case node n registers, mirroring
 // nodeFn's resolution order: the node's own using Ref; none when the node has

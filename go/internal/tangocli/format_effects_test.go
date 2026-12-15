@@ -5,8 +5,8 @@ package tangocli
 import (
 	"testing"
 
-	"github.com/toulminhq/tango/go/pkg/ast"
-	"github.com/toulminhq/tango/go/pkg/effects"
+	"github.com/toulminhq/tangocore/go/pkg/ast"
+	"github.com/toulminhq/tangocore/go/pkg/effects"
 )
 
 // TestFormatEffects covers every branch of formatEffects: the zero-iteration

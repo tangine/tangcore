@@ -2,7 +2,7 @@
 //ff:what caseAt — the source span of a case head statement
 package validate
 
-import "github.com/toulminhq/tango/go/pkg/ast"
+import "github.com/toulminhq/tangocore/go/pkg/ast"
 
 // caseAt returns the span of a case head statement: its Line, Col, EndLine and EndCol.
 func caseAt(x ast.Case) ast.Span {
