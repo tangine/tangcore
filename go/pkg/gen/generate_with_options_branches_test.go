@@ -43,7 +43,7 @@ func TestGenerateWithOptionsBranches(t *testing.T) {
 		t.Fatalf("case graph builder missing:\n%s", out)
 	}
 	var helper strings.Builder
-	writeCaseHelper(&helper)
+	writeCaseHelper(&helper, false)
 	if first := strings.SplitN(strings.TrimSpace(helper.String()), "\n", 2)[0]; !strings.Contains(out, first) {
 		t.Fatalf("case helper %q missing from output", first)
 	}

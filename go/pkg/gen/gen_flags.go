@@ -9,4 +9,5 @@ type genFlags struct {
 	NeedsTango      bool
 	NeedsTime       bool
 	NeedsCaseHelper bool
+	NeedsCaseTrace  bool
 }

@@ -9,7 +9,7 @@ import (
 
 func TestWriteCaseHelper(t *testing.T) {
 	var w strings.Builder
-	writeCaseHelper(&w)
+	writeCaseHelper(&w, false)
 	got := w.String()
 	if !strings.Contains(got, "func tangoCaseVerdict(g *toulmin.Graph, ctx toulmin.Context) (float64, []toulmin.EvalResult, error) {") {
 		t.Errorf("expected helper function signature, got %q", got)

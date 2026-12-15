@@ -36,6 +36,9 @@ func renderCase(w *strings.Builder, gc *genContext, c ast.Case) error {
 	fmt.Fprintln(w, "}")
 	fmt.Fprintln(w)
 	fmt.Fprintf(w, "var %s = %s()\n", varName, fnName)
+	if caseHasLevel(c) {
+		fmt.Fprintf(w, "func init() { tangoTracedCases[%s] = true }\n", varName)
+	}
 	fmt.Fprintln(w)
 	return nil
 }

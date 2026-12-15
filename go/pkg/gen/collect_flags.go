@@ -2,7 +2,11 @@
 //ff:what collectFlags — scans the Document once to decide optional imports/helpers needed
 package gen
 
-import "github.com/toulminhq/tangocore/go/pkg/ast"
+import (
+	"slices"
+
+	"github.com/toulminhq/tangocore/go/pkg/ast"
+)
 
 // collectFlags scans the Document once to decide which optional imports
 // and shared helper functions (tango runtime, time, tangoCaseVerdict) the
@@ -12,5 +16,6 @@ func collectFlags(doc *ast.Document) genFlags {
 		NeedsTango:      needsTango(doc),
 		NeedsTime:       needsTime(doc),
 		NeedsCaseHelper: needsCaseHelper(doc),
+		NeedsCaseTrace:  slices.ContainsFunc(doc.Cases, caseHasLevel),
 	}
 }
