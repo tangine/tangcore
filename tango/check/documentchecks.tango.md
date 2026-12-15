@@ -89,7 +89,15 @@
 
 - `alias registered` uses `expression`.`HasKey` with {value: ctx["aliases"], key: ctx["alias"]}
 
+- `HTTP status constructed` uses `expression`.`IsTrue` with {value: ctx["httpStatus"]}
+- `explicit refusal` uses `expression`.`Equals` with {value: ctx["function"], target: "github.com/toulminhq/tangostd/go/errors.Response"}
+
 ## tango:Cases
+
+- in case of `do-http-status`
+  1. `HTTP status constructed` is a general rule
+  2. `explicit refusal` is an except rule
+  3. don't `HTTP status constructed` when `explicit refusal`
 
 - in case of `declared-alias`
   1. `alias registered` is a general rule

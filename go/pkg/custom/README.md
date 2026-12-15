@@ -91,3 +91,9 @@ std·custom은 PATH에서 위로 가장 가까운 `go.mod`의 `module`로 정한
 ## CLI
 
 `tango check custom [PATH]`(PATH 기본 `.`): 진단을 정렬해 한 줄에 하나씩 `String()`으로 stdout에 쓰고 `check N, lint M`을 붙인다. check 진단이 있으면 종료 1. yongol은 `yongl check`(specs 전체)에서 `yongol.ParseAll`로 이 패키지를 부르고, `yongl explain`은 `CodeInfos`로 TS 코드를 찾는다.
+
+### TSV-021 · DoFunc의 HTTP 오류 상태 지정 금지
+
+일반 DoFunc은 조회 결과를 맥락에 쓰고 실패 원인을 전달한다. HTTP 상태 선택은 Controller와 업무에 명시한 `tangostd/errors.Response`가 담당한다. 예를 들어 세션이 없으면 `found=false`를 반환하고, 업무에서 필요한 거절을 결정한다.
+
+Go AST에서 DoFunc과 같은 패키지의 이름 있는 보조 함수를 따라가며 `tangostd/errors`의 `New`, `Wrap`, `Response` 호출과 `ServiceError`의 상태 지정을 검사한다. 외부 패키지 내부와 동적 디스패치는 추적하지 않는다.

@@ -283,3 +283,9 @@ host 함수의 입력·출력은 Usage 이름으로 정하고, 구조체를 함�
 
 - **DB import 금지(TSV-012)**: `database/sql`, `github.com/jackc/pgx`(`pgx/v5/pgtype`과 그 하위 제외), `github.com/lib/pq`와 그 하위. 같은 실행에서 읽은 다른 패키지를 거쳐 닿아도 그 import 자리에 진단한다(메시지에 사슬).
 - **DB 계약 금지(TSV-013)**: 패키지의 `interface.yaml`에 SQL 포트(`query:`), `canonical_ddl`·`canonical_queries`, DDL·SQL 문, `postgres` 구현을 적지 않는다.
+
+### TSV-021 · DoFunc의 HTTP 오류 상태 지정 금지
+
+일반 DoFunc은 조회 결과를 맥락에 쓰고 실패 원인을 전달한다. HTTP 상태 선택은 Controller와 업무에 명시한 `tangostd/errors.Response`가 담당한다. 예를 들어 세션이 없으면 `found=false`를 반환하고, 업무에서 필요한 거절을 결정한다.
+
+Go AST에서 DoFunc과 같은 패키지의 이름 있는 보조 함수를 따라가며 `tangostd/errors`의 `New`, `Wrap`, `Response` 호출과 `ServiceError`의 상태 지정을 검사한다. 외부 패키지 내부와 동적 디스패치는 추적하지 않는다.

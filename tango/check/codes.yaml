@@ -118,3 +118,5 @@
   summary: Check references against their case or node namespace.
 - code: unresolved-target
   summary: Resolve unqualified checking targets locally and defer qualified names to the loader.
+- code: do-http-status
+  summary: "TSV-021. A DoFunc must leave HTTP status selection to the controller or explicit TANGO refusal."

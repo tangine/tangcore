@@ -763,3 +763,31 @@
       	return v.name
       }
   fix: Bind the result and check it (v := x.GetY(); if v == nil { return ... }) before reading the field.
+- code: TSV-021
+  name: CodeDoHTTPStatus
+  summary: a DoFunc sets an HTTP error status directly or through a local helper
+  explain: |
+    A Go DoFunc must work with HTTP and CLI controllers. The checker follows
+    named package-local helpers and detects tangostd/errors.New, Wrap,
+    Response, ServiceError literals with Status and direct assignments to their Status field. Only the standard
+    errors.Response entry itself is an explicit TANGO refusal.
+  example:
+    bad: |
+      -- pay/pay.go --
+      package pay
+      import (
+        e "github.com/toulminhq/tangostd/go/errors"
+        "github.com/toulminhq/toulmin/go/pkg/toulmin"
+      )
+      func Lookup(ctx toulmin.Context, b toulmin.Backing) error {
+        return e.New(404, "not_found", "missing")
+      }
+    good: |
+      -- pay/pay.go --
+      package pay
+      import "github.com/toulminhq/toulmin/go/pkg/toulmin"
+      func Lookup(ctx toulmin.Context, b toulmin.Backing) error {
+        return b.Set(ctx, "found", false)
+      }
+      var Funcs = toulmin.Registry{"Lookup": {Fn: Lookup, Usage: "out:\n  found: bool\n"}}
+  fix: Report presence as a named output or propagate a status-free error. Choose a refusal in TANGO.

@@ -153,6 +153,18 @@ func CheckingDeclaredalias(ctx toulmin.Context, backing toulmin.Backing) (float6
 	return v, results
 }
 
+func CheckingDohttpstatus(ctx toulmin.Context, backing toulmin.Backing) (float64, any) {
+	v, results, err := tangoCaseVerdict(dohttpstatusGraph, ctx)
+	if err != nil {
+		collect, _ := toulmin.GoContext(ctx).Value(tangoCaseErrorKey{}).(func(toulmin.Context, string, error) bool)
+		if collect != nil && collect(ctx, "do-http-status", err) {
+			return -1, err
+		}
+		panic(err) // surfaced by the engine as this rule's Evaluate/Run error
+	}
+	return v, results
+}
+
 func CheckingDocumentfile(ctx toulmin.Context, backing toulmin.Backing) (float64, any) {
 	v, results, err := tangoCaseVerdict(documentfileGraph, ctx)
 	if err != nil {
@@ -728,6 +740,17 @@ func CheckingValuesignature(ctx toulmin.Context, backing toulmin.Backing) (float
 	}
 	return v, results
 }
+
+func newDohttpstatusGraph() *toulmin.Graph {
+	g := toulmin.NewGraph("do-http-status")
+	hTTPStatusConstructed := g.Rule(expression.IsTrue).With(toulmin.InSpec{Name: "value", Value: toulmin.CtxRef{Path: []string{"httpStatus"}}})
+	explicitRefusal := g.Except(expression.Equals).With(toulmin.InSpec{Name: "value", Value: toulmin.CtxRef{Path: []string{"function"}}}).With(toulmin.InSpec{Name: "target", Value: "github.com/toulminhq/tangostd/go/errors.Response"})
+	explicitRefusal.Attacks(hTTPStatusConstructed)
+
+	return g
+}
+
+var dohttpstatusGraph = newDohttpstatusGraph()
 
 func newDeclaredaliasGraph() *toulmin.Graph {
 	g := toulmin.NewGraph("declared-alias")

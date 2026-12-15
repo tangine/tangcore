@@ -30,4 +30,5 @@ const (
 	CodeFirstIndex    = "TSV-018" // custom Go code reads x[0] without a length check of x in the same function
 	CodeMapDeref      = "TSV-019" // custom Go code reads a field of an element of a map with pointer values (m[k].F), which is nil for a missing key
 	CodeGetDeref      = "TSV-020" // custom Go code reads a field straight off the result of a Get or Find method (x.GetY().F), which may be nil
+	CodeDoHTTPStatus  = "TSV-021" // a DoFunc sets an HTTP error status directly or through a local helper
 )

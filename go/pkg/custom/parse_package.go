@@ -18,5 +18,6 @@ func parsePackage(t target, dir, rel string, paths []string) (Package, []Diagnos
 		b.file(f)
 	}
 	b.finish()
+	b.checkDoHTTPStatus(files)
 	return b.pkg, append(diags, b.diags...)
 }

@@ -161,3 +161,9 @@ TANGO가 부를 수 있는 함수는 패키지가 export한 `var Funcs = toulmin
 | 사용자 패키지끼리의 import는 manifest `backend.module` 경로를 쓴다(`<module>/internal/<경로>`), 그 패키지가 있다 | `Import.Path` ↔ manifest `backend.module` ↔ `Package.Path` |
 | TANGO가 사용자 코드를 모듈 전체 경로(`<module>/internal/…`)로 참조하지 않는다(`internal/…`로) | TANGO Go import 경로 ↔ manifest `backend.module` |
 | 쓰이지 않는 `Funcs` 항목(TANGO가 부르지 않음) | 린트 후보 |
+
+### TSV-021 · DoFunc의 HTTP 오류 상태 지정 금지
+
+일반 DoFunc은 조회 결과를 맥락에 쓰고 실패 원인을 전달한다. HTTP 상태 선택은 Controller와 업무에 명시한 `tangostd/errors.Response`가 담당한다. 예를 들어 세션이 없으면 `found=false`를 반환하고, 업무에서 필요한 거절을 결정한다.
+
+Go AST에서 DoFunc과 같은 패키지의 이름 있는 보조 함수를 따라가며 `tangostd/errors`의 `New`, `Wrap`, `Response` 호출과 `ServiceError`의 상태 지정을 검사한다. 외부 패키지 내부와 동적 디스패치는 추적하지 않는다.
