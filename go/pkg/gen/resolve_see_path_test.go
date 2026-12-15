@@ -13,9 +13,13 @@ func TestResolveSeePath(t *testing.T) {
 	}{
 		{"tango prefix maps to the tango module's pkg", "tango/orders", "example.com/m", "github.com/toulminhq/tango/go/pkg/orders"},
 		{"tangostd prefix maps to the tangostd module", "tangostd/errors", "example.com/m", "github.com/toulminhq/tangostd/go/errors"},
+		{"file", "tangostd/file", "example.com/app", "github.com/toulminhq/tangomodel/go/file"},
+		{"policy", "tangostd/policy", "example.com/app", "github.com/toulminhq/tangobiz/go/policy"},
+		{"mail", "tangostd/mail", "example.com/app", "github.com/toulminhq/tangoinfra/go/mail"},
+		{"auth", "tangostd/auth", "example.com/app", "github.com/toulminhq/tangoauth/go/auth"},
 		{"other path goes under the module", "internal/pay", "example.com/m", "example.com/m/internal/pay"},
 		{"no module keeps the path as written", "app/log", "", "app/log"},
-		{"tangostd prefix without a module", "tangostd/response", "", "github.com/toulminhq/tangostd/go/response"},
+		{"tangostd prefix without a module", "tangostd/response", "", "github.com/toulminhq/tangoweb/go/response"},
 	}
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
