@@ -20,10 +20,10 @@ func TestWriteTickChecks(t *testing.T) {
 		var w strings.Builder
 		writeTickChecks(&w, []string{"order flow", "payment done"})
 		got := w.String()
-		if !strings.Contains(got, "\t\t_, _ = orderFlowGraph.Evaluate(ctx)\n") {
+		if !strings.Contains(got, "\t\t_, _, _ = orderFlowGraph.Evaluate(ctx)\n") {
 			t.Errorf("expected orderFlow evaluate call, got %q", got)
 		}
-		if !strings.Contains(got, "\t\t_, _ = paymentDoneGraph.Evaluate(ctx)\n") {
+		if !strings.Contains(got, "\t\t_, _, _ = paymentDoneGraph.Evaluate(ctx)\n") {
 			t.Errorf("expected paymentDone evaluate call, got %q", got)
 		}
 	})

@@ -13,6 +13,6 @@ import (
 // judgment alone.
 func writeTickChecks(w *strings.Builder, checks []string) {
 	for _, c := range checks {
-		fmt.Fprintf(w, "\t\t_, _ = %sGraph.Evaluate(ctx)\n", goIdent(c))
+		fmt.Fprintf(w, "\t\t_, _, _ = %sGraph.Evaluate(ctx)\n", goIdent(c))
 	}
 }

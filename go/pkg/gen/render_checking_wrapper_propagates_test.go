@@ -45,7 +45,7 @@ func TestRenderCheckingWrapperPropagates(t *testing.T) {
 			"func explode(ctx toulmin.Context, backing toulmin.Backing) (float64, any) { panic(\"boom\") }\n",
 		"demo_test.go": "package demo\n\nimport (\n\t\"strings\"\n\t\"testing\"\n\n\t\"github.com/toulminhq/toulmin/go/pkg/toulmin\"\n)\n\n" +
 			"func TestPropagates(t *testing.T) {\n" +
-			"\t_, err := canReviewGraph.Evaluate(toulmin.NewContext())\n" +
+			"\t_, _, err := canReviewGraph.Evaluate(toulmin.NewContext())\n" +
 			"\tif err == nil || !strings.Contains(err.Error(), \"boom\") {\n" +
 			"\t\tt.Fatalf(\"err = %v, want the inner failure\", err)\n\t}\n}\n",
 	}

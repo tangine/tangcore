@@ -11,10 +11,10 @@ func TestWriteCaseHelper(t *testing.T) {
 	var w strings.Builder
 	writeCaseHelper(&w, false)
 	got := w.String()
-	if !strings.Contains(got, "func tangoCaseVerdict(g *toulmin.Graph, ctx toulmin.Context) (float64, []toulmin.EvalResult, error) {") {
+	if !strings.Contains(got, "func tangoCaseVerdict(g *toulmin.Graph, ctx toulmin.Context) (float64, any, error) {") {
 		t.Errorf("expected helper function signature, got %q", got)
 	}
-	if !strings.Contains(got, "v := -1.0") {
+	if !strings.Contains(got, "return g.Evaluate(ctx)") || strings.Contains(got, "r.Verdict >") {
 		t.Errorf("expected verdict check, got %q", got)
 	}
 }

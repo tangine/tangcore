@@ -18,7 +18,7 @@ func TestRenderEndpointCheck(t *testing.T) {
 		if !strings.Contains(out, "tango.Required(ctx,") {
 			t.Errorf("missing required guard: %q", out)
 		}
-		if !strings.Contains(out, "caseAGraph.Evaluate(ctx)") {
+		if !strings.Contains(out, "caseAGraph.EvaluateTrace(ctx)") {
 			t.Errorf("missing check evaluate call: %q", out)
 		}
 	})

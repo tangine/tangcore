@@ -36,16 +36,16 @@ func TestWriteExtraChecks(t *testing.T) {
 		var w strings.Builder
 		writeExtraChecks(&w, []string{"order received", "payment done"}, true)
 		got := w.String()
-		if !strings.Contains(got, "r0, err := orderReceivedGraph.Evaluate(ctx)") {
+		if !strings.Contains(got, "v0, evidence0, trace0, err := orderReceivedGraph.EvaluateTrace(ctx)") {
 			t.Errorf("expected r0 evaluate call, got %q", got)
 		}
-		if !strings.Contains(got, "r1, err := paymentDoneGraph.Evaluate(ctx)") {
+		if !strings.Contains(got, "v1, evidence1, trace1, err := paymentDoneGraph.EvaluateTrace(ctx)") {
 			t.Errorf("expected r1 evaluate call, got %q", got)
 		}
-		if !strings.Contains(got, "out = append(out, r0...)") {
+		if !strings.Contains(got, "Verdict:v0, Evidence:evidence0, Trace:trace0") {
 			t.Errorf("expected r0 append, got %q", got)
 		}
-		if !strings.Contains(got, "out = append(out, r1...)") {
+		if !strings.Contains(got, "Verdict:v1, Evidence:evidence1, Trace:trace1") {
 			t.Errorf("expected r1 append, got %q", got)
 		}
 		if !strings.Contains(got, "return out, nil") {

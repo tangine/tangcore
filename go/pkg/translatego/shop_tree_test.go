@@ -13,11 +13,13 @@ func shopTree() map[string]string {
 	return map[string]string{
 		"shop/order.md": "# Orders\n\n" +
 			"## tango:Subject\n- this document is `order` of `shop`\n\n" +
-			"## tango:See\n- see `bank` from `../bank`\n\n" +
+			"## tango:See\n- see `bank` from `../bank`\n- see `expression` from `tangostd/expression`\n\n" +
+			"## tango:Rules\n- `eligible` uses `expression`.`IsTrue` with {value: true}\n\n" +
 			"## tango:Cases\n" +
-			"- in case of `can order`\n" +
-			"  1. `solvent` is a general rule checking `bank`.`solvent`\n" +
-			"  2. `paid` is a general rule checking `결제 가능`\n\n" +
+			"- in case of `can order`\n  1. `eligible` is a general rule\n  2. `no payment route` is an except rule checking `unfunded`\n  3. don't `eligible` when `no payment route`\n\n" +
+			"- in case of `unfunded`\n  1. `eligible` is a general rule\n" +
+			"  2. `solvent` is an except rule checking `bank`.`solvent`\n" +
+			"  3. `paid` is an except rule checking `결제 가능`\n  4. don't `eligible` when `paid`\n  5. don't `eligible` when `solvent`\n\n" +
 			"## tango:Provides\n" +
 			"- provides `place order`\n" +
 			"  1. do `reserve` when `can order`\n" +

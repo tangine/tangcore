@@ -30,7 +30,7 @@ func TestRenderEndpointRun(t *testing.T) {
 		if !strings.Contains(out, "func RunOrder(ctx toulmin.Context) ([]toulmin.EvalResult, error) {") {
 			t.Errorf("expected results-return signature: %q", out)
 		}
-		if !strings.Contains(out, "caseBGraph.Evaluate(ctx)") {
+		if !strings.Contains(out, "caseBGraph.EvaluateTrace(ctx)") {
 			t.Errorf("missing extra check evaluate: %q", out)
 		}
 	})

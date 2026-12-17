@@ -9,6 +9,11 @@
 
 ## tango:Rules
 
+- `declared present` uses `expression`.`IsTrue` with {value: ctx["declared"]}
+- `clock absent` uses `expression`.`IsNotTrue` with {value: ctx["clock"]}
+- `structure present` uses `expression`.`IsTrue` with {value: ctx["structure"]}
+- `list present` uses `expression`.`IsTrue` with {value: ctx["list"]}
+- `presumption` uses `expression`.`IsTrue` with {value: true}
 - `no errors` uses `expression`.`Equals` with {value: ctx["errors"], target: 0}
 - `standard present` uses `expression`.`IsTrue` with {value: ctx["standard"]}
 - `using absent` uses `expression`.`IsNotTrue` with {value: ctx["using"]}
@@ -68,13 +73,10 @@
 - `strings present` uses `expression`.`IsTrue` with {value: ctx["strings"]}
 - `load present` uses `expression`.`IsTrue` with {value: ctx["load"]}
 - `filePath present` uses `expression`.`IsTrue` with {value: ctx["filePath"]}
-- `constant absent` uses `expression`.`IsNotTrue` with {value: ctx["constant"]}
 - `value present` uses `expression`.`IsTrue` with {value: ctx["value"]}
 - `reference present` uses `expression`.`IsTrue` with {value: ctx["reference"]}
-- `structure absent` uses `expression`.`IsNotTrue` with {value: ctx["structure"]}
 - `load absent` uses `expression`.`IsNotTrue` with {value: ctx["load"]}
 - `filePath absent` uses `expression`.`IsNotTrue` with {value: ctx["filePath"]}
-- `fileSpec absent` uses `expression`.`IsNotTrue` with {value: ctx["fileSpec"]}
 - `recognized absent` uses `expression`.`IsNotTrue` with {value: ctx["recognized"]}
 - `percent above 100` uses `expression`.`IsGreaterThan` with {value: ctx["percent"], target: 100}
 - `operator differs from at least` uses `expression`.`NotEquals` with {value: ctx["operator"], target: "at least"}
@@ -121,23 +123,33 @@
   2. `declared absent` is an except rule
   3. don't `checking present` when `declared absent`
 
+- in case of `no repeated properties`
+  1. `presumption` is a general rule
+  2. `using present` is an except rule
+  3. `arguments above 0` is an except rule
+  4. `terms above 0` is an except rule
+  5. `grounds above 0` is an except rule
+  6. don't `presumption` when `using present`
+  7. don't `presumption` when `arguments above 0`
+  8. don't `presumption` when `terms above 0`
+  9. don't `presumption` when `grounds above 0`
+
 - in case of `repeated-properties`
-  1. `using present` is a general rule
-  2. `arguments above 0` is a general rule
-  3. `terms above 0` is a general rule
-  4. `grounds above 0` is a general rule
-  5. `declared absent` is an except rule
-  6. don't `using present` when `declared absent`
-  7. don't `arguments above 0` when `declared absent`
-  8. don't `terms above 0` when `declared absent`
-  9. don't `grounds above 0` when `declared absent`
+  1. `declared present` is a general rule
+  2. `no repeated properties applies` is an except rule checking `no repeated properties`
+  3. don't `declared present` when `no repeated properties applies`
+
+- in case of `valid interval`
+  1. `presumption` is a general rule
+  2. `duration absent` is an except rule
+  3. `nonpositive interval` is an except rule
+  4. don't `presumption` when `duration absent`
+  5. don't `presumption` when `nonpositive interval`
 
 - in case of `invalid-interval`
-  1. `duration absent` is a general rule
-  2. `nonpositive interval` is a general rule
-  3. `clock present` is an except rule
-  4. don't `duration absent` when `clock present`
-  5. don't `nonpositive interval` when `clock present`
+  1. `clock absent` is a general rule
+  2. `valid interval applies` is an except rule checking `valid interval`
+  3. don't `clock absent` when `valid interval applies`
 
 - in case of `undefined-term`
   1. `defined absent` is a general rule
@@ -276,64 +288,95 @@
 - in case of `platform-output`
   1. `platform present` is a general rule
 
+- in case of `valid constant fields`
+  1. `presumption` is a general rule
+  2. `fields present` is an except rule
+  3. `strings present` is an except rule
+  4. `load present` is an except rule
+  5. `filePath present` is an except rule
+  6. don't `presumption` when `fields present`
+  7. don't `presumption` when `strings present`
+  8. don't `presumption` when `load present`
+  9. don't `presumption` when `filePath present`
+
 - in case of `invalid-constant-fields`
-  1. `fields present` is a general rule
-  2. `strings present` is a general rule
-  3. `load present` is a general rule
-  4. `filePath present` is a general rule
-  5. `constant absent` is an except rule
-  6. don't `fields present` when `constant absent`
-  7. don't `strings present` when `constant absent`
-  8. don't `load present` when `constant absent`
-  9. don't `filePath present` when `constant absent`
+  1. `constant present` is a general rule
+  2. `valid constant fields applies` is an except rule checking `valid constant fields`
+  3. don't `constant present` when `valid constant fields applies`
+
+- in case of `valid structure fields`
+  1. `presumption` is a general rule
+  2. `value present` is an except rule
+  3. `reference present` is an except rule
+  4. `strings present` is an except rule
+  5. `load present` is an except rule
+  6. `filePath present` is an except rule
+  7. don't `presumption` when `value present`
+  8. don't `presumption` when `reference present`
+  9. don't `presumption` when `strings present`
+  10. don't `presumption` when `load present`
+  11. don't `presumption` when `filePath present`
 
 - in case of `invalid-structure-fields`
-  1. `value present` is a general rule
-  2. `reference present` is a general rule
-  3. `strings present` is a general rule
-  4. `load present` is a general rule
-  5. `filePath present` is a general rule
-  6. `structure absent` is an except rule
-  7. don't `value present` when `structure absent`
-  8. don't `reference present` when `structure absent`
-  9. don't `strings present` when `structure absent`
-  10. don't `load present` when `structure absent`
-  11. don't `filePath present` when `structure absent`
+  1. `structure present` is a general rule
+  2. `valid structure fields applies` is an except rule checking `valid structure fields`
+  3. don't `structure present` when `valid structure fields applies`
+
+- in case of `valid list fields`
+  1. `presumption` is a general rule
+  2. `value present` is an except rule
+  3. `reference present` is an except rule
+  4. `fields present` is an except rule
+  5. `load present` is an except rule
+  6. `filePath present` is an except rule
+  7. don't `presumption` when `value present`
+  8. don't `presumption` when `reference present`
+  9. don't `presumption` when `fields present`
+  10. don't `presumption` when `load present`
+  11. don't `presumption` when `filePath present`
 
 - in case of `invalid-list-fields`
-  1. `value present` is a general rule
-  2. `reference present` is a general rule
-  3. `fields present` is a general rule
-  4. `load present` is a general rule
-  5. `filePath present` is a general rule
-  6. `list absent` is an except rule
-  7. don't `value present` when `list absent`
-  8. don't `reference present` when `list absent`
-  9. don't `fields present` when `list absent`
-  10. don't `load present` when `list absent`
-  11. don't `filePath present` when `list absent`
+  1. `list present` is a general rule
+  2. `valid list fields applies` is an except rule checking `valid list fields`
+  3. don't `list present` when `valid list fields applies`
+
+- in case of `valid filespec fields`
+  1. `presumption` is a general rule
+  2. `value present` is an except rule
+  3. `reference present` is an except rule
+  4. `fields present` is an except rule
+  5. `strings present` is an except rule
+  6. `load absent` is an except rule
+  7. `filePath absent` is an except rule
+  8. don't `presumption` when `value present`
+  9. don't `presumption` when `reference present`
+  10. don't `presumption` when `fields present`
+  11. don't `presumption` when `strings present`
+  12. don't `presumption` when `load absent`
+  13. don't `presumption` when `filePath absent`
 
 - in case of `invalid-filespec-fields`
-  1. `value present` is a general rule
-  2. `reference present` is a general rule
-  3. `fields present` is a general rule
-  4. `strings present` is a general rule
-  5. `load absent` is a general rule
-  6. `filePath absent` is a general rule
-  7. `fileSpec absent` is an except rule
-  8. don't `value present` when `fileSpec absent`
-  9. don't `reference present` when `fileSpec absent`
-  10. don't `fields present` when `fileSpec absent`
-  11. don't `strings present` when `fileSpec absent`
-  12. don't `load absent` when `fileSpec absent`
-  13. don't `filePath absent` when `fileSpec absent`
+  1. `fileSpec present` is a general rule
+  2. `valid filespec fields applies` is an except rule checking `valid filespec fields`
+  3. don't `fileSpec present` when `valid filespec fields applies`
+
+- in case of `well formed definition`
+  1. `presumption` is a general rule
+  2. `recognized absent` is an except rule
+  3. `invalid constant fields applies` is an except rule checking `invalid-constant-fields`
+  4. `invalid structure fields applies` is an except rule checking `invalid-structure-fields`
+  5. `invalid list fields applies` is an except rule checking `invalid-list-fields`
+  6. `invalid filespec fields applies` is an except rule checking `invalid-filespec-fields`
+  7. don't `presumption` when `recognized absent`
+  8. don't `presumption` when `invalid constant fields applies`
+  9. don't `presumption` when `invalid structure fields applies`
+  10. don't `presumption` when `invalid list fields applies`
+  11. don't `presumption` when `invalid filespec fields applies`
 
 - in case of `invalid-definition`
-  1. `recognized absent` is a general rule
-  2. `invalid constant fields applies` is a general rule checking `invalid-constant-fields`
-  3. `invalid structure fields applies` is a general rule checking `invalid-structure-fields`
-  4. `invalid list fields applies` is a general rule checking `invalid-list-fields`
-  5. `invalid filespec fields applies` is a general rule checking `invalid-filespec-fields`
+  1. `presumption` is a general rule
+  2. `well formed definition applies` is an except rule checking `well formed definition`
+  3. don't `presumption` when `well formed definition applies`
 
 - in case of `impossible-minimum`
   1. `percent above 100` is a general rule
@@ -375,17 +418,37 @@
   2. `operator differs from above` is an except rule
   3. don't `half or below` when `operator differs from above`
 
+- in case of `feasible gate`
+  1. `presumption` is a general rule
+  2. `impossible minimum applies` is an except rule checking `impossible-minimum`
+  3. `impossible lower applies` is an except rule checking `impossible-lower`
+  4. `impossible upper applies` is an except rule checking `impossible-upper`
+  5. `impossible maximum applies` is an except rule checking `impossible-maximum`
+  6. don't `presumption` when `impossible minimum applies`
+  7. don't `presumption` when `impossible lower applies`
+  8. don't `presumption` when `impossible upper applies`
+  9. don't `presumption` when `impossible maximum applies`
+
 - in case of `impossible-gate`
-  1. `impossible minimum applies` is a general rule checking `impossible-minimum`
-  2. `impossible lower applies` is a general rule checking `impossible-lower`
-  3. `impossible upper applies` is a general rule checking `impossible-upper`
-  4. `impossible maximum applies` is a general rule checking `impossible-maximum`
+  1. `presumption` is a general rule
+  2. `feasible gate applies` is an except rule checking `feasible gate`
+  3. don't `presumption` when `feasible gate applies`
+
+- in case of `uncertain gate`
+  1. `presumption` is a general rule
+  2. `certain minimum applies` is an except rule checking `certain-minimum`
+  3. `certain lower applies` is an except rule checking `certain-lower`
+  4. `certain upper applies` is an except rule checking `certain-upper`
+  5. `certain maximum applies` is an except rule checking `certain-maximum`
+  6. don't `presumption` when `certain minimum applies`
+  7. don't `presumption` when `certain lower applies`
+  8. don't `presumption` when `certain upper applies`
+  9. don't `presumption` when `certain maximum applies`
 
 - in case of `certain-gate`
-  1. `certain minimum applies` is a general rule checking `certain-minimum`
-  2. `certain lower applies` is a general rule checking `certain-lower`
-  3. `certain upper applies` is a general rule checking `certain-upper`
-  4. `certain maximum applies` is a general rule checking `certain-maximum`
+  1. `presumption` is a general rule
+  2. `uncertain gate applies` is an except rule checking `uncertain gate`
+  3. don't `presumption` when `uncertain gate applies`
 
 ## tango:Provides
 

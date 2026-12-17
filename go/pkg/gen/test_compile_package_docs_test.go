@@ -39,8 +39,8 @@ func TestCompilePackageDocs(t *testing.T) {
 		"- in case of `can order`\n" +
 		"  1. `stock ok` is a general rule\n" +
 		"  2. `big order` is a counter rule\n" +
-		"  3. `paid` is a general rule checking `결제 가능`\n" +
-		"  4. don't `stock ok` when `big order`\n\n" +
+		"  3. `paid` is an except rule checking `결제 가능`\n" +
+		"  4. don't `stock ok` when `big order`\n  5. don't `big order` when `paid`\n\n" +
 		"## tango:Provides\n" +
 		"- provides `place order`\n" +
 		"  1. do `reserve` with {item: {sku: ctx[\"req\"][\"sku\"]}, tags: [ctx[\"user\"], \"web\"]} when `can order`\n" +
@@ -55,11 +55,11 @@ func TestCompilePackageDocs(t *testing.T) {
 		"## tango:참조\n- `expression` 은 `tangostd/expression` 에서 참조한다\n\n" +
 		"## tango:규칙\n" +
 		"- `카드 유효` 는 {card: 맥락[\"req\"][\"card\"], meta: {who: 맥락[\"user\"]}, list: [맥락[\"user\"]]} 을 기준으로 하는 `cardValid` 쓰는 규칙이다\n" +
-		"- `소액` 은 {value: 맥락[\"amount\"], target: 100} 을 기준으로 하는 `expression`.`IsLessThan` 쓰는 규칙이다\n\n" +
+		"- `고액` 은 {value: 맥락[\"amount\"], target: 100} 을 기준으로 하는 `expression`.`IsGreaterThan` 쓰는 규칙이다\n\n" +
 		"## tango:사안\n" +
 		"- `결제 가능` 의 경우에\n" +
 		"  1. `카드 유효` 는 일반 규칙이다\n" +
-		"  2. `소액` 은 일반 규칙이다\n\n" +
+		"  2. `고액` 은 예외 규칙이다\n  3. `고액` 이면 `카드 유효` 무효다\n\n" +
 		"## tango:업무\n" +
 		"- `결제` 를 한다면\n" +
 		"  1. `can order` 면 {amount: 맥락[\"req\"][\"amount\"], meta: {who: 맥락[\"user\"]}} 로 `charge` 한다\n" +
@@ -68,7 +68,7 @@ func TestCompilePackageDocs(t *testing.T) {
 		"- `start` 발생 시\n" +
 		"  1. `can order` 면 한 번만 `notify` 한다\n"
 	pkgRoot := t.TempDir()
-	writeFuncsStubs(t, pkgRoot, map[string][]string{"github.com/toulminhq/tangostd/go/expression": {"IsGreaterThan", "IsLessThan"}})
+	writeFuncsStubs(t, pkgRoot, map[string][]string{"github.com/toulminhq/tangostd/go/expression": {"IsGreaterThan", "IsGreaterThan"}})
 	pkgDir := filepath.Join(pkgRoot, "shop")
 	if err := os.MkdirAll(pkgDir, 0o755); err != nil {
 		t.Fatal(err)

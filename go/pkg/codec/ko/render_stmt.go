@@ -41,6 +41,8 @@ func (KoCodec) RenderStmt(d *doc.Doc, ref doc.StmtRef) (string, error) {
 		return renderFieldKo(v), nil
 	case ast.InlineRule:
 		return renderInlineRuleKo(v)
+	case ast.Span:
+		return "순환 가능하다.", nil
 	case ast.Case:
 		if len(ref.Path) == 2 {
 			return "`" + v.Name + "` 의 경우를 정하라", nil

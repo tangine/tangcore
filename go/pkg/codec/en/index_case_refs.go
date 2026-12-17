@@ -14,6 +14,9 @@ import (
 // with len(Chain) >= 3, always win the line).
 func indexCaseRefs(idx map[int]doc.StmtRef, ci int, c ast.Case) {
 	idx[c.Line] = doc.StmtRef{Sec: toulmin.SectionCases, Path: []int{ci}}
+	if c.AllowCycles != nil {
+		idx[c.AllowCycles.Line] = doc.StmtRef{Sec: toulmin.SectionCases, Path: []int{ci, 5, 0}}
+	}
 	for si, req := range c.Requires {
 		idx[req.Line] = doc.StmtRef{Sec: toulmin.SectionCases, Path: []int{ci, 0, si}}
 	}

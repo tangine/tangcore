@@ -18,11 +18,11 @@ func writeExtraChecks(w *strings.Builder, checks []string, returnsResults bool) 
 	}
 	fmt.Fprintln(w, "\tvar out []toulmin.EvalResult")
 	for i, c := range checks {
-		fmt.Fprintf(w, "\tr%d, err := %sGraph.Evaluate(ctx)\n", i, goIdent(c))
+		fmt.Fprintf(w, "\tv%d, evidence%d, trace%d, err := %sGraph.EvaluateTrace(ctx)\n", i, i, i, goIdent(c))
 		fmt.Fprintln(w, "\tif err != nil {")
 		fmt.Fprintln(w, "\t\treturn nil, err")
 		fmt.Fprintln(w, "\t}")
-		fmt.Fprintf(w, "\tout = append(out, r%d...)\n", i)
+		fmt.Fprintf(w, "\tout = append(out, toulmin.EvalResult{Name:%q, Verdict:v%d, Evidence:evidence%d, Trace:trace%d})\n", c, i, i, i)
 	}
 	fmt.Fprintln(w, "\treturn out, nil")
 }

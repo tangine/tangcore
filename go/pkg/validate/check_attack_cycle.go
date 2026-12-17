@@ -15,6 +15,10 @@ func checkAttackCycle(doc *ast.Document) []error {
 	for _, c := range doc.Cases {
 		edges := caseAttackEdges(c)
 		lines := caseNodeLineIndex(c)
+		if c.AllowCycles != nil {
+			errs = append(errs, checkExceptionCycles(doc.Path, c, edges)...)
+			continue
+		}
 		label := fmt.Sprintf("case %q: don't", c.Name)
 		errs = append(errs, detectNameCycles(doc.Path, label, caseNodeNames(c), edges, func(name string) ast.Span { return lines[name] })...)
 	}

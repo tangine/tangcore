@@ -38,6 +38,8 @@ func (ENCodec) RenderStmt(d *doc.Doc, ref doc.StmtRef) (string, error) {
 		return renderField(v), nil
 	case ast.InlineRule:
 		return renderRule(v)
+	case ast.Span:
+		return "Cycles are allowed.", nil
 	case ast.Case:
 		if len(ref.Path) == 2 {
 			return "define the case of `" + v.Name + "`", nil

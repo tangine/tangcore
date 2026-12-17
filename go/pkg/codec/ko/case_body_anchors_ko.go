@@ -19,7 +19,7 @@ import (
 func caseBodyAnchorsKo(c *ast.Case, ci int, children []scan.Item, path string) ([]doc.Block, error) {
 	var anchors []doc.Block
 	var errs []error
-	counts := [5]int{}
+	counts := [6]int{}
 	for _, ch := range children {
 		if ch.Struck {
 			continue

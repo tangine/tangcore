@@ -16,6 +16,7 @@ func collectFlags(doc *ast.Document) genFlags {
 		NeedsTango:      needsTango(doc),
 		NeedsTime:       needsTime(doc),
 		NeedsCaseHelper: needsCaseHelper(doc),
+		NeedsCycles:     slices.ContainsFunc(doc.Cases, func(c ast.Case) bool { return c.AllowCycles != nil }),
 		NeedsCaseTrace:  slices.ContainsFunc(doc.Cases, caseHasLevel),
 	}
 }

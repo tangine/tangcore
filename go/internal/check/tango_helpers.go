@@ -6,18 +6,8 @@ import (
 	toulmin "github.com/toulminhq/toulmin/go/pkg/toulmin"
 )
 
-func tangoCaseVerdict(g *toulmin.Graph, ctx toulmin.Context) (float64, []toulmin.EvalResult, error) {
-	results, err := g.Evaluate(ctx)
-	if err != nil {
-		return 0, nil, err
-	}
-	v := -1.0
-	for _, r := range results {
-		if r.Verdict > v {
-			v = r.Verdict
-		}
-	}
-	return v, results, nil
+func tangoCaseVerdict(g *toulmin.Graph, ctx toulmin.Context) (float64, any, error) {
+	return g.Evaluate(ctx)
 }
 
 // A host can explicitly collect errors from independent child cases.

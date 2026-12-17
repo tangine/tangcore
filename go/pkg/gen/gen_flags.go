@@ -10,4 +10,5 @@ type genFlags struct {
 	NeedsTime       bool
 	NeedsCaseHelper bool
 	NeedsCaseTrace  bool
+	NeedsCycles     bool
 }

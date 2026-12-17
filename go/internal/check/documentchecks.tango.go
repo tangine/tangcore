@@ -189,6 +189,18 @@ func CheckingExcessivedepth(ctx toulmin.Context, backing toulmin.Backing) (float
 	return v, results
 }
 
+func CheckingFeasibleGate(ctx toulmin.Context, backing toulmin.Backing) (float64, any) {
+	v, results, err := tangoCaseVerdict(feasibleGateGraph, ctx)
+	if err != nil {
+		collect, _ := toulmin.GoContext(ctx).Value(tangoCaseErrorKey{}).(func(toulmin.Context, string, error) bool)
+		if collect != nil && collect(ctx, "feasible gate", err) {
+			return -1, err
+		}
+		panic(err) // surfaced by the engine as this rule's Evaluate/Run error
+	}
+	return v, results
+}
+
 func CheckingGenerichost(ctx toulmin.Context, backing toulmin.Backing) (float64, any) {
 	v, results, err := tangoCaseVerdict(generichostGraph, ctx)
 	if err != nil {
@@ -477,6 +489,18 @@ func CheckingMissingtrigger(ctx toulmin.Context, backing toulmin.Backing) (float
 	return v, results
 }
 
+func CheckingNoRepeatedProperties(ctx toulmin.Context, backing toulmin.Backing) (float64, any) {
+	v, results, err := tangoCaseVerdict(noRepeatedPropertiesGraph, ctx)
+	if err != nil {
+		collect, _ := toulmin.GoContext(ctx).Value(tangoCaseErrorKey{}).(func(toulmin.Context, string, error) bool)
+		if collect != nil && collect(ctx, "no repeated properties", err) {
+			return -1, err
+		}
+		panic(err) // surfaced by the engine as this rule's Evaluate/Run error
+	}
+	return v, results
+}
+
 func CheckingOrphanfile(ctx toulmin.Context, backing toulmin.Backing) (float64, any) {
 	v, results, err := tangoCaseVerdict(orphanfileGraph, ctx)
 	if err != nil {
@@ -621,6 +645,18 @@ func CheckingTypedconstant(ctx toulmin.Context, backing toulmin.Backing) (float6
 	return v, results
 }
 
+func CheckingUncertainGate(ctx toulmin.Context, backing toulmin.Backing) (float64, any) {
+	v, results, err := tangoCaseVerdict(uncertainGateGraph, ctx)
+	if err != nil {
+		collect, _ := toulmin.GoContext(ctx).Value(tangoCaseErrorKey{}).(func(toulmin.Context, string, error) bool)
+		if collect != nil && collect(ctx, "uncertain gate", err) {
+			return -1, err
+		}
+		panic(err) // surfaced by the engine as this rule's Evaluate/Run error
+	}
+	return v, results
+}
+
 func CheckingUndefinedterm(ctx toulmin.Context, backing toulmin.Backing) (float64, any) {
 	v, results, err := tangoCaseVerdict(undefinedtermGraph, ctx)
 	if err != nil {
@@ -693,11 +729,83 @@ func CheckingUnresolvedtarget(ctx toulmin.Context, backing toulmin.Backing) (flo
 	return v, results
 }
 
+func CheckingValidConstantFields(ctx toulmin.Context, backing toulmin.Backing) (float64, any) {
+	v, results, err := tangoCaseVerdict(validConstantFieldsGraph, ctx)
+	if err != nil {
+		collect, _ := toulmin.GoContext(ctx).Value(tangoCaseErrorKey{}).(func(toulmin.Context, string, error) bool)
+		if collect != nil && collect(ctx, "valid constant fields", err) {
+			return -1, err
+		}
+		panic(err) // surfaced by the engine as this rule's Evaluate/Run error
+	}
+	return v, results
+}
+
+func CheckingValidFilespecFields(ctx toulmin.Context, backing toulmin.Backing) (float64, any) {
+	v, results, err := tangoCaseVerdict(validFilespecFieldsGraph, ctx)
+	if err != nil {
+		collect, _ := toulmin.GoContext(ctx).Value(tangoCaseErrorKey{}).(func(toulmin.Context, string, error) bool)
+		if collect != nil && collect(ctx, "valid filespec fields", err) {
+			return -1, err
+		}
+		panic(err) // surfaced by the engine as this rule's Evaluate/Run error
+	}
+	return v, results
+}
+
+func CheckingValidInterval(ctx toulmin.Context, backing toulmin.Backing) (float64, any) {
+	v, results, err := tangoCaseVerdict(validIntervalGraph, ctx)
+	if err != nil {
+		collect, _ := toulmin.GoContext(ctx).Value(tangoCaseErrorKey{}).(func(toulmin.Context, string, error) bool)
+		if collect != nil && collect(ctx, "valid interval", err) {
+			return -1, err
+		}
+		panic(err) // surfaced by the engine as this rule's Evaluate/Run error
+	}
+	return v, results
+}
+
+func CheckingValidListFields(ctx toulmin.Context, backing toulmin.Backing) (float64, any) {
+	v, results, err := tangoCaseVerdict(validListFieldsGraph, ctx)
+	if err != nil {
+		collect, _ := toulmin.GoContext(ctx).Value(tangoCaseErrorKey{}).(func(toulmin.Context, string, error) bool)
+		if collect != nil && collect(ctx, "valid list fields", err) {
+			return -1, err
+		}
+		panic(err) // surfaced by the engine as this rule's Evaluate/Run error
+	}
+	return v, results
+}
+
+func CheckingValidStructureFields(ctx toulmin.Context, backing toulmin.Backing) (float64, any) {
+	v, results, err := tangoCaseVerdict(validStructureFieldsGraph, ctx)
+	if err != nil {
+		collect, _ := toulmin.GoContext(ctx).Value(tangoCaseErrorKey{}).(func(toulmin.Context, string, error) bool)
+		if collect != nil && collect(ctx, "valid structure fields", err) {
+			return -1, err
+		}
+		panic(err) // surfaced by the engine as this rule's Evaluate/Run error
+	}
+	return v, results
+}
+
 func CheckingValuesignature(ctx toulmin.Context, backing toulmin.Backing) (float64, any) {
 	v, results, err := tangoCaseVerdict(valuesignatureGraph, ctx)
 	if err != nil {
 		collect, _ := toulmin.GoContext(ctx).Value(tangoCaseErrorKey{}).(func(toulmin.Context, string, error) bool)
 		if collect != nil && collect(ctx, "value-signature", err) {
+			return -1, err
+		}
+		panic(err) // surfaced by the engine as this rule's Evaluate/Run error
+	}
+	return v, results
+}
+
+func CheckingWellFormedDefinition(ctx toulmin.Context, backing toulmin.Backing) (float64, any) {
+	v, results, err := tangoCaseVerdict(wellFormedDefinitionGraph, ctx)
+	if err != nil {
+		collect, _ := toulmin.GoContext(ctx).Value(tangoCaseErrorKey{}).(func(toulmin.Context, string, error) bool)
+		if collect != nil && collect(ctx, "well formed definition", err) {
 			return -1, err
 		}
 		panic(err) // surfaced by the engine as this rule's Evaluate/Run error
@@ -788,30 +896,52 @@ func newConflictingbindingGraph() *toulmin.Graph {
 
 var conflictingbindingGraph = newConflictingbindingGraph()
 
+func newNoRepeatedPropertiesGraph() *toulmin.Graph {
+	g := toulmin.NewGraph("no repeated properties")
+	presumption := g.Rule(expression.IsTrue).With(toulmin.InSpec{Name: "value", Value: true})
+	usingPresent := g.Except(expression.IsTrue).With(toulmin.InSpec{Name: "value", Value: toulmin.CtxRef{Path: []string{"using"}}})
+	argumentsAbove0 := g.Except(expression.IsGreaterThan).With(toulmin.InSpec{Name: "value", Value: toulmin.CtxRef{Path: []string{"arguments"}}}).With(toulmin.InSpec{Name: "target", Value: int64(0)})
+	termsAbove0 := g.Except(expression.IsGreaterThan).With(toulmin.InSpec{Name: "value", Value: toulmin.CtxRef{Path: []string{"terms"}}}).With(toulmin.InSpec{Name: "target", Value: int64(0)})
+	groundsAbove0 := g.Except(expression.IsGreaterThan).With(toulmin.InSpec{Name: "value", Value: toulmin.CtxRef{Path: []string{"grounds"}}}).With(toulmin.InSpec{Name: "target", Value: int64(0)})
+	usingPresent.Attacks(presumption)
+	argumentsAbove0.Attacks(presumption)
+	termsAbove0.Attacks(presumption)
+	groundsAbove0.Attacks(presumption)
+
+	return g
+}
+
+var noRepeatedPropertiesGraph = newNoRepeatedPropertiesGraph()
+
 func newRepeatedpropertiesGraph() *toulmin.Graph {
 	g := toulmin.NewGraph("repeated-properties")
-	usingPresent := g.Rule(expression.IsTrue).With(toulmin.InSpec{Name: "value", Value: toulmin.CtxRef{Path: []string{"using"}}})
-	argumentsAbove0 := g.Rule(expression.IsGreaterThan).With(toulmin.InSpec{Name: "value", Value: toulmin.CtxRef{Path: []string{"arguments"}}}).With(toulmin.InSpec{Name: "target", Value: int64(0)})
-	termsAbove0 := g.Rule(expression.IsGreaterThan).With(toulmin.InSpec{Name: "value", Value: toulmin.CtxRef{Path: []string{"terms"}}}).With(toulmin.InSpec{Name: "target", Value: int64(0)})
-	groundsAbove0 := g.Rule(expression.IsGreaterThan).With(toulmin.InSpec{Name: "value", Value: toulmin.CtxRef{Path: []string{"grounds"}}}).With(toulmin.InSpec{Name: "target", Value: int64(0)})
-	declaredAbsent := g.Except(expression.IsNotTrue).With(toulmin.InSpec{Name: "value", Value: toulmin.CtxRef{Path: []string{"declared"}}})
-	declaredAbsent.Attacks(usingPresent)
-	declaredAbsent.Attacks(argumentsAbove0)
-	declaredAbsent.Attacks(termsAbove0)
-	declaredAbsent.Attacks(groundsAbove0)
+	declaredPresent := g.Rule(expression.IsTrue).With(toulmin.InSpec{Name: "value", Value: toulmin.CtxRef{Path: []string{"declared"}}})
+	noRepeatedPropertiesApplies := g.Except(CheckingNoRepeatedProperties)
+	noRepeatedPropertiesApplies.Attacks(declaredPresent)
 
 	return g
 }
 
 var repeatedpropertiesGraph = newRepeatedpropertiesGraph()
 
+func newValidIntervalGraph() *toulmin.Graph {
+	g := toulmin.NewGraph("valid interval")
+	presumption := g.Rule(expression.IsTrue).With(toulmin.InSpec{Name: "value", Value: true})
+	durationAbsent := g.Except(expression.IsNotTrue).With(toulmin.InSpec{Name: "value", Value: toulmin.CtxRef{Path: []string{"duration"}}})
+	nonpositiveInterval := g.Except(expression.IsNotGreaterThan).With(toulmin.InSpec{Name: "value", Value: toulmin.CtxRef{Path: []string{"length"}}}).With(toulmin.InSpec{Name: "target", Value: int64(0)})
+	durationAbsent.Attacks(presumption)
+	nonpositiveInterval.Attacks(presumption)
+
+	return g
+}
+
+var validIntervalGraph = newValidIntervalGraph()
+
 func newInvalidintervalGraph() *toulmin.Graph {
 	g := toulmin.NewGraph("invalid-interval")
-	durationAbsent := g.Rule(expression.IsNotTrue).With(toulmin.InSpec{Name: "value", Value: toulmin.CtxRef{Path: []string{"duration"}}})
-	nonpositiveInterval := g.Rule(expression.IsNotGreaterThan).With(toulmin.InSpec{Name: "value", Value: toulmin.CtxRef{Path: []string{"length"}}}).With(toulmin.InSpec{Name: "target", Value: int64(0)})
-	clockPresent := g.Except(expression.IsTrue).With(toulmin.InSpec{Name: "value", Value: toulmin.CtxRef{Path: []string{"clock"}}})
-	clockPresent.Attacks(durationAbsent)
-	clockPresent.Attacks(nonpositiveInterval)
+	clockAbsent := g.Rule(expression.IsNotTrue).With(toulmin.InSpec{Name: "value", Value: toulmin.CtxRef{Path: []string{"clock"}}})
+	validIntervalApplies := g.Except(CheckingValidInterval)
+	validIntervalApplies.Attacks(clockAbsent)
 
 	return g
 }
@@ -1172,95 +1302,151 @@ func newPlatformoutputGraph() *toulmin.Graph {
 
 var platformoutputGraph = newPlatformoutputGraph()
 
+func newValidConstantFieldsGraph() *toulmin.Graph {
+	g := toulmin.NewGraph("valid constant fields")
+	presumption := g.Rule(expression.IsTrue).With(toulmin.InSpec{Name: "value", Value: true})
+	fieldsPresent := g.Except(expression.IsTrue).With(toulmin.InSpec{Name: "value", Value: toulmin.CtxRef{Path: []string{"fields"}}})
+	stringsPresent := g.Except(expression.IsTrue).With(toulmin.InSpec{Name: "value", Value: toulmin.CtxRef{Path: []string{"strings"}}})
+	loadPresent := g.Except(expression.IsTrue).With(toulmin.InSpec{Name: "value", Value: toulmin.CtxRef{Path: []string{"load"}}})
+	filePathPresent := g.Except(expression.IsTrue).With(toulmin.InSpec{Name: "value", Value: toulmin.CtxRef{Path: []string{"filePath"}}})
+	fieldsPresent.Attacks(presumption)
+	stringsPresent.Attacks(presumption)
+	loadPresent.Attacks(presumption)
+	filePathPresent.Attacks(presumption)
+
+	return g
+}
+
+var validConstantFieldsGraph = newValidConstantFieldsGraph()
+
 func newInvalidconstantfieldsGraph() *toulmin.Graph {
 	g := toulmin.NewGraph("invalid-constant-fields")
-	fieldsPresent := g.Rule(expression.IsTrue).With(toulmin.InSpec{Name: "value", Value: toulmin.CtxRef{Path: []string{"fields"}}})
-	stringsPresent := g.Rule(expression.IsTrue).With(toulmin.InSpec{Name: "value", Value: toulmin.CtxRef{Path: []string{"strings"}}})
-	loadPresent := g.Rule(expression.IsTrue).With(toulmin.InSpec{Name: "value", Value: toulmin.CtxRef{Path: []string{"load"}}})
-	filePathPresent := g.Rule(expression.IsTrue).With(toulmin.InSpec{Name: "value", Value: toulmin.CtxRef{Path: []string{"filePath"}}})
-	constantAbsent := g.Except(expression.IsNotTrue).With(toulmin.InSpec{Name: "value", Value: toulmin.CtxRef{Path: []string{"constant"}}})
-	constantAbsent.Attacks(fieldsPresent)
-	constantAbsent.Attacks(stringsPresent)
-	constantAbsent.Attacks(loadPresent)
-	constantAbsent.Attacks(filePathPresent)
+	constantPresent := g.Rule(expression.IsTrue).With(toulmin.InSpec{Name: "value", Value: toulmin.CtxRef{Path: []string{"constant"}}})
+	validConstantFieldsApplies := g.Except(CheckingValidConstantFields)
+	validConstantFieldsApplies.Attacks(constantPresent)
 
 	return g
 }
 
 var invalidconstantfieldsGraph = newInvalidconstantfieldsGraph()
 
+func newValidStructureFieldsGraph() *toulmin.Graph {
+	g := toulmin.NewGraph("valid structure fields")
+	presumption := g.Rule(expression.IsTrue).With(toulmin.InSpec{Name: "value", Value: true})
+	valuePresent := g.Except(expression.IsTrue).With(toulmin.InSpec{Name: "value", Value: toulmin.CtxRef{Path: []string{"value"}}})
+	referencePresent := g.Except(expression.IsTrue).With(toulmin.InSpec{Name: "value", Value: toulmin.CtxRef{Path: []string{"reference"}}})
+	stringsPresent := g.Except(expression.IsTrue).With(toulmin.InSpec{Name: "value", Value: toulmin.CtxRef{Path: []string{"strings"}}})
+	loadPresent := g.Except(expression.IsTrue).With(toulmin.InSpec{Name: "value", Value: toulmin.CtxRef{Path: []string{"load"}}})
+	filePathPresent := g.Except(expression.IsTrue).With(toulmin.InSpec{Name: "value", Value: toulmin.CtxRef{Path: []string{"filePath"}}})
+	valuePresent.Attacks(presumption)
+	referencePresent.Attacks(presumption)
+	stringsPresent.Attacks(presumption)
+	loadPresent.Attacks(presumption)
+	filePathPresent.Attacks(presumption)
+
+	return g
+}
+
+var validStructureFieldsGraph = newValidStructureFieldsGraph()
+
 func newInvalidstructurefieldsGraph() *toulmin.Graph {
 	g := toulmin.NewGraph("invalid-structure-fields")
-	valuePresent := g.Rule(expression.IsTrue).With(toulmin.InSpec{Name: "value", Value: toulmin.CtxRef{Path: []string{"value"}}})
-	referencePresent := g.Rule(expression.IsTrue).With(toulmin.InSpec{Name: "value", Value: toulmin.CtxRef{Path: []string{"reference"}}})
-	stringsPresent := g.Rule(expression.IsTrue).With(toulmin.InSpec{Name: "value", Value: toulmin.CtxRef{Path: []string{"strings"}}})
-	loadPresent := g.Rule(expression.IsTrue).With(toulmin.InSpec{Name: "value", Value: toulmin.CtxRef{Path: []string{"load"}}})
-	filePathPresent := g.Rule(expression.IsTrue).With(toulmin.InSpec{Name: "value", Value: toulmin.CtxRef{Path: []string{"filePath"}}})
-	structureAbsent := g.Except(expression.IsNotTrue).With(toulmin.InSpec{Name: "value", Value: toulmin.CtxRef{Path: []string{"structure"}}})
-	structureAbsent.Attacks(valuePresent)
-	structureAbsent.Attacks(referencePresent)
-	structureAbsent.Attacks(stringsPresent)
-	structureAbsent.Attacks(loadPresent)
-	structureAbsent.Attacks(filePathPresent)
+	structurePresent := g.Rule(expression.IsTrue).With(toulmin.InSpec{Name: "value", Value: toulmin.CtxRef{Path: []string{"structure"}}})
+	validStructureFieldsApplies := g.Except(CheckingValidStructureFields)
+	validStructureFieldsApplies.Attacks(structurePresent)
 
 	return g
 }
 
 var invalidstructurefieldsGraph = newInvalidstructurefieldsGraph()
 
+func newValidListFieldsGraph() *toulmin.Graph {
+	g := toulmin.NewGraph("valid list fields")
+	presumption := g.Rule(expression.IsTrue).With(toulmin.InSpec{Name: "value", Value: true})
+	valuePresent := g.Except(expression.IsTrue).With(toulmin.InSpec{Name: "value", Value: toulmin.CtxRef{Path: []string{"value"}}})
+	referencePresent := g.Except(expression.IsTrue).With(toulmin.InSpec{Name: "value", Value: toulmin.CtxRef{Path: []string{"reference"}}})
+	fieldsPresent := g.Except(expression.IsTrue).With(toulmin.InSpec{Name: "value", Value: toulmin.CtxRef{Path: []string{"fields"}}})
+	loadPresent := g.Except(expression.IsTrue).With(toulmin.InSpec{Name: "value", Value: toulmin.CtxRef{Path: []string{"load"}}})
+	filePathPresent := g.Except(expression.IsTrue).With(toulmin.InSpec{Name: "value", Value: toulmin.CtxRef{Path: []string{"filePath"}}})
+	valuePresent.Attacks(presumption)
+	referencePresent.Attacks(presumption)
+	fieldsPresent.Attacks(presumption)
+	loadPresent.Attacks(presumption)
+	filePathPresent.Attacks(presumption)
+
+	return g
+}
+
+var validListFieldsGraph = newValidListFieldsGraph()
+
 func newInvalidlistfieldsGraph() *toulmin.Graph {
 	g := toulmin.NewGraph("invalid-list-fields")
-	valuePresent := g.Rule(expression.IsTrue).With(toulmin.InSpec{Name: "value", Value: toulmin.CtxRef{Path: []string{"value"}}})
-	referencePresent := g.Rule(expression.IsTrue).With(toulmin.InSpec{Name: "value", Value: toulmin.CtxRef{Path: []string{"reference"}}})
-	fieldsPresent := g.Rule(expression.IsTrue).With(toulmin.InSpec{Name: "value", Value: toulmin.CtxRef{Path: []string{"fields"}}})
-	loadPresent := g.Rule(expression.IsTrue).With(toulmin.InSpec{Name: "value", Value: toulmin.CtxRef{Path: []string{"load"}}})
-	filePathPresent := g.Rule(expression.IsTrue).With(toulmin.InSpec{Name: "value", Value: toulmin.CtxRef{Path: []string{"filePath"}}})
-	listAbsent := g.Except(expression.IsNotTrue).With(toulmin.InSpec{Name: "value", Value: toulmin.CtxRef{Path: []string{"list"}}})
-	listAbsent.Attacks(valuePresent)
-	listAbsent.Attacks(referencePresent)
-	listAbsent.Attacks(fieldsPresent)
-	listAbsent.Attacks(loadPresent)
-	listAbsent.Attacks(filePathPresent)
+	listPresent := g.Rule(expression.IsTrue).With(toulmin.InSpec{Name: "value", Value: toulmin.CtxRef{Path: []string{"list"}}})
+	validListFieldsApplies := g.Except(CheckingValidListFields)
+	validListFieldsApplies.Attacks(listPresent)
 
 	return g
 }
 
 var invalidlistfieldsGraph = newInvalidlistfieldsGraph()
 
+func newValidFilespecFieldsGraph() *toulmin.Graph {
+	g := toulmin.NewGraph("valid filespec fields")
+	presumption := g.Rule(expression.IsTrue).With(toulmin.InSpec{Name: "value", Value: true})
+	valuePresent := g.Except(expression.IsTrue).With(toulmin.InSpec{Name: "value", Value: toulmin.CtxRef{Path: []string{"value"}}})
+	referencePresent := g.Except(expression.IsTrue).With(toulmin.InSpec{Name: "value", Value: toulmin.CtxRef{Path: []string{"reference"}}})
+	fieldsPresent := g.Except(expression.IsTrue).With(toulmin.InSpec{Name: "value", Value: toulmin.CtxRef{Path: []string{"fields"}}})
+	stringsPresent := g.Except(expression.IsTrue).With(toulmin.InSpec{Name: "value", Value: toulmin.CtxRef{Path: []string{"strings"}}})
+	loadAbsent := g.Except(expression.IsNotTrue).With(toulmin.InSpec{Name: "value", Value: toulmin.CtxRef{Path: []string{"load"}}})
+	filePathAbsent := g.Except(expression.IsNotTrue).With(toulmin.InSpec{Name: "value", Value: toulmin.CtxRef{Path: []string{"filePath"}}})
+	valuePresent.Attacks(presumption)
+	referencePresent.Attacks(presumption)
+	fieldsPresent.Attacks(presumption)
+	stringsPresent.Attacks(presumption)
+	loadAbsent.Attacks(presumption)
+	filePathAbsent.Attacks(presumption)
+
+	return g
+}
+
+var validFilespecFieldsGraph = newValidFilespecFieldsGraph()
+
 func newInvalidfilespecfieldsGraph() *toulmin.Graph {
 	g := toulmin.NewGraph("invalid-filespec-fields")
-	valuePresent := g.Rule(expression.IsTrue).With(toulmin.InSpec{Name: "value", Value: toulmin.CtxRef{Path: []string{"value"}}})
-	referencePresent := g.Rule(expression.IsTrue).With(toulmin.InSpec{Name: "value", Value: toulmin.CtxRef{Path: []string{"reference"}}})
-	fieldsPresent := g.Rule(expression.IsTrue).With(toulmin.InSpec{Name: "value", Value: toulmin.CtxRef{Path: []string{"fields"}}})
-	stringsPresent := g.Rule(expression.IsTrue).With(toulmin.InSpec{Name: "value", Value: toulmin.CtxRef{Path: []string{"strings"}}})
-	loadAbsent := g.Rule(expression.IsNotTrue).With(toulmin.InSpec{Name: "value", Value: toulmin.CtxRef{Path: []string{"load"}}})
-	filePathAbsent := g.Rule(expression.IsNotTrue).With(toulmin.InSpec{Name: "value", Value: toulmin.CtxRef{Path: []string{"filePath"}}})
-	fileSpecAbsent := g.Except(expression.IsNotTrue).With(toulmin.InSpec{Name: "value", Value: toulmin.CtxRef{Path: []string{"fileSpec"}}})
-	fileSpecAbsent.Attacks(valuePresent)
-	fileSpecAbsent.Attacks(referencePresent)
-	fileSpecAbsent.Attacks(fieldsPresent)
-	fileSpecAbsent.Attacks(stringsPresent)
-	fileSpecAbsent.Attacks(loadAbsent)
-	fileSpecAbsent.Attacks(filePathAbsent)
+	fileSpecPresent := g.Rule(expression.IsTrue).With(toulmin.InSpec{Name: "value", Value: toulmin.CtxRef{Path: []string{"fileSpec"}}})
+	validFilespecFieldsApplies := g.Except(CheckingValidFilespecFields)
+	validFilespecFieldsApplies.Attacks(fileSpecPresent)
 
 	return g
 }
 
 var invalidfilespecfieldsGraph = newInvalidfilespecfieldsGraph()
 
+func newWellFormedDefinitionGraph() *toulmin.Graph {
+	g := toulmin.NewGraph("well formed definition")
+	presumption := g.Rule(expression.IsTrue).With(toulmin.InSpec{Name: "value", Value: true})
+	recognizedAbsent := g.Except(expression.IsNotTrue).With(toulmin.InSpec{Name: "value", Value: toulmin.CtxRef{Path: []string{"recognized"}}})
+	invalidConstantFieldsApplies := g.Except(CheckingInvalidconstantfields)
+	invalidStructureFieldsApplies := g.Except(CheckingInvalidstructurefields)
+	invalidListFieldsApplies := g.Except(CheckingInvalidlistfields)
+	invalidFilespecFieldsApplies := g.Except(CheckingInvalidfilespecfields)
+	recognizedAbsent.Attacks(presumption)
+	invalidConstantFieldsApplies.Attacks(presumption)
+	invalidStructureFieldsApplies.Attacks(presumption)
+	invalidListFieldsApplies.Attacks(presumption)
+	invalidFilespecFieldsApplies.Attacks(presumption)
+
+	return g
+}
+
+var wellFormedDefinitionGraph = newWellFormedDefinitionGraph()
+
 func newInvaliddefinitionGraph() *toulmin.Graph {
 	g := toulmin.NewGraph("invalid-definition")
-	recognizedAbsent := g.Rule(expression.IsNotTrue).With(toulmin.InSpec{Name: "value", Value: toulmin.CtxRef{Path: []string{"recognized"}}})
-	invalidConstantFieldsApplies := g.Rule(CheckingInvalidconstantfields)
-	invalidStructureFieldsApplies := g.Rule(CheckingInvalidstructurefields)
-	invalidListFieldsApplies := g.Rule(CheckingInvalidlistfields)
-	invalidFilespecFieldsApplies := g.Rule(CheckingInvalidfilespecfields)
+	presumption := g.Rule(expression.IsTrue).With(toulmin.InSpec{Name: "value", Value: true})
+	wellFormedDefinitionApplies := g.Except(CheckingWellFormedDefinition)
+	wellFormedDefinitionApplies.Attacks(presumption)
 
-	_ = recognizedAbsent
-	_ = invalidConstantFieldsApplies
-	_ = invalidStructureFieldsApplies
-	_ = invalidListFieldsApplies
-	_ = invalidFilespecFieldsApplies
 	return g
 }
 
@@ -1354,33 +1540,57 @@ func newCertainmaximumGraph() *toulmin.Graph {
 
 var certainmaximumGraph = newCertainmaximumGraph()
 
+func newFeasibleGateGraph() *toulmin.Graph {
+	g := toulmin.NewGraph("feasible gate")
+	presumption := g.Rule(expression.IsTrue).With(toulmin.InSpec{Name: "value", Value: true})
+	impossibleMinimumApplies := g.Except(CheckingImpossibleminimum)
+	impossibleLowerApplies := g.Except(CheckingImpossiblelower)
+	impossibleUpperApplies := g.Except(CheckingImpossibleupper)
+	impossibleMaximumApplies := g.Except(CheckingImpossiblemaximum)
+	impossibleMinimumApplies.Attacks(presumption)
+	impossibleLowerApplies.Attacks(presumption)
+	impossibleUpperApplies.Attacks(presumption)
+	impossibleMaximumApplies.Attacks(presumption)
+
+	return g
+}
+
+var feasibleGateGraph = newFeasibleGateGraph()
+
 func newImpossiblegateGraph() *toulmin.Graph {
 	g := toulmin.NewGraph("impossible-gate")
-	impossibleMinimumApplies := g.Rule(CheckingImpossibleminimum)
-	impossibleLowerApplies := g.Rule(CheckingImpossiblelower)
-	impossibleUpperApplies := g.Rule(CheckingImpossibleupper)
-	impossibleMaximumApplies := g.Rule(CheckingImpossiblemaximum)
+	presumption := g.Rule(expression.IsTrue).With(toulmin.InSpec{Name: "value", Value: true})
+	feasibleGateApplies := g.Except(CheckingFeasibleGate)
+	feasibleGateApplies.Attacks(presumption)
 
-	_ = impossibleMinimumApplies
-	_ = impossibleLowerApplies
-	_ = impossibleUpperApplies
-	_ = impossibleMaximumApplies
 	return g
 }
 
 var impossiblegateGraph = newImpossiblegateGraph()
 
+func newUncertainGateGraph() *toulmin.Graph {
+	g := toulmin.NewGraph("uncertain gate")
+	presumption := g.Rule(expression.IsTrue).With(toulmin.InSpec{Name: "value", Value: true})
+	certainMinimumApplies := g.Except(CheckingCertainminimum)
+	certainLowerApplies := g.Except(CheckingCertainlower)
+	certainUpperApplies := g.Except(CheckingCertainupper)
+	certainMaximumApplies := g.Except(CheckingCertainmaximum)
+	certainMinimumApplies.Attacks(presumption)
+	certainLowerApplies.Attacks(presumption)
+	certainUpperApplies.Attacks(presumption)
+	certainMaximumApplies.Attacks(presumption)
+
+	return g
+}
+
+var uncertainGateGraph = newUncertainGateGraph()
+
 func newCertaingateGraph() *toulmin.Graph {
 	g := toulmin.NewGraph("certain-gate")
-	certainMinimumApplies := g.Rule(CheckingCertainminimum)
-	certainLowerApplies := g.Rule(CheckingCertainlower)
-	certainUpperApplies := g.Rule(CheckingCertainupper)
-	certainMaximumApplies := g.Rule(CheckingCertainmaximum)
+	presumption := g.Rule(expression.IsTrue).With(toulmin.InSpec{Name: "value", Value: true})
+	uncertainGateApplies := g.Except(CheckingUncertainGate)
+	uncertainGateApplies.Attacks(presumption)
 
-	_ = certainMinimumApplies
-	_ = certainLowerApplies
-	_ = certainUpperApplies
-	_ = certainMaximumApplies
 	return g
 }
 

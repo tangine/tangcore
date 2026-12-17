@@ -80,7 +80,7 @@ func TestCompileSyntheticDoc(t *testing.T) {
 			"\tif err := run(t, noScore, []string{\"deny\", \"audit\"}); !errors.Is(err, tango.ErrRequired) {\n\t\tt.Fatalf(\"missing score: %v\", err)\n\t}\n" +
 			"\tfailAudit = true\n" +
 			"\tif err := run(t, low, []string{\"deny\", \"audit\"}); err == nil || err.Error() != \"audit failed\" {\n\t\tt.Fatalf(\"failing do: %v\", err)\n\t}\n\tfailAudit = false\n" +
-			"\tif v, ev := CheckingCanApprove(ctx, nil); v != 1 || len(ev.([]toulmin.EvalResult)) != 1 {\n\t\tt.Fatalf(\"CheckingCanApprove = %v, %v\", v, ev)\n\t}\n" +
+			"\tif v, ev := CheckingCanApprove(ctx, nil); v != 1 || ev == nil {\n\t\tt.Fatalf(\"CheckingCanApprove = %v, %v\", v, ev)\n\t}\n" +
 			"\tif v, ev := CheckingCanApprove(low, nil); v != -1 || ev == nil {\n\t\tt.Fatalf(\"CheckingCanApprove(low) = %v, %v\", v, ev)\n\t}\n" +
 			"\tcalls = nil\n\tif err := onDemoStart0(ctx, nil); err != nil || !reflect.DeepEqual(calls, []string{\"audit\"}) {\n\t\tt.Fatalf(\"onDemoStart0 = %v, %v\", err, calls)\n\t}\n" +
 			"\t_ = tickDemoCanApprove1\n}\n",

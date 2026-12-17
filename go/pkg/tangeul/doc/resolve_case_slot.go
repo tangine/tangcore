@@ -38,6 +38,11 @@ func resolveCaseSlot(c *ast.Case, slotKind, slotIdx int) (any, error) {
 			return nil, fmt.Errorf("tangeul/doc: Case Supersede index %d out of range (%d)", slotIdx, len(c.Supersedes))
 		}
 		return c.Supersedes[slotIdx], nil
+	case 5:
+		if slotIdx != 0 || c.AllowCycles == nil {
+			return nil, fmt.Errorf("missing case cycle declaration at index %d", slotIdx)
+		}
+		return *c.AllowCycles, nil
 	default:
 		return nil, fmt.Errorf("tangeul/doc: unknown Case slotKind %d", slotKind)
 	}
