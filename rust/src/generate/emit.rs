@@ -288,7 +288,7 @@ fn case(
             }
             refs.push((name.into(), n.checking.clone()));
             code += "let bound=hosts.clone();\n";
-            format!("move |c:&dyn Context,_:&[Rc<dyn Spec>]|{{let (v,ev)=evaluate({:?},c,&bound)?; Ok((v,Some(Rc::new(ev) as Rc<dyn Any>)))}}",n.checking)
+            format!("move |c:&dyn Context,_:&[Rc<dyn Spec>]|{{let (v,ev)=evaluate({:?},c,&bound)?; Ok((v,ev))}}",n.checking)
         } else {
             let (function, inputs) = match (n.using, predicates.get(&n.name)) {
                 (Some(_), Some(_)) => {
@@ -335,7 +335,7 @@ fn case(
         };
     }
     code+=&format!("let opt=toulmin::EvalOption{{method:toulmin::EvalMethod::{:?},alpha:{:?},n:{:?},..Default::default()}};\n",opt.method,opt.alpha,opt.n);
-    code+="let results=graph.evaluate_ref(ctx,Some(&opt))?;\nlet v=results.iter().map(|r|r.verdict).fold(-1.0,f64::max);\nOk((v,results))\n}\n";
+    code += "Ok(graph.evaluate_ref(ctx,Some(&opt))?)\n}\n";
     Ok(code)
 }
 
@@ -529,7 +529,7 @@ pub(super) fn generate(docs: &[Document]) -> Res<String> {
     }
     code += r#"
 #[allow(unused_variables)]
-pub fn evaluate(name:&str,ctx:&dyn Context,hosts:&Registry)->Result<(f64,Vec<toulmin::EvalResult>),Failure>{
+pub fn evaluate(name:&str,ctx:&dyn Context,hosts:&Registry)->Result<(f64,Option<Rc<dyn Any>>),Failure>{
 match name{
 "#;
     for doc in docs {

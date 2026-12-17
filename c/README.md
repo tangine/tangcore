@@ -123,3 +123,11 @@ These codes are not reported:
 - TSV-011 has no generated-file exemption, since C has no standard
   "generated" marker.
 - std or custom is decided by `*.pc.in` instead of `go.mod`.
+
+## Case properties
+
+Case properties precede numbered rules and edges. Use each bullet at most once, in any order. Cycles default to disabled. Alpha and exponent are independent positive decimals with default 1. Every attack path must lead to the same general claim. Cyclic groups must have an exit and may not contain exceptions.
+
+- `- Cycles are allowed.`
+- `- Alpha is 1.5.`
+- `- Exponent is 2.`

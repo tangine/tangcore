@@ -666,7 +666,7 @@ static void check_edges(parser *p,int start,const char *kind) {
             if (eq(a[j].op,kind) && a[j].from==i) terminal=false;
         if (terminal) { seen[i-start]=1; count++; claim=i; }
     }
-    if (cycles && (count!=1 || !eq(a[claim].op,"general"))) fail(p,"expected one terminal general rule");
+    if (eq(kind,"attack") && (count!=1 || !eq(a[claim].op,"general"))) fail(p,"expected one terminal general rule");
     bool changed=true;
     while (changed) {
         changed=false;
@@ -725,7 +725,7 @@ static void validate(parser *p) {
                 if (eq(p->code[j].name,s->name)) s->from=j;
                 if (eq(p->code[j].name,s->target)) s->to=j;
             }
-            if (!s->from || !s->to || s->from==s->to) fail(p,"invalid edge");
+            if (!s->from || !s->to) fail(p,"invalid edge");
         }
     }
     if (!parent || !p->subject) fail(p,"missing subject or case/endpoint");

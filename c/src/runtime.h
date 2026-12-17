@@ -74,7 +74,7 @@ static toulmin_error *tg_judge(int start, toulmin_context *ctx, const toulmin_re
     const tg_instruction *ops = tg_code();
     toulmin_graph *g = toulmin_graph_create(ops[start].name);
     tg_call *calls = calloc((size_t)(ops[start].end - start), sizeof *calls);
-    toulmin_results *res = NULL;
+    toulmin_eval_result *res = NULL;
     toulmin_error *err = NULL;
     if (!calls || !g) { err = toulmin_errorf("out of memory"); goto done; }
     toulmin_graph_set_evidence_destructor(g, toulmin_value_release);
@@ -117,29 +117,18 @@ static toulmin_error *tg_judge(int start, toulmin_context *ctx, const toulmin_re
         }
         goto done;
     }
-    size_t n;
-    const toulmin_eval_result *items = toulmin_results_items(res, &n);
-    if (ops[start].options.method==TOULMIN_RECURSIVE && n>1) {
-        err=toulmin_errorf("%s: multiple claims",ops[start].name);
-        goto done;
-    }
-    *v = -1;
+    *v = res->verdict;
     toulmin_value *record = NULL, *rows = NULL;
     toulmin_value_map_get(ctx->get(ctx, "judgments"), ops[start].name, &record);
     toulmin_value_map_get(record, "results", &rows);
-    for (size_t i = 0; i < n; i++) {
-        if (items[i].verdict > *v) *v = items[i].verdict;
-        /* Replace the engine's function identifier with the authored node
-           name in this newly created record before it reaches host code. */
-        for (int j = 1; j < ops[start].end-start; j++) {
-            if (!calls[j].rule || strcmp(toulmin_rule_id(calls[j].rule),items[i].name)) continue;
-            toulmin_value *row = toulmin_value_list_at(rows, i);
-            if (row) toulmin_value_map_set(row, "name", toulmin_value_string(calls[j].op->name));
-            break;
-        }
+    for (int j = 1; j < ops[start].end-start; j++) {
+        if (!calls[j].rule || strcmp(toulmin_rule_id(calls[j].rule),res->name)) continue;
+        toulmin_value *row = toulmin_value_list_at(rows, 0);
+        if (row) toulmin_value_map_set(row, "name", toulmin_value_string(calls[j].op->name));
+        break;
     }
 done:
-    toulmin_results_destroy(res);
+    toulmin_eval_result_destroy(res);
     toulmin_graph_destroy(g);
     if (calls) for (int i = 1; i < ops[start].end - start; i++) tg_clear(calls+i);
     free(calls);

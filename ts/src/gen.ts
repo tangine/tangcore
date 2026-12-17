@@ -27,7 +27,7 @@ function caseOptions(lines: Line[], ko: boolean) {
   return opts;
 }
 
-function validateRecursive(name: string, roles: Map<string, string>, attacks: Map<string, string[]>) {
+function validateClaim(name: string, roles: Map<string, string>, attacks: Map<string, string[]>) {
   const terminals = [...roles.keys()].filter(id => !attacks.has(id));
   if (terminals.length !== 1 || roles.get(terminals[0]) !== "general") {
     throw new Error(name + ": expected one terminal general claim");
@@ -267,7 +267,7 @@ function renderDocument(doc: Document, rules: Document["rules"], owners: Map<str
       if (n.sub) {
         if (rules.has(n.name)) throw new Error("checking node conflicts with rule " + n.name);
         deps.push(n.sub);
-        body = `c => fold(${caseRef(n.sub)}(c, local))`;
+        body = `c => ${caseRef(n.sub)}(c, local)`;
       } else {
         const binding = rules.get(n.name);
         if (!binding) throw new Error("unknown rule " + n.name);
@@ -293,9 +293,10 @@ function renderDocument(doc: Document, rules: Document["rules"], owners: Map<str
       if (!nodes.has(from) || !nodes.has(to) || from === to) throw new Error("invalid edge " + from + " -> " + to);
       out.push(`  ${nodes.get(from)}.${method}(${nodes.get(to)}${force ? ", " + weight(force) : ""});`);
     }
-    if (opts.has("method")) validateRecursive(name, roles, attacks);
+
     const cycle = detectCycle(supersedes) ?? (opts.has("method") ? null : detectCycle(attacks));
     if (cycle) throw new Error(name + ": " + cycle.message);
+    validateClaim(name, roles, attacks);
     const args = ["method", "alpha", "n"].filter(k => opts.has(k)).map(k => k + ": " + opts.get(k));
     out.push(args.length ? "  return g.evaluate(ctx, { " + args.join(", ") + " });" : "  return g.evaluate(ctx);", "}");
   }
@@ -326,7 +327,7 @@ function renderDocument(doc: Document, rules: Document["rules"], owners: Map<str
         if (!cached.has(a.gate)) {
           const v = "v" + line;
           cached.set(a.gate, v);
-          emit(`const [${v}] = fold(${caseRef(a.gate)}(ctx, local));`);
+          emit(`const [${v}] = ${caseRef(a.gate)}(ctx, local);`);
         }
         const v = cached.get(a.gate)!;
         conditions.push(v + (a.unless ? " <= 0" : " > 0"));
@@ -377,7 +378,7 @@ function renderDocument(doc: Document, rules: Document["rules"], owners: Map<str
       "      });",
       "      if (signal?.aborted) return;",
       `      next = Math.max(next + ${duration}, Date.now());`);
-    if (until) out.push(`      try { if (fold(${caseRef(until)}(ctx, local))[0] > 0) return; } catch { /* failed judgment cannot end the loop */ }`);
+    if (until) out.push(`      try { if (${caseRef(until)}(ctx, local)[0] > 0) return; } catch { /* failed judgment cannot end the loop */ }`);
     out.push("      try { await tick(); } catch { /* a failed action ends only this tick */ }", "    }", "  } },");
   }
   out.push("] as const;", "");
@@ -388,9 +389,6 @@ const runtime = `
 function lookup(registry: Registry, name: string, kind: FuncKind) {
   if (!Object.hasOwn(registry, name) || registry[name].kind !== kind) throw new Error("invalid host function " + name);
   return registry[name].fn;
-}
-function fold(results: ReturnType<Graph["evaluate"]>): [number, typeof results] {
-  return [results.reduce((v, r) => Math.max(v, r.verdict), -1), results];
 }
 function requireField(ctx: Context, name: string) {
   if (ctx.get(name) == null) throw new Error("required field missing: " + name);

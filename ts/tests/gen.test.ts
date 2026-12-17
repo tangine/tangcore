@@ -98,9 +98,9 @@ it("compiles and runs equivalent Korean and English cases and nested endpoint sc
     };
     await assert.rejects(provides.inspect(ctx, local), /required/);
     ctx.set("xs", [1,2]); ctx.set("blocked", []);
-    assert.equal(cases.gate(ctx,local)[0].verdict,1);
+    assert.equal(cases.gate(ctx,local)[0],1);
     ctx.set("blocked", [0,4]);
-    assert.equal(cases.gate(ctx,local)[0].verdict,-1);
+    assert.equal(cases.gate(ctx,local)[0],-1);
     ctx.set("xs", [1,-1,2]);
     await provides.inspect(ctx,local);
     await provides.inspect(ctx,local);
@@ -177,7 +177,7 @@ it("generates a folder without partially writing invalid documents", () => {
 
 it("expands every pair of a supersession chain", () => {
   const source = english.replace("## tango:Provides",
-    "  4. `other` is a general rule checking `good`\n  5. supersede in order: `passed` > `blocked` > `other`\n## tango:Provides");
+    "  4. `other` is a general rule checking `good`\n  5. don't `passed` when `other`\n  6. supersede in order: `passed` > `blocked` > `other`\n## tango:Provides");
   expect(generate(source).match(/\.supersedes\(/g)).toHaveLength(3);
 });
 
@@ -236,13 +236,13 @@ export const Funcs: Registry = {
     import {newContext} from "toulmin";
     const ctx = newContext();
     ctx.set("xs", [1,2]); ctx.set("x", 1);
-    assert.equal(cases.판정(ctx)[0].verdict, 1);
-    assert.equal(cases.직접(ctx)[0].verdict, 1);
+    assert.equal(cases.판정(ctx)[0], 1);
+    assert.equal(cases.직접(ctx)[0], 1);
     await provides.저장(ctx);
     await internal[0].run(ctx);
     assert.equal(ctx.get("saved"), 1);
     ctx.set("xs", [0,2]); ctx.set("x", -1);
-    assert.deepEqual(cases.판정(ctx), []);
+    assert.equal(cases.판정(ctx)[0], -1);
     await provides.저장(ctx);
     assert.equal(ctx.get("saved"), 1);
   `], { cwd: dest, timeout: 5000 });
@@ -298,8 +298,8 @@ it("executes case-local cycles and normalization in both locales", () => {
     for(let i=0;i<100;i++) [x,y]=[.9/(1+y*y/1.5),.7/(1+x*x/1.5)];
     for (const [name,score] of [["advance",x],["scaled",.9]]) {
       const results=cases[name](newContext(), local);
-      assert.equal(results.length,1);
-      assert(Math.abs(results[0].verdict-(2/(1+score*score/1.5)-1))<1e-11);
+      assert.equal(results[1],null);
+      assert(Math.abs(results[0]-(2/(1+score*score/1.5)-1))<1e-11);
     }
   `], {cwd,timeout:10000});
 });

@@ -285,8 +285,7 @@ class Package:
                 [
                     "",
                     f"    def {method}(self, ctx, backing=None):",
-                    f"        results = self.graphs[{name!r}].evaluate(ctx, {config})",
-                    "        return max((r.verdict for r in results), default=-1.0), results",
+                    f"        return self.graphs[{name!r}].evaluate(ctx, {config})",
                 ]
             )
         for name, (doc, steps, interval, until) in self.actions.items():

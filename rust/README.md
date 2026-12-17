@@ -47,8 +47,8 @@ in cases are documentation. Endpoints enforce them when the step is reached. Use
 
 A successful case evaluation stores its latest judgment by case name.
 A rule or action can read `judgments["gate"]` for the record,
-`judgments["gate"]["verdict"]` for the highest score (−1 for no results)
-or `judgments["gate"]["results"]` for the ordered `Vec<toulmin::EvalResult>`.
+`judgments["gate"]["verdict"]` for the single claim verdict
+or `judgments["gate"]["results"]` for the single claim snapshot in `Vec<toulmin::EvalResult>`.
 The equivalent long form starts with `ctx["judgments"]`. These references
 read existing results without triggering an evaluation. The path is read-only.
 Each loop iteration has its own judgment scope.

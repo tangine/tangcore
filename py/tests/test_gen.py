@@ -251,9 +251,9 @@ def test_case_properties(tmp_path, source):
     x, y = .9, .7
     for _ in range(100):
         x, y = .9 / (1 + y*y/1.5), .7 / (1 + x*x/1.5)
-    verdict, rows = p.checking_advance(MapContext())
+    verdict, evidence = p.checking_advance(MapContext())
     assert verdict == pytest.approx(2 / (1 + x*x/1.5) - 1, abs=1e-11)
-    assert len(rows) == 1 and rows[0].evidence == "road"
+    assert evidence == "road"
 
 
 @pytest.mark.parametrize("bad", [
