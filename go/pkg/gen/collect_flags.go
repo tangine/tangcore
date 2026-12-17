@@ -13,10 +13,10 @@ import (
 // generated file needs.
 func collectFlags(doc *ast.Document) genFlags {
 	return genFlags{
-		NeedsTango:      needsTango(doc),
-		NeedsTime:       needsTime(doc),
-		NeedsCaseHelper: needsCaseHelper(doc),
-		NeedsCycles:     slices.ContainsFunc(doc.Cases, func(c ast.Case) bool { return c.AllowCycles != nil }),
-		NeedsCaseTrace:  slices.ContainsFunc(doc.Cases, caseHasLevel),
+		NeedsTango:       needsTango(doc),
+		NeedsTime:        needsTime(doc),
+		NeedsCaseHelper:  needsCaseHelper(doc),
+		NeedsCaseOptions: slices.ContainsFunc(doc.Cases, func(c ast.Case) bool { return c.AllowCycles != nil || c.Alpha != 0 || c.N != 0 }),
+		NeedsCaseTrace:   slices.ContainsFunc(doc.Cases, caseHasLevel),
 	}
 }

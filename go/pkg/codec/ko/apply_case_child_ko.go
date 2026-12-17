@@ -16,13 +16,7 @@ import (
 // parsed so its own syntax errors surface, then rejected. It mirrors
 // parser.applyCaseChild.
 func applyCaseChildKo(c *ast.Case, it scan.Item, path string) (int, error) {
-	if it.Text == "순환 가능하다." {
-		if c.AllowCycles != nil {
-			return 0, errAtKo(path, it.No, diag.CodeSyntax, "순환 가능하다. 중복 선언")
-		}
-		c.AllowCycles = &ast.Span{Line: it.No, Col: it.Col, EndLine: it.No, EndCol: it.Col + len(it.Text)}
-		return 5, nil
-	}
+
 	if req, ok, err := parseRequireKo(it, path); err != nil {
 		return 0, err
 	} else if ok {

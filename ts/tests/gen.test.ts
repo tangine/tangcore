@@ -253,3 +253,53 @@ export const Funcs: Registry = {
   expect(command()).toBe(1);
   expect(diagnostics.at(-1)).toContain("mixed packages");
 }, 20000);
+
+it("executes case-local cycles and normalization in both locales", () => {
+  const en = [
+    "## tango:Subject", "- this document is `motion` of `robot`", "## tango:Rules",
+    ...["free", "obstacle", "noise"].map(n => "- `" + n + "` uses `" + n + "`"),
+    "## tango:Cases", "- in case of `advance`",
+    "  - Cycles are allowed.", "  - Alpha is 1.5.", "  - Exponent is 2.",
+    "  1. `free` is a general rule", "  2. `obstacle` is a counter rule", "  3. `noise` is a counter rule",
+    "  4. don't `free` when `obstacle`", "  5. don't `obstacle` when `noise`", "  6. don't `noise` when `obstacle`",
+    "- in case of `scaled`", "  - Alpha is 1.5.", "  - Exponent is 2.",
+    "  1. `free` is a general rule", "  2. `obstacle` is a counter rule", "  3. don't `free` when `obstacle`",
+  ].join("\n");
+  const ko = [
+    "## tango:주제", "- 이 문서는 `robot` 의 `motion` 이다", "## tango:규칙",
+    ...["free", "obstacle", "noise"].map(n => "- `" + n + "` 는 `" + n + "` 쓰는 규칙이다"),
+    "## tango:사안", "- `advance` 의 경우에",
+    "  - 지수는 2이다.", "  - 순환 가능하다.", "  - 알파는 1.5이다.",
+    "  1. `free` 는 일반 규칙이다", "  2. `obstacle` 은 반박 규칙이다", "  3. `noise` 는 반박 규칙이다",
+    "  4. `obstacle` 이면 `free` 무효다", "  5. `noise` 이면 `obstacle` 무효다", "  6. `obstacle` 이면 `noise` 무효다",
+    "- `scaled` 의 경우에", "  - 알파는 1.5이다.", "  - 지수는 2이다.",
+    "  1. `free` 는 일반 규칙이다", "  2. `obstacle` 은 반박 규칙이다", "  3. `obstacle` 이면 `free` 무효다",
+  ].join("\n");
+  expect(generate(ko)).toBe(generate(en));
+  for (const bad of [
+    en.replace("  - Cycles are allowed.\n", ""), en.replace("1.5", "0"),
+    en.replace("counter rule", "except rule"), en.replace("4. don't `free` when `obstacle`", "4. `free` is required"),
+    ko.replace("지수는 2이다.", "알파는 1이다."), ko.replace("1.5", "NaN"),
+    ko.replace("  2.", "  - 지수는 2이다.\n  2."), ko.replace("- 순환", "1. 순환"),
+  ]) expect(() => generate(bad)).toThrow();
+  const cwd = mkdtempSync(join(tmpdir(), "tango-ts-"));
+  symlinkSync(resolve("node_modules"), join(cwd, "node_modules"), "dir");
+  writeFileSync(join(cwd, "package.json"), '{"type":"module"}');
+  writeFileSync(join(cwd, "motion.ts"), generate(en));
+  execFileSync(process.execPath, [resolve("node_modules/typescript/bin/tsc"), "--strict", "--skipLibCheck",
+    "--module", "NodeNext", "--target", "es2022", "motion.ts"], { cwd, timeout: 12000 });
+  execFileSync(process.execPath, ["--input-type=module", "-e", `
+    import assert from "node:assert/strict";
+    import {cases} from "./motion.js";
+    import {newContext, FuncKind} from "toulmin";
+    const rule = v => ({kind: FuncKind.Rule, fn: () => [v,null]});
+    const local = {free:rule(1),obstacle:rule(.8),noise:rule(.4)};
+    let x=.9,y=.7;
+    for(let i=0;i<100;i++) [x,y]=[.9/(1+y*y/1.5),.7/(1+x*x/1.5)];
+    for (const [name,score] of [["advance",x],["scaled",.9]]) {
+      const results=cases[name](newContext(), local);
+      assert.equal(results.length,1);
+      assert(Math.abs(results[0].verdict-(2/(1+score*score/1.5)-1))<1e-11);
+    }
+  `], {cwd,timeout:10000});
+});

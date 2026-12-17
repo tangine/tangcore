@@ -14,10 +14,10 @@ func TestCaseBodyAnchorsKo(t *testing.T) {
 		c := &ast.Case{Name: "c"}
 		children := []scan.Item{
 			{Text: "삭제됨", No: 1, Struck: true},
-			{Text: "`사용자` 는 필수다", No: 2, Span: scan.Span{Off: 0, Len: 10}},
-			{Text: "`인증` 은 일반 규칙이다", No: 3, Span: scan.Span{Off: 10, Len: 10}},
-			{Text: "`컵 없음` 이면 `주문 접수` 무효다", No: 4, Span: scan.Span{Off: 20, Len: 10}},
-			{Text: "`컵 없음` 이면 `주문 접수` 배제한다", No: 6, Span: scan.Span{Off: 40, Len: 10}},
+			{Text: "`사용자` 는 필수다", No: 2, Ordered: true, Span: scan.Span{Off: 0, Len: 10}},
+			{Text: "`인증` 은 일반 규칙이다", No: 3, Ordered: true, Span: scan.Span{Off: 10, Len: 10}},
+			{Text: "`컵 없음` 이면 `주문 접수` 무효다", No: 4, Ordered: true, Span: scan.Span{Off: 20, Len: 10}},
+			{Text: "`컵 없음` 이면 `주문 접수` 배제한다", No: 6, Ordered: true, Span: scan.Span{Off: 40, Len: 10}},
 		}
 		anchors, err := caseBodyAnchorsKo(c, 0, children, "t.md")
 		if err != nil {

@@ -10,6 +10,7 @@ typedef struct tg_instruction {
     const toulmin_registry *registry;
     int ref, from, to, end, quant, negate, gate, percent;
     double weight;
+    toulmin_eval_option options;
     size_t argc;
     void (*args)(toulmin_spec **);
 } tg_instruction;
@@ -105,7 +106,7 @@ static toulmin_error *tg_judge(int start, toulmin_context *ctx, const toulmin_re
             goto done;
         }
     }
-    if (toulmin_graph_evaluate(g, ctx, NULL, &res)) {
+    if (toulmin_graph_evaluate(g, ctx, &ops[start].options, &res)) {
         err = toulmin_errorf("%s: %s", ops[start].name, toulmin_graph_last_error(g));
         for (int i = 1; i < ops[start].end-start; i++) if (calls[i].error) {
             toulmin_error *e = toulmin_error_wrap(calls[i].error, "%s", toulmin_error_message(err));
@@ -118,6 +119,10 @@ static toulmin_error *tg_judge(int start, toulmin_context *ctx, const toulmin_re
     }
     size_t n;
     const toulmin_eval_result *items = toulmin_results_items(res, &n);
+    if (ops[start].options.method==TOULMIN_RECURSIVE && n>1) {
+        err=toulmin_errorf("%s: multiple claims",ops[start].name);
+        goto done;
+    }
     *v = -1;
     toulmin_value *record = NULL, *rows = NULL;
     toulmin_value_map_get(ctx->get(ctx, "judgments"), ops[start].name, &record);

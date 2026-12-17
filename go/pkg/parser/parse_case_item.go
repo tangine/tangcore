@@ -22,8 +22,18 @@ func parseCaseItem(it item, path string) (ast.Case, error) {
 		return c, rejectChildren(it, path)
 	}
 	var errs []error
+	started := false
 	for _, child := range it.Children {
-		errs = appendError(errs, requireOrderedBody(child, "case", path))
+		if !child.Ordered {
+			sk, err := caseProperty(&c, child.Text, child.Line, child.Col, path, started)
+			if sk == 0 && err == nil {
+				err = requireOrderedBody(child, "case", path)
+			}
+			errs = appendError(errs, err)
+			errs = appendError(errs, rejectChildren(child, path))
+			continue
+		}
+		started = true
 		errs = appendError(errs, trailOrMiss(child, applyCaseChild(&c, child, path), func(x item) error {
 			return applyCaseChild(&ast.Case{}, x, path)
 		}, caseBodyKeywords...))

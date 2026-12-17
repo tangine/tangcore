@@ -18,7 +18,7 @@ Markdown (`.md`). List items inside `## tango:` sections are executable code; te
 - **One locale per document.** The first `## tango:` header fixes the document's locale (`Subject`/`Cases`/… for English, `주제`/`사안`/… for Korean) and the whole document is read with that codec; a header of the other locale afterwards is an "unknown tango section" error. A `.geul` stream is locale-free, so `tango decode --locale en|ko` renders it in either locale.
 - `- statement` — unordered executable code: top-level items of every section (including the `in case of`, `provides` and `on`/`every` heads themselves) and the nested items of a struct Definition
 - `1. statement` — ordered executable code. Numbers start at 1 and run without gaps; a non-contiguous number is a parser error
-- **Ordered bodies use numbered items only.** The bodies of `tango:Cases`, `tango:Provides` and `tango:Internal` — the nested items under an `in case of` head, a `provides` head, and an `on`/`every` head — are ordered top to bottom, so `1. `, `2. `, … is their only form; a `- ` item in such a body is an error. An endpoint or Internal body executes in that order (§Provides, §Internal, §Execution order determinism)
+- Use bullets for optional case properties before the numbered body. Number case rules and edges, endpoint steps and internal steps consecutively from 1.
 - `  - ` / `  1. ` — nested list. Only statements that open a block take nested items (`in case of`, `provides`, `on`/`every`, a struct `means`, or a Provides `for each`). A nested item under any other statement — the Subject, a See, a constant Definition, a node, a `do` statement, a Rules entry — is an error
 - `- ~~statement~~` — strikethrough is a comment. Ignored by the parser. An edge referencing a struck-through node without strikethrough is an error
 - **Inside a `## tango:` section only blank lines and `- ` / `N. ` list items are allowed.** Any other non-blank line is a `file.md:N: unreadable line in tango section` error: another list marker (`* `, `+ `, `1) `), a `-` not followed by a space (`-x`, `-<TAB>`), a line with no list marker (prose), a `#…` line that is not a heading, or a fenced code block (```` ``` ````/`~~~`). An item indented less than its first sibling is also an error. Prose belongs outside the sections
@@ -224,7 +224,7 @@ Use the name as usual in `checking` clauses and endpoint conditions. Check and g
 
 **Cases only judge.** A case body holds only required inputs, node registration, and defeat/supersede edges. Execution statements — `do` (with or without arguments/output), `do … once`, a certainty-gated `do`, `run C when X`, and `undo` (compensation) — are an error inside a case (TGP-020). Whatever is done after a judgment, and whatever is done to obtain information a judgment needs, is written as a `do` statement in a `tango:Provides` endpoint body or a `tango:Internal` body (§Provides, §Internal).
 
-A case body (the items under `in case of`) is written with numbered items (`1. `, `2. `, …) only; a `- ` item there is an error.
+Use bullets for optional case properties before the numbered body. Number case rules and edges, endpoint steps and internal steps consecutively from 1.
 
 ### Case declaration
 
@@ -375,17 +375,19 @@ case and must not form a cycle (validated independently of the Attacks graph).
 
 ### Rebuttal cycles (Go)
 
-Cases are acyclic by default. Add `Cycles are allowed.` once inside a case to enable internal rebuttal cycles for that case alone.
+Each property is optional and may appear once, in any order before the numbered body. Cycles are disabled by default. Alpha and exponent default to 1 and accept finite positive decimals independently, including in acyclic cases. Each rebuttal contributes its force times `((verdict + 1) / 2)^exponent / alpha`. Exceptions are unaffected.
 
 ```markdown
 - in case of `advance`
-  1. Cycles are allowed.
-  2. `free` is a general rule
-  3. `obstacle` is a counter rule
-  4. `noise` is a counter rule
-  5. don't `free` when `obstacle`
-  6. don't `obstacle` when `noise`
-  7. don't `noise` when `obstacle`
+  - Cycles are allowed.
+  - Alpha is 1.5.
+  - Exponent is 2.
+  1. `free` is a general rule
+  2. `obstacle` is a counter rule
+  3. `noise` is a counter rule
+  4. don't `free` when `obstacle`
+  5. don't `obstacle` when `noise`
+  6. don't `noise` when `obstacle`
 ```
 
 Both weighted attacks and `don't` generate `Attacks`. The claim stays outside all cycles. Exception cycles, supersession cycles and recursive case calls remain invalid. Supersession does not provide a path to the claim.
@@ -837,7 +839,7 @@ CASE_REF = NAME | NAME "." NAME        # same grammar as FUNC_REF: bare local ca
 ```
 
 - A `do`, `run … when`, or `undo` item inside a case is an error (TGP-020). A `run` or `check` item inside an endpoint or Internal body is an error (they are removed, TGP-020). `undo` is recognized as a keyword but rejected in a case, an endpoint and an Internal body (decision pending — §undo).
-- A `- ` item in the body of `in case of`, `provides`, or `on`/`every` is an error; the body is numbered `1. `, `2. `, … without gaps.
+- Use bullets for optional case properties before the numbered body. Number case rules and edges, endpoint steps and internal steps consecutively from 1.
 - An item that matches no form of its section gets its code by the same rule as in the KO edition (DIAGNOSTICS.ko.md): when the item cut at a word boundary is a complete statement and the rest does not open a clause (it starts with no comma, name, block or keyword), the rest is text left over, TGP-015; otherwise, when a keyword of the section's forms is a bare word anywhere in the item, the form is broken, TGP-014 (a misplaced keyword — the EN counterpart of a misplaced KO particle —, leading text and a broken clause included); otherwise it is no statement of the section, TGP-013. A number out of range in a number slot is TGP-016; a `{…}` block without its `with`/`into`, or left unclosed, is TGP-019.
 - A ctx reference is `ctx[…]` only; the KO spelling `맥락[…]` is not accepted in an EN document (and `ctx[…]` not in a KO one).
 - Keywords: `this`, `document`, `see`, `means`, **`reads`**, `as`, `is`, `a`, `an`, `from`, `general`, `rule`, `counter`, `except`, `case`, `using`, **`uses`**, `checking`, `with`, `qualified`, **`attacks`**, **`force`**, `provides`, `required`, `run`, `check` (both removed — rejected), `do`, `don't`, `not`, `when`, **`unless`**, **`once`**, **`undo`** (rejected — decision pending), `into`, **`supersedes`**, **`level`**, **`fail`**, **`review`**, **`grounded`**, `on`, `every`, `until`, `has`, `if`, `at`, `least`, `above`, `less`, `than`, `most`, `certain`, `and`, `in`, `of`, `order`, `supersede`.

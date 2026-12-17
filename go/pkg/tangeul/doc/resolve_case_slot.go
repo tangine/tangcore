@@ -43,6 +43,16 @@ func resolveCaseSlot(c *ast.Case, slotKind, slotIdx int) (any, error) {
 			return nil, fmt.Errorf("missing case cycle declaration at index %d", slotIdx)
 		}
 		return *c.AllowCycles, nil
+	case 6:
+		if slotIdx != 0 || c.Alpha == 0 {
+			return nil, fmt.Errorf("missing Alpha declaration")
+		}
+		return c.Alpha, nil
+	case 7:
+		if slotIdx != 0 || c.N == 0 {
+			return nil, fmt.Errorf("missing N declaration")
+		}
+		return c.N, nil
 	default:
 		return nil, fmt.Errorf("tangeul/doc: unknown Case slotKind %d", slotKind)
 	}

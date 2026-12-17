@@ -5,6 +5,7 @@ package en
 import (
 	"github.com/toulminhq/tangocore/go/pkg/ast"
 	"github.com/toulminhq/tangocore/go/pkg/tangeul/doc"
+	"strconv"
 )
 
 // Compile-time assertion that ENCodec fully satisfies the doc.Codec contract
@@ -38,6 +39,12 @@ func (ENCodec) RenderStmt(d *doc.Doc, ref doc.StmtRef) (string, error) {
 		return renderField(v), nil
 	case ast.InlineRule:
 		return renderRule(v)
+	case float64:
+		prefix := "Alpha is "
+		if ref.Path[1] == 7 {
+			prefix = "Exponent is "
+		}
+		return prefix + strconv.FormatFloat(v, 'f', -1, 64) + ".", nil
 	case ast.Span:
 		return "Cycles are allowed.", nil
 	case ast.Case:

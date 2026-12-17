@@ -41,7 +41,7 @@ func caseAnchorsKo(a *ast.Document, items []scan.Item, path string) ([]doc.Block
 			anchors = append(anchors, doc.Block{Kind: doc.StmtBlock, Span: it.Span.Doc(), Ref: doc.StmtRef{Sec: toulmin.SectionCases, Path: []int{i, 0}}})
 			continue
 		}
-		errs = append(errs, orderedBodyKo(it.Children, "사안", path)...)
+
 		errs = append(errs, leafChildrenKo(it.Children, path)...)
 		ci := len(a.Cases)
 		body, err := caseBodyAnchorsKo(&c, ci, it.Children, path)

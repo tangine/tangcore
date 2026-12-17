@@ -36,8 +36,18 @@ func renderCase(w *strings.Builder, gc *genContext, c ast.Case) error {
 	fmt.Fprintln(w, "}")
 	fmt.Fprintln(w)
 	fmt.Fprintf(w, "var %s = %s()\n", varName, fnName)
-	if c.AllowCycles != nil {
-		fmt.Fprintf(w, "func init() { tangoCaseMethods[%s] = toulmin.Recursive }\n", varName)
+	if c.AllowCycles != nil || c.Alpha != 0 || c.N != 0 {
+		fmt.Fprintf(w, "func init() { tangoCaseOptions[%s] = toulmin.EvalOption{", varName)
+		if c.AllowCycles != nil {
+			w.WriteString("Method:toulmin.Recursive,")
+		}
+		if c.Alpha != 0 {
+			fmt.Fprintf(w, "Alpha:%g,", c.Alpha)
+		}
+		if c.N != 0 {
+			fmt.Fprintf(w, "N:%g,", c.N)
+		}
+		w.WriteString("} }\n")
 	}
 	if caseHasLevel(c) {
 		fmt.Fprintf(w, "func init() { tangoTracedCases[%s] = true }\n", varName)

@@ -19,11 +19,24 @@ import (
 func caseBodyAnchorsKo(c *ast.Case, ci int, children []scan.Item, path string) ([]doc.Block, error) {
 	var anchors []doc.Block
 	var errs []error
-	counts := [6]int{}
+	counts := [8]int{}
+	started := false
 	for _, ch := range children {
 		if ch.Struck {
 			continue
 		}
+		if !ch.Ordered {
+			sk, err := caseProperty(c, ch.Text, ch.No, ch.Col, path, started)
+			if err != nil {
+				errs = append(errs, err)
+			} else if sk == 0 {
+				errs = append(errs, orderedBodyKo([]scan.Item{ch}, "사안", path)...)
+			} else {
+				anchors = append(anchors, doc.Block{Kind: doc.StmtBlock, Span: ch.Span.Doc(), Ref: doc.StmtRef{Sec: toulmin.SectionCases, Path: []int{ci, sk, 0}}})
+			}
+			continue
+		}
+		started = true
 		supersedeStart := len(c.Supersedes)
 		sk, err := caseItemKo(c, ch, path)
 		err = trailOrMissKo(ch, err, func(x scan.Item) error {

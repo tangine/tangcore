@@ -258,6 +258,8 @@ fn case(
     refs: &mut Vec<(String, String)>,
 ) -> Res<String> {
     let mut code = format!("{name:?} => {{\nlet graph=toulmin::Graph::new({name:?});\n");
+    let opt = doc.options.get(name).copied().unwrap_or_default();
+    let mut roles = BTreeMap::new();
     let mut ids = BTreeMap::new();
     let mut edges = vec![];
     for line in lines {
@@ -272,6 +274,7 @@ fn case(
         let n = node(s, doc.ko).map_err(|e| format!("{}: {e}: {s}", line.number))?;
         let i = ids.len();
         insert(&mut ids, &n.name, i)?;
+        roles.insert(n.name.clone(), n.role.clone());
         let mut specs = String::new();
         let closure = if !n.checking.is_empty() {
             if predicates.contains_key(&n.name) {
@@ -310,6 +313,10 @@ fn case(
         return Err(format!("empty case {name}"));
     }
     for supersede in [false, true] {
+        if !supersede && opt.method == toulmin::EvalMethod::Recursive {
+            check_recursive(&roles, &edges)?;
+            continue;
+        }
         acyclic(
             &edges
                 .iter()
@@ -327,7 +334,8 @@ fn case(
             format!("_node{i}.attacks_with_force(&_node{j},{f})?;\n")
         };
     }
-    code+="let results=graph.evaluate_ref(ctx,None)?;\nlet v=results.iter().map(|r|r.verdict).fold(-1.0,f64::max);\nOk((v,results))\n}\n";
+    code+=&format!("let opt=toulmin::EvalOption{{method:toulmin::EvalMethod::{:?},alpha:{:?},n:{:?},..Default::default()}};\n",opt.method,opt.alpha,opt.n);
+    code+="let results=graph.evaluate_ref(ctx,Some(&opt))?;\nlet v=results.iter().map(|r|r.verdict).fold(-1.0,f64::max);\nOk((v,results))\n}\n";
     Ok(code)
 }
 
@@ -581,4 +589,51 @@ fn indent(body: &str) -> String {
         }
     }
     code
+}
+
+fn check_recursive(
+    roles: &BTreeMap<String, String>,
+    edges: &[(String, String, String)],
+) -> Res<()> {
+    let mut reverse: BTreeMap<_, Vec<&String>> = roles.keys().map(|k| (k, vec![])).collect();
+    let mut terminals: BTreeSet<_> = roles.keys().collect();
+    for (from, to, force) in edges {
+        if force.is_empty() {
+            continue;
+        }
+        if !roles.contains_key(from) {
+            return Err(format!("unknown node {from}"));
+        }
+        reverse
+            .get_mut(to)
+            .ok_or_else(|| format!("unknown node {to}"))?
+            .push(from);
+        terminals.remove(from);
+    }
+    if terminals.len() != 1 {
+        return Err("expected one terminal claim".into());
+    }
+    let claim = terminals.pop_first().unwrap();
+    if roles[claim] != "rule" {
+        return Err("claim must be a general rule".into());
+    }
+    let ancestors = |key: &String| {
+        let mut todo = reverse[key].clone();
+        let mut seen = BTreeSet::new();
+        while let Some(node) = todo.pop() {
+            if seen.insert(node) {
+                todo.extend(&reverse[node]);
+            }
+        }
+        seen
+    };
+    if ancestors(claim).len() + 1 != roles.len() {
+        return Err("closed attack cycle".into());
+    }
+    for (key, role) in roles {
+        if role == "except" && ancestors(key).contains(key) {
+            return Err(format!("exception in attack cycle at {key}"));
+        }
+    }
+    Ok(())
 }

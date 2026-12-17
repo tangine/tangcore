@@ -1,0 +1,12 @@
+## tango:Subject
+- this document is `Reject` of `demo`
+## tango:Cases
+- in case of `advance`
+  - Cycles are allowed.
+  - Alpha is 1.5.
+  - Exponent is 2.
+  1. `free` is a general rule using `score` with {value: 1.0}
+  2. `block` is a counter rule using `score` with {value: 0.8}
+  3. `noise` is a counter rule using `score` with {value: 0.4}
+  5. don't `block` when `noise`
+  6. don't `noise` when `block`

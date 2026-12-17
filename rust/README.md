@@ -171,3 +171,7 @@ paths. Parameter names are free.
 - **No type information.** Like Go's checker without go/types, names are
   matched by their written paths. A `use toulmin as t` alias for the
   toulmin types is not followed.
+
+### Case properties
+
+Before numbered statements, use `- Cycles are allowed.`, `- Alpha is 1.5.` and `- Exponent is 2.` at most once each in any order. Cases default to acyclic evaluation with alpha and exponent 1. Both accept finite positive decimals independently of cycle permission. Only rebuttal cycles reaching a single general claim are allowed.

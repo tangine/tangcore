@@ -1,5 +1,6 @@
 #include "generated.c"
 #include <assert.h>
+#include <math.h>
 
 static int sum, reads, evaluated;
 static toulmin_error *inspect_judgment(toulmin_context *ctx,toulmin_spec *const *a,size_t n,void *ud) {
@@ -63,6 +64,16 @@ int main(void) {
     assert(!tango_provide("report",c,&host) && evaluated==1 && reads==2);
     assert(!tango_provide("보고",c,&host) && evaluated==2 && reads==3);
     double v;
+    double x=.9,y=.7;
+    for(int i=0;i<100;i++) {
+        double old=x;
+        x=.9/(1+y*y/1.5);
+        y=.7/(1+old*old/1.5);
+    }
+    double expected=2/(1+x*x/1.5)-1;
+    assert(!tango_checking("scaled",c,&host,&v) && fabs(v-(2/(1+.81/1.5)-1))<1e-11);
+    assert(!tango_checking("advance",c,&host,&v) && fabs(v-expected)<1e-11);
+    assert(!tango_checking("전진",c,&host,&v) && fabs(v-expected)<1e-11);
     assert(!tango_checking("selection",c,&host,&v) && v==1);
     assert(!tango_checking("등록 여부",c,&host,&v) && v==1);
     toulmin_error *err=tango_provide("inspect",c,&host);

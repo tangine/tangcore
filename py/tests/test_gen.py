@@ -211,3 +211,79 @@ def test_judgment_inputs(tmp_path, src, prefix, ctx):
 @pytest.mark.parametrize("src", [EN, KO])
 def test_judgment_output_rejected(tmp_path, src):
     generate(tmp_path, src.replace('["tmp"]', '["judgments"]'), 1)
+
+MOTION = EN.split("- in case of")[0] + """- in case of `advance`
+  - Cycles are allowed.
+  - Alpha is 1.5.
+  - Exponent is 2.
+  1. `free` is a general rule
+  2. `obstacle` is a counter rule
+  3. `noise` is a counter rule
+  4. don't `free` when `obstacle`
+  5. don't `obstacle` when `noise`
+  6. don't `noise` when `obstacle`
+"""
+MOTION_KO = KO.split("- `good`")[0] + """- `advance` 의 경우에
+  - 지수는 2이다.
+  - 순환 가능하다.
+  - 알파는 1.5이다.
+  1. `free` 는 일반 규칙이다
+  2. `obstacle` 은 반박 규칙이다
+  3. `noise` 는 반박 규칙이다
+  4. `obstacle` 이면 `free` 무효다
+  5. `noise` 이면 `obstacle` 무효다
+  6. `obstacle` 이면 `noise` 무효다
+"""
+
+
+@pytest.mark.parametrize("source", [MOTION, MOTION_KO])
+def test_case_properties(tmp_path, source):
+    def free(c, b):
+        return 1., "road"
+
+    def obstacle(c, b):
+        return .8, None
+
+    def noise(c, b):
+        return .4, None
+
+    p = generate(tmp_path, source)(locals())
+    x, y = .9, .7
+    for _ in range(100):
+        x, y = .9 / (1 + y*y/1.5), .7 / (1 + x*x/1.5)
+    verdict, rows = p.checking_advance(MapContext())
+    assert verdict == pytest.approx(2 / (1 + x*x/1.5) - 1, abs=1e-11)
+    assert len(rows) == 1 and rows[0].evidence == "road"
+
+
+@pytest.mark.parametrize("bad", [
+    MOTION.replace("  - Cycles are allowed.\n", ""),
+    MOTION.replace("- Cycles", "1. Cycles"),
+    MOTION.replace("1.5.", "0."),
+    MOTION.replace("2.\n", "NaN.\n"),
+    MOTION.replace("1.5.", "1.5.\n  - Alpha is 3."),
+    MOTION.replace("a counter", "an except"),
+    MOTION.replace("don't `free` when `obstacle`", "don't `noise` when `obstacle`"),
+    MOTION_KO + "  - 순환 가능하다.\n",
+    MOTION_KO.replace("알파는 1.5이다.", "지수는 1.5이다."),
+])
+def test_invalid_case_properties(tmp_path, bad):
+    generate(tmp_path, bad, expected=1)
+
+
+def test_acyclic_options_are_local(tmp_path):
+    source = MOTION.split("  5.")[0].replace("  - Cycles are allowed.\n", "")
+    source = source.replace("  3. `noise` is a counter rule\n  4.", "  3.")
+    plain = source[source.index("- in case of"):].replace("advance", "plain")
+    source += plain.replace("  - Alpha is 1.5.\n  - Exponent is 2.\n", "")
+
+    def free(c, b):
+        return 1., None
+
+    def obstacle(c, b):
+        return .8, None
+
+    p = generate(tmp_path, source)({"free": free, "obstacle": obstacle})
+    ctx = MapContext()
+    assert p.checking_advance(ctx)[0] == pytest.approx(2 / (1 + .81/1.5) - 1)
+    assert p.checking_plain(ctx)[0] == pytest.approx(2 / 1.9 - 1)

@@ -209,3 +209,65 @@ fn long_judgment_paths_match_short_paths() {
     }
     assert!(values::arguments(r#"{v: judgments["case"]["unknown"]}"#, false, false).is_err());
 }
+
+#[test]
+fn case_properties() {
+    let en = r#"## tango:Subject
+- this document is `Motion` of `demo`
+## tango:Cases
+- in case of `advance`
+  - Cycles are allowed.
+  - Alpha is 1.5.
+  - Exponent is 2.
+  1. `free` is a general rule
+  2. `obstacle` is a counter rule
+  3. `noise` is a counter rule
+  4. don't `free` when `obstacle`
+  5. don't `obstacle` when `noise`
+  6. don't `noise` when `obstacle`
+"#;
+    let ko = r#"## tango:주제
+- 이 문서는 `demo` 의 `Motion` 이다
+## tango:사안
+- `advance` 의 경우에
+  - 지수는 2이다.
+  - 순환 가능하다.
+  - 알파는 1.5이다.
+  1. `free` 는 일반 규칙이다
+  2. `obstacle` 은 반박 규칙이다
+  3. `noise` 는 반박 규칙이다
+  4. `obstacle` 이면 `free` 무효다
+  5. `noise` 이면 `obstacle` 무효다
+  6. `obstacle` 이면 `noise` 무효다
+"#;
+    let code = build(en).unwrap();
+    assert_eq!(code, build(ko).unwrap());
+    assert!(code.contains("EvalMethod::Recursive,alpha:1.5,n:2.0"));
+    let dag = en
+        .split("  5.")
+        .next()
+        .unwrap()
+        .replace("  - Cycles are allowed.\n", "");
+    assert!(build(&dag)
+        .unwrap()
+        .contains("EvalMethod::Matrix,alpha:1.5,n:2.0"));
+    for bad in [
+        en.replace("  - Cycles are allowed.\n", ""),
+        en.replace(
+            "  - Cycles are allowed.",
+            "  - Cycles are allowed.\n  - Cycles are allowed.",
+        ),
+        en.replace("1.5.", "1.5.\n  - Alpha is 3."),
+        en.replace("1.5.", "0."),
+        en.replace("2.\n", "NaN.\n"),
+        en.replace("a counter", "an except"),
+        en.replace(
+            "don't `free` when `obstacle`",
+            "don't `noise` when `obstacle`",
+        ),
+        ko.replace("알파는 1.5이다.", "지수는 1.5이다."),
+        format!("{ko}  - 순환 가능하다.\n"),
+    ] {
+        assert!(build(&bad).is_err(), "{bad}");
+    }
+}

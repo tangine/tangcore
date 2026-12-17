@@ -13,13 +13,7 @@ import (
 // its own syntax errors surface) but is then rejected — do statements belong
 // in a provides body.
 func applyCaseChild(c *ast.Case, child item, path string) error {
-	if child.Text == "Cycles are allowed." {
-		if c.AllowCycles != nil {
-			return errAt(path, child.Line, diag.CodeSyntax, "duplicate Cycles are allowed.")
-		}
-		c.AllowCycles = &ast.Span{Line: child.Line, Col: child.Col, EndLine: child.Line, EndCol: child.Col + len(child.Text)}
-		return nil
-	}
+
 	if req, ok, err := parseRequireItem(child, path); err != nil {
 		return err
 	} else if ok {

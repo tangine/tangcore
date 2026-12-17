@@ -157,6 +157,17 @@ pub(super) fn parse(src: &str) -> Res<Document> {
             };
             result.map_err(|e| at(&e))?;
         } else {
+            if let Some(property) = line.strip_prefix("  - ") {
+                if sec != 4 || !numbers.is_empty() || !doc.cases.contains_key(&current) {
+                    return Err(at("expected properties before the numbered case body"));
+                }
+                if property.starts_with("~~") && property.ends_with("~~") {
+                    continue;
+                }
+                let opt = doc.options.entry(current.clone()).or_default();
+                case_property(opt, property, k).map_err(at)?;
+                continue;
+            }
             let c = captures(r"( +)([1-9][0-9]*)\. (.+)", line)
                 .ok_or_else(|| at("expected list item"))?;
             let d = c[1].len() / 2;
@@ -213,4 +224,41 @@ pub(super) fn parse(src: &str) -> Res<Document> {
         return Err("missing subject".into());
     }
     Ok(doc)
+}
+
+fn case_property(opt: &mut toulmin::EvalOption, text: &str, ko: bool) -> Result<(), &'static str> {
+    if text
+        == if ko {
+            "순환 가능하다."
+        } else {
+            "Cycles are allowed."
+        }
+    {
+        if opt.method == toulmin::EvalMethod::Recursive {
+            return Err("duplicate cycle permission");
+        }
+        opt.method = toulmin::EvalMethod::Recursive;
+        return Ok(());
+    }
+    let m = pair(
+        r"(Alpha|Exponent) is ([0-9]+(?:\.[0-9]+)?)\.",
+        r"(알파는|지수는) ([0-9]+(?:\.[0-9]+)?)이다\.",
+        text,
+        ko,
+    )
+    .ok_or("invalid case property")?;
+    let slot = if matches!(m[1].as_str(), "Alpha" | "알파는") {
+        &mut opt.alpha
+    } else {
+        &mut opt.n
+    };
+    if *slot != 0.0 {
+        return Err("duplicate case property");
+    }
+    *slot = m[2]
+        .parse::<f64>()
+        .ok()
+        .filter(|v| v.is_finite() && *v > 0.0)
+        .ok_or("expected finite positive decimal")?;
+    Ok(())
 }

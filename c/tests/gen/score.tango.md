@@ -14,6 +14,22 @@
   1. `passed` is a general rule checking `good` for all `item` in ctx["items"]
 - in case of `one good`
   1. `passed` is a general rule checking `good` for any `item` in ctx["items"]
+- in case of `advance`
+  - Cycles are allowed.
+  - Alpha is 1.5.
+  - Exponent is 2.
+  1. `free` is a general rule using `score` with {value: 1.0}
+  2. `block` is a counter rule using `score` with {value: 0.8}
+  3. `noise` is a counter rule using `score` with {value: 0.4}
+  4. don't `free` when `block`
+  5. don't `block` when `noise`
+  6. don't `noise` when `block`
+- in case of `scaled`
+  - Alpha is 1.5.
+  - Exponent is 2.
+  1. `free` is a general rule using `score` with {value: 1.0}
+  2. `block` is a counter rule using `score` with {value: 0.8}
+  3. don't `free` when `block`
 ## tango:Provides
 - provides `inspect`
   1. `items` is required

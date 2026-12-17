@@ -1,6 +1,7 @@
 """Normalize the Korean and English rule, case and action forms."""
 
 from dataclasses import dataclass
+import math
 import re
 
 from toulmin import CtxRef
@@ -167,11 +168,27 @@ def required(text, ko):
     return m[1] if m else None
 
 
+def _property(child, ko, options):
+    if child.text == ("순환 가능하다." if ko else "Cycles are allowed."):
+        unique(options, "cycles", True)
+        return
+    pattern = (r"(알파는|지수는) ([0-9]+(?:\.[0-9]+)?)이다\." if ko else
+               r"(Alpha|Exponent) is ([0-9]+(?:\.[0-9]+)?)\.")
+    m = re.fullmatch(pattern, child.text)
+    if not m or not math.isfinite(value := float(m[2])) or value <= 0:
+        raise ValueError(f"{child.where}: invalid case property {child.text}")
+    unique(options, "alpha" if m[1] in ("알파는", "Alpha") else "n", value)
+
+
 def case(items, ko, aliases):
+    options = {}
     nodes, edges = {}, []
     for child in items:
         if child.children:
             raise ValueError(f"{child.where}: unexpected case children")
+        if not child.number:
+            _property(child, ko, options)
+            continue
         if required(child.text, ko):
             continue
         links = edge(child.text, ko)
@@ -182,7 +199,7 @@ def case(items, ko, aliases):
     for src, dst, _ in edges:
         if src not in nodes or dst not in nodes:
             raise ValueError(f"unknown edge {src} -> {dst}")
-    return nodes, edges
+    return nodes, edges, options
 
 
 def action(text, ko, aliases):

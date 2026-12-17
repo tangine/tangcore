@@ -4,6 +4,7 @@ package ko
 
 import (
 	"github.com/geul-org/gogeul/pkg/toulmin"
+	"strconv"
 
 	"github.com/toulminhq/tangocore/go/pkg/ast"
 	"github.com/toulminhq/tangocore/go/pkg/tangeul/doc"
@@ -41,6 +42,12 @@ func (KoCodec) RenderStmt(d *doc.Doc, ref doc.StmtRef) (string, error) {
 		return renderFieldKo(v), nil
 	case ast.InlineRule:
 		return renderInlineRuleKo(v)
+	case float64:
+		prefix := "알파는 "
+		if ref.Path[1] == 7 {
+			prefix = "지수는 "
+		}
+		return prefix + strconv.FormatFloat(v, 'f', -1, 64) + "이다.", nil
 	case ast.Span:
 		return "순환 가능하다.", nil
 	case ast.Case:

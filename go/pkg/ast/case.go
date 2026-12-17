@@ -5,6 +5,10 @@ package ast
 // Case is a single "in case of `name`" block: a judgment graph with
 // nodes, defeat edges, and attached execution edges.
 type Case struct {
+	Alpha       float64     `json:"alpha,omitempty"`
+	N           float64     `json:"n,omitempty"`
+	AlphaSpan   Span        `json:"alphaSpan,omitzero"`
+	NSpan       Span        `json:"nSpan,omitzero"`
 	AllowCycles *Span       `json:"allowCycles,omitempty"` // location of the explicit, case-local opt-in
 	Name        string      `json:"name"`
 	Requires    []Require   `json:"requires,omitempty"`

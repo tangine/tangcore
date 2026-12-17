@@ -5,10 +5,10 @@ package gen
 import "strings"
 
 // writeCaseHelper delegates the case verdict and evidence to the engine.
-func writeCaseHelper(w *strings.Builder, trace bool, cyclic ...bool) {
-	cycles := len(cyclic) > 0 && cyclic[0]
-	if cycles {
-		w.WriteString("var tangoCaseMethods = make(map[*toulmin.Graph]toulmin.EvalMethod)\n\n")
+func writeCaseHelper(w *strings.Builder, trace bool, configured ...bool) {
+	options := len(configured) > 0 && configured[0]
+	if options {
+		w.WriteString("var tangoCaseOptions = make(map[*toulmin.Graph]toulmin.EvalOption)\n\n")
 	}
 	// Register graph pointers in init functions: a graph builder can itself
 	// reference a checking wrapper, so a map literal can form an init cycle.
@@ -16,16 +16,18 @@ func writeCaseHelper(w *strings.Builder, trace bool, cyclic ...bool) {
 		w.WriteString("var tangoTracedCases = make(map[*toulmin.Graph]bool)\n\n")
 	}
 	w.WriteString(`func tangoCaseVerdict(g *toulmin.Graph, ctx toulmin.Context) (float64, any, error) {
-	return g.Evaluate(ctx`)
-	if trace || cycles {
-		w.WriteString(", toulmin.EvalOption{")
+`)
+	if options {
+		w.WriteString("\topt := tangoCaseOptions[g]\n")
 		if trace {
-			w.WriteString("Trace: tangoTracedCases[g],")
+			w.WriteString("\topt.Trace = tangoTracedCases[g]\n")
 		}
-		if cycles {
-			w.WriteString("Method: tangoCaseMethods[g],")
+		w.WriteString("\treturn g.Evaluate(ctx, opt")
+	} else {
+		w.WriteString("\treturn g.Evaluate(ctx")
+		if trace {
+			w.WriteString(", toulmin.EvalOption{Trace: tangoTracedCases[g],}")
 		}
-		w.WriteString("}")
 	}
 	w.WriteString(`)
 }

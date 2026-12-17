@@ -120,6 +120,7 @@ struct Document {
     definitions: BTreeMap<String, String>,
     rules: BTreeMap<String, Call>,
     cases: BTreeMap<String, Vec<Line>>,
+    options: BTreeMap<String, toulmin::EvalOption>,
     endpoints: BTreeMap<String, Vec<Line>>,
     internal: Vec<internal::Trigger>,
 }

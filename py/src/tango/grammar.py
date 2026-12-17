@@ -77,8 +77,11 @@ def sections(path):
             "Provides",
             "Internal",
         )
+        previous = parent.children[-1].number if parent.children else 0
+        if section == "Cases" and not previous and m[2] is None:
+            ordered = False  # leading case properties use bullets
         if (m[2] is not None) != ordered or (
-            ordered and number != len(parent.children) + 1
+            ordered and number != previous + 1
         ):
             raise ValueError(f"{where}: wrong list marker or numbering")
         parent.children.append(item)

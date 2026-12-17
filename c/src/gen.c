@@ -17,7 +17,8 @@ typedef struct {
     char *op, *name, *fn, *pkg, *check, *list, *item, *once, *args, *target;
     int line, depth, ref, from, to, end, quant, negate, gate, percent, argc, mark, term;
     bool list_arg;
-    double weight;
+    double weight, alpha, exponent;
+    bool cycles;
 } statement;
 
 typedef struct {
@@ -485,6 +486,33 @@ static void action(parser *p, statement *s) {
     if (once) s->once=keep(p,xasprintf("once:%s.%s#%d",p->subject,p->code[p->parent].name,n));
 }
 
+static void case_property(parser *p, const char *text) {
+    statement *head = p->code + p->parent;
+    if (p->parent != p->n) { fail(p,"case properties precede numbered steps"); return; }
+    if (eq(text,p->ko?"순환 가능하다.":"Cycles are allowed.")) {
+        if (head->cycles) fail(p,"duplicate cycle declaration");
+        head->cycles=true;
+        return;
+    }
+    const char *prefix[] = {p->ko?"알파는 ":"Alpha is ",p->ko?"지수는 ":"Exponent is "};
+    for (int i=0;i<2;i++) {
+        if (!has_prefix(text,prefix[i])) continue;
+        double *slot=i?&head->exponent:&head->alpha;
+        if (*slot) { fail(p,"duplicate case property"); return; }
+        const char *num=text+strlen(prefix[i]), *end=num+strspn(num,"0123456789");
+        if (end==num) break;
+        if (*end=='.' && isdigit((unsigned char)end[1])) {
+            end++;
+            end+=strspn(end,"0123456789");
+        }
+        if (!eq(end,p->ko?"이다.":".")) break;
+        *slot=strtod(num,NULL);
+        if (!isfinite(*slot) || *slot<=0) fail(p,"expected positive finite decimal");
+        return;
+    }
+    fail(p,"invalid case property");
+}
+
 static void line(parser *p, char *raw) {
     static const char *en[] = {"","Subject","See","Definitions","Rules","Cases","Provides","Internal"};
     static const char *ko[] = {"","주제","참조","정의","규칙","사안","업무","내부"};
@@ -504,6 +532,10 @@ static void line(parser *p, char *raw) {
     int indent=(int)(a-raw);
     if (!indent && !has_prefix(a,"- ")) {
         if (isdigit((unsigned char)*a)) fail(p,"step must be indented");
+        return;
+    }
+    if (indent==2 && p->parent && p->section==5 && has_prefix(a,"- ")) {
+        case_property(p,a+2);
         return;
     }
     if (indent && (!p->parent || (indent%2) || !isdigit((unsigned char)*a))) {
@@ -618,6 +650,56 @@ static void visit(parser *p, int i) {
     for (int j=i+1;j<s->end;j++) if (p->code[j].ref) visit(p,p->code[j].ref);
     s->mark=2;
 }
+/* Peel terminal nodes to detect cycles. With cycles enabled, require
+   reverse reachability from the sole claim and exclude exception cycles. */
+static void check_edges(parser *p,int start,const char *kind) {
+    statement *a=p->code;
+    int end=a[start].end;
+    bool cycles=a[start].cycles && eq(kind,"attack");
+    int *seen=xrealloc(NULL,(size_t)(end-start)*sizeof *seen);
+    int count=0, claim=0;
+    for (int i=start+1;i<end;i++) {
+        seen[i-start]=0;
+        if (!node(a+i)) continue;
+        bool terminal=true;
+        for (int j=start+1;j<end;j++)
+            if (eq(a[j].op,kind) && a[j].from==i) terminal=false;
+        if (terminal) { seen[i-start]=1; count++; claim=i; }
+    }
+    if (cycles && (count!=1 || !eq(a[claim].op,"general"))) fail(p,"expected one terminal general rule");
+    bool changed=true;
+    while (changed) {
+        changed=false;
+        for (int i=start+1;i<end;i++) {
+            if (!node(a+i) || seen[i-start]) continue;
+            bool ready=!cycles;
+            for (int j=start+1;j<end;j++) {
+                if (!eq(a[j].op,kind) || a[j].from!=i) continue;
+                if (cycles && seen[a[j].to-start]) ready=true;
+                if (!cycles && !seen[a[j].to-start]) ready=false;
+            }
+            if (ready) { seen[i-start]=1; changed=true; }
+        }
+    }
+    for (int i=start+1;i<end;i++)
+        if (node(a+i) && !seen[i-start]) fail(p,"forbidden or closed cycle");
+    for (int i=start+1;cycles && i<end;i++) {
+        if (!eq(a[i].op,"except")) continue;
+        memset(seen,0,(size_t)(end-start)*sizeof *seen);
+        seen[i-start]=1;
+        changed=true;
+        while (changed && !p->failed) {
+            changed=false;
+            for (int j=start+1;j<end;j++) {
+                if (!eq(a[j].op,kind) || !seen[a[j].from-start]) continue;
+                if (a[j].to==i) fail(p,"exception in cycle");
+                if (!seen[a[j].to-start]) {seen[a[j].to-start]=1; changed=true;}
+            }
+        }
+    }
+    free(seen);
+}
+
 static void validate(parser *p) {
     int parent=0;
     for (int i=1;i<=p->n && !p->failed;i++) {
@@ -647,7 +729,12 @@ static void validate(parser *p) {
         }
     }
     if (!parent || !p->subject) fail(p,"missing subject or case/endpoint");
-    for (int i=1;i<=p->n && !p->failed;i++) if (eq(p->code[i].op,"case")) visit(p,i);
+    for (int i=1;i<=p->n && !p->failed;i++) if (eq(p->code[i].op,"case")) {
+        p->line=p->code[i].line;
+        check_edges(p,i,"attack");
+        check_edges(p,i,"supersede");
+        visit(p,i);
+    }
 }
 
 static void emit(parser *p, FILE *out) {
@@ -664,6 +751,8 @@ static void emit(parser *p, FILE *out) {
             "     .ref=%d, .from=%d, .to=%d, .end=%d, .quant=%d, .negate=%d, .gate=%d, .percent=%d, .weight=%.17g",
             quote(p,s->op),quote(p,s->name),quote(p,s->fn),quote(p,s->list),quote(p,s->item),quote(p,s->once),
             s->ref,s->from,s->to,s->end,s->quant,s->negate,s->gate,s->percent,s->weight);
+        if (eq(s->op,"case")) fprintf(out,", .options={.method=%s,.alpha=%.17g,.n=%.17g}",
+                s->cycles?"TOULMIN_RECURSIVE":"TOULMIN_MATRIX",s->alpha,s->exponent);
         if (s->pkg) fprintf(out,", .registry=&tangostd_%s_funcs, .binding=\"tangostd/%s\"",s->pkg,s->pkg);
         else if (s->fn) fprintf(out,", .binding=%s",quote(p,keep(p,xasprintf("host/%s",s->fn))));
         if (s->argc) fprintf(out,", .argc=%d, .args=tg_args%d",s->argc,i);

@@ -17,6 +17,12 @@ func indexCaseRefs(idx map[int]doc.StmtRef, ci int, c ast.Case) {
 	if c.AllowCycles != nil {
 		idx[c.AllowCycles.Line] = doc.StmtRef{Sec: toulmin.SectionCases, Path: []int{ci, 5, 0}}
 	}
+	if c.Alpha != 0 {
+		idx[c.AlphaSpan.Line] = doc.StmtRef{Sec: toulmin.SectionCases, Path: []int{ci, 6, 0}}
+	}
+	if c.N != 0 {
+		idx[c.NSpan.Line] = doc.StmtRef{Sec: toulmin.SectionCases, Path: []int{ci, 7, 0}}
+	}
 	for si, req := range c.Requires {
 		idx[req.Line] = doc.StmtRef{Sec: toulmin.SectionCases, Path: []int{ci, 0, si}}
 	}

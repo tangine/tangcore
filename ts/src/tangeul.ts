@@ -1,4 +1,4 @@
-export interface Line { text: string; line: number; children: Line[] }
+export interface Line { property?: boolean; text: string; line: number; children: Line[] }
 
 const names: Record<string, string> = {
   주제: "Subject", 참조: "See", 정의: "Definitions", 규칙: "Rules", 사안: "Cases", 업무: "Provides", 내부: "Internal",
@@ -8,7 +8,7 @@ const order = Object.values(names);
 export function readSections(source: string): Map<string, Line[]> {
   const sections = new Map<string, Line[]>();
   let section = "", last = -1, fence = "";
-  let stack: { indent: number; children: Line[] }[] = [];
+  let stack: { indent: number; numbered?: number; children: Line[] }[] = [];
   for (const [i, raw] of source.split(/\r?\n/).entries()) {
     const line = i + 1;
     const marker = raw.match(/^\s*(```+|~~~+)/)?.[1];
@@ -37,12 +37,14 @@ export function readSections(source: string): Map<string, Line[]> {
     }
     while (stack.at(-1)!.indent >= spaces.length) stack.pop();
     const parent = stack.at(-1)!;
+    const property = section === "Cases" && spaces.length === 2 && bullet === "-" && !parent.numbered;
     if (spaces.length !== parent.indent + (parent.indent < 0 ? 1 : 2) ||
-        bullet !== (spaces.length ? (parent.children.length + 1) + "." : "-")) {
+        !property && bullet !== (spaces.length ? ((parent.numbered ?? 0) + 1) + "." : "-")) {
       throw new Error(`line ${line}: invalid indentation or numbering`);
     }
     const children: Line[] = [];
-    parent.children.push({ text, line, children });
+    if (!property) parent.numbered = (parent.numbered ?? 0) + 1;
+    parent.children.push({ property, text, line, children });
     stack.push({ indent: spaces.length, children });
   }
   if (sections.has("Cases") && !sections.get("Cases")!.length) throw new Error("empty Cases section");
