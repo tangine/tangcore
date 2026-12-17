@@ -51,6 +51,7 @@ static const char *const not_emitted[] = {
     "TSV-018", /* Go-only Go-safety check, not ported to C yet */
     "TSV-019", /* Go-only Go-safety check, not ported to C yet */
     "TSV-020", /* Go-only Go-safety check, not ported to C yet */
+    "TSV-021", /* Go DoFunc HTTP status analysis */
 };
 
 typedef struct run_result { int code; char *out, *err; } run_result;
@@ -272,7 +273,7 @@ static void test_codes(void) {
     }
     if (cur) strvec_push(cur_retired ? &retired : &live, cur);
     size_t ne = sizeof emitted / sizeof emitted[0], nn = sizeof not_emitted / sizeof not_emitted[0];
-    CHECK(live.n + retired.n == 26, "codes.yaml has %zu codes", live.n + retired.n);
+    CHECK(live.n + retired.n == 27, "codes.yaml has %zu codes", live.n + retired.n);
     for (size_t i = 0; i < ne; i++)
         CHECK(in((const char *const *)live.v, live.n, emitted[i]), "emitted %s is not a live code of codes.yaml", emitted[i]);
     for (size_t i = 0; i < nn; i++) {
