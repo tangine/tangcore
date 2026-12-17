@@ -13,4 +13,5 @@ var Funcs = map[string]any{
 	"Sum":            nil,
 	"Tune":           nil,
 	"hasList":        nil,
+	"overLimit":      nil,
 }

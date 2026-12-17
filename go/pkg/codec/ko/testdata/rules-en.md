@@ -14,4 +14,5 @@
 ## tango:Cases
 - in case of `승인 가능`
   1. `신용 충분` is a general rule
-  2. `우대 대상` is a general rule
+- in case of `우대 가능`
+  1. `우대 대상` is a general rule

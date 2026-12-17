@@ -12,7 +12,7 @@ import (
 func TestDiagnoseInPackage(t *testing.T) {
 	doc := &ast.Document{Path: "a.md", Package: "p", Subject: "a",
 		Sees: []ast.See{{Alias: "adm", Package: "admin", Line: 2}},
-		Cases: []ast.Case{{Name: "c", Line: 5, Nodes: []ast.Node{
+		Cases: []ast.Case{{Name: "c", Line: 5, Attacks: []ast.Attack{{Attacker: "m", Target: "n"}}, Nodes: []ast.Node{
 			{Name: "n", Checking: &ast.Ref{Name: "sibling"}, Line: 6},
 			{Name: "m", Checking: &ast.Ref{Alias: "adm", Name: "ok"}, Line: 7},
 		}}},

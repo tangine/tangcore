@@ -35,15 +35,20 @@
   6. `내부 IP` attacks `IP 차단` with force 0.5
   7. `내부 IP` supersedes `소스에 없음`
   8. `소스에 없음` is a counter rule
+  9. don't `신용 충분` when `소스에 없음`
 - in case of `관리 가능`
   1. `접근` is a general rule checking `접근 가능`
   2. `관리자 판정` is a general rule checking `관리자`.`관리 가능`
   3. `규정` is a counter rule checking `접근 가능` with `차단 목록` grounded on `source-body`
+  4. don't `접근` when `규정`
+  5. don't `관리자 판정` when `접근`
 - in case of `순서 판정`
   1. `우선 1` is a general rule
   2. `우선 2` is a general rule
   3. `우선 3` is a general rule
   4. supersede in order: `우선 1` > `우선 2` > `우선 3`
+  5. don't `우선 1` when `우선 2`
+  6. don't `우선 1` when `우선 3`
 
 ## tango:Provides
 - provides `접근`

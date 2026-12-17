@@ -10,13 +10,13 @@ import (
 )
 
 func TestValidationErrs(t *testing.T) {
-	clean := &ast.Document{Path: "v.md", Package: "p", Subject: "v", Cases: []ast.Case{{Name: "c", Line: 2}}}
+	clean := &ast.Document{Path: "v.md", Package: "p", Subject: "v", Cases: []ast.Case{{Name: "c", Line: 2, Nodes: []ast.Node{{Name: "ok"}}}}}
 	if errs := validationErrs(clean, nil); len(errs) != 0 {
 		t.Fatalf("clean document: %v", errs)
 	}
 	bad := &ast.Document{Path: "v.md", Package: "p", Subject: "v",
 		Sees:  []ast.See{{Alias: "a b", Package: "x/ab", Line: 1}},
-		Cases: []ast.Case{{Name: "c", Line: 2}, {Name: "c", Line: 3}},
+		Cases: []ast.Case{{Name: "c", Line: 2, Nodes: []ast.Node{{Name: "ok"}}}, {Name: "c", Line: 3, Nodes: []ast.Node{{Name: "ok"}}}},
 	}
 	errs := validationErrs(bad, nil)
 	if len(errs) != 2 || errs[0].(diag.Diagnostic).Code != diag.CodeDuplicateName || errs[1].(diag.Diagnostic).Code != diag.CodeAliasIdent {

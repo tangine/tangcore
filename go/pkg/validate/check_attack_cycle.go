@@ -13,17 +13,18 @@ func checkAttackCycle(doc *ast.Document) []error {
 	var errs []error
 	for _, c := range doc.Cases {
 		edges := caseAttackEdges(c)
-		lines := caseNodeLineIndex(c)
+		var invalid []error
 		if c.AllowCycles != nil {
-			if invalid := checkExceptionCycles(doc.Path, c, edges); len(invalid) > 0 {
-				errs = append(errs, invalid...)
-			} else {
-				errs = append(errs, checkCycleExit(doc.Path, c, edges)...)
-			}
-			continue
+			invalid = checkExceptionCycles(doc.Path, c, edges)
+		} else {
+			lines := caseNodeLineIndex(c)
+			label := fmt.Sprintf("case %q: don't", c.Name)
+			invalid = detectNameCycles(doc.Path, label, caseNodeNames(c), edges, func(name string) ast.Span { return lines[name] })
 		}
-		label := fmt.Sprintf("case %q: don't", c.Name)
-		errs = append(errs, detectNameCycles(doc.Path, label, caseNodeNames(c), edges, func(name string) ast.Span { return lines[name] })...)
+		if len(invalid) == 0 {
+			invalid = checkCycleExit(doc.Path, c, edges)
+		}
+		errs = append(errs, invalid...)
 	}
 	return errs
 }

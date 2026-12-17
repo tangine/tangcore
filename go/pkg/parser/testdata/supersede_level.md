@@ -10,3 +10,5 @@
   2. `overdrawn` is a counter rule using `policy`.`IsOverdrawn`, level fail
   3. `pending` is a counter rule using `policy`.`IsPending`, level review
   4. `overdrawn` supersedes `pending`
+  5. don't `has license` when `pending`
+  6. don't `has license` when `overdrawn`

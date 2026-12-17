@@ -16,7 +16,7 @@ func TestGenerateHostRuleBinding(t *testing.T) {
 		"## tango:See\n- see `ratchet` from `example/ratchet`\n\n" +
 		"## tango:Definitions\n- `max attempts` means 3 as `ratchet`.`NewMaxAttempts`\n\n" +
 		"## tango:Rules\n- `tries exhausted` uses `ratchet`.`triesExhausted` with `max attempts`\n\n" +
-		"## tango:Cases\n- in case of `gate`\n  1. `tries exhausted` is a counter rule, level fail\n"
+		"## tango:Cases\n- in case of `gate`\n  1. `tries exhausted` is a counter rule, level fail\n  2. `eligible` is a general rule\n  3. don't `eligible` when `tries exhausted`\n"
 	dir := t.TempDir()
 	writeFuncsStubs(t, dir, map[string][]string{"example/ratchet": {"triesExhausted"}})
 	doc, err := parser.ParseSource(src, filepath.Join(dir, "gate.md"))

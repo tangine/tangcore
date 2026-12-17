@@ -1,5 +1,5 @@
-//ff:func feature=tango type=validator control=iteration dimension=1
-//ff:what checkCycleExit — reject attack cycles without a path to a terminal rule
+//ff:func feature=tango type=validator control=iteration dimension=2
+//ff:what checkCycleExit — require a single reachable general claim in every case
 package validate
 
 import (
@@ -17,17 +17,17 @@ func checkCycleExit(path string, c ast.Case, edges map[string][]string) []error 
 	seen := make(map[string]bool, len(c.Nodes))
 	queue := make([]string, 0, len(c.Nodes))
 	for _, n := range c.Nodes {
-		if len(edges[n.Name]) == 0 {
+		if len(edges[n.Name]) == 0 && !seen[n.Name] {
 			seen[n.Name] = true
 			queue = append(queue, n.Name)
 		}
 	}
 	if len(queue) != 1 {
-		return []error{errAt(path, caseAt(c), diag.CodeCycle, "case %q: cycle permission requires exactly one terminal claim, found %d", c.Name, len(queue))}
+		return []error{errAt(path, caseAt(c), diag.CodeCycle, "case %q: expected exactly one terminal claim, found %d %q; connect nodes with attacks or split independent claims into separate cases", c.Name, len(queue), queue)}
 	}
 	for _, n := range c.Nodes {
 		if n.Name == queue[0] && n.Role != ast.GeneralRule {
-			return []error{errAt(path, orStmt(n.NameSpan, nodeAt(n)), diag.CodeCycle, "case %q: the terminal claim outside a cycle must be a general rule", c.Name)}
+			return []error{errAt(path, orStmt(n.NameSpan, nodeAt(n)), diag.CodeCycle, "case %q: terminal claim %q must be a general rule", c.Name, n.Name)}
 		}
 	}
 	for head := 0; head < len(queue); head++ {

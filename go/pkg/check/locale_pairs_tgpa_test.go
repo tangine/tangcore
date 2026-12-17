@@ -40,7 +40,7 @@ func localePairsTGPa() []localePair {
 		{code: "TGP-011", sub: "011 internal empty", want: "TGP-011", ko: kh + kr + kc + "\n## tango:내부\n- start 발생 시\n", en: eh + er + ec + "\n## tango:Internal\n- on start\n", koAt: "15:3", enAt: "15:3"},
 		{code: "TGP-011", sub: "011 struct empty", want: "TGP-011", ko: kh + "## tango:정의\n- `x` 는 다음을 뜻한다\n\n" + kr + kc, en: eh + "## tango:Definitions\n- `x` means\n\n" + er + ec, koAt: "8:3", enAt: "8:3"},
 		{code: "TGP-011", sub: "011 struck only", want: "TGP-011", ko: kh + kr + kc + ke + "  1. ~~`f`.`G` 한다~~\n", en: eh + er + ec + ee + "  1. ~~do `f`.`G`~~\n", koAt: "15:3", enAt: "15:3"},
-		{code: "TGP-011", sub: "011 case empty", want: "", ko: kh + kr + "## tango:사안\n- `C` 의 경우에\n", en: eh + er + "## tango:Cases\n- in case of `C`\n", koAt: "", enAt: ""},
+		{code: "TGP-011", sub: "011 case empty", want: "TGV-027", ko: kh + kr + "## tango:사안\n- `C` 의 경우에\n", en: eh + er + "## tango:Cases\n- in case of `C`\n", koAt: "11:3", enAt: "11:3"},
 		{code: "TGP-007", sub: "007 shallower", want: "TGP-007", ko: kh + kr + "## tango:사안\n- `C` 의 경우에\n    1. `r` 은 일반 규칙이다\n  2. `s` 는 일반 규칙이다\n", en: eh + er + "## tango:Cases\n- in case of `C`\n    1. `r` is a general rule\n  2. `s` is a general rule\n", koAt: "13:6", enAt: "13:6"},
 		{code: "TGP-012", sub: "012 empty name", want: "TGP-012", ko: kh + kr + "## tango:사안\n- `` 의 경우에\n  1. `r` 은 일반 규칙이다\n", en: eh + er + "## tango:Cases\n- in case of ``\n  1. `r` is a general rule\n", koAt: "11:3", enAt: "11:3"},
 		{code: "TGP-012", sub: "012 lead space", want: "TGP-012", ko: kh + kr + "## tango:사안\n- ` C` 의 경우에\n  1. `r` 은 일반 규칙이다\n", en: eh + er + "## tango:Cases\n- in case of ` C`\n  1. `r` is a general rule\n", koAt: "11:3", enAt: "11:3"},

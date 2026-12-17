@@ -162,7 +162,7 @@
   summary: "node variable shadowing a later identifier in the case builder"
 - code: TGV-027
   name: CodeCycle
-  summary: "checking, attack or supersede cycle"
+  summary: "invalid terminal claim or checking, attack or supersede cycle"
 - code: TGV-028
   name: CodeRefKind
   summary: "a TANGO-package alias calls a function, or a Go-package alias judges a case"

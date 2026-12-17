@@ -31,7 +31,7 @@ const (
 	CodeNamelessIdentifier = "TGV-024" // name that leaves no Go identifier
 	CodeIdentCollision     = "TGV-025" // two names that become the same Go identifier
 	CodeNodeShadow         = "TGV-026" // node variable shadowing a later identifier in the case builder
-	CodeCycle              = "TGV-027" // checking, attack or supersede cycle
+	CodeCycle              = "TGV-027" // invalid terminal claim or checking, attack or supersede cycle
 	CodeRefKind            = "TGV-028" // a TANGO-package alias calls a function, or a Go-package alias judges a case
 	CodePackageMismatch    = "TGV-029" // documents of one directory declare different package names
 	CodePackageDuplicate   = "TGV-030" // a case, definition, rule or endpoint name declared by two documents of one package

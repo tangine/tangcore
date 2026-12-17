@@ -34,7 +34,7 @@ func writeGenTree(t *testing.T, module bool) string {
 			"## tango:Cases\n" +
 			"- in case of `can order`\n" +
 			"  1. `solvent` is a general rule checking `bank`.`solvent`\n" +
-			"  2. `paid` is a general rule checking `결제 가능`\n\n" +
+			"- in case of `payment confirmed`\n  1. `paid` is a general rule checking `결제 가능`\n\n" +
 			"## tango:Provides\n" +
 			"- provides `place order`\n" +
 			"  1. do `reserve` when `can order`\n",

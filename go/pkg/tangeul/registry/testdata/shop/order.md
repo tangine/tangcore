@@ -11,8 +11,10 @@
 ## tango:Cases
 - in case of `placed`
   1. `pay ok` is a general rule checking `paid`
-  2. `approval` is a general rule checking `adm`.`approved`
-  3. `logged` is a general rule checking `log`.`seen`
+- in case of `approval status`
+  1. `approval` is a general rule checking `adm`.`approved`
+- in case of `logged status`
+  1. `logged` is a general rule checking `log`.`seen`
 
 ## tango:Provides
 - provides `order`

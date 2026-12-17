@@ -31,7 +31,7 @@ func TestValidateCycleDeterminism(t *testing.T) {
 			name: "supersede cycle names its case",
 			src: head +
 				"- in case of `c1`\n  1. `a` is a general rule using `m`.`isA`\n  2. `b` is a counter rule using `m`.`isB`\n" +
-				"  3. `a` supersedes `b`\n  4. `b` supersedes `a`\n",
+				"  3. `a` supersedes `b`\n  4. `b` supersedes `a`\n  5. don't `a` when `b`\n",
 			want: "cyc.md:9: case \"c1\": supersedes cycle detected at \"a\": \"a\" -> \"b\" -> \"a\"",
 		},
 	}
