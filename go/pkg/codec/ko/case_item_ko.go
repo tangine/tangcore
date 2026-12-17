@@ -10,7 +10,7 @@ import (
 
 // caseItemKo parses one 사안 body item: the form selected by caseFormKo is
 // matched against its pattern and the result appended onto c. It returns the
-// slot kind (0 require, 1 node, 2 attack, 4 supersede). An execution
+// slot kind (0 require, 1 node, 2 attack, 4 supersede, 5 cycle permission). An execution
 // statement is a removed form in a case; an item of no form is unknown.
 func caseItemKo(c *ast.Case, it scan.Item, path string) (int, error) {
 	if it.Text == "순환 가능하다." {

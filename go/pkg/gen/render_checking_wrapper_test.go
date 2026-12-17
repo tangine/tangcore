@@ -1,5 +1,5 @@
 //ff:func feature=tango type=codegen control=sequence dimension=1
-//ff:what TestRenderCheckingWrapper — tests renderCheckingWrapper emits the case rule func body (max verdict, results; panic on error)
+//ff:what TestRenderCheckingWrapper — tests renderCheckingWrapper emits the case rule func body (claim verdict, evidence; panic on error)
 package gen
 
 import (

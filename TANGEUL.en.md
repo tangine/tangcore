@@ -304,7 +304,7 @@ evaluation time.
 
 `checking <case>` is **judgment composition** — using another case's verdict as a rule. It **compiles to Evaluate** and fires no side effects. Circular references are forbidden. The target is a `CASE_REF` (the same grammar as `FUNC_REF`): a bare local `` `case` `` names a case in the same document or, failing that, in another document of the same package, and an alias-qualified `` `alias`.`case` `` names a case of another TANGO package reached through a See-declared local alias. A cross-document reference **compiles to a Go cross-package call fixed at `gen` time**: `gen` emits `` `alias`.`Checking<Case>` `` — a call into the exported wrapper the referenced document's own `gen` output publishes for that case — and adds an import of the referenced document's generated package (its import path derived by the registry from the referenced package directory; see §References). Every case is externally addressable, so a document exports a `Checking<Case>` wrapper for **each** of its cases, whether or not it checks them itself. Cross-document cycles (A's case checks B's case checks A's case) are rejected by the package check (`registry.DiagnosePackage`, TGV-027) before `gen` runs. (The `.geul` stream cannot yet carry a cross-document reference — see the note under §Node registration.)
 
-> **Implementation note (case composition rule)**: a case may have multiple warrants (`general rule`). The "case's judgment" that `checking` references is composed by the following rule — among a case's Evaluate results, **if one or more warrants prevail (verdict > 0), the case is established**. `until` (§Internal) and the condition of a `do` statement (§Provides) use the same rule — equivalently, the case's verdict (the maximum verdict among its general rules, `−1` if none) is `> 0`. A `checking` node preserves the graded verdict. If evaluating the checked case fails (a rule panics or returns an out-of-range verdict), the generated wrapper does not fold the failure into `−1`; it re-raises it, and the calling graph's `Evaluate`/`Run` returns that error.
+> **One claim per Go case.** Every node must have an attack path to the same terminal general rule. Its continuous verdict supplies the case judgment for `checking`, `until` and conditional steps. Put independent claims in separate cases.
 
 ### Judgment terms — applies, prevails, a_eff
 
@@ -313,7 +313,7 @@ Three distinct conditions are used below; the word "Active" alone is not used fo
 | Term | Condition | Engine | Used for |
 |---|---|---|---|
 | **applies** | the rule's own verdict `v > −1` | `TraceEntry.Activated` | an attacker contributes only while it applies; a node that does not apply is `−1` and its attackers are not evaluated |
-| **prevails** | applies **and** final verdict `> 0` (certainty above 50%) | `Activated && Verdict > 0` | a case is established (`checking`, `until`, the condition of a `do` statement) when one of its warrants prevails |
+| **prevails** | applies **and** final verdict `> 0` (certainty above 50%) | `Activated && Verdict > 0` | a case is established (`checking`, `until`, the condition of a `do` statement) when its single claim prevails |
 | **effective applicability `a_eff`** | `a_eff = (v+1)/2 · Π_except (1 − F·(v_j+1)/2)` | `EvalResult.Applicability` | a superseder excludes while its `a_eff > 0` |
 
 The verdict of a node with own verdict `v`, qualifier `q`, rebuttals `j ∈ R` and exceptions `k ∈ E` (each with attack force `F`, default 1, and each counted only while it applies) is
@@ -373,7 +373,24 @@ expanded pairs.
 Like defeat edges, supersede edges must reference nodes registered in the same
 case and must not form a cycle (validated independently of the Attacks graph).
 
-> **Acyclicity constraint**: Cases must always be an **acyclic DAG** (enforced by the engine's `detectCycle`). `checking` composition must not form a cycle, and **repetition does not belong in Cases** — Provides iterates lists and Internal handles ticks. `tango check md` reports every independent cycle, in document declaration order, with its path; a `don't` or `supersedes` cycle is prefixed with its case (`case "c": supersedes cycle detected at "z": "z" -> "w" -> "z"`).
+### Rebuttal cycles (Go)
+
+Cases are acyclic by default. Add `Cycles are allowed.` once inside a case to enable internal rebuttal cycles for that case alone.
+
+```markdown
+- in case of `advance`
+  1. Cycles are allowed.
+  2. `free` is a general rule
+  3. `obstacle` is a counter rule
+  4. `noise` is a counter rule
+  5. don't `free` when `obstacle`
+  6. don't `obstacle` when `noise`
+  7. don't `noise` when `obstacle`
+```
+
+Both weighted attacks and `don't` generate `Attacks`. The claim stays outside all cycles. Exception cycles, supersession cycles and recursive case calls remain invalid. Supersession does not provide a path to the claim.
+
+The engine updates each cyclic component synchronously from the previous round, reusing rule outputs. Convergence requires a maximum verdict change of at most `1e-12`. Failure to converge after 4,096 rounds returns an error. English and Korean Markdown support this declaration for Go generation. Binary `.geul` encoding rejects it.
 
 ## Provides (tango:Provides) — endpoints, executed in order
 
@@ -476,7 +493,7 @@ A `do` statement has one form: `` do <func> [once] [with {<name>: <value>, …}]
 
 ### Certainty clause
 
-`if at least/above/less than/at most <N>% certain` gates a `when` condition on the certainty of the condition case's verdict (§verdict → percent conversion). `N` is an integer from 0 to 100; a larger value is a parser error. The gate compares the condition case's verdict — the `float64` of the case's rule func, the maximum verdict among its general rules (§Go code generation). Because a `do` fires only when its case is established (above 50%, verdict > 0), the meaningful range is `(50%, 100%]`: `at most N%` / `less than N%` with `N ≤ 50` never pass, and `at least N%` / `above N%` with `N ≤ 50` always pass. `tango check md` (`validate.Lint`) warns about both. A certainty clause combined with `unless`, or on a `do` without a condition, is an error.
+`if at least/above/less than/at most <N>% certain` gates a `when` condition on the certainty of the condition case's verdict (§verdict → percent conversion). `N` is an integer from 0 to 100; a larger value is a parser error. The gate compares the condition case's verdict — the `float64` of the case's rule func, the final claim verdict (§Go code generation). Because a `do` fires only when its case is established (above 50%, verdict > 0), the meaningful range is `(50%, 100%]`: `at most N%` / `less than N%` with `N ≤ 50` never pass, and `at least N%` / `above N%` with `N ≤ 50` always pass. `tango check md` (`validate.Lint`) warns about both. A certainty clause combined with `unless`, or on a `do` without a condition, is an error.
 
 ### The once modifier
 
@@ -527,7 +544,7 @@ Step 2's judgment comes **after** step 1's execution. Auditors must not read thi
 
 ### Go code generation
 
-- **One case = one rule func** `func(toulmin.Context, toulmin.Backing) (float64, any)`, exported as `Checking<Case>`. The `float64` is the case's verdict: the maximum verdict among the case's general-rule results (`−1` if it has none); the `any` is the `[]toulmin.EvalResult`.
+- **One case = one rule func** `func(toulmin.Context, toulmin.Backing) (float64, any)`, exported as `Checking<Case>`. It returns the claim verdict and the claim rule’s evidence.
 - **One endpoint = one do func** `func(toulmin.Context, toulmin.Backing) error` that executes the body in order: it checks each `is required` at its position, judges each condition case once (at its first reference) and reuses the verdict (rule-function results are remembered by the toulmin engine), fires the `do`s whose condition holds, and returns the first error.
 - The `once` guard key is `once:<subject>.<endpoint>#<n>` (`<subject>` is the document name), where `<n>` is the 0-based index of the `do` among the body's `do` statements; for an Internal body the generated function name takes the place of `<endpoint>`. Internal bodies generate `on<Document><Event><n>` / `tick<Document><Seed><n>`, so the documents of one package never collide.
 - A `do`'s arguments and outputs become its `toulmin.Backing`, arguments in source order then the outputs in source order: a ctx reference `toulmin.InSpec{Name: "name", Value: toulmin.CtxRef{Path: []string{"key"}}}` (two steps: `[]string{"key", "sub"}`), a string `toulmin.InSpec{Name: "name", Value: "text"}`, an integer `toulmin.InSpec{Name: "name", Value: int64(403)}` (gen rejects one that does not fit `int64`), any other number `Value: float64(-1500)` (gen rejects one with no finite `float64`), `Value: true` / `Value: false`, `Value: nil` (`null`), a nested object or array `toulmin.InSpec{Name: "name", Value: map[string]any{…}}` / `Value: []any{…}` — with strings as `string`, numbers as `int64(n)` / `float64(f)`, `true`/`false` as `bool`, `null` as `nil`, and each ctx reference inside (one or two steps) as `toulmin.CtxRef{Path: …}`. Every ctx reference, top-level or nested, is resolved against the current ctx when the host function reads it with `toulmin.Arg`/`OptArg`/`Backing.Get` — `nil` if missing (not an error). Each entry of the output block becomes one `toulmin.OutSpec{Name: "out-name", Path: []string{"key"}}` (two steps: `[]string{"key", "sub"}`). A `do` with neither passes `nil`.
@@ -536,7 +553,7 @@ Step 2's judgment comes **after** step 1's execution. Auditors must not read thi
 
 ## Internal work (tango:Internal) — ticks / events (loop layer)
 
-Work that self-triggers without an external request. **Repetition and infinity live here** (since Cases must be acyclic). Translated into Go unexported funcs. **An Internal body holds only `do` statements**, in the same forms as an endpoint body (§Provides), and runs them top to bottom in order. It is written with numbered items (`1. `, `2. `, …) only; a `- ` item there is an error. `run`/`check` are removed and are an error here too (TGP-020) — a case is judged by naming it in a `do` condition.
+Work that self-triggers without an external request. **Repetition and infinity live here**. Translated into Go unexported funcs. **An Internal body holds only `do` statements**, in the same forms as an endpoint body (§Provides), and runs them top to bottom in order. It is written with numbered items (`1. `, `2. `, …) only; a `- ` item there is an error. `run`/`check` are removed and are an error here too (TGP-020) — a case is judged by naming it in a `do` condition.
 
 ```
 - on <event>
@@ -565,7 +582,7 @@ Event sources: referenced packages (`` `sensor`.`buttonPress` ``), completion of
 
 > **Implementation note (`every`'s time-of-day notation)**: a clock-of-day schedule such as `7:00` is valid at the language level, but the current reference implementation (codegen) supports **only positive duration intervals** — `time.ParseDuration` syntax (`30s`, `1h30m`) extended with `hour`/`minute`/`second` units (`1hour`, `5minutes`). A time-of-day schedule parses, `tango check md` warns about it (Lint), and `tango gen` rejects it with an error (it is not silently turned into a 24h interval) — a cron-style scheduler requires a separate implementation extension. An interval that does not have the shape of one — a clock time `H:MM`/`HH:MM`, or one ASCII token starting with a digit (`30s`, `1h30m`, `1hour`) — is a parser error (TGP-014, as KO `매 …마다`: `every 3 days` is an error, write `every 72h`); a token of that shape that is not a duration, or a duration of zero or less, is a `tango check md` error (TGV-012).
 
-**Infinite state machine**: every tick is one pass over a finite, acyclic case (bounded latency, auditable via Trace). Infinity lives in the `every`/`on`/`until` loop, state lives in ctx, and judgment lives in a finite DAG — this separation simultaneously preserves real-time behavior, safety certifiability, and auditability.
+**Infinite state machine.** Each tick evaluates finite cases. Only the outer trigger repeats indefinitely.
 
 ### Tick idempotency requirement (MUST)
 
@@ -581,7 +598,7 @@ Rationale: a tick loop re-runs its body wholesale every tick. A `do` whose condi
 
 ### verdict → percent conversion
 
-`% = (verdict + 1) × 50` — `+1.0` = 100%, `0.0` = 50%, `-1.0` = 0%. Used in the certainty gate (`if at least N% certain`), read from the condition case's verdict (the maximum verdict among its general rules — §Go code generation). A `do` with `when` fires only when its case is established, so it always sees more than 50%.
+`% = (verdict + 1) × 50` — `+1.0` = 100%, `0.0` = 50%, `-1.0` = 0%. Used in the certainty gate (`if at least N% certain`), read from the condition case's verdict (the final claim verdict — §Go code generation). A `do` with `when` fires only when its case is established, so it always sees more than 50%.
 
 ## Example: robotic action control
 
@@ -848,7 +865,7 @@ CASE_REF = NAME | NAME "." NAME        # same grammar as FUNC_REF: bare local ca
 | `` `x` supersedes `y` `` | `x.Supersedes(y)` |
 | `` supersede in order: `A` > `B` > `C` `` | `A.Supersedes(B)`, `A.Supersedes(C)`, `B.Supersedes(C)` |
 | `` , level fail `` / `` , level review `` | `.Level(toulmin.Fail)` / `.Level(toulmin.Review)` |
-| `` in case of `x` `` (the case as a whole) | one rule func `CheckingX(toulmin.Context, toulmin.Backing) (float64, any)` — the maximum verdict among the general rules (`−1` if none) and the `[]toulmin.EvalResult` |
+| `` in case of `x` `` (the case as a whole) | one rule func `CheckingX(toulmin.Context, toulmin.Backing) (float64, any)` — the claim verdict and evidence |
 | `` provides `x` `` | one do func `func(toulmin.Context, toulmin.Backing) error` that runs the body in order and returns the first error |
 | `` do `fn` `` / `` do `fn` when `c` `` / `` do `fn` unless `c` `` | call `fn` (host signature `func fn(toulmin.Context, toulmin.Backing) error`) — always / if `c`'s verdict `> 0` / if `c`'s verdict `≤ 0`; `c` is judged once per execution and reused. `with {…}` entries become `toulmin.InSpec`s (nested values as `map[string]any`/`[]any`; every ctx reference as `toulmin.CtxRef`, resolved when the host function reads it) and each `into {…}` entry one `toulmin.OutSpec` of its Specs |
 | `` `p`.`fn` `` (a host function reached through a See alias, in `uses`/`do`) | `p.Fn` — the first letter is upper-cased so the Go symbol is exported (`` `bank`.`withdraw` `` → `bank.Withdraw`); a bare same-package name, a name that already starts upper-case, or one that starts with Hangul is kept as written |
@@ -869,7 +886,7 @@ CASE_REF = NAME | NAME "." NAME        # same grammar as FUNC_REF: bare local ca
 3. **Separation of judgment and execution by section** — Cases only judge; an endpoint or Internal body executes its `do` statements in order, each conditioned on a case or unconditional. Cases are never called explicitly — naming a case in a `do` condition is the judgment, made once per execution and reused. Judgment is pure wherever it is used (`checking`, a `do` condition, `until`).
 4. **Three-way split of declaration, connection, and execution** — node registration (`is a ... rule`) and defeat edges (`don't ... when`) live in Cases; execution (`do`, `do … when`, `do … unless`) lives in Provides and Internal bodies, triggered by a case being established or not, or unconditionally.
 5. **Policy in Cases, sequence in Provides** — Cases hold the judgment policy; Provides holds the provision surface (CLI/HTTP/func), required inputs, and the ordered steps the endpoint executes.
-6. **Infinity lives at the outer tick** — Cases is an acyclic finite DAG. Repetition and infinite loops live in Internal (`every`/`on`/`until`). Every tick is one bounded, traceable pass.
+6. **Separate execution from evaluation.** Each tick may evaluate a case with bounded internal feedback.
 7. **Continuous-valued verdict** — a counter rule lowers its target through the denominator (one full rebuttal → 0), an except rule gates its applicability (one full exception → −1), and an attack force scales either. Graded execution via the certainty gate (`if N% certain`).
 8. **No concealment** — all policy is open to the auditor.
 9. **1:1 Go API correspondence** — `checking→Evaluate`, `once→ctx guard`; one case = one rule func, one endpoint = one do func.
@@ -881,9 +898,7 @@ CASE_REF = NAME | NAME "." NAME        # same grammar as FUNC_REF: bare local ca
 ## Judgment records
 
 After a successful case evaluation, `judgments["ready"]` reads the record at
-`ctx["judgments"]["ready"]`. Its `["verdict"]` is the maximum active warrant
-verdict (−1 when none are active). Its `["results"]` contains the ordered active
-warrants with their names, verdicts, evidence and traces when enabled.
+`ctx["judgments"]["ready"]`. Its `["verdict"]` is the final claim verdict. Its `["results"]` contains the claim record with evidence and optional trace.
 Reading does not trigger evaluation. The last successful evaluation of the
 same name replaces its record. Each iteration records its own judgments locally.
 The reserved root `judgments` cannot be an output target or iteration variable.
