@@ -17,6 +17,9 @@ import (
 func collectAnchors(secs []scan.Section, refByLine map[int]doc.StmtRef) ([]doc.Block, error) {
 	var anchors []doc.Block
 	for _, sec := range secs {
+		if sec.Name == "Systems" {
+			continue
+		} // Markdown only
 		code, ok := sectionCode(sec.Name)
 		if !ok {
 			return nil, fmt.Errorf("tango/codec/en: unknown tango section %q", sec.Name)

@@ -50,6 +50,19 @@ func (ENCodec) RenderStmt(d *doc.Doc, ref doc.StmtRef) (string, error) {
 		}
 		return prefix + text + ".", nil
 	case float64:
+		pct := strconv.FormatFloat(v*100, 'f', 0, 64) + "%"
+		switch ref.Path[1] {
+		case 9:
+			return "Weaken by " + pct + " per tick.", nil
+		case 10:
+			return "Recover by " + pct + " per tick.", nil
+		case 11:
+			return "Strengthen by " + pct + " per tick.", nil
+		case 12:
+			return "Minimum " + pct + ".", nil
+		case 13:
+			return "Maximum " + pct + ".", nil
+		}
 		prefix := "Alpha is "
 		if ref.Path[1] == 7 {
 			prefix = "Exponent is "

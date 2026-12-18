@@ -10,7 +10,8 @@ typedef struct tg_instruction {
     const char *op, *name, *fn, *list, *item, *binding, *once;
     const toulmin_registry *registry;
     int ref, from, to, end, quant, negate, gate, percent;
-    double weight;
+    double weight,rate,recovery,bound;
+    bool support,grow,adaptive;
     toulmin_eval_option options;
     const char *option_keys[2], *option_subs[2];
     size_t argc;
@@ -72,7 +73,8 @@ static toulmin_error *tg_bind(tg_call *c, const tg_instruction *op, const toulmi
     return NULL;
 }
 
-static toulmin_error *tg_judge(int start, toulmin_context *ctx, const toulmin_registry *host, double *v) {
+static toulmin_error *tg_prepare(int start, toulmin_context *ctx, const toulmin_registry *host, double *v,
+                                 toulmin_tick_case *prepared,tg_call **saved) {
     const tg_instruction *ops = tg_code();
     toulmin_graph *g = toulmin_graph_create(ops[start].name);
     tg_call *calls = calloc((size_t)(ops[start].end - start), sizeof *calls);
@@ -103,8 +105,14 @@ static toulmin_error *tg_judge(int start, toulmin_context *ctx, const toulmin_re
         const tg_instruction *op = ops + i;
         if (!op->from) continue;
         toulmin_rule *a = calls[op->from-start].rule, *b = calls[op->to-start].rule;
-        if (!strcmp(op->op, "supersede") ? toulmin_rule_supersedes(a, b) : toulmin_rule_attacks_with_force(a, b, op->weight)) {
+        if (!strcmp(op->op, "supersede") ? toulmin_rule_supersedes(a, b) :
+            op->support ? toulmin_rule_supports_with_force(a,b,op->weight) : toulmin_rule_attacks_with_force(a, b, op->weight)) {
             err = toulmin_errorf("invalid edge");
+            goto done;
+        }
+        if(op->adaptive && (op->grow ? toulmin_rule_strengthen(a,b,op->rate,op->recovery,op->bound)
+                                     : toulmin_rule_weaken(a,b,op->rate,op->recovery,op->bound))){
+            err=toulmin_errorf("invalid tick rates");
             goto done;
         }
     }
@@ -123,6 +131,11 @@ static toulmin_error *tg_judge(int start, toulmin_context *ctx, const toulmin_re
         }
         if (j) options.n = number;
         else options.alpha = number;
+    }
+    if(prepared){
+        *prepared=(toulmin_tick_case){g,options};
+        *saved=calls;
+        return NULL;
     }
     if (toulmin_graph_evaluate(g, ctx, &options, &res)) {
         err = toulmin_errorf("%s: %s", ops[start].name, toulmin_graph_last_error(g));
@@ -186,6 +199,45 @@ static bool tg_gate(int op, double pct, int threshold) {
     }
 }
 
+static toulmin_error *tg_judge(int start,toulmin_context *ctx,const toulmin_registry *host,double *v){
+    return tg_prepare(start,ctx,host,v,NULL,NULL);
+}
+
+static toulmin_error *tg_system(int start,toulmin_context *ctx,const toulmin_registry *host){
+    const tg_instruction *ops=tg_code();
+    int size=ops[start].end-start-1;
+    toulmin_tick_case *cases=calloc(size,sizeof *cases);
+    tg_call **calls=calloc(size,sizeof *calls);
+    double *verdicts=calloc(size,sizeof *verdicts);
+    int *refs=calloc(size,sizeof *refs);
+    toulmin_error *err=NULL;
+    if(!cases||!calls||!verdicts||!refs){err=toulmin_errorf("out of memory");goto done;}
+    int n=0,m=0;
+    for(int i=start+1;i<ops[start].end;i++){
+        if(!strcmp(ops[i].op,"judge"))refs[n++]=ops[i].ref;
+        else refs[size-1-m++]=ops[i].ref;
+    }
+    for(int round=0;round<ops[start].percent;round++){
+        int ready=0;
+        for(;ready<size;ready++){
+            err=tg_prepare(refs[ready],ctx,host,NULL,cases+ready,calls+ready);
+            if(err)break;
+        }
+        if(!err && toulmin_tick(ctx,cases,n,cases+n,m,verdicts))
+            err=toulmin_errorf("system %s failed at tick %d",ops[start].name,round+1);
+        for(int j=0;j<ready;j++){
+            toulmin_graph_destroy(cases[j].graph);
+            for(int k=1;k<ops[refs[j]].end-refs[j];k++)tg_clear(calls[j]+k);
+            free(calls[j]);
+        }
+        if(err)break;
+        for(int j=0;j<m;j++)if(verdicts[j]>0)goto done;
+    }
+done:
+    free(cases);free(calls);free(refs);free(verdicts);
+    return err;
+}
+
 static toulmin_error *tg_steps(int start, toulmin_context *ctx, toulmin_context *root,
                                 const toulmin_registry *host, const char *position) {
     const tg_instruction *ops = tg_code();
@@ -197,6 +249,17 @@ static toulmin_error *tg_steps(int start, toulmin_context *ctx, toulmin_context 
         const tg_instruction *op = ops+i;
         if (!strcmp(op->op, "required")) {
             if (!ctx->get(ctx, op->name)) err = toulmin_errorf("required: %s", op->name);
+            continue;
+        }
+        if(!strcmp(op->op,"execute")){
+            err=tg_system(op->ref,ctx,host);
+            if(!err)for(int j=op->ref+1;j<ops[op->ref].end;j++){
+                toulmin_value *row=NULL,*score=NULL;
+                int k=ops[j].ref;
+                toulmin_value_map_get(ctx->get(ctx,"judgments"),ops[k].name,&row);
+                toulmin_value_map_get(row,"verdict",&score);
+                cache[k]=toulmin_value_as_float(score);
+            }
             continue;
         }
         if (!strcmp(op->op, "each")) {

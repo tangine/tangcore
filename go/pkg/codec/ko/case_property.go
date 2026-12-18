@@ -18,6 +18,17 @@ func caseProperty(c *ast.Case, text string, line, col int, path string, started 
 	if started {
 		return fail("case properties must precede the numbered body")
 	}
+	if m := retentionKO.FindStringSubmatch(text); m != nil {
+		if c.Retention != nil {
+			return fail("duplicate retention")
+		}
+		f, err := percentKO(m[1], line, path)
+		if err != nil {
+			return 0, err
+		}
+		c.Retention = &f
+		return 8, nil
+	}
 	if text == "순환 가능하다." {
 		if c.AllowCycles != nil {
 			return fail("duplicate cycle declaration")

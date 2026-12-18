@@ -6,8 +6,8 @@ import re
 
 from toulmin import CtxRef
 
-SECTIONS = "Subject See Definitions Rules Cases Provides Internal".split()
-KO = dict(zip("주제 참조 정의 규칙 사안 업무 내부".split(), SECTIONS))
+SECTIONS = "Subject See Definitions Rules Cases Systems Provides Internal".split()
+KO = dict(zip("주제 참조 정의 규칙 사안 시스템 업무 내부".split(), SECTIONS))
 NAME = r"`([^`]+)`"
 REF = r"(`[^`]+`(?:\.`[^`]+`)?)"
 KEY = r'\["([^"\\]+)"\]'
@@ -74,6 +74,7 @@ def sections(path):
             raise ValueError(f"{where}: inconsistent indentation")
         ordered = parent is not roots[section] and section in (
             "Cases",
+            "Systems",
             "Provides",
             "Internal",
         )
@@ -88,7 +89,7 @@ def sections(path):
     if not roots:
         return None
     data = {k: v.children for k, v in roots.items()}
-    if len(data.get("Subject", ())) != 1 or not any(data.get(k) for k in SECTIONS[-3:]):
+    if len(data.get("Subject", ())) != 1 or not any(data.get(k) for k in SECTIONS[-4:]):
         raise ValueError(f"{path}: expected a subject and cases, endpoints or triggers")
     return locale, data
 

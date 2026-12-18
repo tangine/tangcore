@@ -17,6 +17,13 @@ import (
 // in mode-1 (SOURCE) decoding.
 func renderAttackKo(a ast.Attack) string {
 	head := "`" + a.Attacker + "` " + josaFor(a.Attacker, "이면", "면") + " `" + a.Target + "` "
+	if a.Percent && a.Force != nil {
+		verb := "반박한다"
+		if a.Support {
+			verb = "지지한다"
+		}
+		return head + josaFor(a.Target, "을", "를") + " " + strconv.FormatFloat(*a.Force*100, 'f', 0, 64) + "% " + verb
+	}
 	if a.Support {
 		head += josaFor(a.Target, "을", "를") + " "
 		if a.Force != nil {

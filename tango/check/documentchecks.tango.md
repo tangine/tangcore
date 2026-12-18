@@ -9,6 +9,9 @@
 
 ## tango:Rules
 
+- `at limit` uses `expression`.`IsTrue` with {value: ctx["atLimit"]}
+- `rate inactive` uses `expression`.`IsNotTrue` with {value: ctx["positiveRate"]}
+
 - `declared present` uses `expression`.`IsTrue` with {value: ctx["declared"]}
 - `clock absent` uses `expression`.`IsNotTrue` with {value: ctx["clock"]}
 - `structure present` uses `expression`.`IsTrue` with {value: ctx["structure"]}
@@ -228,6 +231,11 @@
   1. `doAction present` is a general rule
   2. `once present` is an except rule
   3. don't `doAction present` when `once present`
+
+- in case of `fixed-edge`
+  1. `at limit` is a general rule
+  2. `rate inactive` is an except rule
+  3. don't `at limit` when `rate inactive`
 
 - in case of `clock-schedule`
   1. `clock present` is a general rule
@@ -513,6 +521,7 @@
   1. do `ground`.`Apply` with {action: ctx["actions"]["unguardedDoWarnings"]}
   2. do `ground`.`Apply` with {action: ctx["actions"]["certaintyGateWarnings"]}
   3. do `ground`.`Apply` with {action: ctx["actions"]["clockScheduleWarnings"]}
+  4. do `ground`.`Apply` with {action: ctx["actions"]["fixedEdgeWarnings"]}
 
 - provides `inspect package`
   1. do `ground`.`Apply` with {action: ctx["actions"]["packageNameDiags"]}

@@ -17,7 +17,9 @@ typedef struct {
     char *op, *name, *fn, *pkg, *check, *list, *item, *once, *args, *target;
     int line, depth, ref, from, to, end, quant, negate, gate, percent, argc, mark, term;
     bool list_arg;
-    double weight, alpha, exponent;
+    double weight, alpha, exponent, retention, rate, recovery, bound;
+    bool support, retained, grow, hasrate, recovered, bounded, ceiling;
+    int doc;
     char *option_keys[2], *option_subs[2];
     bool cycles;
 } statement;
@@ -162,7 +164,7 @@ static double number(parser *p, int max) {
     char *s = advance(p), *end, *dot = strchr(s,'.');
     double v = strtod(s,&end);
     if (!isdigit((unsigned char)*s) || *end || !isfinite(v) || v<0 || v>max ||
-        (dot && (max == 100 || !dot[1] || strlen(dot+1)>4))) fail(p,"invalid number");
+        (dot && (max == 100 || max == 200 || !dot[1] || strlen(dot+1)>4))) fail(p,"invalid number");
     return p->failed ? 0 : v;
 }
 
@@ -428,10 +430,23 @@ static void case_line(parser *p, statement *s) {
         else {
             s->op="attack";
             if (!take(p,"무효다")) {
-                object(p); s->weight=number(p,1); take(p,"의"); need(p,"세기로"); need(p,"공격한다");
+                if(!take(p,"을"))take(p,"를");
+                if(take(p,"지지한다")) s->support=true;
+                else if(!take(p,"반박한다")){
+                    bool pct=eq(p->cursor,"%") || *p->cursor=='%';
+                    s->weight=number(p,pct?100:1);
+                    if(pct){need(p,"%"); s->weight/=100;}
+                    else {take(p,"의"); need(p,"세기로");}
+                    if(take(p,"지지한다"))s->support=true;
+                    else need(p,pct?"반박한다":"공격한다");
+                }
             }
         }
     } else if (take(p,"supersedes")) { s->op="supersede"; s->target=name(p); }
+    else if(take(p,"supports")){
+        s->op="attack";s->support=true;s->target=name(p);
+        if(take(p,"with")){need(p,"force");s->weight=number(p,1);}
+    }
     else if (take(p,"attacks")) {
         s->op="attack"; s->target=name(p); need(p,"with"); need(p,"force"); s->weight=number(p,1);
     } else rule(p,s,false);
@@ -446,12 +461,14 @@ static void action(parser *p, statement *s) {
         s->op="each"; s->list=list_key(p); need(p,"의"); if (!take(p,"각")) need(p,"모든");
         s->item=name(p); need(p,"에"); need(p,"대하여"); return;
     }
+    if(!p->ko && take(p,"execute")){need(p,"system");s->op="execute";s->name=name(p);return;}
     s->op="do";
     bool once = false;
     if (p->ko) {
         if (*p->tok == 96) {
             char *save=p->cursor, *t=p->tok;
             s->check=name(p);
+            if(take(p,"시스템을")){need(p,"실행한다");s->op="execute";s->name=s->check;s->check=NULL;return;}
             if (take(p,"확신")) {
                 s->percent=(int)number(p,100); need(p,"%");
                 if (take(p,"이상이면")) s->gate=1;
@@ -490,6 +507,12 @@ static void action(parser *p, statement *s) {
 static void case_property(parser *p, const char *text) {
     statement *head = p->code + p->parent;
     if (p->parent != p->n) { fail(p,"case properties precede numbered steps"); return; }
+    if(p->ko && has_prefix(text,"이전")){
+        if(head->retained)fail(p,"duplicate retention");
+        p->cursor=(char*)text; advance(p);
+        if(!take(p,"이전판정을")){need(p,"이전");need(p,"판정을");}
+        head->retained=true;head->retention=number(p,100)/100;need(p,"%");need(p,"유지한다");need(p,".");return;
+    }
     if (eq(text,p->ko?"순환 가능하다.":"Cycles are allowed.")) {
         if (head->cycles) fail(p,"duplicate cycle declaration");
         head->cycles=true;
@@ -529,15 +552,15 @@ static void case_property(parser *p, const char *text) {
 }
 
 static void line(parser *p, char *raw) {
-    static const char *en[] = {"","Subject","See","Definitions","Rules","Cases","Provides","Internal"};
-    static const char *ko[] = {"","주제","참조","정의","규칙","사안","업무","내부"};
+    static const char *en[] = {"","Subject","See","Definitions","Rules","Cases","Systems","Provides","Internal"};
+    static const char *ko[] = {"","주제","참조","정의","규칙","사안","시스템","업무","내부"};
     char *a=raw;
     while (*a==' ') a++;
     if (!*a) return;
     if (has_prefix(a,"## tango:")) {
         int i=1;
-        for (;i<=7;i++) if (eq(a+9,en[i]) || eq(a+9,ko[i])) break;
-        if (i>7 || i<=p->section) { fail(p,"unsupported, repeated or misordered section"); return; }
+        for (;i<=8;i++) if (eq(a+9,en[i]) || eq(a+9,ko[i])) break;
+        if (i>8 || i<=p->section) { fail(p,"unsupported, repeated or misordered section"); return; }
         p->section=i;
         p->ko=eq(a+9,ko[i]);
         p->parent=0;
@@ -553,6 +576,27 @@ static void line(parser *p, char *raw) {
         case_property(p,a+2);
         return;
     }
+    if((indent==4||indent==5) && p->ko && p->section==5 && has_prefix(a,"- ")){
+        statement *edge=p->code+p->n;
+        if(!p->parent||!eq(edge->op,"attack")){fail(p,"expected edge");return;}
+        p->cursor=a+2;advance(p);
+        if(eq(p->tok,"최소")||eq(p->tok,"최대")){
+            if(edge->bounded)fail(p,"duplicate bound");
+            edge->bounded=true;edge->ceiling=eq(advance(p),"최대");
+            edge->bound=number(p,edge->ceiling?200:100)/100;need(p,"%");need(p,"까지");take(p,".");return;
+        }
+        need(p,"틱을");if(!take(p,"반복할수록")){need(p,"반복할");need(p,"수록");}
+        double v=number(p,100)/100;need(p,"%");
+        if(take(p,"회복한다")){
+            if(edge->recovered)fail(p,"duplicate recovery");
+            edge->recovered=true;edge->recovery=v;
+        }else{
+            if(edge->hasrate)fail(p,"duplicate or conflicting rate");
+            edge->grow=take(p,"강화한다");if(!edge->grow)need(p,"약화한다");
+            edge->hasrate=true;edge->rate=v;
+        }
+        need(p,".");return;
+    }
     if (indent && (!p->parent || (indent%2) || !isdigit((unsigned char)*a))) {
         fail(p,"expected indented numbered step"); return;
     }
@@ -563,17 +607,30 @@ static void line(parser *p, char *raw) {
     p->cursor=a+2;
     advance(p);
     statement *s=p->code+(++p->n);
-    *s=(statement){.line=p->line,.weight=1,.depth=indent/2,.args=""};
+    *s=(statement){.doc=p->base,.line=p->line,.weight=1,.depth=indent/2,.args=""};
     if (indent) {
+        if(p->section==6){
+            if(indent!=2)fail(p,"nested system step");
+            if(p->ko){
+                s->name=name(p);
+                if(take(p,"판정한다"))s->op="judge";
+                else{if(!take(p,"이면"))need(p,"면");need(p,"종료한다");s->op="stop";}
+            }else{
+                if(take(p,"judge"))s->op="judge";
+                else{need(p,"stop");need(p,"if");s->op="stop";}
+                s->name=name(p);
+            }
+            return;
+        }
         statement *prev=s-1;
         if (s->depth>32 || s->depth>prev->depth+1 ||
             (s->depth>1 && s->depth>prev->depth && !eq(prev->op,"each"))) {
             fail(p,"invalid nested step"); return;
         }
-        if (p->section!=6 && (eq(p->tok,"for") || eq(p->tok,"맥락"))) {
+        if (p->section!=7 && (eq(p->tok,"for") || eq(p->tok,"맥락"))) {
             fail(p,"each requires Provides"); return;
         }
-        if (p->section!=7 && *p->tok==96) {
+        if (p->section!=8 && *p->tok==96) {
             char *save=p->cursor, *t=p->tok;
             s->name=name(p);
             if (p->ko) particle(p); else take(p,"is");
@@ -607,7 +664,17 @@ static void line(parser *p, char *raw) {
     } else if (p->section==3) definition(p,s);
     else if (p->section==4) {
         s->op="rule"; s->name=name(p); rule(p,s,true);
-    } else if (p->section==5 || p->section==6) {
+    } else if(p->section==6){
+        p->parent=p->n;s->op="system";
+        if(!p->ko)need(p,"System");
+        s->name=name(p);
+        if(p->ko){need(p,"시스템은");need(p,"최대");}
+        else{need(p,"runs");need(p,"for");need(p,"at");need(p,"most");}
+        if(strchr(p->tok,'.'))fail(p,"invalid tick limit");
+        s->percent=(int)number(p,2147483647);
+        if(!s->percent)fail(p,"positive limit required");
+        if(p->ko){need(p,"틱");need(p,"동안");}else need(p,"ticks");
+    } else if (p->section==5 || p->section==7) {
         p->parent=p->n;
         s->op=p->section==5?"case":"provide";
         if (!p->ko) {
@@ -616,8 +683,8 @@ static void line(parser *p, char *raw) {
         }
         s->name=name(p);
         if (p->ko && p->section==5) { take(p,"의"); need(p,"경우에"); }
-        if (p->ko && p->section==6) { object(p); need(p,"한다면"); }
-    } else if (p->section==7) {
+        if (p->ko && p->section==7) { object(p); need(p,"한다면"); }
+    } else if (p->section==8) {
         p->parent=p->n;
         if (take(p,p->ko?"매":"every")) {
             s->op="every";
@@ -720,13 +787,29 @@ static void validate(parser *p) {
     for (int i=1;i<=p->n && !p->failed;i++) {
         statement *s=p->code+i;
         p->line=s->line;
-        if (eq(s->op,"case") || eq(s->op,"provide") || eq(s->op,"every") || eq(s->op,"on") || eq(s->op,"each")) {
+        if (eq(s->op,"system") || eq(s->op,"case") || eq(s->op,"provide") || eq(s->op,"every") || eq(s->op,"on") || eq(s->op,"each")) {
             if (!s->depth) parent=i;
             int j=i+1;
             while (j<=p->n && p->code[j].depth>s->depth) j++;
             if (j==i+1) fail(p,"empty body");
             s->end=j;
         }
+        if(eq(s->op,"system")){
+            int regular=0,stop=0;
+            for(int j=i+1;j<s->end;j++){
+                statement *part=p->code+j;
+                part->ref=lookup(p,"case",part->name);
+                if(!part->ref)fail(p,"unknown system case");
+                for(int k=i+1;k<j;k++)if(part->ref==p->code[k].ref)fail(p,"duplicate participant");
+                if(eq(part->op,"stop"))stop++;else regular++;
+            }
+            if(!regular||!stop)fail(p,"system requires ordinary and stop cases");
+        }
+        if(eq(s->op,"execute")){
+            for(int j=1;j<=p->n;j++)if(p->code[j].doc==s->doc&&eq(p->code[j].op,"system")&&eq(p->code[j].name,s->name))s->ref=j;
+            if(!s->ref)fail(p,"unknown system");
+        }
+        if(s->bounded && (!s->hasrate || s->grow!=s->ceiling || (s->grow?s->bound<s->weight:s->bound>s->weight)))fail(p,"invalid tick bound");
         if (eq(s->item,"judgments")) fail(p,"judgments is read-only");
         if (s->check) {
             s->ref=lookup(p,"case",s->check);
@@ -766,8 +849,10 @@ static void emit(parser *p, FILE *out) {
             "     .ref=%d, .from=%d, .to=%d, .end=%d, .quant=%d, .negate=%d, .gate=%d, .percent=%d, .weight=%.17g",
             quote(p,s->op),quote(p,s->name),quote(p,s->fn),quote(p,s->list),quote(p,s->item),quote(p,s->once),
             s->ref,s->from,s->to,s->end,s->quant,s->negate,s->gate,s->percent,s->weight);
-        if (eq(s->op,"case")) fprintf(out,", .options={.method=%s,.alpha=%.17g,.n=%.17g}",
-                s->cycles?"TOULMIN_RECURSIVE":"TOULMIN_MATRIX",s->alpha,s->exponent);
+        if(s->support)fputs(", .support=true",out);
+        if(s->hasrate||s->recovered)fprintf(out,", .adaptive=true,.grow=%d,.rate=%.17g,.recovery=%.17g,.bound=%.17g",s->grow,s->rate,s->recovery,s->bounded?s->bound:(s->grow?2.:0.));
+        if (eq(s->op,"case")) fprintf(out,", .options={.method=%s,.alpha=%.17g,.n=%.17g,.retention=%.17g}",
+                s->cycles?"TOULMIN_RECURSIVE":"TOULMIN_MATRIX",s->alpha,s->exponent,s->retention);
         for (int j=0;j<2;j++) if (s->option_keys[j])
             fprintf(out,", .option_keys[%d]=%s, .option_subs[%d]=%s",j,quote(p,s->option_keys[j]),j,quote(p,s->option_subs[j]));
         if (s->pkg) fprintf(out,", .registry=&tangostd_%s_funcs, .binding=\"tangostd/%s\"",s->pkg,s->pkg);

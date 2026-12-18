@@ -20,6 +20,7 @@ func lintDiagnostics(doc *ast.Document) diag.List {
 	actions["unguardedDoWarnings"] = func() error { out = append(out, unguardedDoWarnings(doc)...); return nil }
 	actions["certaintyGateWarnings"] = func() error { out = append(out, certaintyGateWarnings(doc)...); return nil }
 	actions["clockScheduleWarnings"] = func() error { out = append(out, clockScheduleWarnings(doc)...); return nil }
+	actions["fixedEdgeWarnings"] = func() error { out = append(out, fixedEdgeWarnings(doc)...); return nil }
 	if err := check.LintDocument(ctx, nil); err != nil {
 		panic(err)
 	}

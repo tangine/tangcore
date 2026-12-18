@@ -69,6 +69,51 @@ def rule(text, ko, aliases):
     return name, (reference(fn, aliases), terms, args)
 
 
+def percent(value, limit=100):
+    n = int(value)
+    if n > limit:
+        raise ValueError(f"expected 0% through {limit}%")
+    return n / 100
+
+
+def system(item, ko):
+    pattern = NAME + r" 시스템은 최대 ([0-9]+)틱 동안" if ko else "System " + NAME + r" runs for at most ([0-9]+) ticks"
+    name, count = match(pattern, item.text)
+    claims, stops = [], []
+    for step in item.children:
+        claim = NAME + " 판정한다" if ko else "judge " + NAME
+        stop = NAME + " 이?면 종료한다" if ko else "stop if " + NAME
+        if step.children:
+            raise ValueError("unexpected nested system step")
+        if not stops and (m := re.fullmatch(claim, step.text)):
+            claims.append(m[1])
+        else:
+            stops.append(match(stop, step.text)[0])
+    if not claims or not stops or not 0 < int(count) <= 2**63 - 1:
+        raise ValueError("expected positive tick limit, claims and stops")
+    if len(set(claims + stops)) != len(claims + stops):
+        raise ValueError("duplicate system case")
+    return name, (int(count), claims, stops)
+
+
+def rates(children, base):
+    values = {}
+    for child in children:
+        m = re.fullmatch(r"틱을 반복할 *수록 ([0-9]+)% (약화|강화|회복)한다\.", child.text)
+        bound = re.fullmatch(r"(최소|최대) ([0-9]+)%까지\.?", child.text)
+        if child.number or child.children or not (m or bound):
+            raise ValueError("invalid tick rate")
+        key, val = (m[2], m[1]) if m else (bound[1], bound[2])
+        unique(values, key, percent(val, 200 if key == "최대" else 100))
+    if "강화" in values and "약화" in values:
+        raise ValueError("conflicting rates")
+    if "최소" in values and ("약화" not in values or values["최소"] > base):
+        raise ValueError("invalid force floor")
+    if "최대" in values and ("강화" not in values or values["최대"] < base):
+        raise ValueError("invalid force ceiling")
+    return values
+
+
 def edge(text, ko):
     negative = (
         NAME + r" (?:이?면) " + NAME + r" (?:[은는] )?무효다"
@@ -169,6 +214,9 @@ def required(text, ko):
 
 
 def _property(child, ko, options):
+    if ko and (m := re.fullmatch(r"이전 *판정을 ([0-9]+)% 유지한다\.", child.text)):
+        unique(options, "retention", percent(m[1]))
+        return
     if child.text == ("순환 가능하다." if ko else "Cycles are allowed."):
         unique(options, "cycles", True)
         return
@@ -191,19 +239,21 @@ def case(items, ko, aliases):
     options = {}
     nodes, edges = {}, []
     for child in items:
-        if child.children:
+        if child.children and (not ko or not child.number):
             raise ValueError(f"{child.where}: unexpected case children")
         if not child.number:
             _property(child, ko, options)
             continue
-        if required(child.text, ko):
-            continue
-        links = edge(child.text, ko)
+        m = ko and re.fullmatch(NAME + " 이?면 " + NAME + r" (?:[을를] )?([0-9]+)% (지지|반박)한다", child.text)
+        links = [(m[1], m[2], percent(m[3]))] if m else edge(child.text, ko)
+        if child.children and (not links or links[0][2] is None):
+            raise ValueError("tick rates require a signed edge")
         if links:
-            edges.extend(links)
-        else:
+            for src, dst, force in links:
+                edges.append((src, dst, force, bool(m and m[4] == "지지"), rates(child.children, force)))
+        elif not required(child.text, ko):
             unique(nodes, *node(child.text, ko, aliases))
-    for src, dst, _ in edges:
+    for src, dst, *_ in edges:
         if src not in nodes or dst not in nodes:
             raise ValueError(f"unknown edge {src} -> {dst}")
     return nodes, edges, options
@@ -274,7 +324,10 @@ def body(items, ko, aliases, internal=False, depth=0):
         raise ValueError("empty body")
     steps = []
     for child in items:
-        if key := required(child.text, ko):
+        system_run = NAME + " 시스템을 실행한다" if ko else "execute system " + NAME
+        if not child.children and (m := re.fullmatch(system_run, child.text)):
+            steps.append(("system", m[1]))
+        elif key := required(child.text, ko):
             if depth or internal or child.children:
                 raise ValueError("required belongs at endpoint scope")
             steps.append(("required", key))

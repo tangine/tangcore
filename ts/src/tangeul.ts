@@ -1,7 +1,7 @@
 export interface Line { property?: boolean; text: string; line: number; children: Line[] }
 
 const names: Record<string, string> = {
-  주제: "Subject", 참조: "See", 정의: "Definitions", 규칙: "Rules", 사안: "Cases", 업무: "Provides", 내부: "Internal",
+  주제: "Subject", 참조: "See", 정의: "Definitions", 규칙: "Rules", 사안: "Cases", 시스템: "Systems", 업무: "Provides", 내부: "Internal",
 };
 const order = Object.values(names);
 
@@ -37,8 +37,9 @@ export function readSections(source: string): Map<string, Line[]> {
     }
     while (stack.at(-1)!.indent >= spaces.length) stack.pop();
     const parent = stack.at(-1)!;
-    const property = section === "Cases" && spaces.length === 2 && bullet === "-" && !parent.numbered;
-    if (spaces.length !== parent.indent + (parent.indent < 0 ? 1 : 2) ||
+    const rate = section === "Cases" && parent.indent === 2 && bullet === "-" && [4, 5].includes(spaces.length);
+    const property = rate || section === "Cases" && spaces.length === 2 && bullet === "-" && !parent.numbered;
+    if (!rate && spaces.length !== parent.indent + (parent.indent < 0 ? 1 : 2) ||
         !property && bullet !== (spaces.length ? ((parent.numbered ?? 0) + 1) + "." : "-")) {
       throw new Error(`line ${line}: invalid indentation or numbering`);
     }
@@ -57,7 +58,7 @@ export function readSections(source: string): Map<string, Line[]> {
   }
   for (const [name, lines] of sections) {
     for (const item of lines) {
-      if (Boolean(item.children.length) !== ["Cases", "Provides", "Internal"].includes(name)) throw new Error("invalid body at line " + item.line);
+      if (Boolean(item.children.length) !== ["Cases", "Systems", "Provides", "Internal"].includes(name)) throw new Error("invalid body at line " + item.line);
     }
   }
   return sections;

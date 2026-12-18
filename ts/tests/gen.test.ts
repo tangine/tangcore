@@ -298,9 +298,9 @@ it("executes case-local cycles and normalization in both locales", () => {
     import {newContext, FuncKind} from "toulmin";
     const rule = v => ({kind: FuncKind.Rule, fn: () => [v,null]});
     const local = {free:rule(1),obstacle:rule(.8),noise:rule(.4)};
-    let x=.9,y=.7;
-    for(let i=0;i<100;i++) [x,y]=[.9/(1+y*y/1.5),.7/(1+x*x/1.5)];
-    for (const [name,score] of [["advance",x],["scaled",.9]]) {
+    let x=.8,y=.4;
+    for(let i=0;i<100;i++) [x,y]=[(1.2-Math.max(y,0)**2)/(1.5+Math.max(y,0)**2),(.6-x*x)/(1.5+x*x)];
+    for (const [name,score] of [["advance",x],["scaled",.8]]) {
       const ctx = newContext();
       if (name === "advance") {
         assert.throws(() => cases[name](ctx,local));
@@ -320,3 +320,112 @@ it("executes case-local cycles and normalization in both locales", () => {
     }
   `], {cwd,timeout:10000});
 });
+
+const tickDoc = [
+  "## tango:주제",
+  "- 이 문서는 `demo` 의 `motion` 이다",
+  "## tango:사안",
+  "- `advance` 의 경우에",
+  "  - 이전판정을 60% 유지한다.",
+  "  1. `move` 는 일반 규칙이다",
+  "  2. `free` 는 일반 규칙이다",
+  "  3. `obstacle` 는 반박 규칙이다",
+  "  4. `free` 면 `move` 를 50% 지지한다",
+  "     - 틱을 반복할수록 20% 강화한다.",
+  "     - 최대 80%까지",
+  "  5. `obstacle` 이면 `move` 를 50% 반박한다",
+  "     - 틱을 반복할수록 20% 약화한다.",
+  "     - 최소 20%까지",
+  "     - 틱을 반복할 수록 10% 회복한다.",
+  "- `done` 의 경우에",
+  "  1. `finished` 는 일반 규칙이다",
+  "## tango:시스템",
+  "- `robot` 시스템은 최대 3틱 동안",
+  "  1. `advance` 판정한다",
+  "  2. `done` 이면 종료한다",
+  "## tango:업무",
+  "- `start` 를 한다면",
+  "  1. `robot` 시스템을 실행한다",
+].join("\n");
+
+const systemEn = [
+  "## tango:Subject",
+  "- this document is `motion` of `demo`",
+  "## tango:Cases",
+  "- in case of `advance`",
+  "  - Alpha is ctx[\"alpha\"].",
+  "  1. `move` is a general rule",
+  "- in case of `done`",
+  "  1. `finished` is a general rule",
+  "- in case of `cancel`",
+  "  1. `cancelled` is a general rule",
+  "## tango:Systems",
+  "- System `MNIST` runs for at most 3 ticks",
+  "  1. judge `advance`",
+  "  2. stop if `done`",
+  "  3. stop if `cancel`",
+  "## tango:Provides",
+  "- provides `start`",
+  "  1. execute system `MNIST`",
+].join("\n");
+
+const systemKo = [
+  "## tango:주제",
+  "- 이 문서는 `demo` 의 `motion` 이다",
+  "## tango:사안",
+  "- `advance` 의 경우에",
+  "  - 알파는 맥락[\"alpha\"] 이다.",
+  "  1. `move` 는 일반 규칙이다",
+  "- `done` 의 경우에",
+  "  1. `finished` 는 일반 규칙이다",
+  "- `cancel` 의 경우에",
+  "  1. `cancelled` 는 일반 규칙이다",
+  "## tango:시스템",
+  "- `MNIST` 시스템은 최대 3틱 동안",
+  "  1. `advance` 판정한다",
+  "  2. `done` 이면 종료한다",
+  "  3. `cancel` 이면 종료한다",
+  "## tango:업무",
+  "- `start` 를 한다면",
+  "  1. `MNIST` 시스템을 실행한다",
+].join("\n");
+
+it("runs generated clocked systems with retention and adaptive edges", () => {
+  expect(generate(systemEn)).toBe(generate(systemKo));
+  for (const [old, replacement] of [
+    ["60%", "101%"], ["최대 80%", "최대 40%"], ["최대 80%", "최대 201%"],
+    ["최소 20%", "최소 60%"], ["최대 80%까지", "틱을 반복할수록 30% 약화한다."],
+    ["50% 반박", "110% 반박"], ["최대 80%까지", "최소 20%까지"],
+    ["최대 80%까지", "틱을 반복할수록 10% 강화한다."],
+    ["3틱", "0틱"], ["`done` 이면", "`advance` 이면"],
+    ["`done` 이면", "`missing` 이면"], ["`robot` 시스템을", "`other` 시스템을"],
+  ]) expect(() => generate(tickDoc.replace(old, replacement))).toThrow();
+  const cwd = mkdtempSync(join(tmpdir(), "tango-ts-tick-"));
+  symlinkSync(resolve("node_modules"), join(cwd, "node_modules"), "dir");
+  writeFileSync(join(cwd, "package.json"), '{"type":"module"}');
+  writeFileSync(join(cwd, "rates.ts"), generate(tickDoc));
+  writeFileSync(join(cwd, "system.ts"), generate(systemEn));
+  execFileSync(process.execPath, [resolve("node_modules/typescript/bin/tsc"), "--strict", "--skipLibCheck",
+    "--module", "NodeNext", "--target", "es2022", "rates.ts", "system.ts"], { cwd, timeout: 12000 });
+  execFileSync(process.execPath, ["--input-type=module", "-e", `
+    import assert from "node:assert/strict";
+    import {provides} from "./rates.js";
+    import {provides as system} from "./system.js";
+    import {newContext, FuncKind} from "toulmin";
+    const rule = fn => ({kind: FuncKind.Rule, fn: ctx => [fn(ctx),null]});
+    const ctx = newContext();
+    await provides.start(ctx, {move:rule(()=>0),free:rule(()=>1),obstacle:rule(()=>1),finished:rule(()=>-1)});
+    const want = .6*(.4*.2/2)+.4*(.72-.33)/(1+.72+.33);
+    assert(Math.abs(ctx.get("judgments").advance.verdict-want)<1e-11);
+    for (const [threshold, expected] of [[.25,.5],[1,.75],[.9,.25]]) {
+      const c = newContext();
+      c.set("alpha",1.5);
+      await system.start(c, {
+        move:rule(x=>x.get("judgments").advance.verdict+.25),
+        finished:rule(x=>x.get("judgments").advance.verdict-threshold),
+        cancelled:rule(()=>Number(threshold===.9)),
+      });
+      assert.equal(c.get("judgments").advance.verdict,expected);
+    }
+  `], {cwd,timeout:10000});
+}, 20000);

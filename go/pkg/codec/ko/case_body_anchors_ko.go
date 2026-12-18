@@ -4,6 +4,7 @@ package ko
 
 import (
 	"errors"
+	"github.com/toulminhq/tangocore/go/pkg/diag"
 
 	"github.com/geul-org/gogeul/pkg/toulmin"
 	"github.com/toulminhq/tangocore/go/pkg/ast"
@@ -26,6 +27,10 @@ func caseBodyAnchorsKo(c *ast.Case, ci int, children []scan.Item, path string) (
 			continue
 		}
 		if !ch.Ordered {
+			if len(ch.Children) > 0 {
+				errs = append(errs, errAtKo(path, ch.No, diag.CodeSyntax, "case properties cannot have children"))
+				continue
+			}
 			sk, err := caseProperty(c, ch.Text, ch.No, ch.Col, path, started)
 			if err != nil {
 				errs = append(errs, err)
@@ -53,6 +58,12 @@ func caseBodyAnchorsKo(c *ast.Case, ci int, children []scan.Item, path string) (
 		}
 		counts[sk]++
 		anchors = append(anchors, doc.Block{Kind: doc.StmtBlock, Span: ch.Span.Doc(), Ref: doc.StmtRef{Sec: toulmin.SectionCases, Path: []int{ci, sk, si}}})
+		rates, e := rateAnchorsKO(c, ci, sk, si, ch, path)
+		if e != nil {
+			errs = append(errs, e)
+		} else {
+			anchors = append(anchors, rates...)
+		}
 	}
 	return anchors, errors.Join(errs...)
 }

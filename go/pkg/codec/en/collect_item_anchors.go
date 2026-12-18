@@ -31,6 +31,15 @@ func collectItemAnchors(items []scan.Item, code toulmin.SectionCode, refByLine m
 		if err != nil {
 			return nil, err
 		}
+		if code == toulmin.SectionCases && len(ref.Path) == 3 && ref.Path[1] == 2 {
+			slots := map[string]int{"Strengthen": 11, "Weaken": 9, "Recover": 10, "Maximum": 13, "Minimum": 12}
+			for _, x := range it.Children {
+				word, _, _ := strings.Cut(x.Text, " ")
+				if slot := slots[word]; slot != 0 {
+					refByLine[x.No] = doc.StmtRef{Sec: code, Path: []int{ref.Path[0], slot, ref.Path[2]}}
+				}
+			}
+		}
 		anchors = append(anchors, doc.Block{Kind: doc.StmtBlock, Span: it.Span.Doc(), Ref: ref})
 		stack = append(stack, it.Children...)
 	}

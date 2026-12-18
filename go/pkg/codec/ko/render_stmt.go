@@ -53,6 +53,21 @@ func (KoCodec) RenderStmt(d *doc.Doc, ref doc.StmtRef) (string, error) {
 		}
 		return prefix + text + " 이다.", nil
 	case float64:
+		pct := strconv.FormatFloat(v*100, 'f', 0, 64) + "%"
+		switch ref.Path[1] {
+		case 8:
+			return "이전판정을 " + pct + " 유지한다.", nil
+		case 9:
+			return "틱을 반복할수록 " + pct + " 약화한다.", nil
+		case 11:
+			return "틱을 반복할수록 " + pct + " 강화한다.", nil
+		case 12:
+			return "최소 " + pct + "까지", nil
+		case 13:
+			return "최대 " + pct + "까지", nil
+		case 10:
+			return "틱을 반복할수록 " + pct + " 회복한다.", nil
+		}
 		prefix := "알파는 "
 		if ref.Path[1] == 7 {
 			prefix = "지수는 "

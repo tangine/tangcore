@@ -24,5 +24,8 @@ func caseIdentEntries(doc *ast.Document) []goIdentEntry {
 			goIdentEntry{Ident: goIdent(c.Name) + "Graph", Owner: owner, At: orStmt(c.NameSpan, caseAt(c))},
 			goIdentEntry{Ident: "Checking" + exp, Owner: owner, At: orStmt(c.NameSpan, caseAt(c))})
 	}
+	for _, s := range doc.Systems {
+		out = append(out, goIdentEntry{Ident: "tangoSystem_" + goIdent(doc.Subject) + "_" + goIdent(s.Name), Owner: fmt.Sprintf("system %q", s.Name), At: ast.Span{Line: s.Line}})
+	}
 	return out
 }

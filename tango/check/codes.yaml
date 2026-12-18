@@ -114,3 +114,5 @@
   summary: Resolve unqualified checking targets locally and defer qualified names to the loader.
 - code: do-http-status
   summary: "TSV-021. A DoFunc must leave HTTP status selection to the controller or explicit TANGO refusal."
+- code: fixed-edge
+  summary: "TGL-006. A positive change rate is blocked by the initial edge limit."

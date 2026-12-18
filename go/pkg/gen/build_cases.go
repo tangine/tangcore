@@ -12,5 +12,8 @@ func buildCases(w *strings.Builder, gc *genContext) error {
 			return err
 		}
 	}
+	for _, s := range gc.Doc.Systems {
+		renderSystem(w, gc.Doc.Subject, s)
+	}
 	return nil
 }

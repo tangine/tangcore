@@ -9,4 +9,5 @@ const (
 	CodeGateAlwaysPasses    = "TGL-003" // certainty gate that always passes in (50%, 100%]
 	CodeClockSchedule       = "TGL-004" // time-of-day every schedule, unsupported by gen
 	CodePackageDirName      = "TGL-005" // package name differs from the document directory name
+	CodeFixedEdge           = "TGL-006"
 )

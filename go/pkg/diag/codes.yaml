@@ -222,3 +222,6 @@
 - code: TGL-005
   name: CodePackageDirName
   summary: "package name differs from the document directory name"
+- code: TGL-006
+  name: CodeFixedEdge
+  summary: "positive tick rate blocked by an edge limit equal to initial strength"

@@ -190,25 +190,127 @@ fn parse_quantifier(s: &str, n: &mut Node) -> bool {
     false
 }
 
-type Edges = Vec<(String, String, String)>;
-fn edge(s: &str, k: bool, edges: &mut Edges) -> Res<bool> {
-    if let Some(c) = pair(
+#[derive(Default)]
+struct Edge {
+    from: String,
+    to: String,
+    force: String,
+    support: bool,
+    rates: Option<Rates>,
+}
+#[derive(Default)]
+struct Rates {
+    growth: Option<f64>,
+    decay: Option<f64>,
+    recovery: Option<f64>,
+    floor: Option<f64>,
+    ceiling: Option<f64>,
+}
+fn rates(props: &[String], force: &str) -> Res<Rates> {
+    let base = force
+        .trim_end_matches("f64")
+        .parse::<f64>()
+        .map_err(|_| "expected an attack or support")?;
+    let mut rates = Rates::default();
+    for text in props {
+        let m = captures(r"틱을 반복할 *수록 ([0-9]+)% (약화|강화|회복)한다[.]", text)
+            .or_else(|| {
+                captures("(최소|최대) ([0-9]+)%까지[.]?", text).map(|mut m| {
+                    m.swap(1, 2);
+                    m
+                })
+            })
+            .ok_or("invalid tick rate")?;
+        let slot = match m[2].as_str() {
+            "강화" => &mut rates.growth,
+            "약화" => &mut rates.decay,
+            "회복" => &mut rates.recovery,
+            "최소" => &mut rates.floor,
+            _ => &mut rates.ceiling,
+        };
+        if slot
+            .replace(syntax::percent(
+                &m[1],
+                if m[2] == "최대" { 200 } else { 100 },
+            )?)
+            .is_some()
+        {
+            return Err("duplicate tick rate".into());
+        }
+    }
+    if rates.growth.is_some() && rates.decay.is_some() {
+        return Err("cannot mix growth and decay".into());
+    }
+    if rates
+        .floor
+        .is_some_and(|v| rates.decay.is_none() || v > base)
+        || rates
+            .ceiling
+            .is_some_and(|v| rates.growth.is_none() || v < base)
+    {
+        return Err("invalid force bound".into());
+    }
+    Ok(rates)
+}
+fn edge(s: &str, k: bool, edges: &mut Vec<Edge>) -> Res<bool> {
+    if let Some(c) = captures(
+        r"%N (?:이)?면 %N (?:(?:을|를) )?([0-9]+)% (지지|반박)한다",
+        s,
+    )
+    .filter(|_| k)
+    {
+        edges.push(Edge {
+            from: c[1].clone(),
+            to: c[2].clone(),
+            force: format!("{:?}", syntax::percent(&c[3], 100)?),
+            support: c[4] == "지지",
+            rates: None,
+        })
+    } else if let Some(c) = pair(
+        r"%N supports %N(?: with force (\S+))?",
+        r"%N (?:이)?면 %N (?:(?:을|를) )?(?:([0-9.]+)(?: ?의)? 세기로 )?지지한다",
+        s,
+        k,
+    ) {
+        edges.push(Edge {
+            from: c[1].clone(),
+            to: c[2].clone(),
+            force: weight(&c[3])?,
+            support: true,
+            rates: None,
+        })
+    } else if let Some(c) = pair(
         "(?:don't|do not) %N when %N",
         "%N (?:이)?면 %N 무효다",
         s,
         k,
     ) {
         let (a, b) = if k { (1, 2) } else { (2, 1) };
-        edges.push((c[a].clone(), c[b].clone(), "1.0".into()))
+        edges.push(Edge {
+            from: c[a].clone(),
+            to: c[b].clone(),
+            force: "1.0".into(),
+            ..Default::default()
+        })
     } else if let Some(c) = pair(
         r"%N attacks %N with force (\S+)",
         r"%N (?:이)?면 %N (?:을|를) (\S+)의 세기로 공격한다",
         s,
         k,
     ) {
-        edges.push((c[1].clone(), c[2].clone(), weight(&c[3])?))
+        edges.push(Edge {
+            from: c[1].clone(),
+            to: c[2].clone(),
+            force: weight(&c[3])?,
+            ..Default::default()
+        })
     } else if let Some(c) = pair("%N supersedes %N", "%N (?:이)?면 %N 배제한다", s, k) {
-        edges.push((c[1].clone(), c[2].clone(), String::new()))
+        edges.push(Edge {
+            from: c[1].clone(),
+            to: c[2].clone(),
+            force: String::new(),
+            ..Default::default()
+        })
     } else if let Some(c) = pair("supersede in order: (.+)", "(.+) 순서로 배제한다", s, k) {
         let names = c[1]
             .split(" > ")
@@ -223,7 +325,12 @@ fn edge(s: &str, k: bool, edges: &mut Edges) -> Res<bool> {
         }
         for (i, a) in names.iter().enumerate() {
             for b in &names[i + 1..] {
-                edges.push((a.clone(), b.clone(), String::new()))
+                edges.push(Edge {
+                    from: a.clone(),
+                    to: b.clone(),
+                    force: String::new(),
+                    ..Default::default()
+                })
             }
         }
     } else {
@@ -264,11 +371,18 @@ fn case(
     let mut edges = vec![];
     for line in lines {
         let s = &line.text;
-        if let Some(r) = required(s, doc.ko) {
-            code += &format!("// requires ctx field {r:?}\n");
+        if edge(s, doc.ko, &mut edges)? {
+            if !line.rates.is_empty() {
+                let e = edges.last_mut().unwrap();
+                e.rates = Some(rates(&line.rates, &e.force)?);
+            }
             continue;
         }
-        if edge(s, doc.ko, &mut edges)? {
+        if !line.rates.is_empty() {
+            return Err("rates require an edge".into());
+        }
+        if let Some(r) = required(s, doc.ko) {
+            code += &format!("// requires ctx field {r:?}\n");
             continue;
         }
         let n = node(s, doc.ko).map_err(|e| format!("{}: {e}: {s}", line.number))?;
@@ -320,20 +434,48 @@ fn case(
         acyclic(
             &edges
                 .iter()
-                .filter(|(_, _, f)| f.is_empty() == supersede)
-                .map(|(a, b, _)| (a.clone(), b.clone()))
+                .filter(|e| e.force.is_empty() == supersede)
+                .map(|e| (e.from.clone(), e.to.clone()))
                 .collect::<Vec<_>>(),
         )?
     }
-    for (a, b, f) in edges {
+    for Edge {
+        from: a,
+        to: b,
+        force: f,
+        support,
+        rates,
+    } in edges
+    {
         let i = ids.get(&a).ok_or_else(|| format!("unknown node {a}"))?;
         let j = ids.get(&b).ok_or_else(|| format!("unknown node {b}"))?;
         code += &if f.is_empty() {
             format!("_node{i}.supersedes(&_node{j})?;\n")
         } else {
-            format!("_node{i}.attacks_with_force(&_node{j},{f})?;\n")
+            let method = if support {
+                "supports_with_force"
+            } else {
+                "attacks_with_force"
+            };
+            format!("_node{i}.{method}(&_node{j},{f})?;\n")
         };
+        if let Some(r) = rates {
+            let (method, rate, bound) = match r.growth {
+                Some(growth) => ("strengthen", growth, r.ceiling),
+                None => ("weaken", r.decay.unwrap_or_default(), r.floor),
+            };
+            code += &format!(
+                "_node{i}.{method}(&_node{j},{rate:?},{:?},{bound:?})?;\n",
+                r.recovery.unwrap_or_default()
+            );
+        }
     }
+    code += "Ok(graph)\n}\n";
+    Ok(code)
+}
+
+fn case_options(doc: &Document, name: &str) -> String {
+    let opt = doc.options.get(name).copied().unwrap_or_default();
     let number = |i: usize, value: f64| {
         if let Some(path) = doc
             .option_paths
@@ -345,9 +487,25 @@ fn case(
         }
         format!("{value:?}")
     };
-    code+=&format!("let opt=toulmin::EvalOption{{method:toulmin::EvalMethod::{:?},alpha:{},n:{},..Default::default()}};\n",opt.method,number(0,opt.alpha),number(1,opt.n));
-    code += "Ok(graph.evaluate_ref(ctx,Some(&opt))?)\n}\n";
-    Ok(code)
+    format!("{name:?}=>Ok(toulmin::EvalOption{{method:toulmin::EvalMethod::{:?},alpha:{},n:{},retention:{:?},..Default::default()}}),\n",opt.method,number(0,opt.alpha),number(1,opt.n),opt.retention)
+}
+
+fn system_call(system: &System) -> String {
+    let mut code = String::from("{\n");
+    for (group, names) in [("claims", &system.claims), ("stops", &system.stops)] {
+        code += &format!("let {group}=[");
+        for name in names {
+            code += &format!("case_graph({name:?},hosts)?,");
+        }
+        code += "];\n";
+    }
+    code += &format!("for _ in 0..{}usize {{\n", system.limit);
+    code += "let mut options=std::collections::HashMap::new();\n";
+    for name in system.claims.iter().chain(&system.stops) {
+        code += &format!("options.insert({name:?}.to_owned(),case_options({name:?},ctx)?);\n");
+    }
+    code+="let results=toulmin::tick(ctx,&claims,&stops,&options)?;\nif results.values().any(|r|r.verdict>0.0){break;}\n}\n}\n";
+    code
 }
 
 struct Action {
@@ -517,6 +675,13 @@ pub(super) fn body(
             code += &format!("each(ctx,{list:?},{item:?},|ctx,_i{depth}|{{\n");
             code += &body(doc, owner, &lines[start..i], depth + 1, index)?;
             code += "})?;\n";
+        } else if let Some(m) = pair("execute system %N", "%N 시스템을 실행한다", &l.text, doc.ko)
+        {
+            let system = doc
+                .systems
+                .get(&m[1])
+                .ok_or_else(|| format!("unknown system {}", m[1]))?;
+            code += &system_call(system);
         } else if let Some(r) = required(&l.text, doc.ko) {
             code += &format!("required(ctx, {r:?})?;\n")
         } else {
@@ -540,7 +705,7 @@ pub(super) fn generate(docs: &[Document]) -> Res<String> {
     }
     code += r#"
 #[allow(unused_variables)]
-pub fn evaluate(name:&str,ctx:&dyn Context,hosts:&Registry)->Result<(f64,Option<Rc<dyn Any>>),Failure>{
+fn case_graph(name:&str,hosts:&Registry)->Result<toulmin::Graph,Failure>{
 match name{
 "#;
     for doc in docs {
@@ -551,6 +716,25 @@ match name{
     acyclic(&refs)?;
     code += r#"_=>Err(format!("unknown case {name}").into()),
 }
+}
+
+#[allow(unused_variables)]
+fn case_options(name:&str,ctx:&dyn Context)->Result<toulmin::EvalOption,Failure>{
+match name{
+"#;
+    for doc in docs {
+        for name in doc.cases.keys() {
+            code += &case_options(doc, name);
+        }
+    }
+    code += r#"_=>Err(format!("unknown case {name}").into()),
+}
+}
+
+pub fn evaluate(name:&str,ctx:&dyn Context,hosts:&Registry)->Result<(f64,Option<Rc<dyn Any>>),Failure>{
+let graph=case_graph(name,hosts)?;
+let opt=case_options(name,ctx)?;
+Ok(graph.evaluate_ref(ctx,Some(&opt))?)
 }
 
 #[allow(unused_variables)]
@@ -602,13 +786,13 @@ fn indent(body: &str) -> String {
     code
 }
 
-fn check_recursive(
-    roles: &BTreeMap<String, String>,
-    edges: &[(String, String, String)],
-) -> Res<()> {
+fn check_recursive(roles: &BTreeMap<String, String>, edges: &[Edge]) -> Res<()> {
     let mut reverse: BTreeMap<_, Vec<&String>> = roles.keys().map(|k| (k, vec![])).collect();
     let mut terminals: BTreeSet<_> = roles.keys().collect();
-    for (from, to, force) in edges {
+    for Edge {
+        from, to, force, ..
+    } in edges
+    {
         if force.is_empty() {
             continue;
         }

@@ -282,3 +282,123 @@ fn case_properties() {
         assert!(build(&bad).is_err(), "{bad}");
     }
 }
+
+#[test]
+fn systems_in_both_locales() {
+    let kr = r#"## tango:주제
+- 이 문서는 `robot` 의 `motion` 이다
+## tango:사안
+- `advance` 의 경우에
+  - 알파는 맥락["alpha"] 이다.
+  1. `move` 는 일반 규칙이다
+- `done` 의 경우에
+  1. `finished` 는 일반 규칙이다
+- `cancel` 의 경우에
+  1. `cancelled` 는 일반 규칙이다
+## tango:시스템
+- `MNIST` 시스템은 최대 3틱 동안
+  1. `advance` 판정한다
+  2. `done` 이면 종료한다
+  3. `cancel` 이면 종료한다
+## tango:업무
+- `start` 를 한다면
+  1. `MNIST` 시스템을 실행한다
+"#;
+    let en = r#"## tango:Subject
+- this document is `motion` of `robot`
+## tango:Cases
+- in case of `advance`
+  - Alpha is ctx["alpha"].
+  1. `move` is a general rule
+- in case of `done`
+  1. `finished` is a general rule
+- in case of `cancel`
+  1. `cancelled` is a general rule
+## tango:Systems
+- System `MNIST` runs for at most 3 ticks
+  1. judge `advance`
+  2. stop if `done`
+  3. stop if `cancel`
+## tango:Provides
+- provides `start`
+  1. execute system `MNIST`
+"#;
+    let code = build(kr).unwrap();
+    assert_eq!(code, build(en).unwrap());
+    assert!(code.contains("for _ in 0..3usize"));
+    assert!(code.contains("results.values().any(|r|r.verdict>0.0)"));
+    for (a, b) in [
+        ("3틱", "0틱"),
+        ("  2. `done` 이면 종료한다\n  3. `cancel` 이면 종료한다", ""),
+        ("`done` 이면", "`advance` 이면"),
+        ("`advance` 판정한다", "`move` 한다"),
+        ("`done` 이면", "`missing` 이면"),
+        ("`MNIST` 시스템을", "`other` 시스템을"),
+    ] {
+        assert!(build(&kr.replacen(a, b, 1)).is_err(), "{a} -> {b}");
+    }
+}
+
+#[test]
+fn tick_rates_and_bounds() {
+    let input = r#"## tango:주제
+- 이 문서는 `robot` 의 `motion` 이다
+## tango:사안
+- `advance` 의 경우에
+  - 이전판정을 60% 유지한다.
+  1. `move` 는 일반 규칙이다
+  2. `free` 는 일반 규칙이다
+  3. `obstacle` 는 반박 규칙이다
+  4. `free` 면 `move` 를 50% 지지한다
+     - 틱을 반복할수록 20% 강화한다.
+     - 최대 80%까지
+  5. `obstacle` 이면 `move` 를 50% 반박한다
+     - 틱을 반복할수록 20% 약화한다.
+     - 최소 20%까지
+     - 틱을 반복할 수록 10% 회복한다.
+- `done` 의 경우에
+  1. `finished` 는 일반 규칙이다
+## tango:시스템
+- `robot` 시스템은 최대 3틱 동안
+  1. `advance` 판정한다
+  2. `done` 이면 종료한다
+## tango:업무
+- `start` 를 한다면
+  1. `robot` 시스템을 실행한다
+"#;
+    let code = build(input).unwrap();
+    for expected in [
+        "retention:0.6",
+        ".supports_with_force(&_node0,0.5)",
+        ".strengthen(&_node0,0.2,0.0,Some(0.8))",
+        ".weaken(&_node0,0.2,0.1,Some(0.2))",
+    ] {
+        assert!(code.contains(expected), "{expected}");
+    }
+    let raised = input
+        .replace("50% 지지", "100% 지지")
+        .replace("최대 80%", "최대 200%");
+    assert!(build(&raised)
+        .unwrap()
+        .contains(".strengthen(&_node0,0.2,0.0,Some(2.0))"));
+    for (a, b) in [
+        ("60%", "101%"),
+        ("최대 80%", "최대 201%"),
+        ("50% 지지", "101% 지지"),
+        ("20% 강화", "101% 강화"),
+        ("20% 약화", "101% 약화"),
+        ("10% 회복", "101% 회복"),
+        ("최대 80%", "최대 49%"),
+        ("최소 20%", "최소 51%"),
+        ("최대 80%까지", "틱을 반복할수록 30% 약화한다."),
+        ("50% 반박", "110% 반박"),
+        ("최대 80%까지", "최소 20%까지"),
+        ("최대 80%까지", "틱을 반복할수록 10% 강화한다."),
+        (
+            "60% 유지한다.",
+            "0% 유지한다.\n  - 이전 판정을 0% 유지한다.",
+        ),
+    ] {
+        assert!(build(&input.replacen(a, b, 1)).is_err(), "{a} -> {b}");
+    }
+}

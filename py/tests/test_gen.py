@@ -248,9 +248,9 @@ def test_case_properties(tmp_path, source):
         return .4, None
 
     p = generate(tmp_path, source)(locals())
-    x, y = .9, .7
+    x, y = .8, .4
     for _ in range(100):
-        x, y = .9 / (1 + y*y/1.5), .7 / (1 + x*x/1.5)
+        x, y = (1.2 - max(y, 0)**2) / (1.5 + max(y, 0)**2), (.6 - x*x) / (1.5 + x*x)
     verdict, evidence = p.checking_advance(MapContext())
     assert verdict == pytest.approx(2 / (1 + x*x/1.5) - 1, abs=1e-11)
     assert evidence == "road"
@@ -285,8 +285,8 @@ def test_acyclic_options_are_local(tmp_path):
 
     p = generate(tmp_path, source)({"free": free, "obstacle": obstacle})
     ctx = MapContext()
-    assert p.checking_advance(ctx)[0] == pytest.approx(2 / (1 + .81/1.5) - 1)
-    assert p.checking_plain(ctx)[0] == pytest.approx(2 / 1.9 - 1)
+    assert p.checking_advance(ctx)[0] == pytest.approx(2 / (1 + .64/1.5) - 1)
+    assert p.checking_plain(ctx)[0] == pytest.approx(2 / 1.8 - 1)
 
 @pytest.mark.parametrize("source", [MOTION, MOTION_KO])
 def test_context_case_properties(tmp_path, source):
@@ -302,11 +302,118 @@ def test_context_case_properties(tmp_path, source):
     ctx.set("tune", {"alpha": 1.5})
     for n in [1, 2, 1]:
         ctx.set("n", n)
-        x, y = .9, .7
+        x, y = .8, .4
         for _ in range(100):
-            x,y = .9/(1+y**n/1.5), .7/(1+x**n/1.5)
+            x, y = (1.2 - max(y, 0)**n) / (1.5 + max(y, 0)**n), (.6 - x**n) / (1.5 + x**n)
         assert obj.checking_advance(ctx)[0] == pytest.approx(2/(1+x**n/1.5)-1)
     for bad in [0, -1, True, "2", float("nan"), float("inf")]:
         ctx.set("n", bad)
         with pytest.raises(ValueError):
             obj.checking_advance(ctx)
+
+
+TICK = """## tango:주제
+- 이 문서는 `demo` 의 `motion` 이다
+## tango:사안
+- `advance` 의 경우에
+  - 이전판정을 60% 유지한다.
+  1. `move` 는 일반 규칙이다
+  2. `free` 는 일반 규칙이다
+  3. `obstacle` 는 반박 규칙이다
+  4. `free` 면 `move` 를 50% 지지한다
+     - 틱을 반복할수록 20% 강화한다.
+     - 최대 80%까지
+  5. `obstacle` 이면 `move` 를 50% 반박한다
+     - 틱을 반복할수록 20% 약화한다.
+     - 최소 20%까지
+     - 틱을 반복할 수록 10% 회복한다.
+- `done` 의 경우에
+  1. `finished` 는 일반 규칙이다
+## tango:시스템
+- `robot` 시스템은 최대 3틱 동안
+  1. `advance` 판정한다
+  2. `done` 이면 종료한다
+## tango:업무
+- `start` 를 한다면
+  1. `robot` 시스템을 실행한다
+"""
+SYSTEM_EN = """## tango:Subject
+- this document is `motion` of `demo`
+## tango:Cases
+- in case of `advance`
+  - Alpha is ctx["alpha"].
+  1. `move` is a general rule
+- in case of `done`
+  1. `finished` is a general rule
+- in case of `cancel`
+  1. `cancelled` is a general rule
+## tango:Systems
+- System `MNIST` runs for at most 3 ticks
+  1. judge `advance`
+  2. stop if `done`
+  3. stop if `cancel`
+## tango:Provides
+- provides `start`
+  1. execute system `MNIST`
+"""
+SYSTEM_KO = """## tango:주제
+- 이 문서는 `demo` 의 `motion` 이다
+## tango:사안
+- `advance` 의 경우에
+  - 알파는 맥락["alpha"] 이다.
+  1. `move` 는 일반 규칙이다
+- `done` 의 경우에
+  1. `finished` 는 일반 규칙이다
+- `cancel` 의 경우에
+  1. `cancelled` 는 일반 규칙이다
+## tango:시스템
+- `MNIST` 시스템은 최대 3틱 동안
+  1. `advance` 판정한다
+  2. `done` 이면 종료한다
+  3. `cancel` 이면 종료한다
+## tango:업무
+- `start` 를 한다면
+  1. `MNIST` 시스템을 실행한다
+"""
+
+
+@pytest.mark.parametrize("source", [SYSTEM_EN, SYSTEM_KO])
+def test_system_execution(tmp_path, source):
+    def move(c, b):
+        return c.get("judgments")["advance"]["verdict"] + .25, None
+
+    def finished(c, b):
+        return c.get("judgments")["advance"]["verdict"] - c.get("threshold"), None
+
+    def cancelled(c, b):
+        return float(c.get("threshold") == .9), None
+
+    program = generate(tmp_path, source)(locals())
+    for threshold, expected in [(.25, .5), (1, .75), (.9, .25)]:
+        ctx = MapContext()
+        ctx.set("alpha", 1.5)
+        ctx.set("threshold", threshold)
+        program.start(ctx)
+        assert ctx.get("judgments")["advance"]["verdict"] == expected
+
+
+def test_tick_execution(tmp_path):
+    host = {k: lambda c, b, v=v: (v, None)
+            for k, v in zip(("move", "free", "obstacle", "finished"), (0, 1, 1, -1))}
+    program = generate(tmp_path, TICK)(host)
+    ctx = MapContext()
+    program.start(ctx)
+    expected = .6 * (.4 * .2 / 2) + .4 * (.72 - .33) / (1 + .72 + .33)
+    assert ctx.get("judgments")["advance"]["verdict"] == pytest.approx(expected)
+
+
+@pytest.mark.parametrize("old,new", [
+    ("60%", "101%"), ("최대 80%", "최대 40%"), ("최대 80%", "최대 201%"),
+    ("최소 20%", "최소 60%"), ("최대 80%까지", "틱을 반복할수록 30% 약화한다."),
+    ("50% 반박", "110% 반박"), ("최대 80%까지", "최소 20%까지"),
+    ("최대 80%까지", "틱을 반복할수록 10% 강화한다."),
+    ("3틱", "0틱"), ("`done` 이면", "`advance` 이면"),
+    ("`done` 이면", "`missing` 이면"), ("`robot` 시스템을", "`other` 시스템을"),
+])
+def test_invalid_tick(tmp_path, old, new):
+    generate(tmp_path, TICK.replace(old, new, 1), expected=1)

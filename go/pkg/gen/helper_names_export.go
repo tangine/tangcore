@@ -6,5 +6,5 @@ package gen
 // write into a generated file (writeCaseHelper). Exported for validate, which
 // reserves them so no tango name can generate a colliding identifier.
 func HelperNames() []string {
-	return []string{"tangoCaseVerdict"}
+	return []string{"tangoCaseVerdict", "tangoTickOption"}
 }

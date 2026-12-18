@@ -7,6 +7,12 @@ package ast
 // (`don't X when Y`, force 1, GEUL F_FORCE off) and non-nil for the explicit
 // form (`Y attacks X with force F`, F in [0, 1], F_FORCE on — even for 1.0).
 type Attack struct {
+	Percent      bool     `json:"percent,omitempty"`
+	Floor        *float64 `json:"floor,omitempty"`
+	Ceiling      *float64 `json:"ceiling,omitempty"`
+	Growth       *float64 `json:"growth,omitempty"`
+	Decay        *float64 `json:"decay,omitempty"`
+	Recovery     *float64 `json:"recovery,omitempty"`
 	Support      bool     `json:"support,omitempty"` // true for Supports instead of Attacks
 	Target       string   `json:"target"`
 	Attacker     string   `json:"attacker"`
