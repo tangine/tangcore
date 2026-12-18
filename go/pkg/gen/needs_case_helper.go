@@ -10,7 +10,7 @@ import "github.com/toulminhq/tangocore/go/pkg/ast"
 // document with at least one case needs it; the do bodies' case judgments and
 // an Internal "every ... until" clause judge through it too (and name a case).
 func needsCaseHelper(doc *ast.Document) bool {
-	if len(doc.Cases) > 0 {
+	if len(doc.Systems) > 0 || len(doc.Cases) > 0 {
 		return true
 	}
 	for _, in := range doc.Internals {

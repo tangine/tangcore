@@ -12,7 +12,7 @@ import (
 // and shared helper functions (tango runtime, time, tangoCaseVerdict) the
 // generated file needs.
 func collectFlags(doc *ast.Document) genFlags {
-	return genFlags{
+	return genFlags{Systems: len(doc.Systems) > 0,
 		NeedsTango:      needsTango(doc),
 		NeedsTime:       needsTime(doc),
 		NeedsCaseHelper: needsCaseHelper(doc),

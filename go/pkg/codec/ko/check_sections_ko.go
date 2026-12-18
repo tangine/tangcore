@@ -4,6 +4,7 @@ package ko
 
 import (
 	"github.com/geul-org/gogeul/pkg/toulmin"
+	"github.com/toulminhq/tangocore/go/pkg/diag"
 
 	"github.com/toulminhq/tangocore/go/pkg/codec/scan"
 )
@@ -14,7 +15,22 @@ import (
 func checkSectionsKo(secs []scan.Section, path string) error {
 	first := map[toulmin.SectionCode]int{}
 	maxCode := toulmin.SectionCode(0)
+	seenSystems := false
 	for _, sec := range secs {
+		if sec.Name == "시스템" {
+			if seenSystems {
+				return errAtKo(path, sec.HeaderNo, diag.CodeDuplicateSection, "duplicate tango:시스템")
+			}
+			if maxCode > toulmin.SectionCases {
+				return errAtKo(path, sec.HeaderNo, diag.CodeSectionOrder, "시스템 must precede 업무")
+			}
+			seenSystems = true
+			maxCode = toulmin.SectionCases
+			continue
+		}
+		if seenSystems && sec.Name == "사안" {
+			return errAtKo(path, sec.HeaderNo, diag.CodeSectionOrder, "사안 must precede 시스템")
+		}
 		code, err := sectionOrderKo(sec, first, maxCode, path)
 		if err != nil {
 			return err

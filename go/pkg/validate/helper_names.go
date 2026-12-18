@@ -5,5 +5,5 @@ package validate
 // helperNames mirrors gen.HelperNames: every shared tango* helper function
 // gen may write into a generated file.
 func helperNames() []string {
-	return []string{"tangoCaseVerdict"}
+	return []string{"tangoCaseVerdict", "tangoTickOption"}
 }

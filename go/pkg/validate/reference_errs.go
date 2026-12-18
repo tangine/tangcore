@@ -25,7 +25,11 @@ func referenceErrs(doc *ast.Document, pkgCases map[string]bool) []error {
 	actions["checkCheckingRefs"] = func() error { out = append(out, checkCheckingRefs(doc, pkgCases)...); return nil }
 	actions["checkCheckingAliasRefs"] = func() error { out = append(out, checkCheckingAliasRefs(doc)...); return nil }
 	actions["checkDoCondAliasRefs"] = func() error { out = append(out, checkDoCondAliasRefs(doc)...); return nil }
-	actions["checkEndpointCaseRefs"] = func() error { out = append(out, checkEndpointCaseRefs(doc, pkgCases)...); return nil }
+	actions["checkEndpointCaseRefs"] = func() error {
+		out = append(out, checkSystems(doc, pkgCases)...)
+		out = append(out, checkEndpointCaseRefs(doc, pkgCases)...)
+		return nil
+	}
 	actions["checkInternalCaseRefs"] = func() error { out = append(out, checkInternalCaseRefs(doc, pkgCases)...); return nil }
 	actions["checkUsingAliasRefs"] = func() error { out = append(out, checkUsingAliasRefs(doc)...); return nil }
 	actions["checkSpecRefAliasRefs"] = func() error { out = append(out, checkSpecRefAliasRefs(doc)...); return nil }

@@ -15,6 +15,9 @@ import (
 // bare 면, and the undo 로(로/으로) is 받침-selected. Arguments/output belong to a do
 // edge only; an undo/run edge carrying them is an error. It inverts parseExecKo.
 func renderExecKo(e ast.Exec) (string, error) {
+	if e.System != "" {
+		return "`" + e.System + "` 시스템을 실행한다", nil
+	}
 	if (len(e.Args) > 0 || len(e.Outputs) > 0) && e.Kind != ast.DoExec {
 		return "", fmt.Errorf("ko: %s edge carries arguments/output; only a do edge takes them", e.Kind)
 	}

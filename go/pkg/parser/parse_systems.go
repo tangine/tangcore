@@ -1,0 +1,58 @@
+//ff:func feature=tango type=parser control=iteration dimension=2
+//ff:what parseSystems — accept only ordered judgments and mandatory final stop conditions
+package parser
+
+import (
+	"github.com/toulminhq/tangocore/go/pkg/ast"
+	"github.com/toulminhq/tangocore/go/pkg/diag"
+	"regexp"
+	"strconv"
+)
+
+var systemHead = regexp.MustCompile("^System `([^`]+)` runs for at most ([0-9]+) ticks$")
+var systemClaim = regexp.MustCompile("^judge `([^`]+)`$")
+var systemStop = regexp.MustCompile("^stop if `([^`]+)`$")
+var systemRun = regexp.MustCompile("^execute system `([^`]+)`$")
+
+func parseSystems(items []item, path string, header int) ([]ast.System, error) {
+	var out []ast.System
+	for _, it := range items {
+		if it.Struck {
+			continue
+		}
+		m := systemHead.FindStringSubmatch(it.Text)
+		if it.Ordered || m == nil {
+			return nil, errAt(path, it.Line, diag.CodeUnknownStatement, "invalid system declaration or missing tick limit")
+		}
+		n, e := strconv.Atoi(m[2])
+		if e != nil || n < 1 {
+			return nil, errAt(path, it.Line, diag.CodeUnknownStatement, "expected a positive tick limit")
+		}
+		s := ast.System{Name: m[1], MaxTicks: n, Line: it.Line}
+		for _, ch := range it.Children {
+			if ch.Struck {
+				continue
+			}
+			if !ch.Ordered || len(ch.Children) > 0 {
+				return nil, errAt(path, ch.Line, diag.CodeUnknownStatement, "expected a numbered system step")
+			}
+			if v := systemClaim.FindStringSubmatch(ch.Text); v != nil && len(s.Stops) == 0 {
+				s.Cases = append(s.Cases, v[1])
+				continue
+			}
+			if v := systemStop.FindStringSubmatch(ch.Text); v != nil {
+				s.Stops = append(s.Stops, v[1])
+				continue
+			}
+			return nil, errAt(path, ch.Line, diag.CodeUnknownStatement, "only judgments followed by stop conditions are allowed")
+		}
+		if len(s.Cases) == 0 || len(s.Stops) == 0 {
+			return nil, errAt(path, it.Line, diag.CodeUnknownStatement, "system %q needs a judgment and a stop case", s.Name)
+		}
+		out = append(out, s)
+	}
+	if len(out) == 0 {
+		return nil, errAt(path, header, diag.CodeUnknownStatement, "empty systems section")
+	}
+	return out, nil
+}
