@@ -15,6 +15,8 @@ Judgment has three layers: an atomic judgment is a rule function (a Go host func
 >
 > [Worked example](MANUAL.md#design-a-judgment-from-the-top-down)
 
+Before the numbered case steps, use `- Alpha is ctx["tune"]["alpha"].` or `- Exponent is ctx["power"].`. Each property accepts one constant or context reference and defaults to 1 when omitted. To use a prior verdict, map it to a positive finite number in the workflow and store it in context. Each evaluation reads the values once and holds them fixed through all cycles. Missing or invalid referenced values fail evaluation.
+
 ## Install
 
 ```bash

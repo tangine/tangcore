@@ -42,6 +42,16 @@ func (KoCodec) RenderStmt(d *doc.Doc, ref doc.StmtRef) (string, error) {
 		return renderFieldKo(v), nil
 	case ast.InlineRule:
 		return renderInlineRuleKo(v)
+	case ast.DoArg:
+		prefix := "알파는 "
+		if ref.Path[1] == 7 {
+			prefix = "지수는 "
+		}
+		text, err := renderCtxRefKo(v.Value, v.Sub)
+		if err != nil {
+			return "", err
+		}
+		return prefix + text + " 이다.", nil
 	case float64:
 		prefix := "알파는 "
 		if ref.Path[1] == 7 {

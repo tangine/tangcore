@@ -39,6 +39,16 @@ func (ENCodec) RenderStmt(d *doc.Doc, ref doc.StmtRef) (string, error) {
 		return renderField(v), nil
 	case ast.InlineRule:
 		return renderRule(v)
+	case ast.DoArg:
+		prefix := "Alpha is "
+		if ref.Path[1] == 7 {
+			prefix = "Exponent is "
+		}
+		text, err := renderCtxRef(v.Value, v.Sub)
+		if err != nil {
+			return "", err
+		}
+		return prefix + text + ".", nil
 	case float64:
 		prefix := "Alpha is "
 		if ref.Path[1] == 7 {

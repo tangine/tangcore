@@ -279,8 +279,14 @@ class Package:
                 )
                 lines.append(f"        {refs[src]}.{link}")
             mode = "RECURSIVE" if options.get("cycles") else "MATRIX"
+            def option(key):
+                value = options.get(key, 1.0)
+                if isinstance(value, tuple):
+                    return f"_case_number(ctx, {value[0]!r}, {value[1]!r})"
+                return repr(value)
+
             config = (f"EvalOption(method=EvalMethod.{mode}, "
-                      f"alpha={options.get('alpha', 1.0)!r}, n={options.get('n', 1.0)!r})")
+                      f"alpha={option('alpha')}, n={option('n')})")
             methods.extend(
                 [
                     "",
@@ -316,6 +322,17 @@ class Package:
             "from toulmin import EvalMethod, EvalOption, CtxRef, Graph, InSpec, MapContext, OutSpec, Specs, StringListSpec",
         ]
         imports += [f"import tangostd.{m} as _std_{m}" for m in sorted(self.names)]
+        if any(isinstance(v, tuple) for _, _, opts in self.cases.values() for v in opts.values()):
+            imports.append("""
+def _case_number(ctx, key, sub):
+    import math
+    v = ctx.get(key)
+    if sub is not None:
+        v = v.get(sub) if isinstance(v, dict) else None
+    if type(v) not in (float, int) or not 0 < v <= 1.7976931348623157e308 or not math.isfinite(v):
+        raise ValueError(f"expected a finite positive case option at {key!r}, {sub!r}")
+    return float(v)
+""")
         code = "\n".join(imports + ["", ""] + lines + methods) + "\n"
         compile(code, "<tango>", "exec")
         return code

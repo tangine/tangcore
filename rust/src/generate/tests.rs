@@ -243,6 +243,17 @@ fn case_properties() {
     let code = build(en).unwrap();
     assert_eq!(code, build(ko).unwrap());
     assert!(code.contains("EvalMethod::Recursive,alpha:1.5,n:2.0"));
+    let dynamic = en
+        .replace("1.5.", r#"ctx["tune"]["alpha"]."#)
+        .replace("is 2.", r#"is ctx["n"]."#);
+    let korean = ko
+        .replace("1.5이다.", r#"맥락["tune"]["alpha"] 이다."#)
+        .replace("2이다.", r#"맥락["n"] 이다."#);
+    let generated = build(&dynamic).unwrap();
+    assert_eq!(generated, build(&korean).unwrap());
+    assert!(generated
+        .contains(r#"alpha:case_number(ctx,"tune",Some("alpha"))?,n:case_number(ctx,"n",None)?"#));
+    assert!(build(&dynamic.replace("  1.", "  - Alpha is 1.0.\n  1.")).is_err());
     let dag = en
         .split("  5.")
         .next()

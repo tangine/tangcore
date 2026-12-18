@@ -18,6 +18,7 @@ typedef struct {
     int line, depth, ref, from, to, end, quant, negate, gate, percent, argc, mark, term;
     bool list_arg;
     double weight, alpha, exponent;
+    char *option_keys[2], *option_subs[2];
     bool cycles;
 } statement;
 
@@ -498,8 +499,22 @@ static void case_property(parser *p, const char *text) {
     for (int i=0;i<2;i++) {
         if (!has_prefix(text,prefix[i])) continue;
         double *slot=i?&head->exponent:&head->alpha;
-        if (*slot) { fail(p,"duplicate case property"); return; }
+        if (*slot || head->option_keys[i]) { fail(p,"duplicate case property"); return; }
         const char *num=text+strlen(prefix[i]), *end=num+strspn(num,"0123456789");
+        if (has_prefix(num,p->ko?"맥락[":"ctx[")) {
+            p->cursor=keep(p,xstrdup(num));
+            advance(p);
+            head->option_keys[i]=list_key(p);
+            if (take(p,"[")) {
+                head->option_subs[i]=literal(p);
+                if (!*head->option_subs[i]) fail(p,"empty property key");
+                need(p,"]");
+            }
+            if (p->ko) need(p,"이다");
+            need(p,".");
+            if (*p->tok) fail(p,"trailing case property");
+            return;
+        }
         if (end==num) break;
         if (*end=='.' && isdigit((unsigned char)end[1])) {
             end++;
@@ -753,6 +768,8 @@ static void emit(parser *p, FILE *out) {
             s->ref,s->from,s->to,s->end,s->quant,s->negate,s->gate,s->percent,s->weight);
         if (eq(s->op,"case")) fprintf(out,", .options={.method=%s,.alpha=%.17g,.n=%.17g}",
                 s->cycles?"TOULMIN_RECURSIVE":"TOULMIN_MATRIX",s->alpha,s->exponent);
+        for (int j=0;j<2;j++) if (s->option_keys[j])
+            fprintf(out,", .option_keys[%d]=%s, .option_subs[%d]=%s",j,quote(p,s->option_keys[j]),j,quote(p,s->option_subs[j]));
         if (s->pkg) fprintf(out,", .registry=&tangostd_%s_funcs, .binding=\"tangostd/%s\"",s->pkg,s->pkg);
         else if (s->fn) fprintf(out,", .binding=%s",quote(p,keep(p,xasprintf("host/%s",s->fn))));
         if (s->argc) fprintf(out,", .argc=%d, .args=tg_args%d",s->argc,i);

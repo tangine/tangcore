@@ -4,6 +4,22 @@ use toulmin::{Context, Spec, Registry};
 type Failure = Box<dyn std::error::Error>;
 
 #[allow(dead_code)]
+fn case_number(ctx: &dyn Context, key: &str, sub: Option<&str>) -> Result<f64, Failure> {
+    let invalid = || format!("expected positive finite case parameter: {key}");
+    let mut raw = ctx.get(key).ok_or_else(invalid)?;
+    if let Some(field) = sub {
+        raw = raw.downcast_ref::<std::collections::HashMap<String, Rc<dyn Any>>>()
+            .and_then(|map| map.get(field)).cloned().ok_or_else(invalid)?;
+    }
+    let value = raw.downcast_ref::<f64>().copied()
+        .or_else(|| raw.downcast_ref::<f32>().map(|v| *v as f64))
+        .or_else(|| raw.downcast_ref::<i64>().map(|v| *v as f64))
+        .or_else(|| raw.downcast_ref::<i32>().map(|v| *v as f64))
+        .filter(|v| v.is_finite() && *v > 0.0).ok_or_else(invalid)?;
+    Ok(value)
+}
+
+#[allow(dead_code)]
 fn required(ctx: &dyn Context, name: &str) -> Result<(), Failure> {
     if ctx.get(name).is_none_or(|x| x.is::<()>()) {
         return Err(format!("tango: required field missing: {name}").into());

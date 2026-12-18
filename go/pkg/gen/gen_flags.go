@@ -11,4 +11,5 @@ type genFlags struct {
 	NeedsCaseHelper  bool
 	NeedsCaseTrace   bool
 	NeedsCaseOptions bool
+	DynamicOptions   bool
 }

@@ -20,9 +20,15 @@ function caseOptions(lines: Line[], ko: boolean) {
       unique(opts, "method", "EvalMethod.Recursive");
       continue;
     }
-    const match = (ko ? /^(알파는|지수는) (\d+(?:\.\d+)?)이다\.$/ : /^(Alpha|Exponent) is (\d+(?:\.\d+)?)\.$/).exec(line.text);
-    if (!match || !Number.isFinite(+match[2]) || +match[2] <= 0) throw new Error("invalid case property at line " + line.line);
-    unique(opts, ["알파는", "Alpha"].includes(match[1]) ? "alpha" : "n", String(+match[2]));
+    const match = (ko
+      ? /^(알파는|지수는) (?:(\d+(?:\.\d+)?)|맥락\["([^"]+)"\](?:\["([^"]+)"\])?) ?이다\.$/
+      : /^(Alpha|Exponent) is (?:(\d+(?:\.\d+)?)|ctx\["([^"]+)"\](?:\["([^"]+)"\])?)\.$/
+    ).exec(line.text);
+    if (!match || (match[2] !== undefined && (!Number.isFinite(+match[2]) || +match[2] <= 0)))
+      throw new Error("invalid case property at line " + line.line);
+    const value = match[3] === undefined ? String(+match[2])
+      : "caseNumber(ctx, " + q(match[3]) + (match[4] === undefined ? "" : ", " + q(match[4])) + ")";
+    unique(opts, ["알파는", "Alpha"].includes(match[1]) ? "alpha" : "n", value);
   }
   return opts;
 }
@@ -389,6 +395,16 @@ const runtime = `
 function lookup(registry: Registry, name: string, kind: FuncKind) {
   if (!Object.hasOwn(registry, name) || registry[name].kind !== kind) throw new Error("invalid host function " + name);
   return registry[name].fn;
+}
+function caseNumber(ctx: Context, key: string, sub?: string): number {
+  let v: unknown = ctx.get(key);
+  if (sub !== undefined) {
+    v = v instanceof Map ? v.get(sub) :
+      v !== null && typeof v === "object" && Object.hasOwn(v, sub) ? (v as Record<string, unknown>)[sub] : undefined;
+  }
+  if (typeof v !== "number" || !Number.isFinite(v) || v <= 0)
+    throw new Error("expected a finite positive case option at " + key + (sub ? "." + sub : ""));
+  return v;
 }
 function requireField(ctx: Context, name: string) {
   if (ctx.get(name) == null) throw new Error("required field missing: " + name);

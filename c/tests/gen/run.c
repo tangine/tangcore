@@ -73,6 +73,13 @@ int main(void) {
     double expected=2/(1+x*x/1.5)-1;
     assert(!tango_checking("scaled",c,&host,&v) && fabs(v-(2/(1+.81/1.5)-1))<1e-11);
     assert(!tango_checking("advance",c,&host,&v) && fabs(v-expected)<1e-11);
+    toulmin_error *missing=tango_checking("전진",c,&host,&v);
+    assert(missing);
+    toulmin_error_free(missing);
+    toulmin_value *tune=toulmin_value_map();
+    toulmin_value_map_set(tune,"alpha",toulmin_value_float(1.5));
+    c->set(c,"tune",tune);
+    c->set(c,"power",toulmin_value_int(2));
     assert(!tango_checking("전진",c,&host,&v) && fabs(v-expected)<1e-11);
     assert(!tango_checking("selection",c,&host,&v) && v==1);
     assert(!tango_checking("등록 여부",c,&host,&v) && v==1);

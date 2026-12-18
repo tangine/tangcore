@@ -2,6 +2,7 @@
    Context entries and host rule evidence are owned toulmin_value pointers. */
 #include <toulmin/toulmin.h>
 #include <stdio.h>
+#include <math.h>
 #include <stdlib.h>
 #include <string.h>
 
@@ -11,6 +12,7 @@ typedef struct tg_instruction {
     int ref, from, to, end, quant, negate, gate, percent;
     double weight;
     toulmin_eval_option options;
+    const char *option_keys[2], *option_subs[2];
     size_t argc;
     void (*args)(toulmin_spec **);
 } tg_instruction;
@@ -106,7 +108,23 @@ static toulmin_error *tg_judge(int start, toulmin_context *ctx, const toulmin_re
             goto done;
         }
     }
-    if (toulmin_graph_evaluate(g, ctx, &ops[start].options, &res)) {
+    toulmin_eval_option options = ops[start].options;
+    for (int j = 0; j < 2; j++) {
+        const char *key = ops[start].option_keys[j], *sub = ops[start].option_subs[j];
+        if (!key) continue;
+        toulmin_value *value = ctx->get(ctx, key);
+        if (sub && (!value || !toulmin_value_map_get(value, sub, &value))) value = NULL;
+        double number = 0;
+        if (toulmin_value_kind_of(value) == TOULMIN_VALUE_INT) number = (double)toulmin_value_as_int(value);
+        if (toulmin_value_kind_of(value) == TOULMIN_VALUE_FLOAT) number = toulmin_value_as_float(value);
+        if (!isfinite(number) || number <= 0) {
+            err = toulmin_errorf("expected positive finite case parameter: %s", key);
+            goto done;
+        }
+        if (j) options.n = number;
+        else options.alpha = number;
+    }
+    if (toulmin_graph_evaluate(g, ctx, &options, &res)) {
         err = toulmin_errorf("%s: %s", ops[start].name, toulmin_graph_last_error(g));
         for (int i = 1; i < ops[start].end-start; i++) if (calls[i].error) {
             toulmin_error *e = toulmin_error_wrap(calls[i].error, "%s", toulmin_error_message(err));

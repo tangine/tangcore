@@ -165,7 +165,8 @@ pub(super) fn parse(src: &str) -> Res<Document> {
                     continue;
                 }
                 let opt = doc.options.entry(current.clone()).or_default();
-                case_property(opt, property, k).map_err(at)?;
+                let paths = doc.option_paths.entry(current.clone()).or_default();
+                case_property(opt, paths, property, k).map_err(at)?;
                 continue;
             }
             let c = captures(r"( +)([1-9][0-9]*)\. (.+)", line)
@@ -226,7 +227,12 @@ pub(super) fn parse(src: &str) -> Res<Document> {
     Ok(doc)
 }
 
-fn case_property(opt: &mut toulmin::EvalOption, text: &str, ko: bool) -> Result<(), &'static str> {
+fn case_property(
+    opt: &mut toulmin::EvalOption,
+    paths: &mut [Vec<String>; 2],
+    text: &str,
+    ko: bool,
+) -> Result<(), &'static str> {
     if text
         == if ko {
             "순환 가능하다."
@@ -241,8 +247,8 @@ fn case_property(opt: &mut toulmin::EvalOption, text: &str, ko: bool) -> Result<
         return Ok(());
     }
     let m = pair(
-        r"(Alpha|Exponent) is ([0-9]+(?:\.[0-9]+)?)\.",
-        r"(알파는|지수는) ([0-9]+(?:\.[0-9]+)?)이다\.",
+        r"(Alpha|Exponent) is (?:([0-9]+(?:\.[0-9]+)?)|ctx%L(?:%L)?)\.",
+        r"(알파는|지수는) (?:([0-9]+(?:\.[0-9]+)?)|맥락%L(?:%L)? ?)이다\.",
         text,
         ko,
     )
@@ -252,8 +258,13 @@ fn case_property(opt: &mut toulmin::EvalOption, text: &str, ko: bool) -> Result<
     } else {
         &mut opt.n
     };
-    if *slot != 0.0 {
+    let path = &mut paths[usize::from(matches!(m[1].as_str(), "Exponent" | "지수는"))];
+    if *slot != 0.0 || !path.is_empty() {
         return Err("duplicate case property");
+    }
+    if m[2].is_empty() {
+        path.extend(m[3..].iter().filter(|key| !key.is_empty()).cloned());
+        return Ok(());
     }
     *slot = m[2]
         .parse::<f64>()

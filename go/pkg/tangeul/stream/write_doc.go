@@ -25,7 +25,7 @@ func WriteDoc(d *doc.Doc) ([]byte, error) {
 		return nil, errors.New("tangeul/stream: abstract case declarations require Markdown package generation")
 	}
 	for _, c := range d.AST.Cases {
-		if c.AllowCycles != nil || c.Alpha != 0 || c.N != 0 {
+		if c.AllowCycles != nil || c.Alpha != 0 || c.N != 0 || c.AlphaRef != nil || c.NRef != nil {
 			return nil, errors.New("tangeul/stream: case properties require Markdown generation")
 		}
 	}

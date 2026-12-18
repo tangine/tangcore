@@ -285,7 +285,11 @@ it("executes case-local cycles and normalization in both locales", () => {
   const cwd = mkdtempSync(join(tmpdir(), "tango-ts-"));
   symlinkSync(resolve("node_modules"), join(cwd, "node_modules"), "dir");
   writeFileSync(join(cwd, "package.json"), '{"type":"module"}');
-  writeFileSync(join(cwd, "motion.ts"), generate(en));
+  const dynamic = en.replace("Alpha is 1.5.", 'Alpha is ctx["tune"]["alpha"].').replace("Exponent is 2.", 'Exponent is ctx["n"].');
+  const dynamicKo = ko.replace("알파는 1.5이다.", '알파는 맥락["tune"]["alpha"] 이다.').replace("지수는 2이다.", '지수는 맥락["n"] 이다.');
+  expect(generate(dynamicKo)).toEqual(generate(dynamic));
+  expect(() => generate(dynamic.replace('ctx["n"]','ctx[""]'))).toThrow();
+  writeFileSync(join(cwd, "motion.ts"), generate(dynamic));
   execFileSync(process.execPath, [resolve("node_modules/typescript/bin/tsc"), "--strict", "--skipLibCheck",
     "--module", "NodeNext", "--target", "es2022", "motion.ts"], { cwd, timeout: 12000 });
   execFileSync(process.execPath, ["--input-type=module", "-e", `
@@ -297,7 +301,20 @@ it("executes case-local cycles and normalization in both locales", () => {
     let x=.9,y=.7;
     for(let i=0;i<100;i++) [x,y]=[.9/(1+y*y/1.5),.7/(1+x*x/1.5)];
     for (const [name,score] of [["advance",x],["scaled",.9]]) {
-      const results=cases[name](newContext(), local);
+      const ctx = newContext();
+      if (name === "advance") {
+        assert.throws(() => cases[name](ctx,local));
+        ctx.set("tune",{alpha:1.5});
+        for(const bad of [0,-1,"2",true,NaN,Infinity]){
+          ctx.set("n",bad);
+          assert.throws(() => cases[name](ctx,local));
+        }
+        ctx.set("n",1);
+        const before=cases[name](ctx,local)[0];
+        ctx.set("n",2);
+        assert.notEqual(cases[name](ctx,local)[0],before);
+      }
+      const results=cases[name](ctx, local);
       assert.equal(results[1],null);
       assert(Math.abs(results[0]-(2/(1+score*score/1.5)-1))<1e-11);
     }

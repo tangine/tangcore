@@ -36,7 +36,7 @@ func renderCase(w *strings.Builder, gc *genContext, c ast.Case) error {
 	fmt.Fprintln(w, "}")
 	fmt.Fprintln(w)
 	fmt.Fprintf(w, "var %s = %s()\n", varName, fnName)
-	if c.AllowCycles != nil || c.Alpha != 0 || c.N != 0 {
+	if c.AllowCycles != nil || c.Alpha != 0 || c.N != 0 || c.AlphaRef != nil || c.NRef != nil {
 		fmt.Fprintf(w, "func init() { tangoCaseOptions[%s] = toulmin.EvalOption{", varName)
 		if c.AllowCycles != nil {
 			w.WriteString("Method:toulmin.Recursive,")
@@ -46,6 +46,15 @@ func renderCase(w *strings.Builder, gc *genContext, c ast.Case) error {
 		}
 		if c.N != 0 {
 			fmt.Fprintf(w, "N:%g,", c.N)
+		}
+		w.WriteString("} }\n")
+	}
+	if c.AlphaRef != nil || c.NRef != nil {
+		fmt.Fprintf(w, "func init(){ tangoCaseInputs[%s] = []toulmin.InSpec{", varName)
+		for i, ref := range []*ast.DoArg{c.AlphaRef, c.NRef} {
+			if ref != nil {
+				fmt.Fprintf(w, "{Name:%q,Path:%s},", []string{"Alpha", "N"}[i], doSpecPath(ref.Value, ref.Sub))
+			}
 		}
 		w.WriteString("} }\n")
 	}

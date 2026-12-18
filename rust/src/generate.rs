@@ -121,6 +121,7 @@ struct Document {
     rules: BTreeMap<String, Call>,
     cases: BTreeMap<String, Vec<Line>>,
     options: BTreeMap<String, toulmin::EvalOption>,
+    option_paths: BTreeMap<String, [Vec<String>; 2]>,
     endpoints: BTreeMap<String, Vec<Line>>,
     internal: Vec<internal::Trigger>,
 }

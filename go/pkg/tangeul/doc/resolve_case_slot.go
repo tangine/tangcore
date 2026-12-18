@@ -44,11 +44,17 @@ func resolveCaseSlot(c *ast.Case, slotKind, slotIdx int) (any, error) {
 		}
 		return *c.AllowCycles, nil
 	case 6:
+		if slotIdx == 0 && c.AlphaRef != nil {
+			return *c.AlphaRef, nil
+		}
 		if slotIdx != 0 || c.Alpha == 0 {
 			return nil, fmt.Errorf("missing Alpha declaration")
 		}
 		return c.Alpha, nil
 	case 7:
+		if slotIdx == 0 && c.NRef != nil {
+			return *c.NRef, nil
+		}
 		if slotIdx != 0 || c.N == 0 {
 			return nil, fmt.Errorf("missing N declaration")
 		}

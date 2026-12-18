@@ -131,3 +131,5 @@ Case properties precede numbered rules and edges. Use each bullet at most once, 
 - `- Cycles are allowed.`
 - `- Alpha is 1.5.`
 - `- Exponent is 2.`
+
+Before the numbered case steps, use `- Alpha is ctx["tune"]["alpha"].` or `- Exponent is ctx["power"].`. Each property accepts one constant or context reference and defaults to 1 when omitted. To use a prior verdict, map it to a positive finite number in the workflow and store it in context. Each evaluation reads the values once and holds them fixed through all cycles. Missing or invalid referenced values fail evaluation.

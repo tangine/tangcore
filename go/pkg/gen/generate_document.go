@@ -17,7 +17,7 @@ import (
 // (Rules entries are checked, buildRules, and render no code). With
 // inlineHelpers the shared tango* helper the document needs
 // (writeSharedHelpers) follows the definitions — a single-document package;
-// its only import, toulmin, is always among the document's own (docImports).
+// dynamic case options also require fmt for validation errors.
 // Without them the file holds only the document's own declarations, and the
 // package's helper file (renderHelperFile) supplies the helper.
 // Case nodes register their using functions directly, so the toulmin engine
@@ -38,6 +38,9 @@ func generateDocument(doc *ast.Document, opts GenerateOptions, inlineHelpers boo
 	var body strings.Builder
 	gc.Defs = buildDefinitions(&body, doc.Defs, lists)
 	if inlineHelpers {
+		if gc.Flags.DynamicOptions {
+			imports = append(imports, importSpec{Alias: "tangoFmt", Path: "fmt"})
+		}
 		writeSharedHelpers(&body, gc.Flags)
 	}
 	if err := buildRules(doc.Rules); err != nil {

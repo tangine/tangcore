@@ -7,6 +7,8 @@ package ast
 type Case struct {
 	Alpha       float64     `json:"alpha,omitempty"`
 	N           float64     `json:"n,omitempty"`
+	AlphaRef    *DoArg      `json:"alphaRef,omitempty"`
+	NRef        *DoArg      `json:"nRef,omitempty"`
 	AlphaSpan   Span        `json:"alphaSpan,omitzero"`
 	NSpan       Span        `json:"nSpan,omitzero"`
 	AllowCycles *Span       `json:"allowCycles,omitempty"` // location of the explicit, case-local opt-in

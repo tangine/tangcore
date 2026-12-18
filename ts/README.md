@@ -39,6 +39,8 @@ Case evaluation publishes a record under the case name. In input arguments, `jud
 - `internal` lists triggers in source order. Wire events in the host. Call `await internal[i].run(ctx, local)` for an event or timer. Timers accept an optional third `AbortSignal`, test the termination case before each tick, and continue after a failed tick. Intervals must be whole milliseconds in 1–2147483647.
 - English and Korean support general, counter and except rules, attacks, supersession, local case composition, all/any, nested endpoint loops, events and timers. Cross-package cases, file/structure/typed definitions, grounds, reporting levels, legacy `using` and time-of-day schedules are unsupported. Host lookup and kind checks run when the generated functions execute. The generator does not implement Go's complete document checker or effect summaries.
 
+Before the numbered case steps, use `- Alpha is ctx["tune"]["alpha"].` or `- Exponent is ctx["power"].`. Each property accepts one constant or context reference and defaults to 1 when omitted. To use a prior verdict, map it to a positive finite number in the workflow and store it in context. Each evaluation reads the values once and holds them fixed through all cycles. Missing or invalid referenced values fail evaluation.
+
 ## Usage
 
 ```sh

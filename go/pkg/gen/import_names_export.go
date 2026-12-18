@@ -17,9 +17,10 @@ import (
 func ImportNames(doc *ast.Document) []string {
 	f := collectFlags(doc)
 	gates := map[string]bool{
-		"toulmin": true,
-		"tango":   f.NeedsTango,
-		"time":    f.NeedsTime,
+		"toulmin":  true,
+		"tango":    f.NeedsTango,
+		"tangoFmt": f.DynamicOptions,
+		"time":     f.NeedsTime,
 	}
 	for a := range collectUsedAliases(doc) {
 		gates[goImportName(a)] = true

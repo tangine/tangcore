@@ -334,7 +334,18 @@ fn case(
             format!("_node{i}.attacks_with_force(&_node{j},{f})?;\n")
         };
     }
-    code+=&format!("let opt=toulmin::EvalOption{{method:toulmin::EvalMethod::{:?},alpha:{:?},n:{:?},..Default::default()}};\n",opt.method,opt.alpha,opt.n);
+    let number = |i: usize, value: f64| {
+        if let Some(path) = doc
+            .option_paths
+            .get(name)
+            .map(|paths| &paths[i])
+            .filter(|p| !p.is_empty())
+        {
+            return format!("case_number(ctx,{:?},{:?})?", path[0], path.get(1));
+        }
+        format!("{value:?}")
+    };
+    code+=&format!("let opt=toulmin::EvalOption{{method:toulmin::EvalMethod::{:?},alpha:{},n:{},..Default::default()}};\n",opt.method,number(0,opt.alpha),number(1,opt.n));
     code += "Ok(graph.evaluate_ref(ctx,Some(&opt))?)\n}\n";
     Ok(code)
 }

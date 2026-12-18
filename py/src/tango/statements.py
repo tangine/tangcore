@@ -172,11 +172,18 @@ def _property(child, ko, options):
     if child.text == ("순환 가능하다." if ko else "Cycles are allowed."):
         unique(options, "cycles", True)
         return
-    pattern = (r"(알파는|지수는) ([0-9]+(?:\.[0-9]+)?)이다\." if ko else
-               r"(Alpha|Exponent) is ([0-9]+(?:\.[0-9]+)?)\.")
+    ref = ('맥락' if ko else 'ctx') + r'\["([^"]+)"\](?:\["([^"]+)"\])?'
+    prefix = r'(알파는|지수는) ' if ko else r'(Alpha|Exponent) is '
+    pattern = prefix + r'(?:([0-9]+(?:\.[0-9]+)?)|' + ref + ')' + (r' ?이다\.' if ko else r'\.')
     m = re.fullmatch(pattern, child.text)
-    if not m or not math.isfinite(value := float(m[2])) or value <= 0:
+    if not m:
         raise ValueError(f"{child.where}: invalid case property {child.text}")
+    if m[2] is None:
+        value = (m[3], m[4])
+    else:
+        value = float(m[2])
+        if not math.isfinite(value) or value <= 0:
+            raise ValueError(f"{child.where}: invalid case property {child.text}")
     unique(options, "alpha" if m[1] in ("알파는", "Alpha") else "n", value)
 
 

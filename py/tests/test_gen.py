@@ -287,3 +287,26 @@ def test_acyclic_options_are_local(tmp_path):
     ctx = MapContext()
     assert p.checking_advance(ctx)[0] == pytest.approx(2 / (1 + .81/1.5) - 1)
     assert p.checking_plain(ctx)[0] == pytest.approx(2 / 1.9 - 1)
+
+@pytest.mark.parametrize("source", [MOTION, MOTION_KO])
+def test_context_case_properties(tmp_path, source):
+    source = (source.replace("Alpha is 1.5.", 'Alpha is ctx["tune"]["alpha"].')
+              .replace("Exponent is 2.", 'Exponent is ctx["n"].')
+              .replace("알파는 1.5이다.", '알파는 맥락["tune"]["alpha"] 이다.')
+              .replace("지수는 2이다.", '지수는 맥락["n"] 이다.'))
+    obj = generate(tmp_path, source)({name: lambda c, b, v=v: (v, None)
+                                    for name, v in zip(["free","obstacle","noise"], [1.,.8,.4])})
+    ctx = MapContext()
+    with pytest.raises(ValueError):
+        obj.checking_advance(ctx)
+    ctx.set("tune", {"alpha": 1.5})
+    for n in [1, 2, 1]:
+        ctx.set("n", n)
+        x, y = .9, .7
+        for _ in range(100):
+            x,y = .9/(1+y**n/1.5), .7/(1+x**n/1.5)
+        assert obj.checking_advance(ctx)[0] == pytest.approx(2/(1+x**n/1.5)-1)
+    for bad in [0, -1, True, "2", float("nan"), float("inf")]:
+        ctx.set("n", bad)
+        with pytest.raises(ValueError):
+            obj.checking_advance(ctx)

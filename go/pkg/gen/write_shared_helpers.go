@@ -10,6 +10,6 @@ import "strings"
 // documents writes it once, into its helper file (renderHelperFile).
 func writeSharedHelpers(w *strings.Builder, f genFlags) {
 	if f.NeedsCaseHelper {
-		writeCaseHelper(w, f.NeedsCaseTrace, f.NeedsCaseOptions)
+		writeCaseHelper(w, f.NeedsCaseTrace, f.NeedsCaseOptions, f.DynamicOptions)
 	}
 }
