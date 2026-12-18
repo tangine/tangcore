@@ -5,7 +5,6 @@ package ast
 // Case is a single "in case of `name`" block: a judgment graph with
 // nodes, defeat edges, and attached execution edges.
 type Case struct {
-	Retention   *float64    `json:"retention,omitempty"`
 	Alpha       float64     `json:"alpha,omitempty"`
 	N           float64     `json:"n,omitempty"`
 	AlphaRef    *DoArg      `json:"alphaRef,omitempty"`

@@ -21,24 +21,6 @@ Before the numbered case steps, use `- Alpha is ctx["tune"]["alpha"].` or `- Exp
 
 Write `` `A` supports `B` `` or `` `A` supports `B` with force 0.5 ``. The Go generator emits `A.Supports(B)` or `A.Supports(B, 0.5)`. Force defaults to 1 and accepts up to four decimal places in [0,1]. Only positive verdicts send support. Both support and attack edges count toward the single terminal claim and cycle checks. The Markdown codecs preserve both forms. Binary encoding rejects support edges until GEUL defines their representation.
 
-## Systems and ticks (Go)
-
-Declare a system between Cases and Provides. This fragment assumes three cases in the same package.
-
-```markdown
-## tango:Systems
-- System `MNIST` runs for at most 10 ticks
-  1. judge `four`
-  2. judge `nine`
-  3. stop if `done`
-
-## tango:Provides
-- provides `classify`
-  1. execute system `MNIST`
-```
-
-Systems are local to a document. A positive tick limit, at least one ordinary case and at least one stop case are required. Each case appears once. Actions are forbidden inside a system. Ordinary cases read the previous judgments, initially zero where missing. Stop cases see the new ordinary judgments and previous stop judgments. Any positive stop verdict ends the loop. The last judgments remain in the context even at the limit. Use a fresh context for independent inputs. Markdown checking and Go generation support systems. GEUL serialization rejects them.
-
 ## Install
 
 ```bash

@@ -51,32 +51,6 @@ func resolveCaseSlot(c *ast.Case, slotKind, slotIdx int) (any, error) {
 			return nil, fmt.Errorf("missing Alpha declaration")
 		}
 		return c.Alpha, nil
-	case 8:
-		if slotIdx != 0 || c.Retention == nil {
-			return nil, fmt.Errorf("missing retention")
-		}
-		return *c.Retention, nil
-	case 9, 10, 11, 12, 13:
-		if slotIdx < 0 || slotIdx >= len(c.Attacks) {
-			return nil, fmt.Errorf("missing edge")
-		}
-		r := c.Attacks[slotIdx].Decay
-		if slotKind == 12 {
-			r = c.Attacks[slotIdx].Floor
-		}
-		if slotKind == 13 {
-			r = c.Attacks[slotIdx].Ceiling
-		}
-		if slotKind == 11 {
-			r = c.Attacks[slotIdx].Growth
-		}
-		if slotKind == 10 {
-			r = c.Attacks[slotIdx].Recovery
-		}
-		if r == nil {
-			return nil, fmt.Errorf("missing tick rate")
-		}
-		return *r, nil
 	case 7:
 		if slotIdx == 0 && c.NRef != nil {
 			return *c.NRef, nil

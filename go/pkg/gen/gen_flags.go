@@ -6,7 +6,6 @@ package gen
 // generated file needs, based on a single scan of the source Document, so the
 // generated file never contains an unused function or import.
 type genFlags struct {
-	Systems          bool
 	NeedsTango       bool
 	NeedsTime        bool
 	NeedsCaseHelper  bool

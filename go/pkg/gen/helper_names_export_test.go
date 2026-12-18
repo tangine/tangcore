@@ -9,7 +9,7 @@ import (
 
 func TestHelperNamesExport(t *testing.T) {
 	var w strings.Builder
-	writeSharedHelpers(&w, genFlags{NeedsCaseHelper: true, Systems: true})
+	writeSharedHelpers(&w, genFlags{NeedsCaseHelper: true})
 	out := w.String()
 	names := HelperNames()
 	for _, n := range names {

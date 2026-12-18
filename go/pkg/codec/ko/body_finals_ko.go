@@ -10,6 +10,6 @@ package ko
 // trailOrMissKo), the counterpart of the EN parser's caseBodyKeywords and
 // bodyKeywords.
 var (
-	caseBodyFinalsKo = []string{"규칙이다", "필수다", "무효다", "공격한다", "반박한다", "지지한다", "배제한다", "한다", "쓴다", "에쓴다", "진행한다", "판정한다", "되돌린다"}
+	caseBodyFinalsKo = []string{"규칙이다", "필수다", "무효다", "공격한다", "지지한다", "배제한다", "한다", "쓴다", "에쓴다", "진행한다", "판정한다", "되돌린다"}
 	bodyFinalsKo     = []string{"필수다", "한다", "쓴다", "에쓴다", "진행한다", "판정한다", "되돌린다"}
 )

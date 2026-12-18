@@ -36,13 +36,10 @@ func renderCase(w *strings.Builder, gc *genContext, c ast.Case) error {
 	fmt.Fprintln(w, "}")
 	fmt.Fprintln(w)
 	fmt.Fprintf(w, "var %s = %s()\n", varName, fnName)
-	if c.Retention != nil || c.AllowCycles != nil || c.Alpha != 0 || c.N != 0 || c.AlphaRef != nil || c.NRef != nil {
+	if c.AllowCycles != nil || c.Alpha != 0 || c.N != 0 || c.AlphaRef != nil || c.NRef != nil {
 		fmt.Fprintf(w, "func init() { tangoCaseOptions[%s] = toulmin.EvalOption{", varName)
 		if c.AllowCycles != nil {
 			w.WriteString("Method:toulmin.Recursive,")
-		}
-		if c.Retention != nil {
-			fmt.Fprintf(w, "Retention:%g,", *c.Retention)
 		}
 		if c.Alpha != 0 {
 			fmt.Fprintf(w, "Alpha:%g,", c.Alpha)

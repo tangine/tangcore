@@ -16,9 +16,6 @@ import (
 // undo/run edge carrying them is an error. It inverts
 // parseDoExec/parseUndoExec/parseRunExec.
 func renderExec(e ast.Exec) (string, error) {
-	if e.System != "" {
-		return "execute system `" + e.System + "`", nil
-	}
 	if (len(e.Args) > 0 || len(e.Outputs) > 0) && e.Kind != ast.DoExec {
 		return "", fmt.Errorf("en: %s edge carries arguments/output; only a do edge takes them", e.Kind)
 	}

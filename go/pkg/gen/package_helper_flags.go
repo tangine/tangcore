@@ -11,7 +11,6 @@ import "github.com/toulminhq/tangocore/go/pkg/ast"
 func packageHelperFlags(docs []*ast.Document) genFlags {
 	all := &ast.Document{}
 	for _, d := range docs {
-		all.Systems = append(all.Systems, d.Systems...)
 		all.Cases = append(all.Cases, d.Cases...)
 		all.Internals = append(all.Internals, d.Internals...)
 	}

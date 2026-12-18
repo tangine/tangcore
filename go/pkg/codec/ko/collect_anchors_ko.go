@@ -18,14 +18,6 @@ func collectAnchorsKo(a *ast.Document, secs []scan.Section, path string) ([]doc.
 	var anchors []doc.Block
 	var errs []error
 	for _, sec := range secs {
-		if sec.Name == "시스템" {
-			items, _ := scan.ScanItems(sec.Lines)
-			errs = append(errs, sectionDiagsKo(sec, items, path)...)
-			systems, err := parseSystems(items, path, sec.HeaderNo)
-			errs = append(errs, err)
-			a.Systems = systems
-			continue
-		}
 		canon, ok := koSectionNames(sec.Name)
 		if !ok {
 			continue

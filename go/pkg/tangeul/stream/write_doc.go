@@ -21,19 +21,11 @@ func WriteDoc(d *doc.Doc) ([]byte, error) {
 	if d == nil || d.AST == nil {
 		return nil, errors.New("tangeul/stream: WriteDoc on nil Doc or AST")
 	}
-	if len(d.AST.Systems) > 0 {
-		return nil, errors.New("tangeul/stream: systems require Markdown generation")
-	}
 	if len(d.AST.AbstractCases) > 0 {
 		return nil, errors.New("tangeul/stream: abstract case declarations require Markdown package generation")
 	}
 	for _, c := range d.AST.Cases {
-		for _, a := range c.Attacks {
-			if a.Growth != nil || a.Decay != nil || a.Recovery != nil {
-				return nil, errors.New("tangeul/stream: tick rates require Markdown generation")
-			}
-		}
-		if c.Retention != nil || c.AllowCycles != nil || c.Alpha != 0 || c.N != 0 || c.AlphaRef != nil || c.NRef != nil {
+		if c.AllowCycles != nil || c.Alpha != 0 || c.N != 0 || c.AlphaRef != nil || c.NRef != nil {
 			return nil, errors.New("tangeul/stream: case properties require Markdown generation")
 		}
 	}

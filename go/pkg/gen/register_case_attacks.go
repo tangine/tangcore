@@ -23,30 +23,9 @@ func registerCaseAttacks(w *strings.Builder, c ast.Case, nodes map[string]nodeIn
 		target := nodes[a.Target].Var
 		if a.Force != nil {
 			fmt.Fprintf(w, "\t%s.%s(%s, %s)\n", attacker, method, target, formatFloat(*a.Force))
-		} else {
-			fmt.Fprintf(w, "\t%s.%s(%s)\n", attacker, method, target)
+			continue
 		}
-		if a.Growth != nil || a.Decay != nil || a.Recovery != nil {
-			var d, r float64
-			limit := ""
-			if a.Ceiling != nil {
-				limit = "," + formatFloat(*a.Ceiling)
-			}
-			if a.Floor != nil {
-				limit = "," + formatFloat(*a.Floor)
-			}
-			if a.Decay != nil {
-				d = *a.Decay
-			}
-			if a.Recovery != nil {
-				r = *a.Recovery
-			}
-			if a.Growth != nil {
-				fmt.Fprintf(w, "\t%s.Strengthen(%s,%g,%g%s)\n", attacker, target, *a.Growth, r, limit)
-				continue
-			}
-			fmt.Fprintf(w, "\t%s.Weaken(%s,%g,%g%s)\n", attacker, target, d, r, limit)
-		}
+		fmt.Fprintf(w, "\t%s.%s(%s)\n", attacker, method, target)
 	}
 	fmt.Fprintln(w)
 }

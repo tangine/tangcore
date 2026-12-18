@@ -64,14 +64,14 @@ int main(void) {
     assert(!tango_provide("report",c,&host) && evaluated==1 && reads==2);
     assert(!tango_provide("보고",c,&host) && evaluated==2 && reads==3);
     double v;
-    double x=.8,y=.4;
+    double x=.9,y=.7;
     for(int i=0;i<100;i++) {
         double old=x;
-        x=(1.5*.8-y*y)/(1.5+y*y);
-        y=fmax(0,(1.5*.4-old*old)/(1.5+old*old));
+        x=.9/(1+y*y/1.5);
+        y=.7/(1+old*old/1.5);
     }
     double expected=2/(1+x*x/1.5)-1;
-    assert(!tango_checking("scaled",c,&host,&v) && fabs(v-(2/(1+.64/1.5)-1))<1e-11);
+    assert(!tango_checking("scaled",c,&host,&v) && fabs(v-(2/(1+.81/1.5)-1))<1e-11);
     assert(!tango_checking("advance",c,&host,&v) && fabs(v-expected)<1e-11);
     toulmin_error *missing=tango_checking("전진",c,&host,&v);
     assert(missing);
@@ -113,16 +113,5 @@ int main(void) {
     assert(!tango_provide("검사",c,&host) && sum==15);
     assert(!toulmin_value_map_get(c->get(c,"judgments"),"good",NULL));
     assert(!c->get(c,"item") && !c->get(c,"label"));
-    assert(!tango_provide("실험",c,&host));
-    toulmin_value *state=NULL,*result=NULL;
-    assert(toulmin_value_map_get(c->get(c,"judgments"),"제어",&state));
-    assert(toulmin_value_map_get(state,"verdict",&result));
-    assert(fabs(toulmin_value_as_float(result)-.1)<1e-12);
-    assert(toulmin_value_map_get(c->get(c,"judgments"),"증폭",&state));
-    assert(toulmin_value_map_get(state,"verdict",&result));
-    assert(fabs(toulmin_value_as_float(result)-1.44/2.44)<1e-12);
-    assert(toulmin_value_map_get(c->get(c,"judgments"),"한도",&state));
-    assert(toulmin_value_map_get(state,"verdict",&result));
-    assert(fabs(toulmin_value_as_float(result)-1.3/2.3)<1e-12);
     toulmin_map_context_destroy(c);
 }

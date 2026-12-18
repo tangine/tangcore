@@ -4,7 +4,7 @@ package parser
 
 // sectionNames lists the seven recognized tango: sections in required order.
 var sectionNames = []string{
-	"Subject", "See", "Definitions", "Rules", "Cases", "Systems", "Provides", "Internal",
+	"Subject", "See", "Definitions", "Rules", "Cases", "Provides", "Internal",
 }
 
 // sectionOrderIndex returns the required document-order index of a section

@@ -18,7 +18,6 @@ package ast
 // rendering; as named entries their order has no meaning.
 type Exec struct {
 	Each      []Iteration `json:"each,omitempty"`
-	System    string      `json:"system,omitempty"`
 	Kind      ExecKind    `json:"kind"`
 	Func      *Ref        `json:"func,omitempty"`       // do/undo target
 	Args      []DoArg     `json:"args,omitempty"`       // do named arguments, in source order

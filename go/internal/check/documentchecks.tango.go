@@ -201,18 +201,6 @@ func CheckingFeasibleGate(ctx toulmin.Context, backing toulmin.Backing) (float64
 	return v, results
 }
 
-func CheckingFixededge(ctx toulmin.Context, backing toulmin.Backing) (float64, any) {
-	v, results, err := tangoCaseVerdict(fixededgeGraph, ctx)
-	if err != nil {
-		collect, _ := toulmin.GoContext(ctx).Value(tangoCaseErrorKey{}).(func(toulmin.Context, string, error) bool)
-		if collect != nil && collect(ctx, "fixed-edge", err) {
-			return -1, err
-		}
-		panic(err) // surfaced by the engine as this rule's Evaluate/Run error
-	}
-	return v, results
-}
-
 func CheckingGenerichost(ctx toulmin.Context, backing toulmin.Backing) (float64, any) {
 	v, results, err := tangoCaseVerdict(generichostGraph, ctx)
 	if err != nil {
@@ -1139,17 +1127,6 @@ func newUnguardedactionGraph() *toulmin.Graph {
 
 var unguardedactionGraph = newUnguardedactionGraph()
 
-func newFixededgeGraph() *toulmin.Graph {
-	g := toulmin.NewGraph("fixed-edge")
-	atLimit := g.Rule(expression.IsTrue).With(toulmin.InSpec{Name: "value", Value: toulmin.CtxRef{Path: []string{"atLimit"}}})
-	rateInactive := g.Except(expression.IsNotTrue).With(toulmin.InSpec{Name: "value", Value: toulmin.CtxRef{Path: []string{"positiveRate"}}})
-	rateInactive.Attacks(atLimit)
-
-	return g
-}
-
-var fixededgeGraph = newFixededgeGraph()
-
 func newClockscheduleGraph() *toulmin.Graph {
 	g := toulmin.NewGraph("clock-schedule")
 	clockPresent := g.Rule(expression.IsTrue).With(toulmin.InSpec{Name: "value", Value: toulmin.CtxRef{Path: []string{"clock"}}})
@@ -1798,9 +1775,6 @@ func LintDocument(ctx toulmin.Context, backing toulmin.Backing) error {
 		return err
 	}
 	if err := ground.Apply(ctx, toulmin.Backing{toulmin.InSpec{Name: "action", Value: toulmin.CtxRef{Path: []string{"actions", "clockScheduleWarnings"}}}}); err != nil {
-		return err
-	}
-	if err := ground.Apply(ctx, toulmin.Backing{toulmin.InSpec{Name: "action", Value: toulmin.CtxRef{Path: []string{"actions", "fixedEdgeWarnings"}}}}); err != nil {
 		return err
 	}
 	return nil

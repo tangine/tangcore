@@ -102,14 +102,6 @@ fn compile(mut docs: Vec<Document>) -> Res<String> {
         }
     }
     for doc in &mut docs {
-        for (name, system) in &doc.systems {
-            let mut seen = BTreeSet::new();
-            for case in system.claims.iter().chain(&system.stops) {
-                if !cases.contains(case) || !seen.insert(case) {
-                    return Err(format!("unknown or repeated case {case} in system {name}"));
-                }
-            }
-        }
         doc.known_cases = cases.clone();
         doc.definitions = definitions.clone();
     }
@@ -127,21 +119,13 @@ struct Document {
     aliases: BTreeMap<String, String>,
     definitions: BTreeMap<String, String>,
     rules: BTreeMap<String, Call>,
-    systems: BTreeMap<String, System>,
     cases: BTreeMap<String, Vec<Line>>,
     options: BTreeMap<String, toulmin::EvalOption>,
     option_paths: BTreeMap<String, [Vec<String>; 2]>,
     endpoints: BTreeMap<String, Vec<Line>>,
     internal: Vec<internal::Trigger>,
 }
-#[derive(Default)]
-struct System {
-    limit: usize,
-    claims: Vec<String>,
-    stops: Vec<String>,
-}
 struct Line {
-    rates: Vec<String>,
     number: usize,
     depth: usize,
     text: String,

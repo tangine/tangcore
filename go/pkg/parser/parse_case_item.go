@@ -34,14 +34,9 @@ func parseCaseItem(it item, path string) (ast.Case, error) {
 			continue
 		}
 		started = true
-		before := len(c.Attacks)
 		errs = appendError(errs, trailOrMiss(child, applyCaseChild(&c, child, path), func(x item) error {
 			return applyCaseChild(&ast.Case{}, x, path)
 		}, caseBodyKeywords...))
-		if len(c.Attacks) > before {
-			errs = appendError(errs, parseTickRates(&c.Attacks[before], child, path))
-			continue
-		}
 		errs = appendError(errs, rejectChildren(child, path))
 	}
 	return c, joinErrors(errs)

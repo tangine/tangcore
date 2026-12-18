@@ -29,10 +29,6 @@ func writeDoBody(w *strings.Builder, subject, owner string, steps []bodyStep) {
 			writeRequiredGuard(w, []string{s.Require.Field}, false)
 			continue
 		}
-		if s.Exec.System != "" {
-			fmt.Fprintf(w, "if err:=tangoSystem_%s_%s(ctx);err!=nil{return err}\n", goIdent(subject), goIdent(s.Exec.System))
-			continue
-		}
 		v := writeCaseJudgment(w, verdicts, s.Exec.NodeAlias, s.Exec.Node)
 		writeDoStep(w, *s.Exec, v, onceKey(subject, owner, s.DoIdx))
 	}

@@ -11,7 +11,6 @@ type Document struct {
 	Defs            []Definition `json:"defs,omitempty"`
 	Rules           []InlineRule `json:"rules,omitempty"`
 	AbstractCases   []Case       `json:"abstractCases,omitempty"` // required implementations, without graphs
-	Systems         []System     `json:"systems,omitempty"`
 	Cases           []Case       `json:"cases"`
 	Provides        []Endpoint   `json:"provides,omitempty"`
 	Internals       []Internal   `json:"internals,omitempty"`

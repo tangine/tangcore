@@ -19,27 +19,14 @@ func writeCaseHelper(w *strings.Builder, trace bool, configured ...bool) {
 	if trace {
 		w.WriteString("var tangoTracedCases = make(map[*toulmin.Graph]bool)\n\n")
 	}
-	systems := len(configured) > 2 && configured[2]
-	if systems {
-		w.WriteString(`func tangoTickOption(g *toulmin.Graph, ctx toulmin.Context) (toulmin.EvalOption,error) {
+	w.WriteString(`func tangoCaseVerdict(g *toulmin.Graph, ctx toulmin.Context) (float64, any, error) {
 `)
-	} else {
-		w.WriteString(`func tangoCaseVerdict(g *toulmin.Graph, ctx toulmin.Context) (float64, any, error) {
-`)
-	}
 	if options {
 		w.WriteString("\topt := tangoCaseOptions[g]\n")
-	} else if systems {
-		w.WriteString("var opt toulmin.EvalOption\n")
-	}
-	if dynamic {
-		failure := "0,nil,"
-		if systems {
-			failure = "opt,"
-		}
-		w.WriteString(`for _, input := range tangoCaseInputs[g] {
+		if dynamic {
+			w.WriteString(`for _, input := range tangoCaseInputs[g] {
  value, err := toulmin.Arg[any](ctx, toulmin.Backing{input}, input.Name)
- if err!=nil {return ` + failure + `err}
+ if err!=nil {return 0,nil,err}
  var n float64
  switch x:=value.(type) {
  case float64: n=x
@@ -48,27 +35,20 @@ func writeCaseHelper(w *strings.Builder, trace bool, configured ...bool) {
  case int64: n=float64(x)
  case int32: n=float64(x)
  }
- if !(n>0 && n<=1.7976931348623157e308) {return ` + failure + `tangoFmt.Errorf("tango: %s from %v must be a finite positive number",input.Name,input.Path)}
+ if !(n>0 && n<=1.7976931348623157e308) {return 0,nil,tangoFmt.Errorf("tango: %s from %v must be a finite positive number",input.Name,input.Path)}
  if input.Name=="Alpha" {opt.Alpha=n} else {opt.N=n}
 }
 `)
-	}
-	if trace && (systems || options) {
-		w.WriteString("\topt.Trace = tangoTracedCases[g]\n")
-	}
-	if systems {
-		w.WriteString(`return opt,nil
-}
-func tangoCaseVerdict(g *toulmin.Graph,ctx toulmin.Context)(float64,any,error){
- opt,err:=tangoTickOption(g,ctx)
- if err!=nil{return 0,nil,err}
-`)
-	}
-	w.WriteString("\treturn g.Evaluate(ctx")
-	if systems || options {
-		w.WriteString(", opt")
-	} else if trace {
-		w.WriteString(", toulmin.EvalOption{Trace: tangoTracedCases[g],}")
+		}
+		if trace {
+			w.WriteString("\topt.Trace = tangoTracedCases[g]\n")
+		}
+		w.WriteString("\treturn g.Evaluate(ctx, opt")
+	} else {
+		w.WriteString("\treturn g.Evaluate(ctx")
+		if trace {
+			w.WriteString(", toulmin.EvalOption{Trace: tangoTracedCases[g],}")
+		}
 	}
 	w.WriteString(`)
 }

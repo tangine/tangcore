@@ -9,7 +9,6 @@ pub(super) fn parse(src: &str) -> Res<Document> {
         "Cases",
         "Provides",
         "Internal",
-        "Systems",
         "주제",
         "참조",
         "정의",
@@ -17,7 +16,6 @@ pub(super) fn parse(src: &str) -> Res<Document> {
         "사안",
         "업무",
         "내부",
-        "시스템",
     ];
     let mut doc = Document::default();
     let mut locale = None;
@@ -25,7 +23,6 @@ pub(super) fn parse(src: &str) -> Res<Document> {
     let mut section = None;
     let mut sections = BTreeSet::new();
     let mut current = String::new();
-    let mut retained = BTreeSet::new();
     let mut numbers = Vec::new();
     for (i, line) in src.lines().enumerate() {
         let number = i + 1;
@@ -56,11 +53,11 @@ pub(super) fn parse(src: &str) -> Res<Document> {
                 if !sections.insert(index) {
                     return Err(format!("{number}: duplicate section {name}"));
                 }
-                doc.ko = index >= 8;
+                doc.ko = index >= 7;
                 if locale.replace(doc.ko).is_some_and(|prev| prev != doc.ko) {
                     return Err(format!("{number}: mixed document locales"));
                 }
-                section = Some(index % 8);
+                section = Some(index % 7);
             }
             continue;
         }
@@ -151,29 +148,6 @@ pub(super) fn parse(src: &str) -> Res<Document> {
                         vec![],
                     )
                 }
-                7 => {
-                    let c = pair(
-                        "System %N runs for at most ([0-9]+) ticks",
-                        "%N 시스템은 최대 ([0-9]+)틱 동안",
-                        s,
-                        k,
-                    )
-                    .ok_or_else(|| at("invalid system"))?;
-                    let limit = c[2]
-                        .parse::<usize>()
-                        .ok()
-                        .filter(|n| *n > 0 && *n <= isize::MAX as usize)
-                        .ok_or_else(|| at("invalid tick limit"))?;
-                    current = c[1].clone();
-                    insert(
-                        &mut doc.systems,
-                        &current,
-                        System {
-                            limit,
-                            ..Default::default()
-                        },
-                    )
-                }
                 _ => {
                     doc.internal
                         .push(internal::parse(s, k).map_err(|e| at(&e))?);
@@ -183,19 +157,6 @@ pub(super) fn parse(src: &str) -> Res<Document> {
             };
             result.map_err(|e| at(&e))?;
         } else {
-            if sec == 4 && k && line.starts_with("    ") && line.trim_start().starts_with("- ") {
-                let text = &line.trim_start()[2..];
-                if text.starts_with("~~") && text.ends_with("~~") {
-                    continue;
-                }
-                let edge = doc
-                    .cases
-                    .get_mut(&current)
-                    .and_then(|lines| lines.last_mut())
-                    .ok_or_else(|| at("missing edge"))?;
-                edge.rates.push(text.into());
-                continue;
-            }
             if let Some(property) = line.strip_prefix("  - ") {
                 if sec != 4 || !numbers.is_empty() || !doc.cases.contains_key(&current) {
                     return Err(at("expected properties before the numbered case body"));
@@ -204,15 +165,6 @@ pub(super) fn parse(src: &str) -> Res<Document> {
                     continue;
                 }
                 let opt = doc.options.entry(current.clone()).or_default();
-                if let Some(m) =
-                    captures(r"이전 *판정을 ([0-9]+)% 유지한다[.]", property).filter(|_| k)
-                {
-                    if !retained.insert(current.clone()) {
-                        return Err(at("duplicate retention"));
-                    }
-                    opt.retention = percent(&m[1], 100).map_err(at)?;
-                    continue;
-                }
                 let paths = doc.option_paths.entry(current.clone()).or_default();
                 case_property(opt, paths, property, k).map_err(at)?;
                 continue;
@@ -235,23 +187,6 @@ pub(super) fn parse(src: &str) -> Res<Document> {
             if c[3].starts_with("~~") && c[3].ends_with("~~") {
                 continue;
             }
-            if sec == 7 {
-                let system = doc
-                    .systems
-                    .get_mut(&current)
-                    .ok_or_else(|| at("missing system"))?;
-                if let Some(m) =
-                    pair("judge %N", "%N 판정한다", &c[3], k).filter(|_| system.stops.is_empty())
-                {
-                    system.claims.push(m[1].clone());
-                } else if let Some(m) = pair("stop if %N", "%N (?:이)?면 종료한다", &c[3], k)
-                {
-                    system.stops.push(m[1].clone());
-                } else {
-                    return Err(at("expected judgments followed by stop conditions"));
-                }
-                continue;
-            }
             if sec == 6 {
                 if c[3].starts_with("for each ")
                     || c[3].ends_with("에 대하여")
@@ -265,7 +200,6 @@ pub(super) fn parse(src: &str) -> Res<Document> {
                     .ok_or_else(|| at("missing internal declaration"))?
                     .lines
                     .push(Line {
-                        rates: vec![],
                         number,
                         depth: d,
                         text: c[3].clone(),
@@ -281,7 +215,6 @@ pub(super) fn parse(src: &str) -> Res<Document> {
                 .get_mut(&current)
                 .ok_or_else(|| at("missing declaration"))?
                 .push(Line {
-                    rates: vec![],
                     number,
                     depth: d,
                     text: c[3].clone(),
@@ -290,14 +223,6 @@ pub(super) fn parse(src: &str) -> Res<Document> {
     }
     if doc.subject.is_empty() {
         return Err("missing subject".into());
-    }
-    if (sections.iter().any(|i| i % 8 == 7) && doc.systems.is_empty())
-        || doc
-            .systems
-            .values()
-            .any(|s| s.claims.is_empty() || s.stops.is_empty())
-    {
-        return Err("systems require claims and stops".into());
     }
     Ok(doc)
 }
@@ -347,16 +272,4 @@ fn case_property(
         .filter(|v| v.is_finite() && *v > 0.0)
         .ok_or("expected finite positive decimal")?;
     Ok(())
-}
-
-pub(super) fn percent(text: &str, max: u8) -> Result<f64, &'static str> {
-    text.parse::<u8>()
-        .ok()
-        .filter(|x| *x <= max)
-        .map(|x| f64::from(x) / 100.)
-        .ok_or(if max == 200 {
-            "expected 0% through 200%"
-        } else {
-            "expected 0% through 100%"
-        })
 }
