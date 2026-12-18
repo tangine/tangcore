@@ -17,6 +17,10 @@ Judgment has three layers: an atomic judgment is a rule function (a Go host func
 
 Before the numbered case steps, use `- Alpha is ctx["tune"]["alpha"].` or `- Exponent is ctx["power"].`. Each property accepts one constant or context reference and defaults to 1 when omitted. To use a prior verdict, map it to a positive finite number in the workflow and store it in context. Each evaluation reads the values once and holds them fixed through all cycles. Missing or invalid referenced values fail evaluation.
 
+## Support edges in cases
+
+Write `` `A` supports `B` `` or `` `A` supports `B` with force 0.5 ``. The Go generator emits `A.Supports(B)` or `A.Supports(B, 0.5)`. Force defaults to 1 and accepts up to four decimal places in [0,1]. Only positive verdicts send support. Both support and attack edges count toward the single terminal claim and cycle checks. The Markdown codecs preserve both forms. Binary encoding rejects support edges until GEUL defines their representation.
+
 ## Install
 
 ```bash

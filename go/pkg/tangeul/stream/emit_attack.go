@@ -18,6 +18,9 @@ import (
 // SIGNED-DECIMAL slot; the omitted form leaves F_FORCE off (force 1). An
 // undeclared node or a force outside [0, 1] is a hard error.
 func emitAttack(e *enc, ref doc.StmtRef, a ast.Attack, span toulmin.Span) ([]core.Word, error) {
+	if a.Support {
+		return nil, fmt.Errorf("tangeul/stream: supports edge %q -> %q has no binary encoding", a.Attacker, a.Target)
+	}
 	caseIdx := ref.Path[0]
 	attacker, ok := e.tt.nodeByCase[nodeKey(caseIdx, a.Attacker)]
 	if !ok {

@@ -22,6 +22,8 @@ func TestRecursiveCase(t *testing.T) {
 	korean := "## tango:주제\n- 이 문서는 `robot` 의 `motion` 이다\n\n## tango:사안\n- `advance` 의 경우에\n  - 순환 가능하다.\n  - 알파는 1.5이다.\n  - 지수는 2이다.\n  1. `free` 는 일반 규칙이다\n  2. `obstacle` 은 반박 규칙이다\n  3. `noise` 는 반박 규칙이다\n  4. `obstacle` 이면 `free` 무효다\n  5. `noise` 이면 `obstacle` 무효다\n  6. `obstacle` 이면 `noise` 무효다\n\n- `plain` 의 경우에\n  1. `free` 는 일반 규칙이다\n\n- `scaled` 의 경우에\n  - 지수는 2이다.\n  - 알파는 1.5이다.\n  1. `free` 는 일반 규칙이다\n  2. `obstacle` 은 반박 규칙이다\n  3. `obstacle` 이면 `free` 무효다\n"
 	english += "\n- in case of `dynamic`\n  - Cycles are allowed.\n  - Alpha is ctx[\"tune\"][\"alpha\"].\n  - Exponent is ctx[\"power\"].\n" + strings.Split(strings.Split(english, "  - Exponent is 2.\n")[1], "\n\n")[0] + "\n"
 	korean += "\n- `dynamic` 의 경우에\n  - 순환 가능하다.\n  - 알파는 맥락[\"tune\"][\"alpha\"] 이다.\n  - 지수는 맥락[\"power\"] 이다.\n" + strings.Split(strings.Split(korean, "  - 지수는 2이다.\n")[1], "\n\n")[0] + "\n"
+	english += "\n- in case of `supported`\n  1. `noise` is a general rule\n  2. `free` is a general rule\n  3. `obstacle` is a general rule\n  4. `free` supports `noise`\n  5. `obstacle` supports `noise` with force 0.5\n"
+	korean += "\n- `supported` 의 경우에\n  1. `noise` 는 일반 규칙이다\n  2. `free` 는 일반 규칙이다\n  3. `obstacle` 은 일반 규칙이다\n  4. `free` 면 `noise` 를 지지한다\n  5. `obstacle` 이면 `noise` 를 0.5의 세기로 지지한다\n"
 	ec, kc := en.ENCodec{}, ko.KoCodec{}
 	if _, err := ec.Encode([]byte(strings.Replace(english, "Cycles are allowed.", "Cycles are allowed.\n  - Cycles are allowed.", 1)), "motion.md"); err == nil {
 		t.Fatal("duplicate accepted")
@@ -103,17 +105,17 @@ func TestMotion(t *testing.T){
  if _,_,err:=tangoCaseVerdict(dynamicGraph,ctx);err==nil{t.Fatal("bad exponent",bad)}
  }
  ctx.Set("power",int64(2))
+ if v,_:=CheckingSupported(ctx,nil); math.Abs(v-.75)>1e-12{t.Fatal("support",v)}
  v,e:=CheckingAdvance(ctx,nil)
- x,y:=.9,.7
- for i:=0;i<100;i++{x,y=.9/(1+y*y/1.5),.7/(1+x*x/1.5)}
- want:=2/(1+x*x/1.5)-1
+ // .8 squared exceeds 1.5*.4, so noise settles below zero and emits no attack.
+ want:=(1.5-.64)/(1.5+.64)
  if math.Abs(v-want)>1e-11 || e!="road"{t.Fatal(v,e)}
  if dv,_:=CheckingDynamic(ctx,nil);math.Abs(dv-want)>1e-11{t.Fatal(dv,want)}
  ctx.Set("power",1)
  if dv,_:=CheckingDynamic(ctx,nil);math.Abs(dv-want)<1e-6{t.Fatal("stale option")}
  if tangoCaseOptions[dynamicGraph].N!=0{t.Fatal("mutated shared options")}
  if tangoCaseOptions[plainGraph]!=(tm.EvalOption{}) {t.Fatal("leaked option")}
- if v,_:=CheckingScaled(ctx,nil);math.Abs(v-(2/(1+.81/1.5)-1))>1e-12{t.Fatal(v)}
+ if v,_:=CheckingScaled(ctx,nil);math.Abs(v-(2/(1+.64/1.5)-1))>1e-12{t.Fatal(v)}
  if v,_:=CheckingPlain(ctx,nil);v!=1{t.Fatal(v)}
 }`
 	for name, body := range map[string]string{"motion.go": src, "host_test.go": host} {

@@ -15,6 +15,17 @@ import (
 // edge).
 func matchAttackKo(toks []tokKo, it scan.Item, path string) (ast.Attack, error) {
 	line := it.No
+	if lastWordKo(toks) == "지지한다" {
+		if caps, ok := matchPatternKo(supportPatKo, toks); ok {
+			return attackAtKo(ast.Attack{Support: true}, caps, it), nil
+		}
+		caps, ok := matchPatternKo(forceSupportPatKo, toks)
+		if !ok {
+			return ast.Attack{}, errAtKo(path, line, diag.CodeSyntax, "invalid 지지한다 edge: %q", tokensTextKo(toks))
+		}
+		f, err := unitValueKo(caps["force"][0], "세기", line, path)
+		return attackAtKo(ast.Attack{Support: true, Force: &f}, caps, it), err
+	}
 	if caps, ok := matchPatternKo(attackPatKo, toks); ok {
 		return attackAtKo(ast.Attack{}, caps, it), nil
 	}

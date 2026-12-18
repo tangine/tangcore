@@ -14,6 +14,13 @@ import (
 // even for 1). F is the shortest decimal ("0.5", "1"); the authored spelling
 // ("0.50", "1.0") survives only in mode-1 (SOURCE) decoding.
 func renderAttack(a ast.Attack) string {
+	if a.Support {
+		head := "`" + a.Attacker + "` supports `" + a.Target + "`"
+		if a.Force != nil {
+			head += " with force " + strconv.FormatFloat(*a.Force, 'g', -1, 64)
+		}
+		return head
+	}
 	if a.Force == nil {
 		return "don't `" + a.Target + "` when `" + a.Attacker + "`"
 	}

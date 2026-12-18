@@ -17,6 +17,13 @@ import (
 // in mode-1 (SOURCE) decoding.
 func renderAttackKo(a ast.Attack) string {
 	head := "`" + a.Attacker + "` " + josaFor(a.Attacker, "이면", "면") + " `" + a.Target + "` "
+	if a.Support {
+		head += josaFor(a.Target, "을", "를") + " "
+		if a.Force != nil {
+			head += strconv.FormatFloat(*a.Force, 'g', -1, 64) + "의 세기로 "
+		}
+		return head + "지지한다"
+	}
 	if a.Force == nil {
 		return head + "무효다"
 	}

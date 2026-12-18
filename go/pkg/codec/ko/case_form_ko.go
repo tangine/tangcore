@@ -12,7 +12,7 @@ func caseFormKo(toks []tokKo) string {
 	switch {
 	case last == "규칙이다":
 		return "node"
-	case last == "무효다":
+	case last == "무효다" || last == "지지한다":
 		return "attack"
 	case last == "공격한다":
 		return "force"

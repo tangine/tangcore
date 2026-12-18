@@ -15,11 +15,15 @@ func checkAttackRefs(doc *ast.Document) []error {
 	for _, c := range doc.Cases {
 		nodes := caseNodeSet(c)
 		for _, a := range c.Attacks {
+			target, source := "don't target", "don't attacker"
+			if a.Support {
+				target, source = "supports target", "supports source"
+			}
 			if violates(check.CheckingUnknownreference, map[string]any{"known": nodes[a.Target]}) {
-				errs = append(errs, errAt(doc.Path, orStmt(a.TargetSpan, attackAt(a)), diag.CodeEdgeNode, "case %q: don't target %q is not a registered node", c.Name, a.Target))
+				errs = append(errs, errAt(doc.Path, orStmt(a.TargetSpan, attackAt(a)), diag.CodeEdgeNode, "case %q: %s %q is not a registered node", c.Name, target, a.Target))
 			}
 			if violates(check.CheckingUnknownreference, map[string]any{"known": nodes[a.Attacker]}) {
-				errs = append(errs, errAt(doc.Path, orStmt(a.AttackerSpan, attackAt(a)), diag.CodeEdgeNode, "case %q: don't attacker %q is not a registered node", c.Name, a.Attacker))
+				errs = append(errs, errAt(doc.Path, orStmt(a.AttackerSpan, attackAt(a)), diag.CodeEdgeNode, "case %q: %s %q is not a registered node", c.Name, source, a.Attacker))
 			}
 		}
 	}

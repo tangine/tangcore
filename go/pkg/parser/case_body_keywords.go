@@ -10,6 +10,6 @@ package parser
 // no statement of its body (TGP-013, trailOrMiss), the counterpart of the KO
 // sentence-final keywords.
 var (
-	caseBodyKeywords = []string{"rule", "required", "don't", "attacks", "supersedes", "supersede", "do", "run", "check", "undo"}
+	caseBodyKeywords = []string{"rule", "required", "don't", "attacks", "supports", "supersedes", "supersede", "do", "run", "check", "undo"}
 	bodyKeywords     = []string{"required", "do", "run", "check", "undo"}
 )

@@ -18,6 +18,14 @@ import (
 // '`Y` 면 `X` 를 F의 세기로 공격한다'), which returns ok=false when it is not that
 // either.
 func parseAttackKo(it scan.Item, path string) (ast.Attack, bool, error) {
+	if _, ok := takeSuffixKo(it.Text, "지지한다"); ok {
+		toks, err := blockToksKo(it, path)
+		if err != nil {
+			return ast.Attack{}, true, err
+		}
+		a, err := matchAttackKo(toks, it, path)
+		return a, true, err
+	}
 	body, ok := takeSuffixKo(it.Text, "무효다")
 	if !ok {
 		return parseForceAttackKo(it, path)

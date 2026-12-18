@@ -26,7 +26,9 @@ var (
 	// hostRulePatKo: `n` 은 [관형절…] (FUNC | `Y` 판정) 쓰는 규칙이다.
 	hostRulePatKo = compilePatternKo("N:name 은/는? " + modsPatKo + "(R:fn 쓰는 | R:check 판정 쓰는) 규칙이다")
 	// attackPatKo: `Y` 면 `X` 무효다.
-	attackPatKo = compilePatternKo("N:attacker 면/이면 N:target 무효다")
+	supportPatKo      = compilePatternKo("N:attacker 면/이면 N:target 을/를? 지지한다")
+	forceSupportPatKo = compilePatternKo("N:attacker 면/이면 N:target 을/를? D:force 의? 세기로 지지한다")
+	attackPatKo       = compilePatternKo("N:attacker 면/이면 N:target 무효다")
 	// forceAttackPatKo: `Y` 면 `X` 를 F의 세기로 공격한다.
 	forceAttackPatKo = compilePatternKo("N:attacker 면/이면 N:target 을/를? D:force 의? 세기로 공격한다")
 	// supersedePatKo: `X` 면 `Y` 배제한다.

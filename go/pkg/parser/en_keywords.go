@@ -10,7 +10,7 @@ var enKeywords = map[string]bool{
 	"this": true, "document": true, "see": true, "means": true, "reads": true, "as": true,
 	"is": true, "a": true, "an": true, "from": true, "general": true, "rule": true,
 	"counter": true, "except": true, "case": true, "define": true, "the": true, "using": true, "uses": true,
-	"checking": true, "with": true, "qualified": true, "attacks": true, "force": true,
+	"checking": true, "with": true, "qualified": true, "supports": true, "attacks": true, "force": true,
 	"provides": true, "required": true, "run": true, "check": true, "do": true,
 	"don't": true, "not": true, "when": true, "unless": true, "once": true, "undo": true,
 	"into": true, "supersedes": true, "level": true, "fail": true, "review": true,

@@ -23,7 +23,7 @@ func checkCycleExit(path string, c ast.Case, edges map[string][]string) []error 
 		}
 	}
 	if len(queue) != 1 {
-		return []error{errAt(path, caseAt(c), diag.CodeCycle, "case %q: expected exactly one terminal claim, found %d %q; connect nodes with attacks or split independent claims into separate cases", c.Name, len(queue), queue)}
+		return []error{errAt(path, caseAt(c), diag.CodeCycle, "case %q: expected exactly one terminal claim, found %d %q; connect nodes with attacks or supports, or split independent claims into separate cases", c.Name, len(queue), queue)}
 	}
 	for _, n := range c.Nodes {
 		if n.Name == queue[0] && n.Role != ast.GeneralRule {

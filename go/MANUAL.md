@@ -72,7 +72,7 @@ An empty list gives +1 for `all` and −1 for `any`. In Provides, use
 | `tango:See` | imports (`see \`alias\` from \`pkg/path\``); a TANGO package directory relative to the document, or a Go package's language-neutral logical path (`tango/<pkg>`, `tangostd/<pkg>`, else relative to the project root) — a Go import path (`github.com/…`) is TGP-026 |
 | `tango:Definitions` | constants, struct types, inline JSON string-list Backing, and registry-loaded file Backing |
 | `tango:Rules` | named host rules (`` `n` uses `alias`.`F` ``, KO `` `n` 은 … `별칭`.`F` 쓰는 규칙이다 ``); owns `with` criteria and `{…}` arguments and `grounded on` fact contracts. The condition-rule (expression) grammar is removed (TGP-020) |
-| `tango:Cases` | binds named Rules to general/counter/except graph roles and case-specific qualifier/level; also owns attacks, supersedes, and checking. Cases only judge — a `do`/`undo`/`run` edge in a case is an error |
+| `tango:Cases` | binds named Rules to general/counter/except graph roles and case-specific qualifier/level; also owns supports, attacks, supersedes, and checking. Cases only judge — a `do`/`undo`/`run` edge in a case is an error |
 | `tango:Provides` | external entry points (endpoints); the numbered body runs in order and supports required inputs, `for each` blocks and conditional or unconditional `do` statements; `run`/`check` there is an error |
 | `tango:Internal` | event/tick-driven triggers with no external caller; the numbered body holds only `do` statements, run in order; `run`/`check` there is an error |
 

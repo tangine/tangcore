@@ -19,6 +19,12 @@ func checkAttackCycle(doc *ast.Document) []error {
 		} else {
 			lines := caseNodeLineIndex(c)
 			label := fmt.Sprintf("case %q: don't", c.Name)
+			for _, edge := range c.Attacks {
+				if edge.Support {
+					label = fmt.Sprintf("case %q: support/attack", c.Name)
+					break
+				}
+			}
 			invalid = detectNameCycles(doc.Path, label, caseNodeNames(c), edges, func(name string) ast.Span { return lines[name] })
 		}
 		if len(invalid) == 0 {
