@@ -1,13 +1,13 @@
-//ff:func feature=tango type=analyzer control=iteration dimension=1
+//ff:func feature=tangdown type=analyzer control=iteration dimension=1
 //ff:what execEntries — the Entries of one body's do statements, in source order
 package effects
 
-import "github.com/toulminhq/tangocore/go/pkg/ast"
+import "github.com/tangine/tangcore/go/pkg/ast"
 
 // execEntries returns one Entry per do statement of execs, owned by owner, in
 // source order. A statement of another kind (undo/run, which only a legacy
 // AST can carry and Validate rejects) has no effect entry and is skipped. A
-// condition case of another TANGO package is written "alias.case". Func keeps
+// condition case of another TANGDOWN package is written "alias.case". Func keeps
 // the reference's alias and name only, not its source span (Entry carries no
 // position).
 func execEntries(owner string, execs []ast.Exec) []Entry {

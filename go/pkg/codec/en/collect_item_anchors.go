@@ -1,11 +1,11 @@
-//ff:func feature=tango type=parser control=iteration dimension=1
+//ff:func feature=tangdown type=parser control=iteration dimension=1
 //ff:what collectItemAnchors — anchor every non-struck list item (and its descendants) as a StmtBlock
 package en
 
 import (
-	"github.com/geul-org/gogeul/pkg/toulmin"
-	"github.com/toulminhq/tangocore/go/pkg/codec/scan"
-	"github.com/toulminhq/tangocore/go/pkg/tangeul/doc"
+	tangine "github.com/geul-org/gogeul/pkg/toulmin"
+	"github.com/tangine/tangcore/go/pkg/codec/scan"
+	"github.com/tangine/tangcore/go/pkg/tangeul/doc"
 	"strings"
 )
 
@@ -13,7 +13,7 @@ import (
 // irrelevant since mergeProse re-sorts) and emits one single-line StmtBlock per
 // non-struck item, its ref from itemRef. Struck items and their subtrees are left
 // uncovered for mergeProse to fill as prose.
-func collectItemAnchors(items []scan.Item, code toulmin.SectionCode, refByLine map[int]doc.StmtRef) ([]doc.Block, error) {
+func collectItemAnchors(items []scan.Item, code tangine.SectionCode, refByLine map[int]doc.StmtRef) ([]doc.Block, error) {
 	var anchors []doc.Block
 	stack := append([]scan.Item(nil), items...)
 	for len(stack) > 0 {
@@ -23,7 +23,7 @@ func collectItemAnchors(items []scan.Item, code toulmin.SectionCode, refByLine m
 			continue
 		}
 		// Each headers stay in the source layout. Their children carry the binding.
-		if code == toulmin.SectionProvides && strings.HasPrefix(it.Text, "for each ") && len(it.Children) > 0 {
+		if code == tangine.SectionProvides && strings.HasPrefix(it.Text, "for each ") && len(it.Children) > 0 {
 			stack = append(stack, it.Children...)
 			continue
 		}

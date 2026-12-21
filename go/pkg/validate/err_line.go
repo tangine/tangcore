@@ -1,11 +1,11 @@
-//ff:func feature=tango type=util control=sequence
+//ff:func feature=tangdown type=util control=sequence
 //ff:what errLine — the line number of a violation of path, or 0 when it has none
 package validate
 
 import (
 	"errors"
 
-	"github.com/toulminhq/tangocore/go/pkg/diag"
+	"github.com/tangine/tangcore/go/pkg/diag"
 )
 
 // errLine returns the line of a violation built by errAt for the given path.

@@ -1,8 +1,8 @@
-//ff:type feature=tango type=model
+//ff:type feature=tangdown type=model
 //ff:what argSite — where an argument block is written (path, line, owner prefix, and noun) for its messages
 package validate
 
-import "github.com/toulminhq/tangocore/go/pkg/ast"
+import "github.com/tangine/tangcore/go/pkg/ast"
 
 // argSite locates one argument block for its violation messages: the
 // document path and span, the owner prefix (`case "x"`, `provides "x"`,

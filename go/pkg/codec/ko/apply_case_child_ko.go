@@ -1,11 +1,11 @@
-//ff:func feature=tango type=parser control=sequence
+//ff:func feature=tangdown type=parser control=sequence
 //ff:what applyCaseChildKo — dispatch one case-body item, append it, and report its slot kind
 package ko
 
 import (
-	"github.com/toulminhq/tangocore/go/pkg/ast"
-	"github.com/toulminhq/tangocore/go/pkg/codec/scan"
-	"github.com/toulminhq/tangocore/go/pkg/diag"
+	"github.com/tangine/tangcore/go/pkg/ast"
+	"github.com/tangine/tangcore/go/pkg/codec/scan"
+	"github.com/tangine/tangcore/go/pkg/diag"
 )
 
 // applyCaseChildKo tries each case-body statement form in turn — required field

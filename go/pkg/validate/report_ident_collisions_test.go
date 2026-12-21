@@ -1,11 +1,11 @@
-//ff:func feature=tango type=validator control=sequence
+//ff:func feature=tangdown type=validator control=sequence
 //ff:what TestReportIdentCollisions — later owner reported against the first; same owner and repeated pairs skipped
 package validate
 
 import (
 	"testing"
 
-	"github.com/toulminhq/tangocore/go/pkg/ast"
+	"github.com/tangine/tangcore/go/pkg/ast"
 )
 
 func TestReportIdentCollisions(t *testing.T) {

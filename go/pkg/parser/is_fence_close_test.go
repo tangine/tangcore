@@ -1,4 +1,4 @@
-//ff:func feature=tango type=parser control=iteration dimension=1
+//ff:func feature=tangdown type=parser control=iteration dimension=1
 //ff:what TestIsFenceClose — same char, long enough, nothing after; otherwise not a close
 package parser
 

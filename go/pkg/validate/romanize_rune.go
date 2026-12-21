@@ -1,4 +1,4 @@
-//ff:func feature=tango type=util control=sequence
+//ff:func feature=tangdown type=util control=sequence
 //ff:what romanizeRune — maps one rune toward ASCII: Hangul syllable to RR, everything else passes through (mirror of gen's; see goIdentMirrorNote)
 package validate
 

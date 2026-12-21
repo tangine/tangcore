@@ -1,4 +1,4 @@
-//ff:func feature=tango type=util control=iteration dimension=1
+//ff:func feature=tangdown type=util control=iteration dimension=1
 //ff:what writeTree — test helper that writes files (slash paths relative to a root) and their directories
 package translatego
 

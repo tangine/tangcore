@@ -1,5 +1,5 @@
 //ff:func feature=check type=test control=sequence
-//ff:what TestWalkPackages — walkPackages splits the TANGO packages into those the walk keeps and those .tgignore excludes
+//ff:what TestWalkPackages — walkPackages splits the TANGDOWN packages into those the walk keeps and those .tgignore excludes
 package check
 
 import (

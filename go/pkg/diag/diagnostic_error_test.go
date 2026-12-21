@@ -1,4 +1,4 @@
-//ff:func feature=tango type=util control=sequence
+//ff:func feature=tangdown type=util control=sequence
 //ff:what TestDiagnosticError — error and warning render as "path:line: [warning: ]message"
 package diag
 

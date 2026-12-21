@@ -1,4 +1,4 @@
-//ff:func feature=tango type=parser control=iteration dimension=1 pattern=recursive
+//ff:func feature=tangdown type=parser control=iteration dimension=1 pattern=recursive
 //ff:what parsePatSeqKo — compile a sequence of pattern items up to ')' or '|'
 package ko
 

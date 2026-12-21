@@ -1,15 +1,15 @@
-//ff:func feature=tango type=codegen control=iteration dimension=1
+//ff:func feature=tangdown type=codegen control=iteration dimension=1
 //ff:what ImportNames — the file-scope names gen's import block binds for doc, without touching the filesystem
 package gen
 
 import (
 	"sort"
 
-	"github.com/toulminhq/tangocore/go/pkg/ast"
+	"github.com/tangine/tangcore/go/pkg/ast"
 )
 
 // ImportNames returns the identifiers the generated file's import block
-// binds for doc — the same set docImports emits (toulmin always; tango,
+// binds for doc — the same set docImports emits (tangine always; tangdown,
 // time gated by collectFlags; every used See
 // alias (calls and checking targets), imported under its Go import name, goImportName) — sorted. Unlike
 // docImports it never resolves import paths, so it does no filesystem IO
@@ -17,9 +17,9 @@ import (
 func ImportNames(doc *ast.Document) []string {
 	f := collectFlags(doc)
 	gates := map[string]bool{
-		"toulmin":  true,
-		"tango":    f.NeedsTango,
-		"tangoFmt": f.DynamicOptions,
+		"tangine":  true,
+		"tangdown":    f.NeedsTangdown,
+		"tangdownFmt": f.DynamicOptions,
 		"time":     f.NeedsTime,
 	}
 	for a := range collectUsedAliases(doc) {

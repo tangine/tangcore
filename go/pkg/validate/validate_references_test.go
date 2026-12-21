@@ -1,11 +1,11 @@
-//ff:func feature=tango type=validator control=sequence
+//ff:func feature=tangdown type=validator control=sequence
 //ff:what TestValidateReferencesExport — nil for resolved references, one joined error otherwise
 package validate
 
 import (
 	"testing"
 
-	"github.com/toulminhq/tangocore/go/pkg/ast"
+	"github.com/tangine/tangcore/go/pkg/ast"
 )
 
 func TestValidateReferencesExport(t *testing.T) {

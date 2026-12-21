@@ -1,4 +1,4 @@
-//ff:type feature=tango type=interface
+//ff:type feature=tangdown type=interface
 //ff:what Codec — the surface encoder/decoder contract implemented by the EN/KO locales
 package doc
 

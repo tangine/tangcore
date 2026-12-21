@@ -1,13 +1,13 @@
-//ff:func feature=tango type=validator control=iteration dimension=1
+//ff:func feature=tangdown type=validator control=iteration dimension=1
 //ff:what checkDefinitionKinds — reject definitions whose populated fields do not match their Kind
 package validate
 
 import (
 	"path/filepath"
 
-	"github.com/toulminhq/tangocore/go/internal/check"
-	"github.com/toulminhq/tangocore/go/pkg/ast"
-	"github.com/toulminhq/tangocore/go/pkg/diag"
+	"github.com/tangine/tangcore/go/internal/check"
+	"github.com/tangine/tangcore/go/pkg/ast"
+	"github.com/tangine/tangcore/go/pkg/diag"
 )
 
 // checkDefinitionKinds reports one error per definition whose fields are invalid

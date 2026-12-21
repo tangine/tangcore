@@ -1,14 +1,14 @@
-//ff:func feature=tango type=util control=sequence
+//ff:func feature=tangdown type=util control=sequence
 //ff:what TestWriteDoc — WriteDoc's own branches: nil Doc/AST, assignTIDs failure, emitBlock failure, the empty-Blocks loop, and a full success
 package stream
 
 import (
 	"testing"
 
-	"github.com/geul-org/gogeul/pkg/toulmin"
+	tangine "github.com/geul-org/gogeul/pkg/toulmin"
 
-	"github.com/toulminhq/tangocore/go/pkg/ast"
-	"github.com/toulminhq/tangocore/go/pkg/tangeul/doc"
+	"github.com/tangine/tangcore/go/pkg/ast"
+	"github.com/tangine/tangcore/go/pkg/tangeul/doc"
 )
 
 // TestWriteDoc exercises every branch of WriteDoc itself that the existing
@@ -36,7 +36,7 @@ func TestWriteDoc(t *testing.T) {
 			AST:    &ast.Document{Package: "p", Subject: "x"},
 			Source: []byte("----"),
 			Blocks: []doc.Block{
-				{Kind: doc.StmtBlock, Span: doc.Span{Off: 0, Len: 4}, Ref: doc.StmtRef{Sec: toulmin.SectionSee, Path: []int{0}}},
+				{Kind: doc.StmtBlock, Span: doc.Span{Off: 0, Len: 4}, Ref: doc.StmtRef{Sec: tangine.SectionSee, Path: []int{0}}},
 			},
 		}
 		if _, err := WriteDoc(d); err == nil {
@@ -76,7 +76,7 @@ func TestWriteDoc(t *testing.T) {
 	})
 
 	t.Run("two blocks for one element", func(t *testing.T) {
-		b := doc.Block{Kind: doc.StmtBlock, Ref: doc.StmtRef{Sec: toulmin.SectionSubject}}
+		b := doc.Block{Kind: doc.StmtBlock, Ref: doc.StmtRef{Sec: tangine.SectionSubject}}
 		if _, err := WriteDoc(&doc.Doc{AST: &ast.Document{Package: "p", Subject: "x"}, Blocks: []doc.Block{b, b}}); err == nil {
 			t.Fatal("WriteDoc: expected checkUniqueRefs error, got nil")
 		}

@@ -1,4 +1,4 @@
-//ff:func feature=tango type=parser control=sequence
+//ff:func feature=tangdown type=parser control=sequence
 //ff:what TestExtractSection — tests extractSection for the non-heading and heading branches
 package parser
 
@@ -6,7 +6,7 @@ import "testing"
 
 func TestExtractSection(t *testing.T) {
 	t.Run("NotAHeading", func(t *testing.T) {
-		lines := []string{"plain text", "## tango:rules"}
+		lines := []string{"plain text", "## tangdown:rules"}
 		sec, next, ok := extractSection(lines, 0)
 		if ok {
 			t.Fatal("expected ok=false for a non-heading line")
@@ -21,14 +21,14 @@ func TestExtractSection(t *testing.T) {
 
 	t.Run("Heading", func(t *testing.T) {
 		lines := []string{
-			"## tango:rules",
+			"## tangdown:rules",
 			"line one",
 			"line two",
-			"## tango:cases",
+			"## tangdown:cases",
 		}
 		sec, next, ok := extractSection(lines, 0)
 		if !ok {
-			t.Fatal("expected ok=true for a tango: heading")
+			t.Fatal("expected ok=true for a tangdown: heading")
 		}
 		if sec.Name != "rules" {
 			t.Errorf("sec.Name = %q, want %q", sec.Name, "rules")

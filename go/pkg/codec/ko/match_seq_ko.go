@@ -1,4 +1,4 @@
-//ff:func feature=tango type=parser control=sequence pattern=recursive
+//ff:func feature=tangdown type=parser control=sequence pattern=recursive
 //ff:what matchSeqKo — match a sequence of pattern nodes one after another
 package ko
 

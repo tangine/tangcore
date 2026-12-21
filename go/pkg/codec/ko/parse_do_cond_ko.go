@@ -1,13 +1,13 @@
-//ff:func feature=tango type=parser control=selection
+//ff:func feature=tangdown type=parser control=selection
 //ff:what parseDoCondKo — parse a do statement's condition text (a bare 면, a negated 아니면, or a 확신 gate)
 package ko
 
 import (
 	"strings"
 
-	"github.com/toulminhq/tangocore/go/pkg/diag"
+	"github.com/tangine/tangcore/go/pkg/diag"
 
-	"github.com/toulminhq/tangocore/go/pkg/ast"
+	"github.com/tangine/tangcore/go/pkg/ast"
 )
 
 // parseDoCondKo parses the condition text between the condition name and the

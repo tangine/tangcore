@@ -1,4 +1,4 @@
-//ff:func feature=tango type=parser control=sequence
+//ff:func feature=tangdown type=parser control=sequence
 //ff:what item.at — the textAt of an item's text
 package parser
 

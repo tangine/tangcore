@@ -1,4 +1,4 @@
-//ff:func feature=tango type=util control=sequence
+//ff:func feature=tangdown type=util control=sequence
 //ff:what TestNewDec — newDec initializes empty maps, textNext=1, an empty AST and curCase=-1
 package stream
 

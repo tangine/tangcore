@@ -1,4 +1,4 @@
-//ff:func feature=tango type=validator control=sequence
+//ff:func feature=tangdown type=validator control=sequence
 //ff:what TestCheckDuplicates — tests checkDuplicates for first-occurrence, second-occurrence-report, and already-reported-skip branches via subtests
 package validate
 
@@ -6,7 +6,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/toulminhq/tangocore/go/pkg/ast"
+	"github.com/tangine/tangcore/go/pkg/ast"
 )
 
 func TestCheckDuplicates(t *testing.T) {

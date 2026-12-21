@@ -1,4 +1,4 @@
-//ff:type feature=tango type=model
+//ff:type feature=tangdown type=model
 //ff:what execFinalKo — sentence-final keywords of the execution statements and the form each selects
 package ko
 

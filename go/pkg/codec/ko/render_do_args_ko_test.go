@@ -1,11 +1,11 @@
-//ff:func feature=tango type=parser control=sequence
+//ff:func feature=tangdown type=parser control=sequence
 //ff:what TestRenderDoArgsKo — source-order object rendering, the empty object, and the unnamed-field and value errors
 package ko
 
 import (
 	"testing"
 
-	"github.com/toulminhq/tangocore/go/pkg/ast"
+	"github.com/tangine/tangcore/go/pkg/ast"
 )
 
 // TestRenderDoArgsKo checks that renderDoArgsKo keeps source order with ", "

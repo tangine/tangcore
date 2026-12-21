@@ -3,8 +3,8 @@
 package check
 
 import (
-	"github.com/geul-org/gogeul/pkg/toulmin"
-	"github.com/toulminhq/tangocore/go/pkg/tangeul/doc"
+	tangine "github.com/geul-org/gogeul/pkg/toulmin"
+	"github.com/tangine/tangcore/go/pkg/tangeul/doc"
 )
 
 // buildJudgeTransferDoc is buildTransferDoc without what the grammar no longer
@@ -23,7 +23,7 @@ func buildJudgeTransferDoc() *doc.Doc {
 	var blocks []doc.Block
 	for _, b := range d.Blocks {
 		p := b.Ref.Path
-		if len(p) == 3 && ((b.Ref.Sec == toulmin.SectionCases && p[1] == 3) || (b.Ref.Sec == toulmin.SectionProvides && p[1] == 1)) {
+		if len(p) == 3 && ((b.Ref.Sec == tangine.SectionCases && p[1] == 3) || (b.Ref.Sec == tangine.SectionProvides && p[1] == 1)) {
 			continue
 		}
 		b.Span = doc.Span{Off: uint32(len(src)), Len: 4}

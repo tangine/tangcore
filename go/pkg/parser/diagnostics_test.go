@@ -1,20 +1,20 @@
-//ff:func feature=tango type=parser control=sequence
+//ff:func feature=tangdown type=parser control=sequence
 //ff:what TestDiagnostics — ParseSource errors are a located diag.List with TGP codes, for section and item errors
 package parser
 
 import (
 	"testing"
 
-	"github.com/toulminhq/tangocore/go/pkg/diag"
+	"github.com/tangine/tangcore/go/pkg/diag"
 )
 
 func TestDiagnostics(t *testing.T) {
-	_, err := ParseSource("## tango:Bogus\n", "a.md")
+	_, err := ParseSource("## tangdown:Bogus\n", "a.md")
 	l, ok := diag.FromError(err)
 	if !ok || len(l) != 1 || l[0].Code != diag.CodeUnknownSection || l[0].Pos.Line != 1 || l[0].Pos.Col != 1 {
 		t.Fatalf("section error: %#v", l)
 	}
-	src := "## tango:Subject\n- this document is `x` of `p`\n\n## tango:Cases\n- in case of `c`\n  1. `a` is a general rule\n  1. `b` is a general rule\n  3. bogus\n"
+	src := "## tangdown:Subject\n- this document is `x` of `p`\n\n## tangdown:Cases\n- in case of `c`\n  1. `a` is a general rule\n  1. `b` is a general rule\n  3. bogus\n"
 	_, err = ParseSource(src, "a.md")
 	l, ok = diag.FromError(err)
 	if !ok || len(l) != 2 {
@@ -29,11 +29,11 @@ func TestDiagnostics(t *testing.T) {
 	if l.Error() != err.Error() {
 		t.Fatal("list text must equal the error text")
 	}
-	_, err = ParseSource("## tango:Subject\n- this document is `x` of `p`\n## tango:See\n", "a.md")
+	_, err = ParseSource("## tangdown:Subject\n- this document is `x` of `p`\n## tangdown:See\n", "a.md")
 	if l, _ := diag.FromError(err); len(l) == 0 || l[0].Code != diag.CodeRequiredSection {
 		t.Fatalf("required: %v", err)
 	}
-	_, err = ParseSource("## tango:Cases\n## tango:Subject\n", "a.md")
+	_, err = ParseSource("## tangdown:Cases\n## tangdown:Subject\n", "a.md")
 	if l, _ := diag.FromError(err); len(l) == 0 || l[0].Code != diag.CodeSectionOrder {
 		t.Fatalf("order: %v", err)
 	}

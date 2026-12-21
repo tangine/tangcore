@@ -1,4 +1,4 @@
-//ff:func feature=tango type=parser control=iteration dimension=1
+//ff:func feature=tangdown type=parser control=iteration dimension=1
 //ff:what TestParseBodyDo — a do statement is returned; run/check, undo, do syntax errors and other text are errors carrying the owner prefix
 package parser
 

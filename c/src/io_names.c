@@ -1,5 +1,5 @@
 #define _POSIX_C_SOURCE 200809L
-#include "tango.h"
+#include "tangdown.h"
 
 #include <string.h>
 
@@ -7,11 +7,11 @@
 const char *const io_route =
     "a custom function only computes on the values it receives: read and write the database through a model, "
     "call an external API through a yongl import client, and use files, sessions, caches and the like through "
-    "tangostd functions, all called from TANGO";
+    "tangstd functions, all called from TANGDOWN";
 
 /* db_route is the way out every TSV-012 and TSV-013 message ends with. */
 const char *const db_route =
-    "tangostd does not access a database: the database belongs to yongol models called by TANGO documents";
+    "tangstd does not access a database: the database belongs to yongol models called by TANGDOWN documents";
 
 static bool in_list(const char *path, const char *const *exact, const char *const *prefix) {
     for (size_t i = 0; exact[i]; i++)
@@ -22,7 +22,7 @@ static bool in_list(const char *path, const char *const *exact, const char *cons
 }
 
 /* The C SQL client headers (libpq, SQLite, MySQL/MariaDB, ODBC): the list
-   of tangostd/c tests/nodb/test_nodb.c (is_db_include). */
+   of tangstd/c tests/nodb/test_nodb.c (is_db_include). */
 static const char *const db_exact[] = {"libpq-fe.h", "sqlite3.h", "mysql.h", "sql.h", "sqlext.h", NULL};
 static const char *const db_prefix[] = {"libpq/", "postgresql/", "mysql/", "mariadb/", NULL};
 

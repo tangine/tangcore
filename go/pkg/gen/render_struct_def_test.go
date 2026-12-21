@@ -1,4 +1,4 @@
-//ff:func feature=tango type=codegen control=sequence
+//ff:func feature=tangdown type=codegen control=sequence
 //ff:what TestRenderStructDef — tests renderStructDef for no-fields and multi-field branches
 package gen
 
@@ -6,7 +6,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/toulminhq/tangocore/go/pkg/ast"
+	"github.com/tangine/tangcore/go/pkg/ast"
 )
 
 func TestRenderStructDef(t *testing.T) {

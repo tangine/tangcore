@@ -1,11 +1,11 @@
-//ff:func feature=tango type=parser control=sequence
+//ff:func feature=tangdown type=parser control=sequence
 //ff:what parseRunCheckName — parse the backtick-quoted case name following "run"/"check"
 package parser
 
 import (
 	"strings"
 
-	"github.com/toulminhq/tangocore/go/pkg/diag"
+	"github.com/tangine/tangcore/go/pkg/diag"
 )
 
 // parseRunCheckName parses the backtick-quoted case name following "run"/"check".

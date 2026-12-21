@@ -1,14 +1,14 @@
-//ff:func feature=tango type=util control=sequence
+//ff:func feature=tangdown type=util control=sequence
 //ff:what TestEmitStructField — encodes a struct `has` field (Field node + name/type labels + has edge)
 package stream
 
 import (
 	"testing"
 
-	"github.com/geul-org/gogeul/pkg/toulmin"
+	tangine "github.com/geul-org/gogeul/pkg/toulmin"
 
-	"github.com/toulminhq/tangocore/go/pkg/ast"
-	"github.com/toulminhq/tangocore/go/pkg/tangeul/doc"
+	"github.com/tangine/tangcore/go/pkg/ast"
+	"github.com/tangine/tangcore/go/pkg/tangeul/doc"
 )
 
 // TestEmitStructField is a single straight-line assertion: emitStructField has
@@ -18,13 +18,13 @@ import (
 // through any legitimate call and are not exercised.
 func TestEmitStructField(t *testing.T) {
 	ref := doc.StmtRef{Sec: 3, Path: []int{1, 0}}
-	tt := &tidTable{byRef: map[string]toulmin.TID{
+	tt := &tidTable{byRef: map[string]tangine.TID{
 		tidKey(doc.StmtRef{Sec: 3, Path: []int{1}}): 6,
 	}}
 	e := &enc{tt: tt, wire: testWire, next: 100}
 	f := ast.Field{Name: "port", Type: "Integer"}
 
-	got, err := emitStructField(e, ref, f, toulmin.Span{})
+	got, err := emitStructField(e, ref, f, tangine.Span{})
 	if err != nil {
 		t.Fatalf("emitStructField: %v", err)
 	}

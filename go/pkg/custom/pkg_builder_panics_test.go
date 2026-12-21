@@ -10,7 +10,7 @@ import (
 
 func TestPkgBuilderPanics(t *testing.T) {
 	src := "package p\n\n" +
-		"import tm \"github.com/toulminhq/toulmin/go/pkg/toulmin\"\n\n" +
+		"import tm \"github.com/tangine/tangine/go/pkg/tangine\"\n\n" +
 		"func a(n int) int { if n < 0 { panic(\"neg\") }; return n }\n" + // 5
 		"func b() { f := func() { panic(1) }; f() }\n" + // 6
 		"func Do(c tm.Context, s tm.Backing) error { panic(\"TODO\") }\n" + // 7: stub, TSV-014

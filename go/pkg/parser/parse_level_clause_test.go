@@ -1,4 +1,4 @@
-//ff:func feature=tango type=parser control=sequence
+//ff:func feature=tangdown type=parser control=sequence
 //ff:what TestParseLevelClause — tests parseLevelClause for fail, review, missing level, and bad token branches
 package parser
 
@@ -6,7 +6,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/toulminhq/tangocore/go/pkg/ast"
+	"github.com/tangine/tangcore/go/pkg/ast"
 )
 
 func TestParseLevelClause(t *testing.T) {

@@ -1,4 +1,4 @@
-//ff:func feature=tango type=parser control=sequence
+//ff:func feature=tangdown type=parser control=sequence
 //ff:what TestParseHostRule — Rules host declaration owns using, with, and grounds
 package parser
 

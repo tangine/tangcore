@@ -1,4 +1,4 @@
-//ff:func feature=tango type=codegen control=sequence
+//ff:func feature=tangdown type=codegen control=sequence
 //ff:what TestBuildCases — tests buildCases for the success loop and the renderCase-error propagation branch
 package gen
 
@@ -6,7 +6,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/toulminhq/tangocore/go/pkg/ast"
+	"github.com/tangine/tangcore/go/pkg/ast"
 )
 
 func TestBuildCases(t *testing.T) {

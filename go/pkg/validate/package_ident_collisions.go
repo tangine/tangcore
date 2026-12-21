@@ -1,13 +1,13 @@
-//ff:func feature=tango type=validator control=iteration dimension=1
+//ff:func feature=tangdown type=validator control=iteration dimension=1
 //ff:what PackageIdentCollisions — TGV-025 for names of different documents of one package that become the same package-level Go identifier
 package validate
 
 import (
-	"github.com/toulminhq/tangocore/go/pkg/ast"
-	"github.com/toulminhq/tangocore/go/pkg/diag"
+	"github.com/tangine/tangcore/go/pkg/ast"
+	"github.com/tangine/tangcore/go/pkg/diag"
 )
 
-// PackageIdentCollisions checks the documents of one TANGO package, which gen
+// PackageIdentCollisions checks the documents of one TANGDOWN package, which gen
 // generates into one Go package (gen.GeneratePackage), for names of different
 // documents that become the same package-level Go identifier — a
 // declaration of one document (a case's new<Case>Graph, <case>Graph and

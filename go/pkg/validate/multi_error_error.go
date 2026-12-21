@@ -1,4 +1,4 @@
-//ff:func feature=tango type=util control=iteration dimension=1
+//ff:func feature=tangdown type=util control=iteration dimension=1
 //ff:what multiError.Error — joins every collected violation onto its own line
 package validate
 

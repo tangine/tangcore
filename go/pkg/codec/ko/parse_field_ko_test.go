@@ -1,11 +1,11 @@
-//ff:func feature=tango type=parser control=sequence
+//ff:func feature=tangdown type=parser control=sequence
 //ff:what TestParseFieldKo — bare built-in type, qualified ref type, missing name, missing 가진다, missing 타입
 package ko
 
 import (
 	"testing"
 
-	"github.com/toulminhq/tangocore/go/pkg/codec/scan"
+	"github.com/tangine/tangcore/go/pkg/codec/scan"
 )
 
 func TestParseFieldKo(t *testing.T) {

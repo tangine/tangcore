@@ -1,4 +1,4 @@
-//ff:func feature=tango type=codegen control=sequence
+//ff:func feature=tangdown type=codegen control=sequence
 //ff:what formatFloat — renders a float64 as the shortest round-tripping Go literal
 package gen
 

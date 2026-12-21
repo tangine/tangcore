@@ -1,11 +1,11 @@
-//ff:func feature=tango type=validator control=sequence
+//ff:func feature=tangdown type=validator control=sequence
 //ff:what Run a generated case on a fresh set of observations.
 package validate
 
-import "github.com/toulminhq/toulmin/go/pkg/toulmin"
+import "github.com/tangine/tangine/go/pkg/tangine"
 
-func violates(question func(toulmin.Context, toulmin.Backing) (float64, any), facts map[string]any) bool {
-	ctx := toulmin.NewContext()
+func violates(question func(tangine.Context, tangine.Backing) (float64, any), facts map[string]any) bool {
+	ctx := tangine.NewContext()
 	for k, v := range facts {
 		ctx.Set(k, v)
 	}

@@ -1,4 +1,4 @@
-//ff:func feature=tango type=codegen control=sequence
+//ff:func feature=tangdown type=codegen control=sequence
 //ff:what loadExampleDoc — parse an EN or KO (`-ko.md`) example document and require it to validate
 package gen
 
@@ -7,10 +7,10 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/toulminhq/tangocore/go/pkg/ast"
-	"github.com/toulminhq/tangocore/go/pkg/codec/ko"
-	"github.com/toulminhq/tangocore/go/pkg/parser"
-	"github.com/toulminhq/tangocore/go/pkg/validate"
+	"github.com/tangine/tangcore/go/pkg/ast"
+	"github.com/tangine/tangcore/go/pkg/codec/ko"
+	"github.com/tangine/tangcore/go/pkg/parser"
+	"github.com/tangine/tangcore/go/pkg/validate"
 )
 
 // loadExampleDoc parses the example at path — with the KO codec when the file

@@ -1,11 +1,11 @@
-//ff:func feature=tango type=util control=sequence
+//ff:func feature=tangdown type=util control=sequence
 //ff:what TestCaseLabel — case name with a document, index fallback without one or out of range
 package stream
 
 import (
 	"testing"
 
-	"github.com/toulminhq/tangocore/go/pkg/ast"
+	"github.com/tangine/tangcore/go/pkg/ast"
 )
 
 // TestCaseLabel covers the named case and the "#index" fallbacks.

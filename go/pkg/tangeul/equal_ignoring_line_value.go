@@ -1,4 +1,4 @@
-//ff:func feature=tango type=util control=selection
+//ff:func feature=tangdown type=util control=selection
 //ff:what equalIgnoringLine — recursive reflect equality dispatch (skips Line, treats nil==empty slice)
 package tangeul
 

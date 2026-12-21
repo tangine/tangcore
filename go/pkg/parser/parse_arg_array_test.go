@@ -1,4 +1,4 @@
-//ff:func feature=tango type=parser control=iteration dimension=1
+//ff:func feature=tangdown type=parser control=iteration dimension=1
 //ff:what TestParseArgArray — empty and nested arrays, and the element/separator errors
 package parser
 
@@ -6,7 +6,7 @@ import (
 	"reflect"
 	"testing"
 
-	"github.com/toulminhq/tangocore/go/pkg/ast"
+	"github.com/tangine/tangcore/go/pkg/ast"
 )
 
 // TestParseArgArray checks that parseArgArray (called after '[') reads an

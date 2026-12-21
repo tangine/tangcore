@@ -1,11 +1,11 @@
-//ff:func feature=tango type=util control=sequence
+//ff:func feature=tangdown type=util control=sequence
 //ff:what internalOwner — the `internal line N` message prefix of an internal trigger
 package validate
 
 import (
 	"fmt"
 
-	"github.com/toulminhq/tangocore/go/pkg/ast"
+	"github.com/tangine/tangcore/go/pkg/ast"
 )
 
 // internalOwner returns the message prefix of an internal trigger, `internal

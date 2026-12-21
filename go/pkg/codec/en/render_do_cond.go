@@ -1,11 +1,11 @@
-//ff:func feature=tango type=parser control=selection
+//ff:func feature=tangdown type=parser control=selection
 //ff:what renderDoCond — render a do statement's condition (' when `C` [gate]', ' unless `C`', or none)
 package en
 
 import (
 	"fmt"
 
-	"github.com/toulminhq/tangocore/go/pkg/ast"
+	"github.com/tangine/tangcore/go/pkg/ast"
 )
 
 // renderDoCond renders the condition that ends a do statement: nothing for an

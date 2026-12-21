@@ -1,4 +1,4 @@
-//ff:func feature=tango type=parser control=sequence
+//ff:func feature=tangdown type=parser control=sequence
 //ff:what TestRenderRunCheckKo — renderRunCheckKo emits 진행한다 (run) / 판정한다 (check) by slotKind
 package ko
 

@@ -1,14 +1,14 @@
-//ff:func feature=tango type=util control=sequence
+//ff:func feature=tangdown type=util control=sequence
 //ff:what TestEmitFuncRef — local (no alias), declared alias, and undeclared alias hard error
 package stream
 
 import (
 	"testing"
 
-	"github.com/geul-org/gogeul/pkg/toulmin"
+	tangine "github.com/geul-org/gogeul/pkg/toulmin"
 
 	"github.com/geul-org/gogeul/pkg/core"
-	"github.com/toulminhq/tangocore/go/pkg/ast"
+	"github.com/tangine/tangcore/go/pkg/ast"
 )
 
 // TestEmitFuncRef covers emitFuncRef's alias branch: an empty Alias (local
@@ -19,8 +19,8 @@ import (
 // DstText TID with no gate flag, so neither encode call can fail for the fixed
 // shape this function builds.
 func TestEmitFuncRef(t *testing.T) {
-	e := testEnc(&tidTable{aliasByName: map[string]toulmin.TID{"bank": 2}})
-	span := toulmin.Span{Off: 0, Len: 1}
+	e := testEnc(&tidTable{aliasByName: map[string]tangine.TID{"bank": 2}})
+	span := tangine.Span{Off: 0, Len: 1}
 
 	t.Run("local", func(t *testing.T) {
 		var prefix, body []core.Word

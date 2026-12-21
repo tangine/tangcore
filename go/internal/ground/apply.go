@@ -2,10 +2,10 @@
 //ff:what Apply executes the typed host operation bound by a check workflow.
 package ground
 
-import "github.com/toulminhq/toulmin/go/pkg/toulmin"
+import "github.com/tangine/tangine/go/pkg/tangine"
 
-func Apply(ctx toulmin.Context, b toulmin.Backing) error {
-	action, err := toulmin.Arg[func() error](ctx, b, "action")
+func Apply(ctx tangine.Context, b tangine.Backing) error {
+	action, err := tangine.Arg[func() error](ctx, b, "action")
 	if err != nil {
 		return err
 	}

@@ -1,12 +1,12 @@
-//ff:func feature=tango type=parser control=sequence
+//ff:func feature=tangdown type=parser control=sequence
 //ff:what TestCaseBodyAnchorsKo — struck skip, per-kind slot counters, and error propagation
 package ko
 
 import (
 	"testing"
 
-	"github.com/toulminhq/tangocore/go/pkg/ast"
-	"github.com/toulminhq/tangocore/go/pkg/codec/scan"
+	"github.com/tangine/tangcore/go/pkg/ast"
+	"github.com/tangine/tangcore/go/pkg/codec/scan"
 )
 
 func TestCaseBodyAnchorsKo(t *testing.T) {

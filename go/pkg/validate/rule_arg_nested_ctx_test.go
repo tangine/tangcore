@@ -1,11 +1,11 @@
-//ff:func feature=tango type=validator control=sequence
+//ff:func feature=tangdown type=validator control=sequence
 //ff:what TestRuleArgNestedCtx — a rule argument block takes ctx references anywhere, nested objects and arrays included
 package validate
 
 import (
 	"testing"
 
-	"github.com/toulminhq/tangocore/go/pkg/ast"
+	"github.com/tangine/tangcore/go/pkg/ast"
 )
 
 func TestRuleArgNestedCtx(t *testing.T) {

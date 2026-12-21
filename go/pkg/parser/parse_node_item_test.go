@@ -1,4 +1,4 @@
-//ff:func feature=tango type=parser control=sequence
+//ff:func feature=tangdown type=parser control=sequence
 //ff:what TestParseNodeItem — tests parseNodeItem for name/is/article/role no-match branches
 package parser
 

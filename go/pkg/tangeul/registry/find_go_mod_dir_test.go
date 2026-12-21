@@ -1,4 +1,4 @@
-//ff:func feature=tango type=util control=sequence
+//ff:func feature=tangdown type=util control=sequence
 //ff:what TestFindGoModDir — walks up to the nearest go.mod, and fails at the filesystem root
 package registry
 

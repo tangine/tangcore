@@ -1,10 +1,10 @@
-//ff:func feature=tango type=validator control=sequence
-//ff:what nestingGraph — TGV-020 nesting depth as a toulmin graph: too deep, except an array element object
+//ff:func feature=tangdown type=validator control=sequence
+//ff:what nestingGraph — TGV-020 nesting depth as a tangine graph: too deep, except an array element object
 package validate
 
 import (
-	"github.com/toulminhq/tangocore/go/internal/check"
-	"github.com/toulminhq/tangocore/go/pkg/ast"
+	"github.com/tangine/tangcore/go/internal/check"
+	"github.com/tangine/tangcore/go/pkg/ast"
 )
 
 func nestingGraph(f nestingFact) bool {

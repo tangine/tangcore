@@ -1,11 +1,11 @@
-//ff:func feature=tango type=parser control=sequence
+//ff:func feature=tangdown type=parser control=sequence
 //ff:what TestRenderSupersedeKo — renderSupersedeKo emits `` `X` 면 `Y` 배제한다 `` (superseder-first, 받침-selected 면)
 package ko
 
 import (
 	"testing"
 
-	"github.com/toulminhq/tangocore/go/pkg/ast"
+	"github.com/tangine/tangcore/go/pkg/ast"
 )
 
 // TestRenderSupersedeKo checks the supersede edge form: the superseder leads with a

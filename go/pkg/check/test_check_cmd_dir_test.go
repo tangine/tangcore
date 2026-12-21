@@ -1,5 +1,5 @@
 //ff:func feature=check type=test control=sequence
-//ff:what TestCheckCmdPaths — tango check md end to end: a directory tree, Korean and English .md files, warnings alone, and the exit status
+//ff:what TestCheckCmdPaths — tangdown check md end to end: a directory tree, Korean and English .md files, warnings alone, and the exit status
 package check
 
 import (
@@ -8,7 +8,7 @@ import (
 	"testing"
 )
 
-// TestCheckCmdPaths runs "tango check md" through Execute. The tree of
+// TestCheckCmdPaths runs "tangdown check md" through Execute. The tree of
 // writeCheckTree fails with exit 1 and its two errors on stderr, one line
 // each in "path:line:col: CODE severity: message" form, sorted by path (the
 // nested package before orders); its clean Korean document checked alone
@@ -35,14 +35,14 @@ func TestCheckCmdPaths(t *testing.T) {
 	}
 
 	en := filepath.Join(t.TempDir(), "en.md")
-	writeCheckFile(t, en, "# Pay\n\n## tango:Subject\n- this document is `pay` of `shop`\n\n## tango:Cases\n- in case of `can pay`\n  1. `has card` is a general rule\n  2. `has card` is a general rule\n")
+	writeCheckFile(t, en, "# Pay\n\n## tangdown:Subject\n- this document is `pay` of `shop`\n\n## tangdown:Cases\n- in case of `can pay`\n  1. `has card` is a general rule\n  2. `has card` is a general rule\n")
 	code, out, errOut = run(en)
 	if want := en + `:9:6: TGV-002 error: case "can pay": duplicate node name "has card" (first declared at line 8)` + "\n"; code != 1 || out != "" || errOut != want {
 		t.Errorf("en file: exit %d, stdout %q, stderr %q, want %q", code, out, errOut, want)
 	}
 
 	pkg := filepath.Join(t.TempDir(), "elsewhere")
-	writeCheckFile(t, filepath.Join(pkg, "pay.md"), "# Pay\n\n## tango:Subject\n- this document is `pay` of `billing`\n\n## tango:Cases\n- in case of `can pay`\n  1. `has card` is a general rule\n")
+	writeCheckFile(t, filepath.Join(pkg, "pay.md"), "# Pay\n\n## tangdown:Subject\n- this document is `pay` of `billing`\n\n## tangdown:Cases\n- in case of `can pay`\n  1. `has card` is a general rule\n")
 	code, out, errOut = run(pkg)
 	if want := filepath.Join(pkg, "pay.md") + `:4:29: TGL-005 warning: package "billing" differs from its directory name "elsewhere"` + "\n"; code != 0 || out != "ok\n" || errOut != want {
 		t.Errorf("warning only: exit %d, stdout %q, stderr %q, want %q", code, out, errOut, want)

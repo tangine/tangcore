@@ -1,4 +1,4 @@
-//ff:func feature=tango type=parser control=sequence
+//ff:func feature=tangdown type=parser control=sequence
 //ff:what TestParse — tests Parse for file-read-error and successful-parse branches
 package parser
 

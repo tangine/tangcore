@@ -1,4 +1,4 @@
-//ff:func feature=tango type=codegen control=iteration dimension=1
+//ff:func feature=tangdown type=codegen control=iteration dimension=1
 //ff:what TestGoImportName — keyword and predeclared aliases get the pkg suffix; ordinary aliases pass through as written
 package gen
 

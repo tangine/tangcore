@@ -1,4 +1,4 @@
-//ff:func feature=tango type=util control=sequence
+//ff:func feature=tangdown type=util control=sequence
 //ff:what metaRecord — a HEAD Meta record whose payload is one embedded Value
 package stream
 

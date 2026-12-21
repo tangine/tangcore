@@ -1,11 +1,11 @@
-//ff:func feature=tango type=parser control=sequence
+//ff:func feature=tangdown type=parser control=sequence
 //ff:what TestParseRunCheckKo — 진행한다 run / 판정한다 check kinds, passthrough, malformed name
 package ko
 
 import (
 	"testing"
 
-	"github.com/toulminhq/tangocore/go/pkg/codec/scan"
+	"github.com/tangine/tangcore/go/pkg/codec/scan"
 )
 
 func TestParseRunCheckKo(t *testing.T) {

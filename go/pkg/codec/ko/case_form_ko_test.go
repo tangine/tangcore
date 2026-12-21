@@ -1,4 +1,4 @@
-//ff:func feature=tango type=parser control=iteration dimension=1
+//ff:func feature=tangdown type=parser control=iteration dimension=1
 //ff:what TestCaseFormKo — every sentence-final keyword selects its 사안 statement form; anything else is no form
 package ko
 

@@ -6,11 +6,11 @@ import (
 	"go/ast"
 	"slices"
 
-	"github.com/toulminhq/tangocore/go/internal/check"
+	"github.com/tangine/tangcore/go/internal/check"
 )
 
 // unregistered reports every exported package function with a rule or
-// do signature whose name is not a Funcs entry (toulmin R2, the half
+// do signature whose name is not a Funcs entry (tangine R2, the half
 // Registry.Check reports as "missing from Funcs"). A package without
 // Funcs registers nothing. Other exported functions are helpers.
 func (b *pkgBuilder) unregistered() {
@@ -18,6 +18,6 @@ func (b *pkgBuilder) unregistered() {
 		if !contract(check.CheckingMissingregistration, map[string]any{"host": fn.kind != "", "exported": ast.IsExported(fn.name), "registered": slices.ContainsFunc(b.pkg.Funcs, func(e Func) bool { return e.Name == fn.name })}) {
 			continue
 		}
-		b.diags = append(b.diags, newDiagnostic(fn.pos, CodeUnregistered, "exported "+string(fn.kind)+" function "+fn.name+" is not in var Funcs of "+b.pkg.Path+"; TANGO calls only the functions registered there"))
+		b.diags = append(b.diags, newDiagnostic(fn.pos, CodeUnregistered, "exported "+string(fn.kind)+" function "+fn.name+" is not in var Funcs of "+b.pkg.Path+"; TANGDOWN calls only the functions registered there"))
 	}
 }

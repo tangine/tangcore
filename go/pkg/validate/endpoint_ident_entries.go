@@ -1,15 +1,15 @@
-//ff:func feature=tango type=validator control=iteration dimension=1
+//ff:func feature=tangdown type=validator control=iteration dimension=1
 //ff:what endpointIdentEntries — the exported function identifiers gen emits for Provides endpoints
 package validate
 
 import (
 	"fmt"
 
-	"github.com/toulminhq/tangocore/go/pkg/ast"
+	"github.com/tangine/tangcore/go/pkg/ast"
 )
 
 // endpointIdentEntries lists the exported function identifier gen emits for
-// every usable tango:Provides endpoint.
+// every usable tangdown:Provides endpoint.
 func endpointIdentEntries(doc *ast.Document) []goIdentEntry {
 	var out []goIdentEntry
 	for _, ep := range doc.Provides {

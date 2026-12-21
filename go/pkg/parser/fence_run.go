@@ -1,4 +1,4 @@
-//ff:func feature=tango type=parser control=iteration dimension=1
+//ff:func feature=tangdown type=parser control=iteration dimension=1
 //ff:what fenceRun — split a line into its code-fence character run and the text after it
 package parser
 

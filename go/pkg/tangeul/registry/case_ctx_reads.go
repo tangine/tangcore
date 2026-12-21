@@ -1,4 +1,4 @@
-//ff:func feature=tango type=util control=iteration dimension=2
+//ff:func feature=tangdown type=util control=iteration dimension=2
 //ff:what caseCtxReads — the context keys judging a case reads: its nodes' rule arguments, through the cases it checks
 package registry
 
@@ -9,7 +9,7 @@ package registry
 // walked (caseKey), so a case is read once and a checking cycle (TGV-027)
 // ends. The case's own `required` lines are not reads: they only record a
 // field (gen keeps them as documentation).
-func caseCtxReads(p *tangoPackage, d *packageDoc, name string, seen map[string]bool) []ctxRead {
+func caseCtxReads(p *tangdownPackage, d *packageDoc, name string, seen map[string]bool) []ctxRead {
 	key := caseKey(p, d, name)
 	if seen[key] {
 		return nil

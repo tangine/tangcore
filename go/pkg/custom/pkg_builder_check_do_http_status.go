@@ -5,14 +5,14 @@ package custom
 import (
 	"fmt"
 
-	"github.com/toulminhq/tangocore/go/internal/check"
+	"github.com/tangine/tangcore/go/internal/check"
 )
 
 func (b *pkgBuilder) checkDoHTTPStatus(files []goFile) {
 	edges := map[string][]string{}
 	status := map[string]bool{}
 	for _, f := range files {
-		collectHTTPFacts(f, b.pkg.Path == tangostdModule+"/errors", edges, status)
+		collectHTTPFacts(f, b.pkg.Path == tangstdModule+"/errors", edges, status)
 	}
 	for _, fn := range b.fnList {
 		if fn.kind != KindDo {
@@ -20,7 +20,7 @@ func (b *pkgBuilder) checkDoHTTPStatus(files []goFile) {
 		}
 		facts := map[string]any{"function": b.pkg.Path + "." + fn.name, "httpStatus": reachesHTTPStatus(fn.name, edges, status, map[string]bool{})}
 		if contract(check.CheckingDohttpstatus, facts) {
-			b.diags = append(b.diags, newDiagnostic(fn.pos, CodeDoHTTPStatus, fmt.Sprintf("DoFunc %s chooses an HTTP error status; return facts or a status-free error and decide the response in TANGO", fn.name)))
+			b.diags = append(b.diags, newDiagnostic(fn.pos, CodeDoHTTPStatus, fmt.Sprintf("DoFunc %s chooses an HTTP error status; return facts or a status-free error and decide the response in TANGDOWN", fn.name)))
 		}
 	}
 }

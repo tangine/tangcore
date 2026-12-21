@@ -1,4 +1,4 @@
-//ff:func feature=tango type=util control=iteration dimension=1
+//ff:func feature=tangdown type=util control=iteration dimension=1
 //ff:what TestNormalizeInterval — tests normalizeInterval for valid word-form durations and invalid input
 package validate
 

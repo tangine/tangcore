@@ -1,4 +1,4 @@
-//ff:func feature=tango type=engine control=sequence
+//ff:func feature=tangdown type=engine control=sequence
 //ff:what TestListsMaterializesOnceRelativeToDocument — file definitions load once with a document-relative path
 package materialize
 
@@ -6,7 +6,7 @@ import (
 	"path/filepath"
 	"testing"
 
-	"github.com/toulminhq/tangocore/go/pkg/ast"
+	"github.com/tangine/tangcore/go/pkg/ast"
 )
 
 func TestListsMaterializesOnceRelativeToDocument(t *testing.T) {

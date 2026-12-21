@@ -1,17 +1,17 @@
-## tango:주제
+## tangdown:주제
 - 이 문서는 `testdata` 의 `대출심사` 이다
 
-## tango:참조
+## tangdown:참조
 - `심사` 는 `app/loan` 에서 참조한다
 
-## tango:정의
+## tangdown:정의
 - `신용 기준` 은 650 을 뜻한다, 타입 `심사`.`Threshold`
 
-## tango:규칙
+## tangdown:규칙
 - `신용 충분` 은 `신용 기준` 을 기준으로 하는 `심사`.`creditOK` 쓰는 규칙이다
 - `우대 대상` 은 `신청 원문` 을 근거로 하는 `심사`.`isPreferred` 쓰는 규칙이다
 
-## tango:사안
+## tangdown:사안
 - `승인 가능` 의 경우에
   1. `신용 충분` 은 일반 규칙이다
 - `우대 가능` 의 경우에

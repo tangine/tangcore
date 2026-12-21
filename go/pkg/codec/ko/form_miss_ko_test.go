@@ -1,11 +1,11 @@
-//ff:func feature=tango type=parser control=iteration dimension=1
+//ff:func feature=tangdown type=parser control=iteration dimension=1
 //ff:what TestFormMissKo — a miss without the form's final keyword is TGP-013, with it TGP-014
 package ko
 
 import (
 	"testing"
 
-	"github.com/toulminhq/tangocore/go/pkg/diag"
+	"github.com/tangine/tangcore/go/pkg/diag"
 )
 
 func TestFormMissKo(t *testing.T) {

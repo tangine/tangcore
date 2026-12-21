@@ -1,11 +1,11 @@
-//ff:func feature=tango type=parser control=sequence
+//ff:func feature=tangdown type=parser control=sequence
 //ff:what TestRenderDefinitionKo — renderDefinitionKo covers const (with/without 타입) and struct head
 package ko
 
 import (
 	"testing"
 
-	"github.com/toulminhq/tangocore/go/pkg/ast"
+	"github.com/tangine/tangcore/go/pkg/ast"
 )
 
 // TestRenderDefinitionKo checks the constant forms (bare value and value-plus-타입)

@@ -6,7 +6,7 @@ import (
 	"os"
 	"path/filepath"
 
-	"github.com/toulminhq/tangocore/go/pkg/tangeul"
+	"github.com/tangine/tangcore/go/pkg/tangeul"
 )
 
 // diagSource returns the source text of the document at path, for

@@ -1,11 +1,11 @@
-//ff:func feature=tango type=codegen control=sequence
+//ff:func feature=tangdown type=codegen control=sequence
 //ff:what TestFindSee — tests findSee for found and not-found branches
 package gen
 
 import (
 	"testing"
 
-	"github.com/toulminhq/tangocore/go/pkg/ast"
+	"github.com/tangine/tangcore/go/pkg/ast"
 )
 
 func TestFindSee(t *testing.T) {

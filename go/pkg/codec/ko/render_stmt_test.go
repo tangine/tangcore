@@ -1,14 +1,14 @@
-//ff:func feature=tango type=parser control=iteration dimension=1
+//ff:func feature=tangdown type=parser control=iteration dimension=1
 //ff:what TestRenderStmt — RenderStmt dispatches every ResolveStmt element kind to its KO renderer and propagates a ResolveStmt error
 package ko
 
 import (
 	"testing"
 
-	"github.com/geul-org/gogeul/pkg/toulmin"
+	tangine "github.com/geul-org/gogeul/pkg/toulmin"
 
-	"github.com/toulminhq/tangocore/go/pkg/ast"
-	"github.com/toulminhq/tangocore/go/pkg/tangeul/doc"
+	"github.com/tangine/tangcore/go/pkg/ast"
+	"github.com/tangine/tangcore/go/pkg/tangeul/doc"
 )
 
 // TestRenderStmt checks every switch case of RenderStmt against a live ResolveStmt
@@ -56,23 +56,23 @@ func TestRenderStmt(t *testing.T) {
 		ref  doc.StmtRef
 		want string
 	}{
-		{"Subject", doc.StmtRef{Sec: toulmin.SectionSubject}, "이 문서는 `p` 의 `환불 정책` 이다"},
-		{"See", doc.StmtRef{Sec: toulmin.SectionSee, Path: []int{0}}, "`센서` 는 `robot/sensor` 에서 참조한다"},
-		{"Definition", doc.StmtRef{Sec: toulmin.SectionDefinitions, Path: []int{0}}, "`신청인` 은 다음을 뜻한다"},
-		{"Field", doc.StmtRef{Sec: toulmin.SectionDefinitions, Path: []int{0, 0}}, "`연소득` 을 가진다, 타입 Currency"},
-		{"InlineRule", doc.StmtRef{Sec: toulmin.SectionRules, Path: []int{0}}, "`신용 충분` 은 `센서`.`creditOK` 쓰는 규칙이다"},
-		{"Case", doc.StmtRef{Sec: toulmin.SectionCases, Path: []int{0}}, "`환불 가능` 의 경우에"},
-		{"Require", doc.StmtRef{Sec: toulmin.SectionCases, Path: []int{0, 0, 0}}, "`사용자` 는 필수다"},
-		{"Node", doc.StmtRef{Sec: toulmin.SectionCases, Path: []int{0, 1, 0}}, "`인증` 은 일반 규칙이다"},
-		{"Attack", doc.StmtRef{Sec: toulmin.SectionCases, Path: []int{0, 2, 0}}, "`컵 없음` 이면 `환불 가능` 무효다"},
-		{"Supersede", doc.StmtRef{Sec: toulmin.SectionCases, Path: []int{0, 4, 0}}, "`컵 없음` 이면 `환불 가능` 배제한다"},
-		{"Exec", doc.StmtRef{Sec: toulmin.SectionCases, Path: []int{0, 3, 0}}, "`잔액 충분` 이면 `입금 가능` 진행한다"},
-		{"Endpoint", doc.StmtRef{Sec: toulmin.SectionProvides, Path: []int{0}}, "`환불` 을 한다면"},
-		{"EndpointRun", doc.StmtRef{Sec: toulmin.SectionProvides, Path: []int{0, 1, 0}}, "`환불 가능` 진행한다"},
-		{"EndpointCheck", doc.StmtRef{Sec: toulmin.SectionProvides, Path: []int{0, 2, 0}}, "`승인 가능` 판정한다"},
-		{"Internal", doc.StmtRef{Sec: toulmin.SectionInternal, Path: []int{0}}, "`버튼 눌림` 발생 시"},
-		{"InternalRun", doc.StmtRef{Sec: toulmin.SectionInternal, Path: []int{0, 1, 0}}, "`환불 가능` 진행한다"},
-		{"InternalCheck", doc.StmtRef{Sec: toulmin.SectionInternal, Path: []int{0, 2, 0}}, "`승인 가능` 판정한다"},
+		{"Subject", doc.StmtRef{Sec: tangine.SectionSubject}, "이 문서는 `p` 의 `환불 정책` 이다"},
+		{"See", doc.StmtRef{Sec: tangine.SectionSee, Path: []int{0}}, "`센서` 는 `robot/sensor` 에서 참조한다"},
+		{"Definition", doc.StmtRef{Sec: tangine.SectionDefinitions, Path: []int{0}}, "`신청인` 은 다음을 뜻한다"},
+		{"Field", doc.StmtRef{Sec: tangine.SectionDefinitions, Path: []int{0, 0}}, "`연소득` 을 가진다, 타입 Currency"},
+		{"InlineRule", doc.StmtRef{Sec: tangine.SectionRules, Path: []int{0}}, "`신용 충분` 은 `센서`.`creditOK` 쓰는 규칙이다"},
+		{"Case", doc.StmtRef{Sec: tangine.SectionCases, Path: []int{0}}, "`환불 가능` 의 경우에"},
+		{"Require", doc.StmtRef{Sec: tangine.SectionCases, Path: []int{0, 0, 0}}, "`사용자` 는 필수다"},
+		{"Node", doc.StmtRef{Sec: tangine.SectionCases, Path: []int{0, 1, 0}}, "`인증` 은 일반 규칙이다"},
+		{"Attack", doc.StmtRef{Sec: tangine.SectionCases, Path: []int{0, 2, 0}}, "`컵 없음` 이면 `환불 가능` 무효다"},
+		{"Supersede", doc.StmtRef{Sec: tangine.SectionCases, Path: []int{0, 4, 0}}, "`컵 없음` 이면 `환불 가능` 배제한다"},
+		{"Exec", doc.StmtRef{Sec: tangine.SectionCases, Path: []int{0, 3, 0}}, "`잔액 충분` 이면 `입금 가능` 진행한다"},
+		{"Endpoint", doc.StmtRef{Sec: tangine.SectionProvides, Path: []int{0}}, "`환불` 을 한다면"},
+		{"EndpointRun", doc.StmtRef{Sec: tangine.SectionProvides, Path: []int{0, 1, 0}}, "`환불 가능` 진행한다"},
+		{"EndpointCheck", doc.StmtRef{Sec: tangine.SectionProvides, Path: []int{0, 2, 0}}, "`승인 가능` 판정한다"},
+		{"Internal", doc.StmtRef{Sec: tangine.SectionInternal, Path: []int{0}}, "`버튼 눌림` 발생 시"},
+		{"InternalRun", doc.StmtRef{Sec: tangine.SectionInternal, Path: []int{0, 1, 0}}, "`환불 가능` 진행한다"},
+		{"InternalCheck", doc.StmtRef{Sec: tangine.SectionInternal, Path: []int{0, 2, 0}}, "`승인 가능` 판정한다"},
 	}
 	for _, c := range cases {
 		got, err := codec.RenderStmt(d, c.ref)
@@ -86,7 +86,7 @@ func TestRenderStmt(t *testing.T) {
 	}
 
 	t.Run("ResolveError", func(t *testing.T) {
-		if _, err := codec.RenderStmt(&doc.Doc{}, doc.StmtRef{Sec: toulmin.SectionSubject}); err == nil {
+		if _, err := codec.RenderStmt(&doc.Doc{}, doc.StmtRef{Sec: tangine.SectionSubject}); err == nil {
 			t.Error("RenderStmt accepted a Doc with a nil AST")
 		}
 	})

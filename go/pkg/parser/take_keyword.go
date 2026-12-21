@@ -1,4 +1,4 @@
-//ff:func feature=tango type=parser control=sequence
+//ff:func feature=tangdown type=parser control=sequence
 //ff:what takeKeyword — consume a leading literal keyword at a word boundary
 package parser
 

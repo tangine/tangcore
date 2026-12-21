@@ -1,4 +1,4 @@
-//ff:func feature=tango type=codegen control=sequence
+//ff:func feature=tangdown type=codegen control=sequence
 //ff:what TestRenderDoStatement — tests renderDoStatement for certainty/once branch combinations
 package gen
 
@@ -6,7 +6,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/toulminhq/tangocore/go/pkg/ast"
+	"github.com/tangine/tangcore/go/pkg/ast"
 )
 
 func TestRenderDoStatement(t *testing.T) {
@@ -33,10 +33,10 @@ func TestRenderDoStatement(t *testing.T) {
 		e := ast.Exec{Func: fn, Once: true}
 		renderDoStatement(&w, e, "key2")
 		out := w.String()
-		if !strings.Contains(out, `if !tango.OnceDone(t.Ctx(), "key2") {`) {
+		if !strings.Contains(out, `if !tangdown.OnceDone(t.Ctx(), "key2") {`) {
 			t.Errorf("missing once guard: %q", out)
 		}
-		if !strings.Contains(out, `tango.OnceMark(t.Ctx(), "key2")`) {
+		if !strings.Contains(out, `tangdown.OnceMark(t.Ctx(), "key2")`) {
 			t.Errorf("missing once mark: %q", out)
 		}
 		if strings.Contains(out, "self.Verdict") {
@@ -69,10 +69,10 @@ func TestRenderDoStatement(t *testing.T) {
 		if !strings.Contains(out, "if self.Verdict >= 0 {") {
 			t.Errorf("missing certainty guard: %q", out)
 		}
-		if !strings.Contains(out, `if !tango.OnceDone(t.Ctx(), "key4") {`) {
+		if !strings.Contains(out, `if !tangdown.OnceDone(t.Ctx(), "key4") {`) {
 			t.Errorf("missing once guard: %q", out)
 		}
-		if !strings.Contains(out, `tango.OnceMark(t.Ctx(), "key4")`) {
+		if !strings.Contains(out, `tangdown.OnceMark(t.Ctx(), "key4")`) {
 			t.Errorf("missing once mark: %q", out)
 		}
 	})

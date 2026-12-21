@@ -1,4 +1,4 @@
-//ff:func feature=tango type=parser control=sequence
+//ff:func feature=tangdown type=parser control=sequence
 //ff:what TestApplyCaseChild — tests applyCaseChild for require/node/attack success branches, the exec rejection (a case only judges), plus the unrecognized fallback
 package parser
 
@@ -6,7 +6,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/toulminhq/tangocore/go/pkg/ast"
+	"github.com/tangine/tangcore/go/pkg/ast"
 )
 
 func TestApplyCaseChild(t *testing.T) {

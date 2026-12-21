@@ -1,4 +1,4 @@
-//ff:func feature=tango type=codegen control=iteration dimension=1
+//ff:func feature=tangdown type=codegen control=iteration dimension=1
 //ff:what registerCaseSupersedes — writes one Supersedes statement per supersede edge
 package gen
 
@@ -6,7 +6,7 @@ import (
 	"fmt"
 	"strings"
 
-	"github.com/toulminhq/tangocore/go/pkg/ast"
+	"github.com/tangine/tangcore/go/pkg/ast"
 )
 
 // registerCaseSupersedes writes one superseder.Supersedes(target) statement

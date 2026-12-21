@@ -1,4 +1,4 @@
-//ff:func feature=tango type=util control=sequence
+//ff:func feature=tangdown type=util control=sequence
 //ff:what TestExpectSpecVersion — this build's version passes; another version and a malformed payload fail
 package stream
 
@@ -6,11 +6,11 @@ import (
 	"testing"
 
 	"github.com/geul-org/gogeul/pkg/core"
-	"github.com/geul-org/gogeul/pkg/toulmin"
+	tangine "github.com/geul-org/gogeul/pkg/toulmin"
 )
 
 func TestExpectSpecVersion(t *testing.T) {
-	if err := expectSpecVersion(core.EncodeSpecVersion(toulmin.SpecVersion)); err != nil {
+	if err := expectSpecVersion(core.EncodeSpecVersion(tangine.SpecVersion)); err != nil {
 		t.Fatal(err)
 	}
 	if err := expectSpecVersion(core.EncodeSpecVersion(2)); err == nil {

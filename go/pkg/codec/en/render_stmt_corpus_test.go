@@ -1,4 +1,4 @@
-//ff:func feature=tango type=parser control=iteration dimension=1
+//ff:func feature=tangdown type=parser control=iteration dimension=1
 //ff:what TestRenderStmtCorpus — encode each fixture, render mode 2, re-parse, and assert the AST is unchanged
 package en
 
@@ -7,9 +7,9 @@ import (
 	"path/filepath"
 	"testing"
 
-	"github.com/toulminhq/tangocore/go/pkg/parser"
-	"github.com/toulminhq/tangocore/go/pkg/tangeul"
-	"github.com/toulminhq/tangocore/go/pkg/tangeul/doc"
+	"github.com/tangine/tangcore/go/pkg/parser"
+	"github.com/tangine/tangcore/go/pkg/tangeul"
+	"github.com/tangine/tangcore/go/pkg/tangeul/doc"
 )
 
 // TestRenderStmtCorpus is the re-parse self-consistency judge (Phase 003 §4): for

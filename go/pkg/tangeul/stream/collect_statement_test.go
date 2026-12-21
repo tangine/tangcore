@@ -1,11 +1,11 @@
-//ff:func feature=tango type=util control=sequence
+//ff:func feature=tangdown type=util control=sequence
 //ff:what TestCollectStatement — prefix/body grouping over empty, prefix-only, same-span, span-break and decode-error inputs
 package stream
 
 import (
 	"testing"
 
-	"github.com/geul-org/gogeul/pkg/toulmin"
+	tangine "github.com/geul-org/gogeul/pkg/toulmin"
 )
 
 // TestCollectStatement exercises collectStatement's two loops: the prefix
@@ -14,9 +14,9 @@ import (
 // differing-span break, and the spanOfRaw decode-error path).
 func TestCollectStatement(t *testing.T) {
 	// csNodeRaw encodes a minimal valid Node rawPacket at the given TID and span.
-	csNodeRaw := func(t *testing.T, tid toulmin.TID, span toulmin.Span) rawPacket {
+	csNodeRaw := func(t *testing.T, tid tangine.TID, span tangine.Span) rawPacket {
 		t.Helper()
-		ws, err := toulmin.EncodeNode(toulmin.NodePacket{TID: tid, Type: toulmin.NodeNamespace, Span: span}, testWire)
+		ws, err := tangine.EncodeNode(tangine.NodePacket{TID: tid, Type: tangine.NodeNamespace, Span: span}, testWire)
 		if err != nil {
 			t.Fatalf("EncodeNode: %v", err)
 		}
@@ -24,9 +24,9 @@ func TestCollectStatement(t *testing.T) {
 	}
 
 	// csEdgeRaw encodes a minimal valid Edge rawPacket at the given span.
-	csEdgeRaw := func(t *testing.T, span toulmin.Span) rawPacket {
+	csEdgeRaw := func(t *testing.T, span tangine.Span) rawPacket {
 		t.Helper()
-		ws, err := toulmin.EncodeEdge(toulmin.EdgePacket{Prop: toulmin.PropRequires, Src: 1, DstTID: 2, Span: span}, testWire)
+		ws, err := tangine.EncodeEdge(tangine.EdgePacket{Prop: tangine.PropRequires, Src: 1, DstTID: 2, Span: span}, testWire)
 		if err != nil {
 			t.Fatalf("EncodeEdge: %v", err)
 		}
@@ -58,7 +58,7 @@ func TestCollectStatement(t *testing.T) {
 	})
 
 	t.Run("bodySameSpan", func(t *testing.T) {
-		span := toulmin.Span{Off: 0, Len: 4}
+		span := tangine.Span{Off: 0, Len: 4}
 		packets := []rawPacket{
 			csNodeRaw(t, 1, span),
 			csEdgeRaw(t, span),
@@ -73,8 +73,8 @@ func TestCollectStatement(t *testing.T) {
 	})
 
 	t.Run("bodyDifferentSpanBreaks", func(t *testing.T) {
-		spanA := toulmin.Span{Off: 0, Len: 4}
-		spanB := toulmin.Span{Off: 4, Len: 4}
+		spanA := tangine.Span{Off: 0, Len: 4}
+		spanB := tangine.Span{Off: 4, Len: 4}
 		packets := []rawPacket{
 			csNodeRaw(t, 1, spanA),
 			csNodeRaw(t, 2, spanB),
@@ -89,7 +89,7 @@ func TestCollectStatement(t *testing.T) {
 	})
 
 	t.Run("spanOfRawError", func(t *testing.T) {
-		span := toulmin.Span{Off: 0, Len: 4}
+		span := tangine.Span{Off: 0, Len: 4}
 		good := csNodeRaw(t, 1, span)
 		// Drop the last payload word so the SPAN is short, forcing DecodeNode (via
 		// spanOfRaw) to error.

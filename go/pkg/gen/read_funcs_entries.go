@@ -1,4 +1,4 @@
-//ff:func feature=tango type=analyzer control=iteration dimension=1
+//ff:func feature=tangdown type=analyzer control=iteration dimension=1
 //ff:what readFuncsEntries — reads the Funcs map literal into entries keyed by Go function name
 package gen
 

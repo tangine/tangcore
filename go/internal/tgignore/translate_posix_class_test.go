@@ -1,4 +1,4 @@
-//ff:func feature=tango type=parser control=iteration dimension=1
+//ff:func feature=tangdown type=parser control=iteration dimension=1
 //ff:what TestTranslatePosixClass — a [ that opens no POSIX class is literal; [:name:] is kept whole
 package tgignore
 

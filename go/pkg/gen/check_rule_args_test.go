@@ -1,11 +1,11 @@
-//ff:func feature=tango type=codegen control=sequence
+//ff:func feature=tangdown type=codegen control=sequence
 //ff:what TestCheckRuleArgs — literals and ctx refs at any depth pass; oversized and infinite numbers are rejected
 package gen
 
 import (
 	"testing"
 
-	"github.com/toulminhq/tangocore/go/pkg/ast"
+	"github.com/tangine/tangcore/go/pkg/ast"
 )
 
 func TestCheckRuleArgs(t *testing.T) {

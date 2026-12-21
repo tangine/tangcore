@@ -1,4 +1,4 @@
-//ff:func feature=tango type=util control=iteration dimension=1
+//ff:func feature=tangdown type=util control=iteration dimension=1
 //ff:what TestChainSize — edge counts that are and are not a full chain expansion
 package stream
 

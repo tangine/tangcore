@@ -1,4 +1,4 @@
-//ff:func feature=tango type=util control=iteration dimension=1
+//ff:func feature=tangdown type=util control=iteration dimension=1
 //ff:what dropEncoded — drops a .geul whose .md source sits beside it, so one document is not read twice
 package registry
 
@@ -8,7 +8,7 @@ import (
 )
 
 // dropEncoded returns names (document file names of one directory, in
-// order) without every x.geul for which x.md is also listed: `tango encode
+// order) without every x.geul for which x.md is also listed: `tangdown encode
 // x.md` writes x.geul beside its source, and the two are the same document,
 // so the package reads the .md (the source the author edits) once instead of
 // declaring every name twice.

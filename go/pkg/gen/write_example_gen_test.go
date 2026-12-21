@@ -1,4 +1,4 @@
-//ff:func feature=tango type=codegen control=sequence
+//ff:func feature=tangdown type=codegen control=sequence
 //ff:what writeExampleGen — generate one example into its own package dir, redirecting host imports to stubs
 package gen
 

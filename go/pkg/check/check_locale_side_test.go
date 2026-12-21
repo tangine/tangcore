@@ -6,9 +6,9 @@ import (
 	"path/filepath"
 	"testing"
 
-	"github.com/toulminhq/tangocore/go/pkg/diag"
-	"github.com/toulminhq/tangocore/go/pkg/tangeul/registry"
-	"github.com/toulminhq/tangocore/go/pkg/validate"
+	"github.com/tangine/tangcore/go/pkg/diag"
+	"github.com/tangine/tangcore/go/pkg/tangeul/registry"
+	"github.com/tangine/tangcore/go/pkg/validate"
 )
 
 // checkLocaleSide writes one edition of r under dir and checks it as the row

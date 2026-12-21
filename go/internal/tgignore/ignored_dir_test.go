@@ -1,4 +1,4 @@
-//ff:func feature=tango type=util control=sequence
+//ff:func feature=tangdown type=util control=sequence
 //ff:what TestIgnoredDir — root itself is never ignored, a path outside root is not, and anchoring is relative to root
 package tgignore
 

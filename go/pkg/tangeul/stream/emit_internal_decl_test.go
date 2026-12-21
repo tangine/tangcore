@@ -1,14 +1,14 @@
-//ff:func feature=tango type=util control=iteration dimension=1
+//ff:func feature=tangdown type=util control=iteration dimension=1
 //ff:what TestEmitInternalDecl — on/every heads, an until edge to a declared case, and an undeclared until error
 package stream
 
 import (
 	"testing"
 
-	"github.com/geul-org/gogeul/pkg/toulmin"
+	tangine "github.com/geul-org/gogeul/pkg/toulmin"
 
-	"github.com/toulminhq/tangocore/go/pkg/ast"
-	"github.com/toulminhq/tangocore/go/pkg/tangeul/doc"
+	"github.com/tangine/tangcore/go/pkg/ast"
+	"github.com/tangine/tangcore/go/pkg/tangeul/doc"
 )
 
 // TestEmitInternalDecl exercises emitInternalDecl's Kind dispatch (OnEvent vs
@@ -20,7 +20,7 @@ import (
 // not exercised.
 func TestEmitInternalDecl(t *testing.T) {
 	ref := doc.StmtRef{Sec: 7, Path: []int{0}}
-	span := toulmin.Span{}
+	span := tangine.Span{}
 
 	cases := []struct {
 		name    string
@@ -35,10 +35,10 @@ func TestEmitInternalDecl(t *testing.T) {
 
 	check := func(t *testing.T, in ast.Internal, wantErr bool) {
 		tt := &tidTable{
-			byRef:       map[string]toulmin.TID{},
-			aliasByName: map[string]toulmin.TID{},
-			caseByName:  map[string]toulmin.TID{"target": 5},
-			nodeByCase:  map[string]toulmin.TID{},
+			byRef:       map[string]tangine.TID{},
+			aliasByName: map[string]tangine.TID{},
+			caseByName:  map[string]tangine.TID{"target": 5},
+			nodeByCase:  map[string]tangine.TID{},
 		}
 		e := &enc{tt: tt, wire: testWire, next: 100}
 		got, err := emitInternalDecl(e, ref, in, span)

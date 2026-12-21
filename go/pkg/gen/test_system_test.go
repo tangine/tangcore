@@ -1,4 +1,4 @@
-//ff:func feature=tango type=codegen control=iteration dimension=1
+//ff:func feature=tangdown type=codegen control=iteration dimension=1
 //ff:what TestSystem — parse both locales, render the declaration and run the generated case
 package gen_test
 
@@ -9,17 +9,17 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/toulminhq/tangocore/go/internal/demomod"
-	"github.com/toulminhq/tangocore/go/pkg/codec/en"
-	"github.com/toulminhq/tangocore/go/pkg/codec/ko"
-	"github.com/toulminhq/tangocore/go/pkg/gen"
-	"github.com/toulminhq/tangocore/go/pkg/tangeul/stream"
-	"github.com/toulminhq/tangocore/go/pkg/validate"
+	"github.com/tangine/tangcore/go/internal/demomod"
+	"github.com/tangine/tangcore/go/pkg/codec/en"
+	"github.com/tangine/tangcore/go/pkg/codec/ko"
+	"github.com/tangine/tangcore/go/pkg/gen"
+	"github.com/tangine/tangcore/go/pkg/tangeul/stream"
+	"github.com/tangine/tangcore/go/pkg/validate"
 )
 
 func TestSystem(t *testing.T) {
-	english := "## tango:Subject\n- this document is `motion` of `robot`\n## tango:Cases\n- in case of `advance`\n  - Alpha is ctx[\"alpha\"].\n  1. `move` is a general rule\n- in case of `done`\n  1. `finished` is a general rule\n- in case of `cancel`\n  1. `cancelled` is a general rule\n## tango:Systems\n- System `MNIST` runs for at most 3 ticks\n  1. judge `advance`\n  2. stop if `done`\n  3. stop if `cancel`\n## tango:Provides\n- provides `start`\n  1. execute system `MNIST`\n"
-	korean := "## tango:주제\n- 이 문서는 `robot` 의 `motion` 이다\n## tango:사안\n- `advance` 의 경우에\n  - 알파는 맥락[\"alpha\"] 이다.\n  1. `move` 는 일반 규칙이다\n- `done` 의 경우에\n  1. `finished` 는 일반 규칙이다\n- `cancel` 의 경우에\n  1. `cancelled` 는 일반 규칙이다\n## tango:시스템\n- `MNIST` 시스템은 최대 3틱 동안\n  1. `advance` 판정한다\n  2. `done` 이면 종료한다\n  3. `cancel` 이면 종료한다\n## tango:업무\n- `start` 를 한다면\n  1. `MNIST` 시스템을 실행한다\n"
+	english := "## tangdown:Subject\n- this document is `motion` of `robot`\n## tangdown:Cases\n- in case of `advance`\n  - Alpha is ctx[\"alpha\"].\n  1. `move` is a general rule\n- in case of `done`\n  1. `finished` is a general rule\n- in case of `cancel`\n  1. `cancelled` is a general rule\n## tangdown:Systems\n- System `MNIST` runs for at most 3 ticks\n  1. judge `advance`\n  2. stop if `done`\n  3. stop if `cancel`\n## tangdown:Provides\n- provides `start`\n  1. execute system `MNIST`\n"
+	korean := "## tangdown:주제\n- 이 문서는 `robot` 의 `motion` 이다\n## tangdown:사안\n- `advance` 의 경우에\n  - 알파는 맥락[\"alpha\"] 이다.\n  1. `move` 는 일반 규칙이다\n- `done` 의 경우에\n  1. `finished` 는 일반 규칙이다\n- `cancel` 의 경우에\n  1. `cancelled` 는 일반 규칙이다\n## tangdown:시스템\n- `MNIST` 시스템은 최대 3틱 동안\n  1. `advance` 판정한다\n  2. `done` 이면 종료한다\n  3. `cancel` 이면 종료한다\n## tangdown:업무\n- `start` 를 한다면\n  1. `MNIST` 시스템을 실행한다\n"
 	kc, ec := ko.KoCodec{}, en.ENCodec{}
 	for _, pair := range [][2]string{{"3틱", "0틱"}, {"  2. `done` 이면 종료한다\n  3. `cancel` 이면 종료한다", ""}, {"`done` 이면", "`advance` 이면"}, {"`advance` 판정한다", "`move` 한다"}, {"`done` 이면", "`missing` 이면"}, {"`MNIST` 시스템을", "`other` 시스템을"}} {
 		bad := strings.Replace(korean, pair[0], pair[1], 1)
@@ -61,7 +61,7 @@ func TestSystem(t *testing.T) {
 		t.Fatal(err)
 	}
 	host := `package robot
-import ("testing";tm "github.com/toulminhq/toulmin/go/pkg/toulmin")
+import ("testing";tm "github.com/tangine/tangine/go/pkg/tangine")
 func value(c tm.Context,name string)float64{v,_:=c.Get("judgments");return v.(map[string]any)[name].(map[string]any)["verdict"].(float64)}
 func move(c tm.Context,_ tm.Backing)(float64,any){return value(c,"advance")+.25,nil}
 func cancelled(c tm.Context,_ tm.Backing)(float64,any){v,_:=c.Get("threshold");if v.(float64)==.9{return 1,nil};return 0,nil}
@@ -86,8 +86,8 @@ func TestTick(t *testing.T){
 }
 
 func TestSystemPhases(t *testing.T) {
-	eng := "## tango:Subject\n- this document is `motion` of `robot`\n## tango:Cases\n- in case of `advance`\n  1. `ready` is a general rule\n- in case of `done`\n  1. `finished` is a general rule\n## tango:Systems\n- System `drive` runs for at most 4 ticks\n  - Observe\n    1. do `sense`\n    2. do `again` when `advance`\n  - Judge\n    1. judge `advance`\n  - Act\n    1. do `send` when `advance`\n    2. do `halt` unless `advance`\n  - Stop\n    1. stop if `done`\n## tango:Provides\n- provides `start`\n  1. execute system `drive`\n"
-	kr := "## tango:주제\n- 이 문서는 `robot` 의 `motion` 이다\n## tango:사안\n- `advance` 의 경우에\n  1. `ready` 는 일반 규칙이다\n- `done` 의 경우에\n  1. `finished` 는 일반 규칙이다\n## tango:시스템\n- `drive` 시스템은 최대 4틱 동안\n  - 관측\n    1. `sense` 한다\n    2. `advance` 이면 `again` 한다\n  - 판정\n    1. `advance` 판정한다\n  - 행동\n    1. `advance` 이면 `send` 한다\n    2. `advance` 이 아니면 `halt` 한다\n  - 종료판정\n    1. `done` 이면 종료한다\n## tango:업무\n- `start` 를 한다면\n  1. `drive` 시스템을 실행한다\n"
+	eng := "## tangdown:Subject\n- this document is `motion` of `robot`\n## tangdown:Cases\n- in case of `advance`\n  1. `ready` is a general rule\n- in case of `done`\n  1. `finished` is a general rule\n## tangdown:Systems\n- System `drive` runs for at most 4 ticks\n  - Observe\n    1. do `sense`\n    2. do `again` when `advance`\n  - Judge\n    1. judge `advance`\n  - Act\n    1. do `send` when `advance`\n    2. do `halt` unless `advance`\n  - Stop\n    1. stop if `done`\n## tangdown:Provides\n- provides `start`\n  1. execute system `drive`\n"
+	kr := "## tangdown:주제\n- 이 문서는 `robot` 의 `motion` 이다\n## tangdown:사안\n- `advance` 의 경우에\n  1. `ready` 는 일반 규칙이다\n- `done` 의 경우에\n  1. `finished` 는 일반 규칙이다\n## tangdown:시스템\n- `drive` 시스템은 최대 4틱 동안\n  - 관측\n    1. `sense` 한다\n    2. `advance` 이면 `again` 한다\n  - 판정\n    1. `advance` 판정한다\n  - 행동\n    1. `advance` 이면 `send` 한다\n    2. `advance` 이 아니면 `halt` 한다\n  - 종료판정\n    1. `done` 이면 종료한다\n## tangdown:업무\n- `start` 를 한다면\n  1. `drive` 시스템을 실행한다\n"
 	k, e := ko.KoCodec{}, en.ENCodec{}
 	for _, bad := range [][2]string{{"- 종료판정", "- 판정"}, {"`advance` 이 아니면", "`done` 이면"}, {"- 관측", "- 행동"}, {"- 판정", "- 관측"}, {"    1. `sense` 한다\n    2. `advance` 이면 `again` 한다\n", ""}, {"`sense` 한다", "`drive` 시스템을 실행한다"}, {"`advance` 이면", "`missing` 이면"}, {"`halt` 한다", "`unknown`.`halt` 한다"}} {
 		d, err := k.Encode([]byte(strings.Replace(kr, bad[0], bad[1], 1)), "motion.md")
@@ -123,7 +123,7 @@ func TestSystemPhases(t *testing.T) {
 		t.Fatal(err)
 	}
 	host := `package robot
-import ("testing";"errors";tm "github.com/toulminhq/toulmin/go/pkg/toulmin")
+import ("testing";"errors";tm "github.com/tangine/tangine/go/pkg/tangine")
 var log string
 var count int
 var fail string

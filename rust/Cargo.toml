@@ -1,8 +1,8 @@
 [package]
-name = "tango"
+name = "tangdown"
 version = "0.10.0"
 edition = "2021"
-description = "Rust TANGO code generation and host function checking"
+description = "Rust TANGDOWN code generation and host function checking"
 license = "MIT"
 readme = "README.md"
 
@@ -11,5 +11,5 @@ proc-macro2 = { version = "1.0.107", features = ["span-locations"] }
 quote = "1.0.47"
 regex = "1.13.2"
 syn = { version = "2.0.119", features = ["full", "visit"] }
-toulmin = { path = "../../toulmin/rust" }
+tangine = { path = "../../tangine/rust" }
 yaml-rust2 = "0.13.2"

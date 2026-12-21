@@ -1,14 +1,14 @@
 //ff:func feature=check type=command control=iteration dimension=1
-//ff:what walkPackages — the TANGO package directories under root, split into those the walk keeps and those .tgignore leaves out
+//ff:what walkPackages — the TANGDOWN package directories under root, split into those the walk keeps and those .tgignore leaves out
 package check
 
 import (
-	"github.com/toulminhq/tangocore/go/internal/tgignore"
-	"github.com/toulminhq/tangocore/go/pkg/tangeul/registry"
+	"github.com/tangine/tangcore/go/internal/tgignore"
+	"github.com/tangine/tangcore/go/pkg/tangeul/registry"
 )
 
-// walkPackages is the one directory walk of `tango check md <dir>` and `tango
-// gen <dir>`: every directory under root, root included, holding TANGO
+// walkPackages is the one directory walk of `tangdown check md <dir>` and `tangdown
+// gen <dir>`: every directory under root, root included, holding TANGDOWN
 // documents (registry.PackageDirs) is kept when the walk reaches it — it and
 // every directory above it up to root are not ignored by ignoreRules(root)
 // (tgignore.Dirs) — and excluded otherwise. Both lists keep the walk's

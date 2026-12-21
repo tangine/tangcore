@@ -43,7 +43,7 @@ pub(super) fn run(opt: Options, out: &mut dyn Write) -> Res<()> {
     if opt.source.is_dir() {
         for item in fs::read_dir(&opt.source).map_err(|e| e.to_string())? {
             let path = item.map_err(|e| e.to_string())?.path();
-            if path.is_file() && path.to_string_lossy().ends_with(".tango.md") {
+            if path.is_file() && path.to_string_lossy().ends_with(".tangdown.md") {
                 paths.push(path)
             }
         }
@@ -60,7 +60,7 @@ pub(super) fn run(opt: Options, out: &mut dyn Write) -> Res<()> {
     if let Some(mut path) = opt.out {
         if path.is_dir() {
             path.push(if opt.source.is_dir() {
-                "tango".as_ref()
+                "tangdown".as_ref()
             } else {
                 opt.source.file_stem().ok_or("missing file name")?
             });
@@ -75,7 +75,7 @@ pub(super) fn run(opt: Options, out: &mut dyn Write) -> Res<()> {
     }
 }
 fn compile(mut docs: Vec<Document>) -> Res<String> {
-    let package = &docs.first().ok_or("no .tango.md documents")?.package;
+    let package = &docs.first().ok_or("no .tangdown.md documents")?.package;
     let mut definitions = BTreeMap::new();
     let mut names = BTreeSet::new();
     let mut cases = BTreeSet::new();
@@ -120,7 +120,7 @@ struct Document {
     definitions: BTreeMap<String, String>,
     rules: BTreeMap<String, Call>,
     cases: BTreeMap<String, Vec<Line>>,
-    options: BTreeMap<String, toulmin::EvalOption>,
+    options: BTreeMap<String, tangine::EvalOption>,
     option_paths: BTreeMap<String, [Vec<String>; 2]>,
     endpoints: BTreeMap<String, Vec<Line>>,
     internal: Vec<internal::Trigger>,

@@ -1,5 +1,5 @@
 #define _GNU_SOURCE /* realpath; \s \w \b in glibc regex */
-#include "tango.h"
+#include "tangdown.h"
 
 #include <dirent.h>
 #include <errno.h>
@@ -9,7 +9,7 @@
 #include <string.h>
 #include <sys/stat.h>
 
-/* The std side: which code is tangostd (find_target) and its no-database
+/* The std side: which code is tangstd (find_target) and its no-database
    rules, TSV-012 (#include) and TSV-013 (interface.yaml). */
 
 /* pc_name returns the Name: of pkg-config template path, NULL if none. */
@@ -36,7 +36,7 @@ static int cmp_str(const void *a, const void *b) { return strcmp(*(char *const *
 
 /* find_target: the nearest folder at or above root holding a pkg-config
    template *.pc.in is the manifest; the code is std when one of its
-   templates there says Name: tangostd. No flag decides it. */
+   templates there says Name: tangstd. No flag decides it. */
 void find_target(const char *root, target *t) {
     memset(t, 0, sizeof *t);
     t->root = xstrdup(root);
@@ -56,12 +56,12 @@ void find_target(const char *root, target *t) {
             char *p = path_join(dir, pcs.v[i]);
             struct stat st;
             char *name = stat(p, &st) == 0 && S_ISREG(st.st_mode) ? pc_name(p) : NULL;
-            if (name && (!t->marker || strcmp(name, "tangostd") == 0) && !t->std) {
+            if (name && (!t->marker || strcmp(name, "tangstd") == 0) && !t->std) {
                 free(t->marker);
                 free(t->marker_name);
                 t->marker = xstrdup(p);
                 t->marker_name = xstrdup(name);
-                t->std = strcmp(name, "tangostd") == 0;
+                t->std = strcmp(name, "tangstd") == 0;
             }
             free(name);
             free(p);
@@ -87,7 +87,7 @@ void target_free(target *t) {
     free(t->marker_name);
 }
 
-/* The Go dbContractSigns in glibc ERE form (as tangostd/c tests/nodb):
+/* The Go dbContractSigns in glibc ERE form (as tangstd/c tests/nodb):
    (?m) and Go's default '.' are REG_NEWLINE, (?i) is REG_ICASE, and the
    lazy .+? finds the same first match start as .+. */
 static const struct { const char *re; int icase; const char *reason; } signs[] = {
@@ -107,7 +107,7 @@ void db_contract(const char *path, diags *d) {
     for (size_t i = 0; i < sizeof signs / sizeof signs[0]; i++) {
         regex_t re;
         if (regcomp(&re, signs[i].re, REG_EXTENDED | REG_NEWLINE | (signs[i].icase ? REG_ICASE : 0)) != 0) {
-            fprintf(stderr, "tango: internal error (please report this bug): bad regex %s\n", signs[i].re);
+            fprintf(stderr, "tangdown: internal error (please report this bug): bad regex %s\n", signs[i].re);
             exit(3);
         }
         regmatch_t m[1];

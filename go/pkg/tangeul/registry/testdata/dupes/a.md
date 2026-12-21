@@ -1,12 +1,12 @@
-## tango:Subject
+## tangdown:Subject
 - this document is `a` of `dupes`
 
-## tango:Definitions
+## tangdown:Definitions
 - `limit` means 3
 
-## tango:Rules
+## tangdown:Rules
 - `big` uses `isBig`
 
-## tango:Cases
+## tangdown:Cases
 - in case of `x`
   1. `big` is a general rule

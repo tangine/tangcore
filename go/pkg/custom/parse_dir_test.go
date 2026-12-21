@@ -10,16 +10,16 @@ import (
 )
 
 func TestParseDir(t *testing.T) {
-	const tm = "import \"github.com/toulminhq/toulmin/go/pkg/toulmin\"\n\n"
+	const tm = "import \"github.com/tangine/tangine/go/pkg/tangine\"\n\n"
 	backing := writeTree(t, map[string]string{
 		"manifest.yaml":                "backend: {}\n",
-		"internal/pay/charge.go":       "package pay\n\n" + tm + "var Funcs = toulmin.Registry{\"Charge\": {Fn: Charge}}\n\nfunc Charge(ctx toulmin.Context, s toulmin.Backing) error { ctx.Set(\"k\", 1); return nil }\n",
+		"internal/pay/charge.go":       "package pay\n\n" + tm + "var Funcs = tangine.Registry{\"Charge\": {Fn: Charge}}\n\nfunc Charge(ctx tangine.Context, s tangine.Backing) error { ctx.Set(\"k\", 1); return nil }\n",
 		"internal/pay/charge_test.go":  "package pay\n\nfunc TestX() {}\n",
 		"internal/pay/README.md":       "# pay\n",
 		"internal/pay/testdata/x.json": "{}\n",
 		"internal/pay/.hidden.go":      "package nope\n",
 		"internal/pay/bad.go":          "package pay\n\nimport 5\n",
-		"internal/notify/mail/send.go": "package mail\n\n" + tm + "func Send(c toulmin.Context, s toulmin.Backing) error { c.Set(\"k\", 1); return nil }\n",
+		"internal/notify/mail/send.go": "package mail\n\n" + tm + "func Send(c tangine.Context, s tangine.Backing) error { c.Set(\"k\", 1); return nil }\n",
 		"internal/root.go":             "package root\n",
 		"internal/notes.md":            "# notes\n",
 		"internal/pay/rates.json":      "{}\n",

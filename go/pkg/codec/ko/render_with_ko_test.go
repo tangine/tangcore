@@ -1,11 +1,11 @@
-//ff:func feature=tango type=parser control=iteration dimension=1
+//ff:func feature=tangdown type=parser control=iteration dimension=1
 //ff:what TestRenderWithKo — renderWithKo covers empty, single, multi 그리고 chains, 받침 을/를 selection, the {…} rule argument block, and its error
 package ko
 
 import (
 	"testing"
 
-	"github.com/toulminhq/tangocore/go/pkg/ast"
+	"github.com/tangine/tangcore/go/pkg/ast"
 )
 
 // TestRenderWithKo checks the empty list (empty string), a single-term modifier,

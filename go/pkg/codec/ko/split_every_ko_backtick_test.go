@@ -1,4 +1,4 @@
-//ff:func feature=tango type=parser control=sequence
+//ff:func feature=tangdown type=parser control=sequence
 //ff:what TestSplitEveryKoBacktick — a 마다 inside a backtick name does not end the interval
 package ko
 

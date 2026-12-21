@@ -1,4 +1,4 @@
-//ff:func feature=tango type=util control=sequence
+//ff:func feature=tangdown type=util control=sequence
 //ff:what matchPattern — whether one rule matches a path's components (a directory-only rule matches directories only)
 package tgignore
 

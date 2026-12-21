@@ -1,4 +1,4 @@
-//ff:func feature=tango type=parser control=iteration dimension=1
+//ff:func feature=tangdown type=parser control=iteration dimension=1
 //ff:what isHeading — report whether a line's text is a markdown ATX heading (≤3 spaces, 1-6 `#` then space or end)
 package scan
 

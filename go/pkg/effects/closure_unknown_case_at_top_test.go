@@ -1,11 +1,11 @@
-//ff:func feature=tango type=analyzer control=sequence
+//ff:func feature=tangdown type=analyzer control=sequence
 //ff:what TestClosureUnknownCaseAtTop — an endpoint's legacy Runs naming an absent case is not followed, so it is no error
 package effects
 
 import (
 	"testing"
 
-	"github.com/toulminhq/tangocore/go/pkg/ast"
+	"github.com/tangine/tangcore/go/pkg/ast"
 )
 
 // TestClosureUnknownCaseAtTop checks that an endpoint whose legacy Runs list

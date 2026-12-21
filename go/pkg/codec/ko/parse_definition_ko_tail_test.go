@@ -1,4 +1,4 @@
-//ff:func feature=tango type=parser control=iteration dimension=1
+//ff:func feature=tangdown type=parser control=iteration dimension=1
 //ff:what TestParseDefinitionKoTail — a struct head with a tail is an error; 뜻한다 inside a quoted value is part of the value
 package ko
 
@@ -6,9 +6,9 @@ import (
 	"slices"
 	"testing"
 
-	"github.com/toulminhq/tangocore/go/pkg/ast"
-	"github.com/toulminhq/tangocore/go/pkg/codec/scan"
-	"github.com/toulminhq/tangocore/go/pkg/diag"
+	"github.com/tangine/tangcore/go/pkg/ast"
+	"github.com/tangine/tangcore/go/pkg/codec/scan"
+	"github.com/tangine/tangcore/go/pkg/diag"
 )
 
 func TestParseDefinitionKoTail(t *testing.T) {

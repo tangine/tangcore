@@ -1,4 +1,4 @@
-//ff:func feature=tango type=parser control=iteration dimension=1
+//ff:func feature=tangdown type=parser control=iteration dimension=1
 //ff:what TestNameProblemKo — EN-parity name rules: empty, UTF-8, control, padding, consecutive spaces
 package ko
 

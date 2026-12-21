@@ -1,4 +1,4 @@
-//ff:type feature=tango type=model
+//ff:type feature=tangdown type=model
 //ff:what BlockKind — the tiling role of a Block (prose, statement, or section header)
 package doc
 
@@ -10,6 +10,6 @@ const (
 	ProseBlock BlockKind = iota
 	// StmtBlock anchors an AST statement element; mode 2 regenerates it via a Codec.
 	StmtBlock
-	// SectionBlock covers a `## tango:<name>` heading; mode 2 regenerates it per locale.
+	// SectionBlock covers a `## tangdown:<name>` heading; mode 2 regenerates it per locale.
 	SectionBlock
 )

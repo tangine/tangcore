@@ -1,11 +1,11 @@
-//ff:func feature=tango type=util control=iteration dimension=1
+//ff:func feature=tangdown type=util control=iteration dimension=1
 //ff:what bodySteps — a body's required lines and do statements in run order (source line)
 package registry
 
 import (
 	"sort"
 
-	"github.com/toulminhq/tangocore/go/pkg/ast"
+	"github.com/tangine/tangcore/go/pkg/ast"
 )
 
 // bodySteps merges reqs and execs into the order the body runs them: the

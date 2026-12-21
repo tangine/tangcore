@@ -1,11 +1,11 @@
-//ff:func feature=tango type=parser control=selection
+//ff:func feature=tangdown type=parser control=selection
 //ff:what renderDoArgValue — render an argument value as ctx["key"]["sub"], {…} object, […] array, or JSON scalar text
 package en
 
 import (
 	"fmt"
 
-	"github.com/toulminhq/tangocore/go/pkg/ast"
+	"github.com/tangine/tangcore/go/pkg/ast"
 )
 
 // renderDoArgValue renders one do or rule argument value by kind: a json-like

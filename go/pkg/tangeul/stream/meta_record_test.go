@@ -1,4 +1,4 @@
-//ff:func feature=tango type=util control=sequence
+//ff:func feature=tangdown type=util control=sequence
 //ff:what TestMetaRecord — wraps one Value as a Meta payload; an invalid Value fails
 package stream
 

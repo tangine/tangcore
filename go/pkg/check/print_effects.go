@@ -4,12 +4,12 @@ package check
 
 import (
 	"fmt"
-	"github.com/toulminhq/tangocore/go/pkg/effects"
-	"github.com/toulminhq/toulmin/go/pkg/toulmin"
+	"github.com/tangine/tangcore/go/pkg/effects"
+	"github.com/tangine/tangine/go/pkg/tangine"
 )
 
-func PrintEffects(ctx toulmin.Context, b toulmin.Backing) error {
-	target, err := toulmin.Arg[effectTargetData](ctx, b, "target")
+func PrintEffects(ctx tangine.Context, b tangine.Backing) error {
+	target, err := tangine.Arg[effectTargetData](ctx, b, "target")
 	if err != nil {
 		return err
 	}

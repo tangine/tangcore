@@ -1,23 +1,23 @@
-//ff:func feature=tango type=util control=iteration dimension=1
+//ff:func feature=tangdown type=util control=iteration dimension=1
 //ff:what TestExecPropCode — ExecKind↔PropCode golden (do/undo/run), roundtrip, unknown errors
 package codebook
 
 import (
 	"testing"
 
-	"github.com/geul-org/gogeul/pkg/toulmin"
+	tangine "github.com/geul-org/gogeul/pkg/toulmin"
 
-	"github.com/toulminhq/tangocore/go/pkg/ast"
+	"github.com/tangine/tangcore/go/pkg/ast"
 )
 
 func TestExecPropCode(t *testing.T) {
 	cases := []struct {
 		kind ast.ExecKind
-		prop toulmin.PropCode
+		prop tangine.PropCode
 	}{
-		{ast.DoExec, toulmin.PropDo},
-		{ast.UndoExec, toulmin.PropUndo},
-		{ast.RunExec, toulmin.PropRun},
+		{ast.DoExec, tangine.PropDo},
+		{ast.UndoExec, tangine.PropUndo},
+		{ast.RunExec, tangine.PropRun},
 	}
 	for _, c := range cases {
 		prop, err := ExecPropCode(c.kind)
@@ -32,8 +32,8 @@ func TestExecPropCode(t *testing.T) {
 	if _, err := ExecPropCode(ast.ExecKind(99)); err == nil {
 		t.Error("ExecPropCode(unknown): expected error")
 	}
-	// A non-execution toulmin.PropCode (e.g. attacks) is not an ExecKind.
-	if _, err := ExecKindFromProp(toulmin.PropAttacks); err == nil {
-		t.Error("ExecKindFromProp(toulmin.PropAttacks): expected error")
+	// A non-execution tangine.PropCode (e.g. attacks) is not an ExecKind.
+	if _, err := ExecKindFromProp(tangine.PropAttacks); err == nil {
+		t.Error("ExecKindFromProp(tangine.PropAttacks): expected error")
 	}
 }

@@ -11,7 +11,7 @@ func TestUpdateFence(t *testing.T) {
 	}{
 		{"", "plain", "", false},
 		{"", "  ```go", "```", true},
-		{"```", "## tango:Subject", "```", true},
+		{"```", "## tangdown:Subject", "```", true},
 		{"```", "~~~", "```", true},
 		{"````", "```", "````", true},
 		{"```", "``` x", "```", true},

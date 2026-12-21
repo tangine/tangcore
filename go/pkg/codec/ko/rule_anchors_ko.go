@@ -1,15 +1,15 @@
-//ff:func feature=tango type=parser control=iteration dimension=1
+//ff:func feature=tangdown type=parser control=iteration dimension=1
 //ff:what ruleAnchorsKo — parse 규칙 entries and anchor each whole subtree as {Rules, [ri]}
 package ko
 
 import (
 	"errors"
 
-	"github.com/geul-org/gogeul/pkg/toulmin"
+	tangine "github.com/geul-org/gogeul/pkg/toulmin"
 
-	"github.com/toulminhq/tangocore/go/pkg/ast"
-	"github.com/toulminhq/tangocore/go/pkg/codec/scan"
-	"github.com/toulminhq/tangocore/go/pkg/tangeul/doc"
+	"github.com/tangine/tangcore/go/pkg/ast"
+	"github.com/tangine/tangcore/go/pkg/codec/scan"
+	"github.com/tangine/tangcore/go/pkg/tangeul/doc"
 )
 
 // ruleAnchorsKo parses each non-struck 규칙 item into an ast.InlineRule
@@ -33,7 +33,7 @@ func ruleAnchorsKo(a *ast.Document, items []scan.Item, path string) ([]doc.Block
 		anchors = append(anchors, doc.Block{
 			Kind: doc.StmtBlock,
 			Span: doc.Span{Off: it.Span.Off, Len: endOff - it.Span.Off},
-			Ref:  doc.StmtRef{Sec: toulmin.SectionRules, Path: []int{len(a.Rules)}},
+			Ref:  doc.StmtRef{Sec: tangine.SectionRules, Path: []int{len(a.Rules)}},
 		})
 		a.Rules = append(a.Rules, rule)
 	}

@@ -1,10 +1,10 @@
-//ff:func feature=tango type=parser control=sequence
+//ff:func feature=tangdown type=parser control=sequence
 //ff:what attackAtKo — fills a matched defeat edge's names, statement position and name spans
 package ko
 
 import (
-	"github.com/toulminhq/tangocore/go/pkg/ast"
-	"github.com/toulminhq/tangocore/go/pkg/codec/scan"
+	"github.com/tangine/tangcore/go/pkg/ast"
+	"github.com/tangine/tangcore/go/pkg/codec/scan"
 )
 
 // attackAtKo returns a (its Force already set) with the attacker and target

@@ -1,11 +1,11 @@
-//ff:func feature=tango type=validator control=iteration dimension=1
+//ff:func feature=tangdown type=validator control=iteration dimension=1
 //ff:what TestCertaintyGateReach — never/always classification of each gate operator around the (50%, 100%] firing range
 package validate
 
 import (
 	"testing"
 
-	"github.com/toulminhq/tangocore/go/pkg/ast"
+	"github.com/tangine/tangcore/go/pkg/ast"
 )
 
 func TestCertaintyGateReach(t *testing.T) {

@@ -1,8 +1,8 @@
-//ff:func feature=tango type=validator control=sequence
+//ff:func feature=tangdown type=validator control=sequence
 //ff:what checkCheckingCycle — rejects circular case->case "checking" composition
 package validate
 
-import "github.com/toulminhq/tangocore/go/pkg/ast"
+import "github.com/tangine/tangcore/go/pkg/ast"
 
 // checkCheckingCycle rejects a cyclic `checking <case>` composition graph
 // (case A checking case B checking ... case A).

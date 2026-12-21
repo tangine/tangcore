@@ -1,3 +1,3 @@
-module github.com/toulminhq/tangocore/go/app/calc
+module github.com/tangine/tangcore/go/app/calc
 
 go 1.27.5

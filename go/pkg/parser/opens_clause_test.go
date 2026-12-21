@@ -1,4 +1,4 @@
-//ff:func feature=tango type=parser control=iteration dimension=1
+//ff:func feature=tangdown type=parser control=iteration dimension=1
 //ff:what TestOpensClause — punctuation, names, blocks, lists and keywords open a clause; other words and empty text do not
 package parser
 

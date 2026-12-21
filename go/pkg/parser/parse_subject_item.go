@@ -1,12 +1,12 @@
-//ff:func feature=tango type=parser control=sequence
+//ff:func feature=tangdown type=parser control=sequence
 //ff:what parseSubjectItem — read "this document is `d` of `p`" from the Subject item
 package parser
 
 import (
 	"strings"
 
-	"github.com/toulminhq/tangocore/go/pkg/ast"
-	"github.com/toulminhq/tangocore/go/pkg/diag"
+	"github.com/tangine/tangcore/go/pkg/ast"
+	"github.com/tangine/tangcore/go/pkg/diag"
 )
 
 // parseSubjectItem reads "this document is `<document>` of `<package>`" from

@@ -1,12 +1,12 @@
-//ff:func feature=tango type=parser control=sequence
+//ff:func feature=tangdown type=parser control=sequence
 //ff:what parseLevelClause — parse a "level fail" / "level review" node suffix
 package parser
 
 import (
 	"strings"
 
-	"github.com/toulminhq/tangocore/go/pkg/ast"
-	"github.com/toulminhq/tangocore/go/pkg/diag"
+	"github.com/tangine/tangcore/go/pkg/ast"
+	"github.com/tangine/tangcore/go/pkg/diag"
 )
 
 // parseLevelClause parses level_clause: "level" ("fail" | "review"). The

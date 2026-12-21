@@ -1,10 +1,10 @@
-//ff:func feature=tango type=codegen control=selection
-//ff:what roleMethod — maps a Node's Role to its toulmin.Graph registration method
+//ff:func feature=tangdown type=codegen control=selection
+//ff:what roleMethod — maps a Node's Role to its tangine.Graph registration method
 package gen
 
-import "github.com/toulminhq/tangocore/go/pkg/ast"
+import "github.com/tangine/tangcore/go/pkg/ast"
 
-// roleMethod maps a Node's Role to the toulmin.Graph registration method
+// roleMethod maps a Node's Role to the tangine.Graph registration method
 // it codegens to: general maps to Rule, counter maps to Counter, except
 // maps to Except.
 func roleMethod(r ast.Role) string {

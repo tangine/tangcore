@@ -1,5 +1,5 @@
-# Diagnostic codes of the TS SSOT (tangostd and custom functions): the Go host
-# functions tango check custom checks (package custom of tango, moved from yongol pkg/custom
+# Diagnostic codes of the TS SSOT (tangstd and custom functions): the Go host
+# functions tangdown check custom checks (package custom of tangdown, moved from yongol pkg/custom
 # with the same codes), the user Go code under specs/internal among them. The
 # legacy of each code is its old CF code (CFP-/CFV-, before the user code
 # became the SSOT TS, or the old yongol XFF/PRV rule a code took over).
@@ -53,7 +53,7 @@
   summary: .go file sits directly in specs/internal/, not in a package folder internal/<path>/ (specs layout only)
   legacy: CFP-003
   explain: |
-    A folder is a Go package and TANGO references a package by
+    A folder is a Go package and TANGDOWN references a package by
     internal/<path>. A .go file directly in specs/internal/ has no such
     path, so it is not read (a _test.go file there too).
   example:
@@ -111,7 +111,7 @@
   summary: folder name under the checked folder is not a Go import path element (letters, digits, _ . -)
   legacy: CFP-006
   explain: |
-    The folder path is the package's import path and its TANGO reference
+    The folder path is the package's import path and its TANGDOWN reference
     path internal/<path>, so every folder name must be an import path
     element: ASCII letters and digits first, then letters, digits, _, .
     or -, not ending with a dot. A folder with another name (spaces,
@@ -173,7 +173,7 @@
   explain: |
     The user code is a library: the generated backend imports each
     package to register its host functions. A main package cannot be
-    imported, so its functions can never be called by TANGO.
+    imported, so its functions can never be called by TANGDOWN.
   example:
     bad: |
       -- pay/pay.go --
@@ -184,11 +184,11 @@
   fix: Name the package after its folder (package pay); the generated backend has its own main.
 
 - code: TSV-004
-  summary: "exported function under specs/internal is not a host function (rule, value, do/undo signature) (retired: TANGO calls only the entries of var Funcs)"
+  summary: "exported function under specs/internal is not a host function (rule, value, do/undo signature) (retired: TANGDOWN calls only the entries of var Funcs)"
   legacy: CFV-004
   explain: |
-    Retired: TANGO calls only the functions a package registers in its
-    var Funcs = toulmin.Registry{...} (toulmin R2), not every exported
+    Retired: TANGDOWN calls only the functions a package registers in its
+    var Funcs = tangine.Registry{...} (tangine R2), not every exported
     function, so an exported helper with another signature is allowed.
     Replaced by TSV-008 (a Funcs entry whose Fn is not a rule or do
     function of the package) and TSV-010 (an exported rule or do function
@@ -196,14 +196,14 @@
   retired: true
 
 - code: TSV-005
-  summary: "rule or value function under specs/internal takes a context.Context; rule/value are pure and take only toulmin.Context (retired: the signature check is TSV-008)"
+  summary: "rule or value function under specs/internal takes a context.Context; rule/value are pure and take only tangine.Context (retired: the signature check is TSV-008)"
   legacy: CFV-005
   explain: |
     Retired: a function that takes a context.Context besides the
-    toulmin.Context and specs has neither the rule nor the do signature,
+    tangine.Context and specs has neither the rule nor the do signature,
     so it cannot be registered in Funcs (TSV-008), and the value form is
     deprecated and refused (TSV-008). An exported function of that shape
-    outside Funcs is a helper TANGO cannot call. Replaced by TSV-008.
+    outside Funcs is a helper TANGDOWN cannot call. Replaced by TSV-008.
   retired: true
 
 - code: TSV-006
@@ -238,17 +238,17 @@
 
 - code: TSV-007
   name: CodeFuncsLiteral
-  summary: var Funcs of a checked package cannot be read statically (not a toulmin.Registry literal of string keys and keyed entries)
+  summary: var Funcs of a checked package cannot be read statically (not a tangine.Registry literal of string keys and keyed entries)
   legacy: CFV-007
   explain: |
-    A package lists the functions TANGO may call in one package-level
-    var Funcs = toulmin.Registry{...} (toulmin is
-    github.com/toulminhq/toulmin/go/pkg/toulmin, any alias). yongol
+    A package lists the functions TANGDOWN may call in one package-level
+    var Funcs = tangine.Registry{...} (tangine is
+    github.com/tangine/tangine/go/pkg/tangine, any alias). yongol
     reads it from the source, without building, so it must be written as
-    a literal: Funcs initialized with a <toulmin>.Registry{...} composite
+    a literal: Funcs initialized with a <tangine>.Registry{...} composite
     literal, each key a string literal, each value a keyed FuncEntry
     literal {Fn: <function>, Usage: <string literal>} (the type may be
-    written <toulmin>.FuncEntry; Usage may be omitted, raw or
+    written <tangine>.FuncEntry; Usage may be omitted, raw or
     interpreted). Anything else (a function call, a constant key or
     Usage, a positional entry) is reported. When the literal itself or a
     key cannot be read, the registered names are unknown and TSV-010 is
@@ -258,26 +258,26 @@
       -- pay/pay.go --
       package pay
 
-      import "github.com/toulminhq/toulmin/go/pkg/toulmin"
+      import "github.com/tangine/tangine/go/pkg/tangine"
 
       var Funcs = newFuncs()
 
-      func newFuncs() toulmin.Registry { return toulmin.Registry{} }
+      func newFuncs() tangine.Registry { return tangine.Registry{} }
     good: |
       -- pay/pay.go --
       package pay
 
-      import "github.com/toulminhq/toulmin/go/pkg/toulmin"
+      import "github.com/tangine/tangine/go/pkg/tangine"
 
-      var Funcs = toulmin.Registry{
+      var Funcs = tangine.Registry{
       	"Charge": {Fn: Charge, Usage: `
       in:
         order-id: string
       `},
       }
 
-      func Charge(ctx toulmin.Context, backing toulmin.Backing) error { ctx.Set("charged", true); return nil }
-  fix: 'Write Funcs as var Funcs = toulmin.Registry{"Name": {Fn: Name, Usage: `...`}} with string literal keys and a string literal Usage.'
+      func Charge(ctx tangine.Context, backing tangine.Backing) error { ctx.Set("charged", true); return nil }
+  fix: 'Write Funcs as var Funcs = tangine.Registry{"Name": {Fn: Name, Usage: `...`}} with string literal keys and a string literal Usage.'
 
 - code: TSV-008
   name: CodeFuncsEntry
@@ -288,46 +288,46 @@
     own name: the key is the Go function name, and Fn names an exported
     package-level function declared in the package (not a _test.go file)
     with a rule or do signature:
-    rule  func(toulmin.Context, toulmin.Backing) (float64, any); (bool, any) is deprecated, removed at the next cleanup
-    do    func(toulmin.Context, toulmin.Backing) error
+    rule  func(tangine.Context, tangine.Backing) (float64, any); (bool, any) is deprecated, removed at the next cleanup
+    do    func(tangine.Context, tangine.Backing) error
     Parameter names are free and any may be written interface{}. A
     missing Fn, a key that differs from the Fn name, an Fn that is a
     variable, another package's function or unexported, a generic
     function, and any other signature are reported. The value form
-    func(toulmin.Context, toulmin.Backing) (any, error) is deprecated and
+    func(tangine.Context, tangine.Backing) (any, error) is deprecated and
     refused: a do function returns its results through out: in its Usage.
   example:
     bad: |
       -- pay/pay.go --
       package pay
 
-      import "github.com/toulminhq/toulmin/go/pkg/toulmin"
+      import "github.com/tangine/tangine/go/pkg/tangine"
 
-      var Funcs = toulmin.Registry{
+      var Funcs = tangine.Registry{
       	"Fee": {Fn: Fee},
       }
 
-      func Fee(ctx toulmin.Context, backing toulmin.Backing) (any, error) { return int64(0), nil }
+      func Fee(ctx tangine.Context, backing tangine.Backing) (any, error) { return int64(0), nil }
     good: |
       -- pay/pay.go --
       package pay
 
-      import "github.com/toulminhq/toulmin/go/pkg/toulmin"
+      import "github.com/tangine/tangine/go/pkg/tangine"
 
-      var Funcs = toulmin.Registry{
+      var Funcs = tangine.Registry{
       	"Fee": {Fn: Fee, Usage: "out:\n  fee: int64\n"},
       }
 
-      func Fee(ctx toulmin.Context, backing toulmin.Backing) error { ctx.Set("fee", int64(100)); return nil }
+      func Fee(ctx tangine.Context, backing tangine.Backing) error { ctx.Set("fee", int64(100)); return nil }
   fix: Key the entry by the function's own name and give Fn an exported rule or do function of the package; turn a value function into a do function with out:.
 
 - code: TSV-009
   name: CodeFuncsUsage
-  summary: Usage of a Funcs entry in a checked package is invalid (toulmin.ParseUsage rejects it, or a rule has out:)
+  summary: Usage of a Funcs entry in a checked package is invalid (tangine.ParseUsage rejects it, or a rule has out:)
   legacy: CFV-009
   explain: |
     Usage is YAML with optional in: and out: maps from a kebab-case name
-    to a Go type name, read with toulmin.ParseUsage (its error is in the
+    to a Go type name, read with tangine.ParseUsage (its error is in the
     message); an empty Usage has no parameters. Type names YAML would
     misread ("[]T", "*T") are quoted. A rule only judges and has no
     results, so its Usage has no out:.
@@ -336,24 +336,24 @@
       -- pay/pay.go --
       package pay
 
-      import "github.com/toulminhq/toulmin/go/pkg/toulmin"
+      import "github.com/tangine/tangine/go/pkg/tangine"
 
-      var Funcs = toulmin.Registry{
+      var Funcs = tangine.Registry{
       	"Overdue": {Fn: Overdue, Usage: "out:\n  late: bool\n"},
       }
 
-      func Overdue(ctx toulmin.Context, backing toulmin.Backing) (float64, any) { return 1, nil }
+      func Overdue(ctx tangine.Context, backing tangine.Backing) (float64, any) { return 1, nil }
     good: |
       -- pay/pay.go --
       package pay
 
-      import "github.com/toulminhq/toulmin/go/pkg/toulmin"
+      import "github.com/tangine/tangine/go/pkg/tangine"
 
-      var Funcs = toulmin.Registry{
+      var Funcs = tangine.Registry{
       	"Overdue": {Fn: Overdue, Usage: "in:\n  order-id: string\n"},
       }
 
-      func Overdue(ctx toulmin.Context, backing toulmin.Backing) (float64, any) { return 1, nil }
+      func Overdue(ctx tangine.Context, backing tangine.Backing) (float64, any) { return 1, nil }
   fix: 'Write Usage as in:/out: maps of kebab-case names to Go types (quote "[]T" and "*T"), and drop out: from a rule.'
 
 - code: TSV-010
@@ -362,8 +362,8 @@
   legacy: CFV-010
   explain: |
     An exported package-level function with a rule or do signature is
-    meant for TANGO, but TANGO calls only the functions registered in
-    var Funcs (toulmin R2, the other half of TSV-008; Registry.Check
+    meant for TANGDOWN, but TANGDOWN calls only the functions registered in
+    var Funcs (tangine R2, the other half of TSV-008; Registry.Check
     reports the same). A package with such a function and no Funcs is
     reported too. A helper with another signature needs no entry.
   example:
@@ -371,38 +371,38 @@
       -- pay/pay.go --
       package pay
 
-      import "github.com/toulminhq/toulmin/go/pkg/toulmin"
+      import "github.com/tangine/tangine/go/pkg/tangine"
 
-      func Charge(ctx toulmin.Context, backing toulmin.Backing) error { ctx.Set("charged", true); return nil }
+      func Charge(ctx tangine.Context, backing tangine.Backing) error { ctx.Set("charged", true); return nil }
     good: |
       -- pay/pay.go --
       package pay
 
-      import "github.com/toulminhq/toulmin/go/pkg/toulmin"
+      import "github.com/tangine/tangine/go/pkg/tangine"
 
-      var Funcs = toulmin.Registry{
+      var Funcs = tangine.Registry{
       	"Charge": {Fn: Charge},
       }
 
-      func Charge(ctx toulmin.Context, backing toulmin.Backing) error { ctx.Set("charged", true); return nil }
-  fix: 'Add the function to var Funcs ("Charge": {Fn: Charge, Usage: ...}), or unexport it if TANGO does not call it.'
+      func Charge(ctx tangine.Context, backing tangine.Backing) error { ctx.Set("charged", true); return nil }
+  fix: 'Add the function to var Funcs ("Charge": {Fn: Charge, Usage: ...}), or unexport it if TANGDOWN does not call it.'
 
 - code: TSV-011
   name: CodeIO
   summary: custom Go code does I/O (imports a database, network, process or file I/O package, or calls a file function of os)
   explain: |
-    A custom function only computes on the values TANGO passes in and
+    A custom function only computes on the values TANGDOWN passes in and
     returns: each layer owns its I/O. The database is read and written
     through a model (sqlc queries under specs/dbs/<DB>/models), an
     external API is called through a client yongl import generates, and
-    files, sessions, caches, queues and mail go through tangostd
-    functions; TANGO calls all of them and hands the results on. I/O in a
+    files, sessions, caches, queues and mail go through tangstd
+    functions; TANGDOWN calls all of them and hands the results on. I/O in a
     custom function would be hidden from features data and from the
     generated wiring.
     Forbidden imports, with their sub-paths: database/sql,
     github.com/jackc/pgx (but github.com/jackc/pgx/v5/pgtype and below,
     value types only, are allowed), github.com/lib/pq,
-    github.com/toulminhq/tangomodel/go/duckdb, github.com/duckdb/duckdb-go,
+    github.com/tangine/tangmodel/go/duckdb, github.com/duckdb/duckdb-go,
     github.com/duckdb/duckdb-go-bindings, go.duckdb.org/libduckdb,
     net/http, net/rpc,
     net/smtp, google.golang.org/grpc, os/exec, io/ioutil,
@@ -433,27 +433,27 @@
       import "os"
 
       func currency() string { return os.Getenv("CURRENCY") }
-  fix: Take the I/O out of the custom function and pass its result in from TANGO; a custom function only processes the values it receives. Read and write the database through a model, call an external API through a yongl import client, and use files, sessions, caches and the like through tangostd functions, all called from TANGO.
+  fix: Take the I/O out of the custom function and pass its result in from TANGDOWN; a custom function only processes the values it receives. Read and write the database through a model, call an external API through a yongl import client, and use files, sessions, caches and the like through tangstd functions, all called from TANGDOWN.
 
 - code: TSV-012
   name: CodeDBImport
   summary: standard Go code imports a SQL package outside its model boundary, directly or through another package read in the same run
   explain: |
-    Standard functions pass SQL access to models called from TANGO.
+    Standard functions pass SQL access to models called from TANGDOWN.
     Checked imports include database/sql, github.com/jackc/pgx (except
     pgx/v5/pgtype value types), github.com/lib/pq, github.com/duckdb/duckdb-go,
     github.com/duckdb/duckdb-go-bindings, go.duckdb.org/libduckdb,
-    github.com/toulminhq/tangomodel/go/duckdb and their subpackages.
+    github.com/tangine/tangmodel/go/duckdb and their subpackages.
     An import reaching one through packages read in the same run is
     reported with its import chain. Test files are ignored.
     Only package duckdb at the root of its own module declared as
-    github.com/toulminhq/tangomodel/go/duckdb may directly import
+    github.com/tangine/tangmodel/go/duckdb may directly import
     database/sql and github.com/duckdb/duckdb-go/v2. This exception does
     not extend to its subpackages, callers, or interface.yaml contracts.
   example:
     bad: |
       -- go.mod --
-      module github.com/toulminhq/tangostd/go
+      module github.com/tangine/tangstd/go
       -- store/store.go --
       package store
 
@@ -462,32 +462,32 @@
       var DB *sql.DB
     good: |
       -- go.mod --
-      module github.com/toulminhq/tangostd/go
+      module github.com/tangine/tangstd/go
       -- store/store.go --
       package store
 
       import "github.com/jackc/pgx/v5/pgtype"
 
       var Zero pgtype.Text
-  fix: Pass SQL results to standard functions through a model called from TANGO.
+  fix: Pass SQL results to standard functions through a model called from TANGDOWN.
 
 - code: TSV-013
   name: CodeDBContract
-  summary: interface.yaml of a tangostd package declares a database contract (SQL port, canonical DDL or queries, SQL statement or postgres implementation)
+  summary: interface.yaml of a tangstd package declares a database contract (SQL port, canonical DDL or queries, SQL statement or postgres implementation)
   explain: |
-    A tangostd package's interface.yaml is where a store injected through
-    Init used to be declared as SQL. tangostd does not take a store that
+    A tangstd package's interface.yaml is where a store injected through
+    Init used to be declared as SQL. tangstd does not take a store that
     wraps a database: file, session, cache and queue backends are not
     databases. Each sign is reported once, at its first match: a query:
     key (a SQL port), a canonical_ddl: or canonical_queries: key, a
     CREATE/ALTER/DROP TABLE/INDEX statement, an INSERT INTO, DELETE FROM,
     UPDATE ... SET or SELECT ... FROM statement, and the word postgres.
-    Only the tangostd module is checked. This was the tangostd root test
+    Only the tangstd module is checked. This was the tangstd root test
     TestNoDBContract.
   example:
     bad: |
       -- go.mod --
-      module github.com/toulminhq/tangostd/go
+      module github.com/tangine/tangstd/go
       -- cache/cache.go --
       package cache
       -- cache/interface.yaml --
@@ -497,12 +497,12 @@
             cardinality: one
     good: |
       -- go.mod --
-      module github.com/toulminhq/tangostd/go
+      module github.com/tangine/tangstd/go
       -- cache/cache.go --
       package cache
       -- cache/interface.yaml --
       ports: []
-  fix: Remove the SQL contract from interface.yaml; a tangostd backend is not a database, and data in a database is reached through a yongol model.
+  fix: Remove the SQL contract from interface.yaml; a tangstd backend is not a database, and data in a database is reached through a yongol model.
 
 - code: TSV-014
   name: CodeStub
@@ -513,26 +513,26 @@
     not, whose body is empty, is a single panic call (panic("TODO")), or
     is a single return whose results are all zero values (nil, false, 0,
     0.0, "", or a composite literal without elements, such as return nil
-    or return 0, nil) is not implemented yet: TANGO would run it and get
+    or return 0, nil) is not implemented yet: TANGDOWN would run it and get
     nothing. A body with any other statement, or returning any other
     value, is not judged. The old yongol XFF-40 found the same shapes in
-    the func specs. Both custom and tangostd code are checked.
+    the func specs. Both custom and tangstd code are checked.
   example:
     bad: |
       -- pay/pay.go --
       package pay
 
-      import "github.com/toulminhq/toulmin/go/pkg/toulmin"
+      import "github.com/tangine/tangine/go/pkg/tangine"
 
-      func overdue(ctx toulmin.Context, backing toulmin.Backing) (float64, any) { return 0, nil }
+      func overdue(ctx tangine.Context, backing tangine.Backing) (float64, any) { return 0, nil }
     good: |
       -- pay/pay.go --
       package pay
 
-      import "github.com/toulminhq/toulmin/go/pkg/toulmin"
+      import "github.com/tangine/tangine/go/pkg/tangine"
 
-      func overdue(ctx toulmin.Context, backing toulmin.Backing) (float64, any) {
-      	days, err := toulmin.Arg[int64](ctx, specs, "days")
+      func overdue(ctx tangine.Context, backing tangine.Backing) (float64, any) {
+      	days, err := tangine.Arg[int64](ctx, backing, "days")
       	if err != nil || days <= 30 {
       		return 0, err
       	}
@@ -545,7 +545,7 @@
   summary: custom Go code calls panic outside an init function
   legacy: PRV-10
   explain: |
-    A custom function runs inside the process TANGO serves from: a panic
+    A custom function runs inside the process TANGDOWN serves from: a panic
     stops every request, where an error fails only the one call and is
     reported. Every panic call in a function or method body of custom
     code is reported, except in init functions (a broken setup may stop
@@ -577,30 +577,30 @@
       	}
       	return amount * 100, nil
       }
-  fix: Return an error instead of panicking; the do function returns it and TANGO reports it.
+  fix: Return an error instead of panicking; the do function returns it and TANGDOWN reports it.
 
 - code: TSV-016
   name: CodeContextAssert
-  summary: custom Go code asserts the type of a value read from toulmin Context or Backing without the comma-ok form
+  summary: custom Go code asserts the type of a value read from tangine Context or Backing without the comma-ok form
   legacy: PRV-11
   explain: |
-    A value read with Get from a parameter of type toulmin.Context or
-    toulmin.Backing (v, ok := ctx.Get("key")) is any: a single-value type
+    A value read with Get from a parameter of type tangine.Context or
+    tangine.Backing (v, ok := ctx.Get("key")) is any: a single-value type
     assertion v.(T) panics when the value is missing or of another type.
     The comma-ok form (x, ok := v.(T), var x, ok = v.(T)) and a type
-    switch are safe, and toulmin.Arg reads and converts in one step with
+    switch are safe, and tangine.Arg reads and converts in one step with
     an error. Variables are matched by name within the function. Custom
     code only. The old yongol PRV-11 checked ctx.Value("currentUser").(T)
-    in the preserved files; the current user is now a TANGO value read
+    in the preserved files; the current user is now a TANGDOWN value read
     the same way.
   example:
     bad: |
       -- pay/pay.go --
       package pay
 
-      import "github.com/toulminhq/toulmin/go/pkg/toulmin"
+      import "github.com/tangine/tangine/go/pkg/tangine"
 
-      func payer(ctx toulmin.Context) string {
+      func payer(ctx tangine.Context) string {
       	v, _ := ctx.Get("payer")
       	return v.(string)
       }
@@ -608,14 +608,14 @@
       -- pay/pay.go --
       package pay
 
-      import "github.com/toulminhq/toulmin/go/pkg/toulmin"
+      import "github.com/tangine/tangine/go/pkg/tangine"
 
-      func payer(ctx toulmin.Context) string {
+      func payer(ctx tangine.Context) string {
       	v, _ := ctx.Get("payer")
       	s, _ := v.(string)
       	return s
       }
-  fix: Write s, ok := v.(T) and return an error when !ok, or read the value with toulmin.Arg[T](ctx, specs, name).
+  fix: Write s, ok := v.(T) and return an error when !ok, or read the value with tangine.Arg[T](ctx, specs, name).
 
 - code: TSV-017
   name: CodeUnmarshal
@@ -771,26 +771,26 @@
   summary: a DoFunc sets an HTTP error status directly or through a local helper
   explain: |
     A Go DoFunc must work with HTTP and CLI controllers. The checker follows
-    named package-local helpers and detects tangostd/errors.New, Wrap,
+    named package-local helpers and detects tangstd/errors.New, Wrap,
     Response, ServiceError literals with Status and direct assignments to their Status field. Only the standard
-    errors.Response entry itself is an explicit TANGO refusal.
+    errors.Response entry itself is an explicit TANGDOWN refusal.
   example:
     bad: |
       -- pay/pay.go --
       package pay
       import (
-        e "github.com/toulminhq/tangostd/go/errors"
-        "github.com/toulminhq/toulmin/go/pkg/toulmin"
+        e "github.com/tangine/tangstd/go/errors"
+        "github.com/tangine/tangine/go/pkg/tangine"
       )
-      func Lookup(ctx toulmin.Context, b toulmin.Backing) error {
+      func Lookup(ctx tangine.Context, b tangine.Backing) error {
         return e.New(404, "not_found", "missing")
       }
     good: |
       -- pay/pay.go --
       package pay
-      import "github.com/toulminhq/toulmin/go/pkg/toulmin"
-      func Lookup(ctx toulmin.Context, b toulmin.Backing) error {
+      import "github.com/tangine/tangine/go/pkg/tangine"
+      func Lookup(ctx tangine.Context, b tangine.Backing) error {
         return b.Set(ctx, "found", false)
       }
-      var Funcs = toulmin.Registry{"Lookup": {Fn: Lookup, Usage: "out:\n  found: bool\n"}}
-  fix: Report presence as a named output or propagate a status-free error. Choose a refusal in TANGO.
+      var Funcs = tangine.Registry{"Lookup": {Fn: Lookup, Usage: "out:\n  found: bool\n"}}
+  fix: Report presence as a named output or propagate a status-free error. Choose a refusal in TANGDOWN.

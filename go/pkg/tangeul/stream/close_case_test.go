@@ -1,11 +1,11 @@
-//ff:func feature=tango type=util control=sequence
+//ff:func feature=tangdown type=util control=sequence
 //ff:what TestCloseCase — closeCase is a no-op for a closed case and emits CASE-END for an open one
 package stream
 
 import (
 	"testing"
 
-	"github.com/geul-org/gogeul/pkg/toulmin"
+	tangine "github.com/geul-org/gogeul/pkg/toulmin"
 )
 
 func TestCloseCase(t *testing.T) {
@@ -13,7 +13,7 @@ func TestCloseCase(t *testing.T) {
 		t.Fatalf("closed: got %v, want nil", got)
 	}
 	cps := controlsOf(t, closeCase(testEnc(nil), &caseState{open: true, tid: 7}))
-	if len(cps) != 1 || cps[0].Code != toulmin.ControlCaseEnd || cps[0].Arg != 7 {
+	if len(cps) != 1 || cps[0].Code != tangine.ControlCaseEnd || cps[0].Arg != 7 {
 		t.Fatalf("open: got %+v, want CASE-END 7", cps)
 	}
 }

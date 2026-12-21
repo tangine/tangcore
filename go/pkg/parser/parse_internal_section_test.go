@@ -1,4 +1,4 @@
-//ff:func feature=tango type=parser control=sequence
+//ff:func feature=tangdown type=parser control=sequence
 //ff:what TestParseInternalSection — tests parseInternalSection for parseItems errors, empty sections, item errors, and successful accumulation
 package parser
 

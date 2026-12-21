@@ -1,4 +1,4 @@
-//ff:func feature=tango type=util control=iteration dimension=1
+//ff:func feature=tangdown type=util control=iteration dimension=1
 //ff:what Locate — fill the statement span (column, end) of each line-only diagnostic from the source
 package diag
 

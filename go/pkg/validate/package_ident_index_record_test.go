@@ -1,4 +1,4 @@
-//ff:func feature=tango type=validator control=sequence
+//ff:func feature=tangdown type=validator control=sequence
 //ff:what TestPackageIdentIndexRecord — declarations not reserved and imports are recorded, the first holder of an identifier kept
 package validate
 

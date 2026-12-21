@@ -1,15 +1,15 @@
 //ff:func feature=check type=command control=sequence
-//ff:what genPackages — translatego-translates the TANGO packages of a directory or of a .md file's directory and writes them under out
+//ff:what genPackages — translatego-translates the TANGDOWN packages of a directory or of a .md file's directory and writes them under out
 package check
 
 import (
 	"fmt"
 	"path/filepath"
 
-	"github.com/toulminhq/tangocore/go/pkg/translatego"
+	"github.com/tangine/tangcore/go/pkg/translatego"
 )
 
-// genPackages generates the input of tango gen package by package with
+// genPackages generates the input of tangdown gen package by package with
 // translatego.Translate: a directory gives every package under it (packageDirs), a
 // .md file the package of its directory. The files are written under out at
 // their place relative to the input root (writeGenFiles). An empty out is an

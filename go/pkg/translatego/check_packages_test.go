@@ -1,4 +1,4 @@
-//ff:func feature=tango type=validator control=sequence
+//ff:func feature=tangdown type=validator control=sequence
 //ff:what TestCheckPackages — one package per directory in order, with the diagnostics of all of them
 package translatego
 
@@ -6,7 +6,7 @@ import (
 	"path/filepath"
 	"testing"
 
-	"github.com/toulminhq/tangocore/go/pkg/diag"
+	"github.com/tangine/tangcore/go/pkg/diag"
 )
 
 func TestCheckPackages(t *testing.T) {

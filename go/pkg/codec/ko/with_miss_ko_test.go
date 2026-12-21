@@ -1,4 +1,4 @@
-//ff:func feature=tango type=parser control=sequence
+//ff:func feature=tangdown type=parser control=sequence
 //ff:what TestWithMissKo — a given error passes through, a miss after a block is an error, a plain miss backtracks
 package ko
 

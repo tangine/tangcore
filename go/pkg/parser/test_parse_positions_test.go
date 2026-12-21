@@ -1,11 +1,11 @@
-//ff:func feature=tango type=parser control=iteration dimension=1
+//ff:func feature=tangdown type=parser control=iteration dimension=1
 //ff:what TestParsePositions — ParseSource fills every statement position and sub-element span with exact byte columns
 package parser
 
 import (
 	"testing"
 
-	"github.com/toulminhq/tangocore/go/pkg/ast"
+	"github.com/tangine/tangcore/go/pkg/ast"
 )
 
 // TestParsePositions parses a document covering every statement kind — the
@@ -20,11 +20,11 @@ import (
 // the list marker, sub-elements their token as written.
 func TestParsePositions(t *testing.T) {
 	src := "# Pos\n\n" +
-		"## tango:Subject\n- this document is `pos` of `pkg`\n\n" +
-		"## tango:See\n- see `bank` from `../bank`\n\n" +
-		"## tango:Definitions\n- `limit` means 650 as `credit`.`Threshold`\n- `user` means\n  - has `id` as string\n\n" +
-		"## tango:Rules\n- `큰 금액` uses `expression`.`IsGreaterThan` with {value: ctx[\"amount\"], target: 100}\n\n" +
-		"## tango:Cases\n- in case of `한글 사안`\n" +
+		"## tangdown:Subject\n- this document is `pos` of `pkg`\n\n" +
+		"## tangdown:See\n- see `bank` from `../bank`\n\n" +
+		"## tangdown:Definitions\n- `limit` means 650 as `credit`.`Threshold`\n- `user` means\n  - has `id` as string\n\n" +
+		"## tangdown:Rules\n- `큰 금액` uses `expression`.`IsGreaterThan` with {value: ctx[\"amount\"], target: 100}\n\n" +
+		"## tangdown:Cases\n- in case of `한글 사안`\n" +
 		"  1. `amount` is required\n" +
 		"  2. `큰 금액` is a general rule\n" +
 		"  3. `small` is a counter rule checking `bank`.`solvent`\n" +
@@ -32,11 +32,11 @@ func TestParsePositions(t *testing.T) {
 		"  5. `small` attacks `큰 금액` with force 0.5\n" +
 		"  6. supersede in order: `a` > `b` > `c`\n" +
 		"  7. `a` supersedes `b`\n\n" +
-		"## tango:Provides\n- provides `pay`\n" +
+		"## tangdown:Provides\n- provides `pay`\n" +
 		"  1. `amount` is required\n" +
 		"  2. do `bank`.`charge` once with {to: ctx[\"user\"][\"id\"], meta: {tags: [\"x\", 1], ok: true}, n: null} into {receipt: ctx[\"r\"]} when `bank`.`solvent`\n" +
 		"  3. do `log`\n\n" +
-		"## tango:Internal\n- every 1h\n  1. do `tick` when `한글 사안`\n"
+		"## tangdown:Internal\n- every 1h\n  1. do `tick` when `한글 사안`\n"
 	doc, err := ParseSource(src, "pos.md")
 	if err != nil {
 		t.Fatal(err)

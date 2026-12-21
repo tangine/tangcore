@@ -1,26 +1,26 @@
-//ff:func feature=tango type=util control=selection
-//ff:what GateOpFromAST — map an ast.Certainty.Op string to its toulmin.GateOp
+//ff:func feature=tangdown type=util control=selection
+//ff:what GateOpFromAST — map an ast.Certainty.Op string to its tangine.GateOp
 package codebook
 
 import (
 	"fmt"
 
-	"github.com/geul-org/gogeul/pkg/toulmin"
+	tangine "github.com/geul-org/gogeul/pkg/toulmin"
 )
 
 // GateOpFromAST maps a canonical ast.Certainty.Op string ("at least", "above",
-// "less than", "at most") to its toulmin.GateOp (§3.2). An unrecognized string is
+// "less than", "at most") to its tangine.GateOp (§3.2). An unrecognized string is
 // a hard error — never a silent fallback.
-func GateOpFromAST(op string) (toulmin.GateOp, error) {
+func GateOpFromAST(op string) (tangine.GateOp, error) {
 	switch op {
 	case "at least":
-		return toulmin.GateAtLeast, nil
+		return tangine.GateAtLeast, nil
 	case "above":
-		return toulmin.GateAbove, nil
+		return tangine.GateAbove, nil
 	case "less than":
-		return toulmin.GateLessThan, nil
+		return tangine.GateLessThan, nil
 	case "at most":
-		return toulmin.GateAtMost, nil
+		return tangine.GateAtMost, nil
 	default:
 		return 0, fmt.Errorf("tangeul/codebook: unknown Certainty op %q", op)
 	}

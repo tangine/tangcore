@@ -1,4 +1,4 @@
-//ff:func feature=tango type=parser control=sequence
+//ff:func feature=tangdown type=parser control=sequence
 //ff:what lastWordKo — the sentence-final bare word of a token list ("" when it ends otherwise)
 package ko
 

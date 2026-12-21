@@ -1,4 +1,4 @@
-//ff:func feature=tango type=util control=iteration dimension=1
+//ff:func feature=tangdown type=util control=iteration dimension=1
 //ff:what TestValidCurrency — table-driven check of validCurrency across numeric and non-numeric kinds
 package types
 

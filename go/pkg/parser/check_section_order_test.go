@@ -1,4 +1,4 @@
-//ff:func feature=tango type=parser control=iteration dimension=1
+//ff:func feature=tangdown type=parser control=iteration dimension=1
 //ff:what TestCheckSectionOrder — accepts ordered sections; rejects unknown, duplicate, and out-of-order ones at their header
 package parser
 
@@ -16,9 +16,9 @@ func TestCheckSectionOrder(t *testing.T) {
 		secs []section
 		want string
 	}{
-		{[]section{sec("Foo", 2)}, "f.md:2: unknown tango section"},
-		{[]section{sec("Rules", 2), sec("Rules", 5)}, "f.md:5: duplicate tango:Rules section (first declared at line 2)"},
-		{[]section{sec("Cases", 2), sec("Rules", 5)}, "f.md:5: tango:Rules appears out of order"},
+		{[]section{sec("Foo", 2)}, "f.md:2: unknown tangdown section"},
+		{[]section{sec("Rules", 2), sec("Rules", 5)}, "f.md:5: duplicate tangdown:Rules section (first declared at line 2)"},
+		{[]section{sec("Cases", 2), sec("Rules", 5)}, "f.md:5: tangdown:Rules appears out of order"},
 	} {
 		if err := checkSectionOrder(tc.secs, "f.md"); err == nil || !strings.HasPrefix(err.Error(), tc.want) {
 			t.Errorf("expected %q, got %v", tc.want, err)

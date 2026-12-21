@@ -1,4 +1,4 @@
-//ff:func feature=tango type=parser control=iteration dimension=1
+//ff:func feature=tangdown type=parser control=iteration dimension=1
 //ff:what eventTextKo — validate an `발생 시` event expression and return it verbatim
 package ko
 

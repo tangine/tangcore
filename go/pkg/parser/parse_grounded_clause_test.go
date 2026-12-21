@@ -1,4 +1,4 @@
-//ff:func feature=tango type=parser control=sequence
+//ff:func feature=tangdown type=parser control=sequence
 //ff:what TestParseGroundedClause — tests parseGroundedClause for missing-on, single-name, and-chain, and missing-backtick branches
 package parser
 

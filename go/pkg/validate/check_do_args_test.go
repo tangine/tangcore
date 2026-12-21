@@ -1,4 +1,4 @@
-//ff:func feature=tango type=validator control=iteration dimension=1
+//ff:func feature=tangdown type=validator control=iteration dimension=1
 //ff:what TestCheckDoArgs — duplicate/empty argument names, empty output name, empty ctx keys, a second-level key off a ctx reference, and arguments on undo/run are rejected, in a case, a provides or an internal body
 package validate
 
@@ -6,7 +6,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/toulminhq/tangocore/go/pkg/ast"
+	"github.com/tangine/tangcore/go/pkg/ast"
 )
 
 // TestCheckDoArgs checks that checkDoArgs accepts a do edge with distinct named

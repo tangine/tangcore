@@ -1,4 +1,4 @@
-//ff:func feature=tango type=codegen control=iteration dimension=1
+//ff:func feature=tangdown type=codegen control=iteration dimension=1
 //ff:what TestGoFieldType — tests goFieldType for every case in its switch, including the default
 package gen
 

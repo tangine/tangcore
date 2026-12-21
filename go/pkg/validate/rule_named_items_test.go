@@ -1,4 +1,4 @@
-//ff:func feature=tango type=util control=sequence
+//ff:func feature=tangdown type=util control=sequence
 //ff:what TestRuleNamedItems — rule name, uses ref, with terms and grounds
 package validate
 
@@ -6,7 +6,7 @@ import (
 	"reflect"
 	"testing"
 
-	"github.com/toulminhq/tangocore/go/pkg/ast"
+	"github.com/tangine/tangcore/go/pkg/ast"
 )
 
 func TestRuleNamedItems(t *testing.T) {

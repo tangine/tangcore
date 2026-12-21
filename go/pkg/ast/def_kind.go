@@ -1,4 +1,4 @@
-//ff:type feature=tango type=model
+//ff:type feature=tangdown type=model
 //ff:what DefKind — kind of a Definitions entry (const or struct)
 package ast
 

@@ -1,3 +1,3 @@
-module github.com/toulminhq/tangocore/go/audit
+module github.com/tangine/tangcore/go/audit
 
 go 1.27.5

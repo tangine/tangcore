@@ -1,10 +1,10 @@
-//ff:func feature=tango type=validator control=iteration dimension=2
+//ff:func feature=tangdown type=validator control=iteration dimension=2
 //ff:what checkCycleExit — require a single reachable general claim in every case
 package validate
 
 import (
-	"github.com/toulminhq/tangocore/go/pkg/ast"
-	"github.com/toulminhq/tangocore/go/pkg/diag"
+	"github.com/tangine/tangcore/go/pkg/ast"
+	"github.com/tangine/tangcore/go/pkg/diag"
 )
 
 // Visit each node once, walking backwards from the terminal rules. A closed

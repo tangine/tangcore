@@ -1,4 +1,4 @@
 #define _POSIX_C_SOURCE 200809L
-#include "tango.h"
+#include "tangdown.h"
 
-int main(int argc, char **argv) { return tango_main(argc, argv, stdout, stderr); }
+int main(int argc, char **argv) { return tangdown_main(argc, argv, stdout, stderr); }

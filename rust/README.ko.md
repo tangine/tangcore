@@ -1,9 +1,9 @@
-# tango (Rust) — `gen`, `check custom`
+# tangdown (Rust) — `gen`, `check custom`
 
 [English](README.md)
 
 TANGEUL 문서를 Rust로 변환하고 호스트 함수를 검사한다. Rust 호스트 함수(rule, do)가
-toulmin/rust 함수 계약을 따르는지 검사한다. 쓰임은 둘이다. tangostd/rust를
+tangine/rust 함수 계약을 따르는지 검사한다. 쓰임은 둘이다. tangstd/rust를
 검사하고, 사용자의 custom 함수를 검사한다.
 
 소스는 [syn](https://docs.rs/syn)으로 읽기만 한다. 검사 대상을 빌드하거나
@@ -12,25 +12,25 @@ toulmin/rust 함수 계약을 따르는지 검사한다. 쓰임은 둘이다. ta
 ## Rust 코드 생성
 
 ```sh
-tango gen ./rules -t rust -o rules.rs
-tango gen example.tango.md > example.rs
+tangdown gen ./rules -t rust -o rules.rs
+tangdown gen example.tangdown.md > example.rs
 ```
 
-영어 또는 한국어 TANGEUL 문서 하나나 폴더 바로 아래의 `*.tango.md`를 읽는다.
+영어 또는 한국어 TANGEUL 문서 하나나 폴더 바로 아래의 `*.tangdown.md`를 읽는다.
 폴더 안의 문서는 같은 패키지에 속해야 하며 Rust 모듈 하나를 생성한다.
 대상의 기본값은 `rust`다. 출력 경로를 생략하면 표준 출력에 쓴다.
 기존 폴더에 출력할 때는 입력 파일 이름에 `.rs` 확장자를 붙이고, 입력이 폴더면
-`tango.rs`에 쓴다.
+`tangdown.rs`에 쓴다.
 
-생성한 모듈은 `toulmin`을 사용한다. 표준 함수를 호출하면 `tangostd`도 필요하다.
-`mod rules;`로 모듈을 읽고, 직접 작성한 함수는 `toulmin::Registry`에
+생성한 모듈은 `tangine`을 사용한다. 표준 함수를 호출하면 `tangstd`도 필요하다.
+`mod rules;`로 모듈을 읽고, 직접 작성한 함수는 `tangine::Registry`에
 문서에 쓴 함수명이나 `별칭.함수명`으로 등록한다. 표준 함수만 쓰면 빈 레지스트리로 충분하다.
-생성 시 이웃 저장소의 `tangostd/rust/src`가 있으면 함수명, 종류, 인자명을 대조한다.
+생성 시 이웃 저장소의 `tangstd/rust/src`가 있으면 함수명, 종류, 인자명을 대조한다.
 실행 시 등록된 함수의 종류를 확인하고 사안 판정과 업무 실행 오류를 호출자에게 돌려준다.
 
 ```rust
-let ctx = toulmin::MapContext::new();
-let hosts = toulmin::Registry::default();
+let ctx = tangine::MapContext::new();
+let hosts = tangine::Registry::default();
 let (verdict, evidence) = rules::evaluate("판정", &ctx, &hosts)?;
 rules::execute("검증", &ctx, &hosts)?;
 ```
@@ -46,7 +46,7 @@ rules::execute("검증", &ctx, &hosts)?;
 사안을 성공적으로 평가하면 현재 맥락에 사안 이름별 최신 판정이 남는다.
 규칙과 업무 인자에서 `판정["검사"]`는 전체 기록을, `판정["검사"]["verdict"]`는
 최종 판정값을, `판정["검사"]["results"]`는 결론 한 건을 담은
-`Vec<toulmin::EvalResult>`를 읽는다.
+`Vec<tangine::EvalResult>`를 읽는다.
 `판정` 자리에 `맥락["judgments"]`를 써도 된다. 참조할 때 새로 평가하지 않으며
 출력 경로로는 쓸 수 없다. 항목별 반복에서 새 판정은 해당 항목에만 남는다.
 
@@ -63,16 +63,16 @@ Rust로 직접 생성하고 syn으로 문법을 검사한다. 타입 검증은 �
 ## 설치
 
 ```sh
-cargo install --path rust   # tango 저장소에서. toulmin은 ../../toulmin/rust에서 가져온다
+cargo install --path rust   # tangdown 저장소에서. tangine은 ../../tangine/rust에서 가져온다
 ```
 
 설치하지 않고 이 폴더에서 `cargo run -- check custom [PATH]`로 돌려도 된다.
-`LazyLock`이 있는 Rust(1.80 이상)와, tango 옆의 toulmin 저장소가 필요하다.
+`LazyLock`이 있는 Rust(1.80 이상)와, tangdown 옆의 tangine 저장소가 필요하다.
 
 ## 사용
 
 ```sh
-tango check custom [PATH]   # PATH 기본값은 "."
+tangdown check custom [PATH]   # PATH 기본값은 "."
 ```
 
 PATH는 폴더다. 검사기는 이렇게 읽는다.
@@ -80,7 +80,7 @@ PATH는 폴더다. 검사기는 이렇게 읽는다.
 - 크레이트(`Cargo.toml`에 `[package]` 이름이 있는 폴더) 안에서는 `src/`만
   읽는다. `target`, `tests`, `benches`, `examples`, `src/bin`과 숨은 항목은
   건너뛴다.
-- 모듈 폴더 하나가 패키지 하나다(toulmin `Registry::check`와 같다). 패키지는
+- 모듈 폴더 하나가 패키지 하나다(tangine `Registry::check`와 같다). 패키지는
   그 폴더의 `.rs` 파일들이고, `mod.rs`·`lib.rs`·`main.rs`가 `FUNCS`를
   등록한다. 경로는 `crate::mod::...`다.
 - 크레이트 밖의 폴더는 상대 경로를 이름으로 한 느슨한 패키지로 읽는다.
@@ -102,12 +102,12 @@ check N, lint M
 | 0 | check 진단이 없다. lint만 있어도 0이다. |
 | 1 | check 진단이 있거나, PATH가 없거나 폴더가 아니다. stderr에 `PATH: N check diagnostics`, `PATH: not a folder`, `PATH: <오류>`가 찍힌다. |
 | 2 | 사용법 오류: PATH가 둘 이상, 모르는 플래그, 모르는 명령. stderr에 `Error: …`와 사용법이 찍힌다. |
-| 3 | 내부 오류(tango 버그). |
+| 3 | 내부 오류(tangdown 버그). |
 
 ### std와 custom
 
 플래그는 없다. PATH나 그 위에서 가장 가까운, `[package]` 이름이 있는
-`Cargo.toml`이 정한다. 이름이 `tangostd`면 **std**, 그 밖에는(매니페스트가
+`Cargo.toml`이 정한다. 이름이 `tangstd`면 **std**, 그 밖에는(매니페스트가
 없어도) **custom**이다.
 
 ## 규칙
@@ -125,16 +125,16 @@ check N, lint M
 | TSV-006 | check | 모듈 폴더 하나에 공개 함수나 `FUNCS`가 두 번 선언됐다. 뒤의 선언에 찍는다. | 둘 다 |
 | TSV-007 | check | `FUNCS`를 정적으로 읽을 수 없다. `pub static FUNCS: LazyLock<Registry> = LazyLock::new(\|\| Registry(BTreeMap::from([...])))`(또는 `BTreeMap::new()`)이고, 원소마다 `("Key", FuncEntry { func: Func::Rule(name) 또는 Func::Do(name), usage: "..." })`이며 키와 usage가 문자열 리터럴이어야 한다. `FUNCS`나 키를 못 읽으면 그 폴더에는 TSV-010을 내지 않는다. | 둘 다 |
 | TSV-008 | check | `FUNCS` 항목이 제 폴더의 rule·do 함수가 아니다: `func` 없음, `Func::Rule(name)`·`Func::Do(name)`이 아님, 키가 PascalCase가 아니거나 snake_case가 함수 이름과 다름(`"IsPaid"` → `is_paid`), 폴더에 선언되지 않음, `pub` 아님, 제네릭·`const`·`async`·`unsafe`·`extern`, 시그니처가 틀림, do 함수에 `Func::Rule`(또는 반대). 폐기된 값 형태 `-> Result<Option<Rc<dyn Any>>, Box<dyn Error>>`는 따로 알린다. | 둘 다 |
-| TSV-009 | check | `toulmin::parse_usage`가 usage를 거부하거나, rule에 `out:`이 있다. | 둘 다 |
+| TSV-009 | check | `tangine::parse_usage`가 usage를 거부하거나, rule에 `out:`이 있다. | 둘 다 |
 | TSV-010 | check | rule·do 시그니처의 `pub fn`이 제 폴더 `FUNCS`에 없다. | 둘 다 |
 | TSV-011 | check | custom 코드가 I/O 경로를 쓴다(`use`, `extern crate`, 코드의 경로, 매크로 안의 경로): `std::fs`, `std::net`의 소켓, `std::os::unix::{fs,net}`, `std::process::{Command,Child,Stdio}`, tokio·async-std의 `fs`/`net`/`process`, HTTP·gRPC·메일·Redis·S3 클라이언트(`reqwest`, `ureq`, `hyper`, `tonic`, `lettre`, `redis`, `s3`, `aws_sdk_*` 등), DB 크레이트. 파일마다 경로별 첫 사용에 찍는다. | custom |
-| TSV-012 | check | tangostd가 DB 크레이트(tangostd/rust `tests/no_db.rs`의 목록: `sqlx`, `postgres`, `tokio-postgres`, `diesel`, `rusqlite` 등)에 닿는다. `Cargo.toml` `[dependencies]` 항목(dev-dependencies는 허용), 그 크레이트를 부르는 경로, 그 크레이트에 닿는 이번 실행의 다른 모듈을 부르는 경로가 대상이고, 사슬을 문구에 적는다. | std |
-| TSV-013 | check | tangostd `interface.yaml`이 DB 계약을 선언한다. Go와 같은 표지를 쓴다: `query:` 포트, `canonical_ddl`/`canonical_queries`, DDL, SQL 문, `postgres`. | std |
+| TSV-012 | check | tangstd가 DB 크레이트(tangstd/rust `tests/no_db.rs`의 목록: `sqlx`, `postgres`, `tokio-postgres`, `diesel`, `rusqlite` 등)에 닿는다. `Cargo.toml` `[dependencies]` 항목(dev-dependencies는 허용), 그 크레이트를 부르는 경로, 그 크레이트에 닿는 이번 실행의 다른 모듈을 부르는 경로가 대상이고, 사슬을 문구에 적는다. | std |
+| TSV-013 | check | tangstd `interface.yaml`이 DB 계약을 선언한다. Go와 같은 표지를 쓴다: `query:` 포트, `canonical_ddl`/`canonical_queries`, DDL, SQL 문, `postgres`. | std |
 
 rule은 `fn(&dyn Context, &[Rc<dyn Spec>]) -> Result<(f64, Option<Rc<dyn Any>>), Box<dyn Error>>`다.
 예전 `(bool, …)` 결과도 아직 된다. do는
 `fn(&dyn Context, &[Rc<dyn Spec>]) -> Result<(), Box<dyn Error>>`다. 타입은
-`std::`, `core::`, `alloc::`, `toulmin::` 경로를 붙여 써도 된다. 매개변수
+`std::`, `core::`, `alloc::`, `tangine::` 경로를 붙여 써도 된다. 매개변수
 이름은 자유다.
 
 ## Go와 다른 점
@@ -152,10 +152,10 @@ rule은 `fn(&dyn Context, &[Rc<dyn Spec>]) -> Result<(f64, Option<Rc<dyn Any>>),
   `std::net`의 소켓을 막고, 주소 타입(`IpAddr` 등)은 허용한다. yongl 생성
   파일 예외는 두지 않는다. yongl import는 Go만 쓰기 때문이다.
 - **DB 가져오기(TSV-012).** Go는 코드의 import만 본다. Rust는
-  tangostd/rust `tests/no_db.rs`처럼 `Cargo.toml` `[dependencies]`의 DB
+  tangstd/rust `tests/no_db.rs`처럼 `Cargo.toml` `[dependencies]`의 DB
   크레이트도 그 줄에 알린다.
 - **타입 정보 없음.** go/types 없는 Go 검사기처럼, 이름은 쓰인 경로로
-  맞춘다. toulmin 타입에 대한 `use toulmin as t` 별칭은 따라가지 않는다.
+  맞춘다. tangine 타입에 대한 `use tangine as t` 별칭은 따라가지 않는다.
 
 ### 사안 속성
 

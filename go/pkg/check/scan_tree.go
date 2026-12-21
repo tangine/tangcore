@@ -3,11 +3,11 @@
 package check
 
 import (
-	"github.com/toulminhq/toulmin/go/pkg/toulmin"
+	"github.com/tangine/tangine/go/pkg/tangine"
 )
 
-func ScanTree(ctx toulmin.Context, b toulmin.Backing) error {
-	path, err := toulmin.Arg[string](ctx, b, "path")
+func ScanTree(ctx tangine.Context, b tangine.Backing) error {
+	path, err := tangine.Arg[string](ctx, b, "path")
 	if err != nil {
 		return err
 	}

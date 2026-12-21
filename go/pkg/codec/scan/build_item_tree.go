@@ -1,4 +1,4 @@
-//ff:func feature=tango type=parser control=iteration dimension=1 pattern=recursive
+//ff:func feature=tangdown type=parser control=iteration dimension=1 pattern=recursive
 //ff:what buildItemTree — recursively build a nested Item tree from list-item lines
 package scan
 

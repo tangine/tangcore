@@ -1,4 +1,4 @@
-//ff:func feature=tango type=validator control=iteration dimension=1
+//ff:func feature=tangdown type=validator control=iteration dimension=1
 //ff:what TestCheckFuncs — every call-site check (rules, case nodes, do statements) against the fixture module's Funcs registries, in document order
 package gen
 
@@ -6,12 +6,12 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/toulminhq/tangocore/go/pkg/ast"
+	"github.com/tangine/tangcore/go/pkg/ast"
 )
 
 // TestCheckFuncs runs CheckFuncs over a hand-built document whose aliases
 // resolve into the fixture module testdata/funcsmod: calls (readable Funcs),
-// toulmin (no Funcs), broken (does not parse), dynamic (Funcs not a literal)
+// tangine (no Funcs), broken (does not parse), dynamic (Funcs not a literal)
 // and missing (not in the module) — the last three are one TGV-040 each, at
 // their See, before the call-site errors; their calls are not checked.
 func TestCheckFuncs(t *testing.T) {
@@ -20,7 +20,7 @@ func TestCheckFuncs(t *testing.T) {
 		Path: p,
 		Sees: []ast.See{
 			{Alias: "c", Package: "calls"},
-			{Alias: "t", Package: "toulmin"},
+			{Alias: "t", Package: "tangine"},
 			{Alias: "b", Package: "broken", Line: 30},
 			{Alias: "d", Package: "dynamic", Line: 31},
 			{Alias: "d", Package: "calls", Line: 32},
@@ -66,9 +66,9 @@ func TestCheckFuncs(t *testing.T) {
 	}
 	want := []string{
 		p + ":30: see `b`: the Go package \"example.com/funcsmod/broken\" does not parse: ",
-		p + ":31: see `d`: Funcs of Go package \"example.com/funcsmod/dynamic\" cannot be read statically: it must be a map literal (toulmin.Registry{…}) whose keys are string literals; the calls through it cannot be checked against Funcs",
+		p + ":31: see `d`: Funcs of Go package \"example.com/funcsmod/dynamic\" cannot be read statically: it must be a map literal (tangine.Registry{…}) whose keys are string literals; the calls through it cannot be checked against Funcs",
 		p + ":33: see `m`: cannot locate Go package \"example.com/funcsmod/missing\": ",
-		p + ":20: rule `c`.`Respond`: \"Respond\" in Funcs of package \"example.com/funcsmod/calls\" is a do function; a tango:Rules entry needs a rule function",
+		p + ":20: rule `c`.`Respond`: \"Respond\" in Funcs of package \"example.com/funcsmod/calls\" is a do function; a tangdown:Rules entry needs a rule function",
 		p + ":21: rule `c`.`Allow`: argument \"who\" is not an in: name in the Usage of \"Allow\" (allowed: user-id)",
 		p + ":3: rule `c`.`Respond`: \"Respond\" in Funcs of package \"example.com/funcsmod/calls\" is a do function; a case node needs a rule function",
 		p + ":4: rule `c`.`Bad`: \"Bad\" in Funcs of package \"example.com/funcsmod/calls\" is neither a rule nor a do function (its signature matches neither form); a case node needs a rule function",
@@ -79,7 +79,7 @@ func TestCheckFuncs(t *testing.T) {
 		p + ":12: do `c`.`Allow`: \"Allow\" in Funcs of package \"example.com/funcsmod/calls\" is a rule function; a do statement needs a do function",
 		p + ":12: do `c`.`Allow`: output \"x\" is not an out: name in the Usage of \"Allow\" (allowed: none)",
 		p + ":22: do `c`.`Echo`: output \"nope\" is not an out: name in the Usage of \"Echo\" (allowed: id)",
-		p + ":14: do `t`.`X`: package \"example.com/funcsmod/toulmin\" has no Funcs; TANGO can call only functions listed in Funcs",
+		p + ":14: do `t`.`X`: package \"example.com/funcsmod/tangine\" has no Funcs; TANGDOWN can call only functions listed in Funcs",
 		p + ":19: do `c`.`Gate`: \"Gate\" in Funcs of package \"example.com/funcsmod/calls\" is a rule function; a do statement needs a do function",
 		p + ":19: do `c`.`Gate`: argument \"a\" is not an in: name in the Usage of \"Gate\" (allowed: none)",
 	}

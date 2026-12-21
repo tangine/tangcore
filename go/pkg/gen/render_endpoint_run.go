@@ -1,4 +1,4 @@
-//ff:func feature=tango type=codegen control=sequence
+//ff:func feature=tangdown type=codegen control=sequence
 //ff:what renderEndpointRun — writes a Provides run endpoint's compensation-wrapped function
 package gen
 
@@ -17,13 +17,13 @@ func renderEndpointRun(w *strings.Builder, fnName string, fields, runs, extraChe
 	returnsResults := len(extraChecks) > 0
 	sig := "error"
 	if returnsResults {
-		sig = "([]toulmin.EvalResult, error)"
+		sig = "([]tangine.EvalResult, error)"
 	}
-	fmt.Fprintf(w, "func %s(ctx toulmin.Context) %s {\n", fnName, sig)
+	fmt.Fprintf(w, "func %s(ctx tangine.Context) %s {\n", fnName, sig)
 	writeRequiredGuard(w, fields, returnsResults)
-	fmt.Fprintln(w, "\ttango.InitCompensation(ctx)")
+	fmt.Fprintln(w, "\ttangdown.InitCompensation(ctx)")
 	writeRunSequence(w, runs, returnsResults)
-	fmt.Fprintln(w, "\ttango.CommitCompensation(ctx)")
+	fmt.Fprintln(w, "\ttangdown.CommitCompensation(ctx)")
 	writeExtraChecks(w, extraChecks, returnsResults)
 	fmt.Fprintln(w, "}")
 	fmt.Fprintln(w)

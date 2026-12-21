@@ -1,4 +1,4 @@
-//ff:func feature=tango type=codegen control=iteration dimension=1
+//ff:func feature=tangdown type=codegen control=iteration dimension=1
 //ff:what TestRenderCtxRefKo — key alone, key with sub, and keys with no surface form
 package ko
 

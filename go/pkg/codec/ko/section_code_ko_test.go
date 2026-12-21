@@ -1,22 +1,22 @@
-//ff:func feature=tango type=parser control=iteration dimension=1
+//ff:func feature=tangdown type=parser control=iteration dimension=1
 //ff:what TestSectionCodeKo — all seven canonical names map to their codebook SectionCode; unknown reports false
 package ko
 
 import (
 	"testing"
 
-	"github.com/geul-org/gogeul/pkg/toulmin"
+	tangine "github.com/geul-org/gogeul/pkg/toulmin"
 )
 
 func TestSectionCodeKo(t *testing.T) {
-	want := map[string]toulmin.SectionCode{
-		"Subject":     toulmin.SectionSubject,
-		"See":         toulmin.SectionSee,
-		"Definitions": toulmin.SectionDefinitions,
-		"Rules":       toulmin.SectionRules,
-		"Cases":       toulmin.SectionCases,
-		"Provides":    toulmin.SectionProvides,
-		"Internal":    toulmin.SectionInternal,
+	want := map[string]tangine.SectionCode{
+		"Subject":     tangine.SectionSubject,
+		"See":         tangine.SectionSee,
+		"Definitions": tangine.SectionDefinitions,
+		"Rules":       tangine.SectionRules,
+		"Cases":       tangine.SectionCases,
+		"Provides":    tangine.SectionProvides,
+		"Internal":    tangine.SectionInternal,
 	}
 	for canon, code := range want {
 		got, ok := sectionCodeKo(canon)

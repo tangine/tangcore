@@ -3,23 +3,23 @@
 package check
 
 import (
-	"github.com/toulminhq/tangocore/go/pkg/tangeul"
-	"github.com/toulminhq/tangocore/go/pkg/tangeul/doc"
-	"github.com/toulminhq/toulmin/go/pkg/toulmin"
+	"github.com/tangine/tangcore/go/pkg/tangeul"
+	"github.com/tangine/tangcore/go/pkg/tangeul/doc"
+	"github.com/tangine/tangine/go/pkg/tangine"
 	"path/filepath"
 	"strings"
 )
 
-func SaveDocument(ctx toulmin.Context, b toulmin.Backing) error {
-	d, err := toulmin.Arg[*doc.Doc](ctx, b, "document")
+func SaveDocument(ctx tangine.Context, b tangine.Backing) error {
+	d, err := tangine.Arg[*doc.Doc](ctx, b, "document")
 	if err != nil {
 		return err
 	}
-	path, err := toulmin.Arg[string](ctx, b, "path")
+	path, err := tangine.Arg[string](ctx, b, "path")
 	if err != nil {
 		return err
 	}
-	out, err := toulmin.OptArg[string](ctx, b, "out")
+	out, err := tangine.OptArg[string](ctx, b, "out")
 	if err != nil {
 		return err
 	}

@@ -5,7 +5,7 @@ package check
 import (
 	"testing"
 
-	"github.com/toulminhq/tangocore/go/pkg/diag"
+	"github.com/tangine/tangcore/go/pkg/diag"
 )
 
 // TestFormatDiag renders an error with a position and a warning without one.

@@ -1,17 +1,17 @@
-//ff:func feature=tango type=parser control=iteration dimension=1
+//ff:func feature=tangdown type=parser control=iteration dimension=1
 //ff:what subjectAnchorsKo — parse the single 주제 statement and anchor it as {Subject}
 package ko
 
 import (
 	"errors"
 
-	"github.com/toulminhq/tangocore/go/pkg/diag"
+	"github.com/tangine/tangcore/go/pkg/diag"
 
-	"github.com/geul-org/gogeul/pkg/toulmin"
+	tangine "github.com/geul-org/gogeul/pkg/toulmin"
 
-	"github.com/toulminhq/tangocore/go/pkg/ast"
-	"github.com/toulminhq/tangocore/go/pkg/codec/scan"
-	"github.com/toulminhq/tangocore/go/pkg/tangeul/doc"
+	"github.com/tangine/tangcore/go/pkg/ast"
+	"github.com/tangine/tangcore/go/pkg/codec/scan"
+	"github.com/tangine/tangcore/go/pkg/tangeul/doc"
 )
 
 // subjectAnchorsKo parses each non-struck 주제 item into a.Package and a.Subject and anchors it as
@@ -27,7 +27,7 @@ func subjectAnchorsKo(a *ast.Document, items []scan.Item, path string) ([]doc.Bl
 			continue
 		}
 		if seen {
-			errs = append(errs, errAtKo(path, it.No, diag.CodeRequiredSection, "tango:주제 takes exactly one item ('이 문서는 `패키지` 의 `이름` 이다'), found another: %q", it.Text))
+			errs = append(errs, errAtKo(path, it.No, diag.CodeRequiredSection, "tangdown:주제 takes exactly one item ('이 문서는 `패키지` 의 `이름` 이다'), found another: %q", it.Text))
 			continue
 		}
 		seen = true
@@ -38,7 +38,7 @@ func subjectAnchorsKo(a *ast.Document, items []scan.Item, path string) ([]doc.Bl
 		if err != nil {
 			continue
 		}
-		anchors = append(anchors, doc.Block{Kind: doc.StmtBlock, Span: it.Span.Doc(), Ref: doc.StmtRef{Sec: toulmin.SectionSubject}})
+		anchors = append(anchors, doc.Block{Kind: doc.StmtBlock, Span: it.Span.Doc(), Ref: doc.StmtRef{Sec: tangine.SectionSubject}})
 	}
 	return anchors, errors.Join(errs...)
 }

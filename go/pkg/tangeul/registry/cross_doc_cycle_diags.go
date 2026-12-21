@@ -1,12 +1,12 @@
-//ff:func feature=tango type=validator control=iteration dimension=2
+//ff:func feature=tangdown type=validator control=iteration dimension=2
 //ff:what crossDocCycleDiags — checking cycles across documents and packages that touch the checked package (TGV-027)
 package registry
 
 import (
 	"sort"
 
-	"github.com/toulminhq/tangocore/go/pkg/diag"
-	"github.com/toulminhq/tangocore/go/pkg/validate"
+	"github.com/tangine/tangcore/go/pkg/diag"
+	"github.com/tangine/tangcore/go/pkg/validate"
 )
 
 // crossDocCycleDiags builds one checking graph over every document of every
@@ -14,7 +14,7 @@ import (
 // cycle validate.DetectNameCycle finds that spans documents — of one package
 // or of several — and touches root, the checked package (cycleDiag). A cycle
 // inside one document is the single-document rule's (TGV-027 from validate).
-func crossDocCycleDiags(l *packageLoader, root *tangoPackage) diag.List {
+func crossDocCycleDiags(l *packageLoader, root *tangdownPackage) diag.List {
 	g := &checkingGraph{Edges: make(map[string][]string), Vertices: make(map[string]caseVertex)}
 	dirs := make([]string, 0, len(l.pkgs))
 	for abs := range l.pkgs {

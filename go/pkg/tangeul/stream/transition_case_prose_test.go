@@ -1,11 +1,11 @@
-//ff:func feature=tango type=util control=sequence
+//ff:func feature=tangdown type=util control=sequence
 //ff:what TestTransitionCaseProse — a ProseBlock inside an open case emits nothing and keeps it open
 package stream
 
 import (
 	"testing"
 
-	"github.com/toulminhq/tangocore/go/pkg/tangeul/doc"
+	"github.com/tangine/tangcore/go/pkg/tangeul/doc"
 )
 
 // TestTransitionCaseProse: blank lines and other prose between statements of a

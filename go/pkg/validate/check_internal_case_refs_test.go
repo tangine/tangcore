@@ -1,4 +1,4 @@
-//ff:func feature=tango type=validator control=sequence
+//ff:func feature=tangdown type=validator control=sequence
 //ff:what TestCheckInternalCaseRefs — tests checkInternalCaseRefs for no-internals, valid, empty-until, missing-until, missing do condition and ignored legacy run/check
 package validate
 
@@ -6,7 +6,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/toulminhq/tangocore/go/pkg/ast"
+	"github.com/tangine/tangcore/go/pkg/ast"
 )
 
 func TestCheckInternalCaseRefs(t *testing.T) {

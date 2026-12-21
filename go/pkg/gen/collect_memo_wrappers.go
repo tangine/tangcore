@@ -1,4 +1,4 @@
-//ff:func feature=tango type=codegen control=iteration dimension=2
+//ff:func feature=tangdown type=codegen control=iteration dimension=2
 //ff:what collectMemoWrappers — maps every using function a case node registers to its memo wrapper name
 
 //go:build ignore

@@ -1,12 +1,12 @@
-//ff:func feature=tango type=parser control=sequence
+//ff:func feature=tangdown type=parser control=sequence
 //ff:what TestStmtToksKo — an item tokenizes into delimiter units; an unclosed delimiter is TGP-014 at the item's line
 package ko
 
 import (
 	"testing"
 
-	"github.com/toulminhq/tangocore/go/pkg/codec/scan"
-	"github.com/toulminhq/tangocore/go/pkg/diag"
+	"github.com/tangine/tangcore/go/pkg/codec/scan"
+	"github.com/tangine/tangcore/go/pkg/diag"
 )
 
 func TestStmtToksKo(t *testing.T) {

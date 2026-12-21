@@ -1,8 +1,8 @@
-//ff:func feature=tango type=util control=selection
+//ff:func feature=tangdown type=util control=selection
 //ff:what refNamedItems — the alias and name of an optional Ref as namedItems
 package validate
 
-import "github.com/toulminhq/tangocore/go/pkg/ast"
+import "github.com/tangine/tangcore/go/pkg/ast"
 
 // refNamedItems returns the name (and, when present, the alias) of r as
 // namedItems of the given kind; nil r yields nothing.

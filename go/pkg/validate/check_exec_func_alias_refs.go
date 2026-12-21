@@ -1,15 +1,15 @@
-//ff:func feature=tango type=validator control=iteration dimension=2
+//ff:func feature=tangdown type=validator control=iteration dimension=2
 //ff:what checkExecFuncAliasRefs — verifies a do/undo exec's package alias is declared in See
 package validate
 
 import (
-	"github.com/toulminhq/tangocore/go/pkg/ast"
-	"github.com/toulminhq/tangocore/go/pkg/diag"
+	"github.com/tangine/tangcore/go/pkg/ast"
+	"github.com/tangine/tangcore/go/pkg/diag"
 )
 
 // checkExecFuncAliasRefs verifies that every do/undo exec's `<alias>.<name>`
 // function reference alias — in a case, a provides body or an internal body —
-// was declared in the document's tango:See section.
+// was declared in the document's tangdown:See section.
 func checkExecFuncAliasRefs(doc *ast.Document) []error {
 	aliases := seeAliasSet(doc)
 	var errs []error

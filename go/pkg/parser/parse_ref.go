@@ -1,11 +1,11 @@
-//ff:func feature=tango type=parser control=sequence
+//ff:func feature=tangdown type=parser control=sequence
 //ff:what parseRef — parse a FUNC_REF (`alias`.`name` or local `name`)
 package parser
 
 import (
 	"strings"
 
-	"github.com/toulminhq/tangocore/go/pkg/ast"
+	"github.com/tangine/tangcore/go/pkg/ast"
 )
 
 // parseRef parses a FUNC_REF: either a qualified `alias`.`name` reference or

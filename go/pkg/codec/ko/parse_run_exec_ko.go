@@ -1,13 +1,13 @@
-//ff:func feature=tango type=parser control=sequence
+//ff:func feature=tangdown type=parser control=sequence
 //ff:what parseRunExecKo — parse a run cascade edge body '`X` 면 `C`'
 package ko
 
 import (
 	"strings"
 
-	"github.com/toulminhq/tangocore/go/pkg/diag"
+	"github.com/tangine/tangcore/go/pkg/diag"
 
-	"github.com/toulminhq/tangocore/go/pkg/ast"
+	"github.com/tangine/tangcore/go/pkg/ast"
 )
 
 // parseRunExecKo parses the body of a run cascade edge (진행한다 already consumed):

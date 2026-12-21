@@ -1,12 +1,12 @@
-//ff:func feature=tango type=validator control=sequence
+//ff:func feature=tangdown type=validator control=sequence
 //ff:what TestLocatedErr — the error sits at the sub span when located, else at the statement
 package gen
 
 import (
 	"testing"
 
-	"github.com/toulminhq/tangocore/go/pkg/ast"
-	"github.com/toulminhq/tangocore/go/pkg/diag"
+	"github.com/tangine/tangcore/go/pkg/ast"
+	"github.com/tangine/tangcore/go/pkg/diag"
 )
 
 // TestLocatedErr covers both branches of locatedErr.

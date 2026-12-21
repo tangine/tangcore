@@ -1,4 +1,4 @@
-//ff:func feature=tango type=util control=iteration dimension=1
+//ff:func feature=tangdown type=util control=iteration dimension=1
 //ff:what TestGateOpFromAST — every surface value maps to a code that maps back; an unknown value fails
 package codebook
 

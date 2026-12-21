@@ -1,4 +1,4 @@
-//ff:func feature=tango type=util control=sequence
+//ff:func feature=tangdown type=util control=sequence
 //ff:what TestLookupCodec — a registered locale is found; an unregistered one is not
 package doc
 

@@ -1,4 +1,4 @@
-//ff:type feature=tango type=model
+//ff:type feature=tangdown type=model
 //ff:what packageIdentIndex — the identifiers earlier documents of a package declared or imported, for the cross-document collision check
 package validate
 

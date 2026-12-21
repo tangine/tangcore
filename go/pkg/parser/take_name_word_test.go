@@ -1,4 +1,4 @@
-//ff:func feature=tango type=parser control=iteration dimension=1
+//ff:func feature=tangdown type=parser control=iteration dimension=1
 //ff:what TestTakeNameWord — ASCII/Hangul/underscore names, leading spaces, and digit-led or empty input
 package parser
 

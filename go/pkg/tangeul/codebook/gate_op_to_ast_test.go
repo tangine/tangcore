@@ -1,11 +1,11 @@
-//ff:func feature=tango type=util control=iteration dimension=1
+//ff:func feature=tangdown type=util control=iteration dimension=1
 //ff:what TestGateOpToAST — every code maps to its surface value; an unknown code fails
 package codebook
 
 import (
 	"testing"
 
-	"github.com/geul-org/gogeul/pkg/toulmin"
+	tangine "github.com/geul-org/gogeul/pkg/toulmin"
 )
 
 func TestGateOpToAST(t *testing.T) {
@@ -15,7 +15,7 @@ func TestGateOpToAST(t *testing.T) {
 			t.Fatalf("%v: got %v %v", v, got, err)
 		}
 	}
-	if _, err := GateOpToAST(toulmin.GateOp(9)); err == nil {
+	if _, err := GateOpToAST(tangine.GateOp(9)); err == nil {
 		t.Fatal("unknown code: want error")
 	}
 }

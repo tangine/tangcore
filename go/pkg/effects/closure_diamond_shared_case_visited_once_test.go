@@ -1,11 +1,11 @@
-//ff:func feature=tango type=analyzer control=sequence
+//ff:func feature=tangdown type=analyzer control=sequence
 //ff:what TestClosureDiamondSharedCaseVisitedOnce — a legacy run diamond over cases is no longer followed (cases only judge)
 package effects
 
 import (
 	"testing"
 
-	"github.com/toulminhq/tangocore/go/pkg/ast"
+	"github.com/tangine/tangcore/go/pkg/ast"
 )
 
 // TestClosureDiamondSharedCaseVisitedOnce keeps the previous diamond fixture

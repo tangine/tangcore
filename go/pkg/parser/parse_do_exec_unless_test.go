@@ -1,4 +1,4 @@
-//ff:func feature=tango type=parser control=sequence
+//ff:func feature=tangdown type=parser control=sequence
 //ff:what TestParseDoExec_Unless — tests parseDoExec for the unless branch and the unless+certainty error
 package parser
 

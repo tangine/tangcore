@@ -156,20 +156,20 @@ dependencies = [
 ]
 
 [[package]]
-name = "tango"
+name = "tangdown"
 version = "0.10.0"
 dependencies = [
  "proc-macro2",
  "quote",
  "regex",
  "syn",
- "toulmin",
+ "tangine",
  "yaml-rust2",
 ]
 
 [[package]]
-name = "toulmin"
-version = "0.10.0"
+name = "tangine"
+version = "1.0.0"
 dependencies = [
  "yaml-rust2",
 ]

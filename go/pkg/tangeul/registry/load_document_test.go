@@ -1,4 +1,4 @@
-//ff:func feature=tango type=util control=sequence
+//ff:func feature=tangdown type=util control=sequence
 //ff:what TestLoadDocument — a .geul through tangeul.Load, a .md through its codec, a broken .geul or a missing file an error
 package registry
 

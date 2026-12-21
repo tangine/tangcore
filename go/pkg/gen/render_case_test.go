@@ -1,4 +1,4 @@
-//ff:func feature=tango type=codegen control=sequence dimension=1
+//ff:func feature=tangdown type=codegen control=sequence dimension=1
 //ff:what TestRenderCase — tests renderCase for successful rendering and error propagation from registerCaseExecs
 package gen
 
@@ -6,7 +6,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/toulminhq/tangocore/go/pkg/ast"
+	"github.com/tangine/tangcore/go/pkg/ast"
 )
 
 func TestRenderCase(t *testing.T) {
@@ -25,7 +25,7 @@ func TestRenderCase(t *testing.T) {
 			t.Fatalf("unexpected error: %v", err)
 		}
 		out := w.String()
-		if !strings.Contains(out, "func newCheckOrderGraph() *toulmin.Graph {") {
+		if !strings.Contains(out, "func newCheckOrderGraph() *tangine.Graph {") {
 			t.Errorf("missing function signature: %q", out)
 		}
 		if !strings.Contains(out, "var checkOrderGraph = newCheckOrderGraph()") {

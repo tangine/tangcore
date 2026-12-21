@@ -1,4 +1,4 @@
-//ff:func feature=tango type=util control=sequence
+//ff:func feature=tangdown type=util control=sequence
 //ff:what TestSaveMode — a saved .geul file is world-readable 0644, not the temp file's 0600
 package tangeul
 

@@ -1,4 +1,4 @@
-//ff:type feature=tango type=parser
+//ff:type feature=tangdown type=parser
 //ff:what ENCodec — the English surface codec (doc.Codec) over the shared parser and scanner
 package en
 

@@ -1,4 +1,4 @@
-//ff:func feature=tango type=util control=iteration dimension=2
+//ff:func feature=tangdown type=util control=iteration dimension=2
 //ff:what firstSteps — for each context key, the first body step (1-based) that writes it and the first that requires it
 package registry
 

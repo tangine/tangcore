@@ -1,4 +1,4 @@
-//ff:func feature=tango type=parser control=iteration dimension=1
+//ff:func feature=tangdown type=parser control=iteration dimension=1
 //ff:what tokenizeKo — split a KO statement into delimiter-unit tokens
 package ko
 

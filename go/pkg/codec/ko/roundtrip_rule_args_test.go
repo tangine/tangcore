@@ -1,4 +1,4 @@
-//ff:func feature=tango type=parser control=iteration dimension=1
+//ff:func feature=tangdown type=parser control=iteration dimension=1
 //ff:what TestRoundtripRuleArgs — KO rule-argument fixture ({…} in 기준절 of 규칙 entries and case nodes) survives KO→EN→KO: same AST both ways, canonical KO bytes back
 package ko
 
@@ -8,9 +8,9 @@ import (
 	"path/filepath"
 	"testing"
 
-	"github.com/toulminhq/tangocore/go/pkg/codec/en"
-	"github.com/toulminhq/tangocore/go/pkg/tangeul"
-	"github.com/toulminhq/tangocore/go/pkg/tangeul/doc"
+	"github.com/tangine/tangcore/go/pkg/codec/en"
+	"github.com/tangine/tangcore/go/pkg/tangeul"
+	"github.com/tangine/tangcore/go/pkg/tangeul/doc"
 )
 
 // TestRoundtripRuleArgs encodes testdata/rule_args-ko.md (a host rule whose

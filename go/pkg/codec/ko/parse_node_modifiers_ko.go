@@ -1,11 +1,11 @@
-//ff:func feature=tango type=parser control=sequence
+//ff:func feature=tangdown type=parser control=sequence
 //ff:what parseNodeModifiersKo — consume the fixed-order [기준][근거][가중치][보고] adnominal modifiers
 package ko
 
 import (
 	"strings"
 
-	"github.com/toulminhq/tangocore/go/pkg/ast"
+	"github.com/tangine/tangcore/go/pkg/ast"
 )
 
 // parseNodeModifiersKo consumes a node declaration's optional adnominal modifiers

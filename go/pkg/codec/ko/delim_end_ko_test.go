@@ -1,4 +1,4 @@
-//ff:func feature=tango type=parser control=iteration dimension=1
+//ff:func feature=tangdown type=parser control=iteration dimension=1
 //ff:what TestDelimEndKo — a {…} or […] ends at its matching closer, past nested pairs, strings and names; unclosed is -1
 package ko
 

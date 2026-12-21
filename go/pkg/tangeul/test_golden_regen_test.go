@@ -1,4 +1,4 @@
-//ff:func feature=tango type=util control=iteration dimension=1
+//ff:func feature=tangdown type=util control=iteration dimension=1
 //ff:what TestGoldenRegen — regenerate/verify each step-1 golden .geul from its .md
 package tangeul
 

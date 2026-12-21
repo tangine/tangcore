@@ -1,12 +1,12 @@
-//ff:func feature=tango type=validator control=sequence
+//ff:func feature=tangdown type=validator control=sequence
 //ff:what TestCheckDoCondAliasRefs — an undeclared do-condition alias is TGV-010; declared, unqualified and unconditional dos are clean
 package validate
 
 import (
 	"testing"
 
-	"github.com/toulminhq/tangocore/go/pkg/ast"
-	"github.com/toulminhq/tangocore/go/pkg/diag"
+	"github.com/tangine/tangcore/go/pkg/ast"
+	"github.com/tangine/tangcore/go/pkg/diag"
 )
 
 func TestCheckDoCondAliasRefs(t *testing.T) {

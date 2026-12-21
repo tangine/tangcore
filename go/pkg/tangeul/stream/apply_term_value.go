@@ -1,4 +1,4 @@
-//ff:func feature=tango type=util control=selection
+//ff:func feature=tangdown type=util control=selection
 //ff:what applyTermValue — put a means-edge value into a Definition by kind (JSON list, JSON file spec, or literal)
 package stream
 
@@ -6,7 +6,7 @@ import (
 	"encoding/json"
 	"fmt"
 
-	"github.com/toulminhq/tangocore/go/pkg/ast"
+	"github.com/tangine/tangcore/go/pkg/ast"
 )
 
 // applyTermValue stores value, the TEXT a term's means edge points at, into def

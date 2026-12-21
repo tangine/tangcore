@@ -1,11 +1,11 @@
-//ff:func feature=tango type=util control=iteration dimension=1
+//ff:func feature=tangdown type=util control=iteration dimension=1
 //ff:what checkChainAt — require Supersedes[si:] to start with the full expansion of the chain head at si
 package stream
 
 import (
 	"fmt"
 
-	"github.com/toulminhq/tangocore/go/pkg/ast"
+	"github.com/tangine/tangcore/go/pkg/ast"
 )
 
 // checkChainAt requires the chain head c.Supersedes[si] to name at least three

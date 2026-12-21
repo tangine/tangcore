@@ -1,4 +1,4 @@
-//ff:func feature=tango type=codegen control=sequence
+//ff:func feature=tangdown type=codegen control=sequence
 //ff:what TestGenerateHangulDoc — a Hangul-named document generates distinct, valid, gofmt-clean Go that go build's
 package gen
 
@@ -10,8 +10,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/toulminhq/tangocore/go/internal/demomod"
-	"github.com/toulminhq/tangocore/go/pkg/parser"
+	"github.com/tangine/tangcore/go/internal/demomod"
+	"github.com/tangine/tangcore/go/pkg/parser"
 )
 
 // TestGenerateHangulDoc proves the RR romanization fix end to end: a
@@ -23,17 +23,17 @@ import (
 // so this exercises only the ident-generating chokepoints.
 func TestGenerateHangulDoc(t *testing.T) {
 	src := "" +
-		"## tango:Subject\n- this document is `demo` of `demo`\n\n" +
-		"## tango:See\n- see `expression` from `tangostd/expression`\n\n" +
-		"## tango:Definitions\n- `기준값` means 5\n\n" +
-		"## tango:Rules\n- `자격` uses `expression`.`IsAtLeast` with {value: ctx[\"점수\"], target: 5}\n\n" +
-		"## tango:Cases\n" +
+		"## tangdown:Subject\n- this document is `demo` of `demo`\n\n" +
+		"## tangdown:See\n- see `expression` from `tangstd/expression`\n\n" +
+		"## tangdown:Definitions\n- `기준값` means 5\n\n" +
+		"## tangdown:Rules\n- `자격` uses `expression`.`IsAtLeast` with {value: ctx[\"점수\"], target: 5}\n\n" +
+		"## tangdown:Cases\n" +
 		"- in case of `출금 가능`\n" +
 		"  1. `금액` is required\n" +
 		"  2. `자격` is a general rule\n\n" +
 		"- in case of `입금 확인`\n" +
 		"  1. `승인` is a general rule checking `출금 가능`\n\n" +
-		"## tango:Provides\n" +
+		"## tangdown:Provides\n" +
 		"- provides `출금`\n" +
 		"  1. `금액` is required\n" +
 		"  2. do `logIt` once when `출금 가능`\n" +
@@ -58,7 +58,7 @@ func TestGenerateHangulDoc(t *testing.T) {
 	if err := os.WriteFile(filepath.Join(dir, "demo.go"), []byte(out), 0o644); err != nil {
 		t.Fatal(err)
 	}
-	stub := "package demo\n\nimport \"github.com/toulminhq/toulmin/go/pkg/toulmin\"\n\nfunc logIt(ctx toulmin.Context, backing toulmin.Backing) error { return nil }\n"
+	stub := "package demo\n\nimport \"github.com/tangine/tangine/go/pkg/tangine\"\n\nfunc logIt(ctx tangine.Context, backing tangine.Backing) error { return nil }\n"
 	if err := os.WriteFile(filepath.Join(dir, "stub.go"), []byte(stub), 0o644); err != nil {
 		t.Fatal(err)
 	}

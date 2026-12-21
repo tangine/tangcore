@@ -5,7 +5,7 @@ package check
 import (
 	"testing"
 
-	"github.com/toulminhq/tangocore/go/pkg/ast"
+	"github.com/tangine/tangcore/go/pkg/ast"
 )
 
 // TestRefString covers both branches of refString: an empty Alias renders

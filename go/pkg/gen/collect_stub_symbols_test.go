@@ -1,4 +1,4 @@
-//ff:func feature=tango type=codegen control=iteration dimension=1
+//ff:func feature=tangdown type=codegen control=iteration dimension=1
 //ff:what collectStubSymbols — record each alias.Symbol use in generated source with its stub kind
 package gen
 

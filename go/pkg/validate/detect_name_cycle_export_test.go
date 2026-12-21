@@ -1,4 +1,4 @@
-//ff:func feature=tango type=validator control=sequence
+//ff:func feature=tangdown type=validator control=sequence
 //ff:what TestDetectNameCycle_Export — the exported cycle search returns each cycle once from its re-entry name, nil when acyclic
 package validate
 

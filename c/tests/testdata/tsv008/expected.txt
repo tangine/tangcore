@@ -1,6 +1,6 @@
 tests/testdata/tsv008/p/funcs.c:24:6: TSV-008 [check]: Funcs entry Missing has neither rule nor do_fn; set exactly one
 tests/testdata/tsv008/p/funcs.c:25:6: TSV-008 [check]: Funcs entry IsGone has rule p_is_gone, which is not a function defined in this package
-tests/testdata/tsv008/p/funcs.c:26:6: TSV-008 [check]: Funcs entry IsOld has rule p_is_old, which has the old bool rule signature (bool *out_activated); a toulmin_func_entry holds a verdict rule (double *out_verdict)
+tests/testdata/tsv008/p/funcs.c:26:6: TSV-008 [check]: Funcs entry IsOld has rule p_is_old, which has the old bool rule signature (bool *out_activated); a tangine_func_entry holds a verdict rule (double *out_verdict)
 tests/testdata/tsv008/p/funcs.c:27:6: TSV-008 [check]: Funcs entry Save has rule p_save, which is a do function; put it in do_fn
 tests/testdata/tsv008/p/funcs.c:28:6: TSV-008 [check]: Funcs entry Wrong has rule p_is_ok; the C function name must be wrong or end in _wrong
 check 5, lint 0

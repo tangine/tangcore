@@ -1,4 +1,4 @@
-//ff:func feature=tango type=validator control=sequence
+//ff:func feature=tangdown type=validator control=sequence
 //ff:what TestDiagnosePackageErrors — an unresolvable directory, an unreadable directory and an unreadable referenced directory are TGV-032
 package registry
 
@@ -7,12 +7,12 @@ import (
 	"path/filepath"
 	"testing"
 
-	"github.com/toulminhq/tangocore/go/pkg/diag"
+	"github.com/tangine/tangcore/go/pkg/diag"
 )
 
 func TestDiagnosePackageErrors(t *testing.T) {
 	root := t.TempDir()
-	writeTestFile(t, filepath.Join(root, "app", "a.md"), "## tango:Subject\n- this document is `a` of `app`\n\n## tango:See\n- see `l` from `../locked`\n\n## tango:Cases\n- in case of `x`\n  1. `r` is a general rule checking `l`.`y`\n")
+	writeTestFile(t, filepath.Join(root, "app", "a.md"), "## tangdown:Subject\n- this document is `a` of `app`\n\n## tangdown:See\n- see `l` from `../locked`\n\n## tangdown:Cases\n- in case of `x`\n  1. `r` is a general rule checking `l`.`y`\n")
 	locked := filepath.Join(root, "locked")
 	if err := os.Mkdir(locked, 0o000); err != nil {
 		t.Fatal(err)

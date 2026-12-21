@@ -7,25 +7,25 @@ import { run } from "../src/main.js";
 import { generate } from "../src/gen.js";
 
 const english = [
-  "## tango:Subject",
+  "## tangdown:Subject",
   "- this document is `Portable` of `sample`",
-  "## tango:Rules",
+  "## tangdown:Rules",
   "- `positive` uses `positive` with {value: ctx[\"x\"]}",
-  "## tango:Cases",
+  "## tangdown:Cases",
   "- in case of `good`",
   "  1. `positive` is a general rule",
   "- in case of `gate`",
   "  1. `passed` is a general rule checking `good` for all `x` in ctx[\"xs\"]",
   "  2. `blocked` is an except rule checking `good` for any `x` in ctx[\"blocked\"]",
   "  3. don't `passed` when `blocked`",
-  "## tango:Provides",
+  "## tangdown:Provides",
   "- provides `inspect`",
   "  1. `xs` is required",
   "  2. for each `x` in ctx[\"xs\"]",
   "    1. do `measure` into {rows: ctx[\"rows\"]}",
   "    2. for each `y` in ctx[\"rows\"]",
   "      1. do `record` once with {value: ctx[\"y\"], full: judgments[\"good\"], score: judgments[\"good\"][\"verdict\"], details: ctx[\"judgments\"][\"good\"][\"results\"]} when `good`",
-  "## tango:Internal",
+  "## tangdown:Internal",
   "- on start",
   "  1. do `start` once",
   "- every 1ms until `good`",
@@ -35,25 +35,25 @@ const english = [
 ].join("\n");
 
 const korean = [
-  "## tango:주제",
+  "## tangdown:주제",
   "- 이 문서는 `sample` 의 `Portable` 이다",
-  "## tango:규칙",
+  "## tangdown:규칙",
   "- `positive` 는 {value: 맥락[\"x\"]} 을 기준으로 하는 `positive` 쓰는 규칙이다",
-  "## tango:사안",
+  "## tangdown:사안",
   "- `good` 의 경우에",
   "  1. `positive` 는 일반 규칙이다",
   "- `gate` 의 경우에",
   "  1. `passed` 는 맥락[\"xs\"] 의 모든 `x` 가 `good` 판정 쓰는 일반 규칙이다",
   "  2. `blocked` 는 맥락[\"blocked\"] 의 `x` 중 하나라도 `good` 판정 쓰는 예외 규칙이다",
   "  3. `blocked` 면 `passed` 무효다",
-  "## tango:업무",
+  "## tangdown:업무",
   "- `inspect` 를 한다면",
   "  1. `xs` 는 필수다",
   "  2. 맥락[\"xs\"] 의 각 `x` 에 대하여",
   "    1. `measure` 해서 {rows: 맥락[\"rows\"]} 에 쓴다",
   "    2. 맥락[\"rows\"] 의 모든 `y` 에 대하여",
   "      1. `good` 면 한 번만 {value: 맥락[\"y\"], full: 판정[\"good\"], score: 판정[\"good\"][\"verdict\"], details: 맥락[\"judgments\"][\"good\"][\"results\"]} 로 `record` 한다",
-  "## tango:내부",
+  "## tangdown:내부",
   "- start 발생 시",
   "  1. 한 번만 `start` 한다",
   "- 매 1ms마다, `good` 까지",
@@ -64,10 +64,10 @@ const korean = [
 
 it("compiles and runs equivalent Korean and English cases and nested endpoint scopes", () => {
   expect(generate(korean)).toBe(generate(english));
-  const cwd = mkdtempSync(join(tmpdir(), "tango-ts-"));
+  const cwd = mkdtempSync(join(tmpdir(), "tangdown-ts-"));
   symlinkSync(resolve("node_modules"), join(cwd, "node_modules"), "dir");
   writeFileSync(join(cwd, "package.json"), '{"type":"module"}');
-  const source = join(cwd, "demo.tango.md");
+  const source = join(cwd, "demo.tangdown.md");
   writeFileSync(source, korean);
   expect(run(["gen", source, "-t", "ts", "-o", cwd], process.stdout, process.stderr)).toBe(0);
   execFileSync(process.execPath, [resolve("node_modules/typescript/bin/tsc"), "--strict", "--skipLibCheck",
@@ -75,7 +75,7 @@ it("compiles and runs equivalent Korean and English cases and nested endpoint sc
   execFileSync(process.execPath, ["--input-type=module", "-e", `
     import assert from "node:assert/strict";
     import {cases, provides, internal} from "./demo.js";
-    import {newContext, FuncKind, arg, specsSet} from "toulmin";
+    import {newContext, FuncKind, arg, specsSet} from "tangine";
     const ctx = newContext(), seen = [];
     let starts = 0, ticks = 0;
     const local = {
@@ -135,7 +135,7 @@ it("rejects malformed bodies, bindings, references and case cycles", () => {
     korean.replace('rows: 맥락["rows"]', 'rows: 판정["good"]["verdict"]'),
     english.replace('["verdict"]', '["unknown"]'),
     english.replace('for each `x`', 'for each `judgments`'),
-    english.replace("## tango:Provides", "  4. don't `blocked` when `passed`\n## tango:Provides"),
+    english.replace("## tangdown:Provides", "  4. don't `blocked` when `passed`\n## tangdown:Provides"),
     english.replace("until `good`", "until `unknown`"),
     english.replace("do `start` once", 'for each `x` in ctx["xs"]'),
     english.replace("1. `positive`", "2. `positive`"),
@@ -151,23 +151,23 @@ it("rejects malformed bodies, bindings, references and case cycles", () => {
 });
 
 it("generates a folder without partially writing invalid documents", () => {
-  const dir = mkdtempSync(join(tmpdir(), "tango-ts-folder-"));
+  const dir = mkdtempSync(join(tmpdir(), "tangdown-ts-folder-"));
   const dest = join(dir, "out");
-  writeFileSync(join(dir, "a.tango.md"), english);
-  writeFileSync(join(dir, "b.tango.md"), korean + "\n  3. invalid");
+  writeFileSync(join(dir, "a.tangdown.md"), english);
+  writeFileSync(join(dir, "b.tangdown.md"), korean + "\n  3. invalid");
   const diagnostics: string[] = [];
   const command = () => run(["gen", dir, "-o", dest], process.stdout, { write: s => diagnostics.push(s) });
   expect(command()).toBe(1);
-  expect(diagnostics.join("")).toContain("b.tango.md");
+  expect(diagnostics.join("")).toContain("b.tangdown.md");
   expect(existsSync(dest)).toBe(false);
-  writeFileSync(join(dir, "b.tango.md"), korean);
+  writeFileSync(join(dir, "b.tangdown.md"), korean);
   expect(command()).toBe(1);
   expect(diagnostics.at(-1)).toContain("duplicate declaration");
   expect(existsSync(dest)).toBe(false);
-  writeFileSync(join(dir, "b.tango.md"), [
-    "## tango:주제",
+  writeFileSync(join(dir, "b.tangdown.md"), [
+    "## tangdown:주제",
     "- 이 문서는 `sample` 의 `두번째` 이다",
-    "## tango:업무",
+    "## tangdown:업무",
     "- `저장` 을 한다면",
     "  1. `good` 면 `save` 한다",
   ].join("\n"));
@@ -176,55 +176,55 @@ it("generates a folder without partially writing invalid documents", () => {
 });
 
 it("expands every pair of a supersession chain", () => {
-  const source = english.replace("## tango:Provides",
-    "  4. `other` is a general rule checking `good`\n  5. don't `passed` when `other`\n  6. supersede in order: `passed` > `blocked` > `other`\n## tango:Provides");
+  const source = english.replace("## tangdown:Provides",
+    "  4. `other` is a general rule checking `good`\n  5. don't `passed` when `other`\n  6. supersede in order: `passed` > `blocked` > `other`\n## tangdown:Provides");
   expect(generate(source).match(/\.supersedes\(/g)).toHaveLength(3);
 });
 
 it("resolves sibling cases, conditions, until and rules with the declaring document's aliases", () => {
-  const dir = mkdtempSync(join(tmpdir(), "tango-ts-siblings-"));
+  const dir = mkdtempSync(join(tmpdir(), "tangdown-ts-siblings-"));
   const dest = join(dir, "out");
   symlinkSync(resolve("node_modules"), join(dir, "node_modules"), "dir");
   writeFileSync(join(dir, "package.json"), '{"type":"module"}');
   const first = [
-    "## tango:Subject",
+    "## tangdown:Subject",
     "- this document is `Source` of `sample`",
-    "## tango:See",
+    "## tangdown:See",
     "- see `host` from `./judge.js`",
-    "## tango:Rules",
+    "## tangdown:Rules",
     '- `positive` uses `host`.`positive` with {value: ctx["x"]}',
-    "## tango:Cases",
+    "## tangdown:Cases",
     "- in case of `good`",
     "  1. `info only` is required",
     "  2. `positive` is a general rule",
   ].join("\n");
   const second = [
-    "## tango:주제",
+    "## tangdown:주제",
     "- 이 문서는 `sample` 의 `검사` 이다",
-    "## tango:참조",
+    "## tangdown:참조",
     "- `host` 는 `./action.js` 에서 참조한다",
-    "## tango:사안",
+    "## tangdown:사안",
     "- `판정` 의 경우에",
     '  1. `모두` 는 맥락["xs"] 의 모든 `x` 가 `good` 판정 쓰는 일반 규칙이다',
     "- `직접` 의 경우에",
     "  1. `positive` 는 일반 규칙이다",
-    "## tango:업무",
+    "## tangdown:업무",
     "- `저장` 을 한다면",
     "  1. `good` 면 `host`.`save` 한다",
-    "## tango:내부",
+    "## tangdown:내부",
     "- 매 1ms마다, `good` 까지",
     "  1. `host`.`save` 한다",
   ].join("\n");
-  writeFileSync(join(dir, "z.tango.md"), first);
-  writeFileSync(join(dir, "a.tango.md"), second);
+  writeFileSync(join(dir, "z.tangdown.md"), first);
+  writeFileSync(join(dir, "a.tangdown.md"), second);
   const diagnostics: string[] = [];
   const command = () => run(["gen", dir, "-o", dest], process.stdout, { write: s => diagnostics.push(s) });
   expect(command()).toBe(0);
-  writeFileSync(join(dest, "judge.ts"), `import { arg, FuncKind, type Registry } from "toulmin";
+  writeFileSync(join(dest, "judge.ts"), `import { arg, FuncKind, type Registry } from "tangine";
 export const Funcs: Registry = {
   positive: {kind:FuncKind.Rule, fn:(ctx,specs) => [arg<number>(ctx,specs,"value") > 0, null] as [boolean, null]},
 };`);
-  writeFileSync(join(dest, "action.ts"), `import { FuncKind, type Registry } from "toulmin";
+  writeFileSync(join(dest, "action.ts"), `import { FuncKind, type Registry } from "tangine";
 export const Funcs: Registry = {
   save: {kind:FuncKind.Do, fn:ctx => { ctx.set("saved", Number(ctx.get("saved") ?? 0) + 1); }},
 };`);
@@ -233,7 +233,7 @@ export const Funcs: Registry = {
   execFileSync(process.execPath, ["--input-type=module", "-e", `
     import assert from "node:assert/strict";
     import {cases, provides, internal} from "./a.js";
-    import {newContext} from "toulmin";
+    import {newContext} from "tangine";
     const ctx = newContext();
     ctx.set("xs", [1,2]); ctx.set("x", 1);
     assert.equal(cases.판정(ctx)[0], 1);
@@ -246,19 +246,19 @@ export const Funcs: Registry = {
     await provides.저장(ctx);
     assert.equal(ctx.get("saved"), 1);
   `], { cwd: dest, timeout: 5000 });
-  writeFileSync(join(dir, "z.tango.md"), first.replace("`positive` is a general rule", "`via` is a general rule checking `판정`"));
+  writeFileSync(join(dir, "z.tangdown.md"), first.replace("`positive` is a general rule", "`via` is a general rule checking `판정`"));
   expect(command()).toBe(1);
   expect(diagnostics.at(-1)).toContain("cycle");
-  writeFileSync(join(dir, "z.tango.md"), first.replace("of `sample`", "of `other`"));
+  writeFileSync(join(dir, "z.tangdown.md"), first.replace("of `sample`", "of `other`"));
   expect(command()).toBe(1);
   expect(diagnostics.at(-1)).toContain("mixed packages");
 }, 20000);
 
 it("executes case-local cycles and normalization in both locales", () => {
   const en = [
-    "## tango:Subject", "- this document is `motion` of `robot`", "## tango:Rules",
+    "## tangdown:Subject", "- this document is `motion` of `robot`", "## tangdown:Rules",
     ...["free", "obstacle", "noise"].map(n => "- `" + n + "` uses `" + n + "`"),
-    "## tango:Cases", "- in case of `advance`",
+    "## tangdown:Cases", "- in case of `advance`",
     "  - Cycles are allowed.", "  - Alpha is 1.5.", "  - Exponent is 2.",
     "  1. `free` is a general rule", "  2. `obstacle` is a counter rule", "  3. `noise` is a counter rule",
     "  4. don't `free` when `obstacle`", "  5. don't `obstacle` when `noise`", "  6. don't `noise` when `obstacle`",
@@ -266,9 +266,9 @@ it("executes case-local cycles and normalization in both locales", () => {
     "  1. `free` is a general rule", "  2. `obstacle` is a counter rule", "  3. don't `free` when `obstacle`",
   ].join("\n");
   const ko = [
-    "## tango:주제", "- 이 문서는 `robot` 의 `motion` 이다", "## tango:규칙",
+    "## tangdown:주제", "- 이 문서는 `robot` 의 `motion` 이다", "## tangdown:규칙",
     ...["free", "obstacle", "noise"].map(n => "- `" + n + "` 는 `" + n + "` 쓰는 규칙이다"),
-    "## tango:사안", "- `advance` 의 경우에",
+    "## tangdown:사안", "- `advance` 의 경우에",
     "  - 지수는 2이다.", "  - 순환 가능하다.", "  - 알파는 1.5이다.",
     "  1. `free` 는 일반 규칙이다", "  2. `obstacle` 은 반박 규칙이다", "  3. `noise` 는 반박 규칙이다",
     "  4. `obstacle` 이면 `free` 무효다", "  5. `noise` 이면 `obstacle` 무효다", "  6. `obstacle` 이면 `noise` 무효다",
@@ -282,7 +282,7 @@ it("executes case-local cycles and normalization in both locales", () => {
     ko.replace("지수는 2이다.", "알파는 1이다."), ko.replace("1.5", "NaN"),
     ko.replace("  2.", "  - 지수는 2이다.\n  2."), ko.replace("- 순환", "1. 순환"),
   ]) expect(() => generate(bad)).toThrow();
-  const cwd = mkdtempSync(join(tmpdir(), "tango-ts-"));
+  const cwd = mkdtempSync(join(tmpdir(), "tangdown-ts-"));
   symlinkSync(resolve("node_modules"), join(cwd, "node_modules"), "dir");
   writeFileSync(join(cwd, "package.json"), '{"type":"module"}');
   const dynamic = en.replace("Alpha is 1.5.", 'Alpha is ctx["tune"]["alpha"].').replace("Exponent is 2.", 'Exponent is ctx["n"].');
@@ -295,12 +295,12 @@ it("executes case-local cycles and normalization in both locales", () => {
   execFileSync(process.execPath, ["--input-type=module", "-e", `
     import assert from "node:assert/strict";
     import {cases} from "./motion.js";
-    import {newContext, FuncKind} from "toulmin";
+    import {newContext, FuncKind} from "tangine";
     const rule = v => ({kind: FuncKind.Rule, fn: () => [v,null]});
     const local = {free:rule(1),obstacle:rule(.8),noise:rule(.4)};
-    let x=.9,y=.7;
-    for(let i=0;i<100;i++) [x,y]=[.9/(1+y*y/1.5),.7/(1+x*x/1.5)];
-    for (const [name,score] of [["advance",x],["scaled",.9]]) {
+    let x=.8,y=.4;
+    for(let i=0;i<100;i++) { y=Math.max(0,y); [x,y]=[(1.5*.8-y*y)/(1.5+y*y),(1.5*.4-x*x)/(1.5+x*x)]; }
+    for (const [name,score] of [["advance",x],["scaled",.8]]) {
       const ctx = newContext();
       if (name === "advance") {
         assert.throws(() => cases[name](ctx,local));

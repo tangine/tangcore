@@ -1,4 +1,4 @@
-//ff:func feature=tango type=parser control=selection
+//ff:func feature=tangdown type=parser control=selection
 //ff:what isListMarkerLike — detect a line that looks like a list item but lacks a `- ` / `N. ` marker
 package parser
 

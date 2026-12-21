@@ -1,4 +1,4 @@
-//ff:func feature=tango type=util control=sequence
+//ff:func feature=tangdown type=util control=sequence
 //ff:what sortedEntryNames — returns a Funcs table's function names in sorted order
 package gen
 

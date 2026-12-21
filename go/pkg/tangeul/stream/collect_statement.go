@@ -1,9 +1,9 @@
-//ff:func feature=tango type=util control=iteration dimension=1
+//ff:func feature=tangdown type=util control=iteration dimension=1
 //ff:what collectStatement — gather one statement: its leading payload records, then same-span NODE/LINK records
 package stream
 
 import (
-	"github.com/geul-org/gogeul/pkg/toulmin"
+	tangine "github.com/geul-org/gogeul/pkg/toulmin"
 )
 
 // collectStatement gathers the records of one statement starting at packets[i]:
@@ -17,7 +17,7 @@ func collectStatement(d *dec, packets []rawPacket, i int) (prefix, body []rawPac
 		prefix = append(prefix, packets[i])
 		i++
 	}
-	var span toulmin.Span
+	var span tangine.Span
 	spanSet := false
 	for ; i < len(packets) && (packets[i].Class == classNode || packets[i].Class == classLink); i++ {
 		s, e := spanOfRaw(d, packets[i])

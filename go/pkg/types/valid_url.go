@@ -1,4 +1,4 @@
-//ff:func feature=tango type=util control=sequence
+//ff:func feature=tangdown type=util control=sequence
 //ff:what validURL — reports whether v is a string parseable as an absolute URL
 package types
 

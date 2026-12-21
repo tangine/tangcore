@@ -1,4 +1,4 @@
-//ff:func feature=tango type=parser control=iteration dimension=1
+//ff:func feature=tangdown type=parser control=iteration dimension=1
 //ff:what TestParseDoCondKo — bare 면, 아니면, 확신 gate, bad gate, and stray condition text
 package ko
 

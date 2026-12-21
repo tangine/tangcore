@@ -1,4 +1,4 @@
-//ff:func feature=tango type=parser control=sequence
+//ff:func feature=tangdown type=parser control=sequence
 //ff:what errAtKo — build a coded "path:line: message" positioned error for KO parsers
 package ko
 

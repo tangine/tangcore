@@ -1,9 +1,9 @@
-//ff:func feature=tango type=validator control=sequence
-//ff:what bindingGraph — TGV-007 as a toulmin graph: a node repeats predicate properties, except legacy case-local input
+//ff:func feature=tangdown type=validator control=sequence
+//ff:what bindingGraph — TGV-007 as a tangine graph: a node repeats predicate properties, except legacy case-local input
 package validate
 
 import (
-	"github.com/toulminhq/tangocore/go/internal/check"
+	"github.com/tangine/tangcore/go/internal/check"
 )
 
 func bindingGraph(f bindingFact) bool {

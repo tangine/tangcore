@@ -1,17 +1,17 @@
-//ff:func feature=tango type=parser control=iteration dimension=1
+//ff:func feature=tangdown type=parser control=iteration dimension=1
 //ff:what Encode — absorb Korean TANGEUL markdown into a fully tiled doc.Doc
 package ko
 
 import (
-	"github.com/toulminhq/tangocore/go/pkg/ast"
-	"github.com/toulminhq/tangocore/go/pkg/codec/scan"
-	"github.com/toulminhq/tangocore/go/pkg/diag"
-	"github.com/toulminhq/tangocore/go/pkg/tangeul/doc"
+	"github.com/tangine/tangcore/go/pkg/ast"
+	"github.com/tangine/tangcore/go/pkg/codec/scan"
+	"github.com/tangine/tangcore/go/pkg/diag"
+	"github.com/tangine/tangcore/go/pkg/tangeul/doc"
 )
 
 // Encode scans src with the shared scanner and parses it with the KO predicate-final
 // parser, building both the ast.Document and a stream-order Block tiling in one pass:
-// a SectionBlock per `## tango:` heading, a StmtBlock per statement (with its AST
+// a SectionBlock per `## tangdown:` heading, a StmtBlock per statement (with its AST
 // StmtRef), and — via mergeProseKo — a verbatim ProseBlock for every remaining byte.
 // src becomes Doc.Source in full and Doc.Locale is stamped "ko". As in the EN
 // parser, section-structure errors (malformed headers, then an unknown,
@@ -26,7 +26,7 @@ func (KoCodec) Encode(src []byte, path string) (*doc.Doc, error) {
 	_, secs := scan.ScanSections(lines)
 	var errs []error
 	for _, ln := range scan.MalformedHeaders(lines) {
-		errs = append(errs, errAtKo(path, ln.No, diag.CodeSectionHeader, "malformed tango section header %q: expected `## tango:<이름>`", ln.Text))
+		errs = append(errs, errAtKo(path, ln.No, diag.CodeSectionHeader, "malformed tangdown section header %q: expected `## tangdown:<이름>`", ln.Text))
 	}
 	if err := joinErrorsKo(append(errs, checkSectionsKo(secs, path))); err != nil {
 		return nil, diagnosticsKo(err, src)

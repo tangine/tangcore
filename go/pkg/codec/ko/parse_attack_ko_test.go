@@ -1,11 +1,11 @@
-//ff:func feature=tango type=parser control=sequence
+//ff:func feature=tangdown type=parser control=sequence
 //ff:what TestParseAttackKo — attacker-first order, non-attack passthrough, missing backticks
 package ko
 
 import (
 	"testing"
 
-	"github.com/toulminhq/tangocore/go/pkg/codec/scan"
+	"github.com/tangine/tangcore/go/pkg/codec/scan"
 )
 
 func TestParseAttackKo(t *testing.T) {

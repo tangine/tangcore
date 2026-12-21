@@ -10,7 +10,7 @@ import (
 )
 
 // TestKoE2E drives the full CLI pipeline over a Korean surface exactly as the
-// plans/tango-ko §7 verify commands do, with the generated executable and the
+// plans/tangdown-ko §7 verify commands do, with the generated executable and the
 // real KO codec. `encode test/order-saga-ko.md` must fail with the explicit
 // provides-do error (the .geul stream has no slot for a provides do statement
 // yet); its judgment-only part (judgmentOnlyFixture) then encodes to a .geul,

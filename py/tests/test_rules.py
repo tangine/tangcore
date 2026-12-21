@@ -9,7 +9,7 @@ import pytest
 from conftest import GOOD_DO, GOOD_FUNCS, GOOD_PAY, GOOD_RULE
 
 FUNCS_ONE = '''\
-from toulmin import FuncEntry, Registry
+from tangine import FuncEntry, Registry
 
 from .charge import charge
 
@@ -39,7 +39,7 @@ def test_good_package(tree):
 
 
 def test_good_std_package(tree):
-    _, diags = tree(GOOD_PAY, project="tangostd")
+    _, diags = tree(GOOD_PAY, project="tangstd")
     assert diags == []
 
 
@@ -51,7 +51,7 @@ def test_good_without_project(tree):
 def test_good_single_file_and_aliases(tree):
     _, diags = tree({"calc/calc.py": '''\
 import typing
-import toulmin as tm
+import tangine as tm
 
 
 def is_high(ctx: "tm.Context", specs: tm.Specs) -> typing.Tuple[float, typing.Any]:
@@ -89,7 +89,7 @@ def test_tsp001_unreadable(tree, tmp_path):
     p = os.path.join(root, "pay", "charge.py")
     os.chmod(p, 0)
     try:
-        from tango.custom import check_dir
+        from tangdown.custom import check_dir
         diags = check_dir(root)
     finally:
         os.chmod(p, 0o644)
@@ -163,7 +163,7 @@ _ = 2
 
 
 def test_tsv006_second_funcs(tree):
-    _, diags = tree({**GOOD_PAY, "pay/more.py": "from toulmin import Registry\n\nFuncs = Registry({})\n"})
+    _, diags = tree({**GOOD_PAY, "pay/more.py": "from tangine import Registry\n\nFuncs = Registry({})\n"})
     assert codes(diags) == ["TSV-006"]
     assert "Funcs is declared again in pay" in diags[0].message
 
@@ -172,7 +172,7 @@ def test_tsv006_second_funcs(tree):
 
 def test_tsv007_not_a_registry_literal(tree):
     _, diags = tree(pay_with(funcs__py='''\
-from toulmin import Registry
+from tangine import Registry
 
 
 def new_funcs() -> Registry:
@@ -185,7 +185,7 @@ Funcs = new_funcs()
     assert codes(diags) == ["TSV-007"]
 
 
-def test_tsv007_registry_not_from_toulmin(tree):
+def test_tsv007_registry_not_from_tangine(tree):
     _, diags = tree(pay_with(funcs__py="Registry = dict\n\nFuncs = Registry({})\n"))
     assert codes(diags) == ["TSV-007"]
 
@@ -271,7 +271,7 @@ def test_tsv008_fn_of_another_package(tree):
     ("[T](ctx: Context, specs: Specs) -> None", "has type parameters"),
 ])
 def test_tsv008_signature(tree, sig, why):
-    body = ("from typing import Any\n\nfrom toulmin import Context, Specs\n\n\n"
+    body = ("from typing import Any\n\nfrom tangine import Context, Specs\n\n\n"
             f"def charge{sig}:\n    return None\n")
     _, diags = tree(pay_with(charge__py=body))
     assert any(d.code == "TSV-008" and why in d.message for d in diags), diags
@@ -282,9 +282,9 @@ def test_tsv008_async(tree):
     assert any(d.code == "TSV-008" and "async" in d.message for d in diags)
 
 
-def test_tsv008_context_not_from_toulmin(tree):
-    _, diags = tree(pay_with(charge__py=GOOD_DO.replace("from toulmin import Context, Specs",
-                                                        "from toulmin import Specs\n\nContext = dict")))
+def test_tsv008_context_not_from_tangine(tree):
+    _, diags = tree(pay_with(charge__py=GOOD_DO.replace("from tangine import Context, Specs",
+                                                        "from tangine import Specs\n\nContext = dict")))
     assert any(d.code == "TSV-008" and "is neither a rule" in d.message for d in diags)
 
 
@@ -296,7 +296,7 @@ def test_tsv008_bool_rule_still_accepted(tree):
 def test_tsv008_private_fn(tree):
     files = {
         "calc/calc.py": '''\
-from toulmin import Context, FuncEntry, Registry, Specs
+from tangine import Context, FuncEntry, Registry, Specs
 
 
 def _go(ctx: Context, specs: Specs) -> None:
@@ -393,20 +393,20 @@ def test_tsv011_pure_code(tree, src):
 
 
 def test_tsv011_not_in_std(tree):
-    _, diags = tree({**GOOD_PAY, "pay/store.py": "import requests\nopen('x')\n"}, project="tangostd")
+    _, diags = tree({**GOOD_PAY, "pay/store.py": "import requests\nopen('x')\n"}, project="tangstd")
     assert diags == []
 
 
 # --- TSV-012 (std only) ---
 
 def test_tsv012_direct(tree):
-    _, diags = tree({**GOOD_PAY, "pay/store.py": "import sqlite3\n"}, project="tangostd")
+    _, diags = tree({**GOOD_PAY, "pay/store.py": "import sqlite3\n"}, project="tangstd")
     assert codes(diags) == ["TSV-012"]
     assert '(pay → sqlite3)' in diags[0].message
 
 
 def test_tsv012_from_import_position(tree):
-    _, diags = tree({**GOOD_PAY, "pay/store.py": "from psycopg.rows import dict_row\n"}, project="tangostd")
+    _, diags = tree({**GOOD_PAY, "pay/store.py": "from psycopg.rows import dict_row\n"}, project="tangstd")
     assert codes(diags) == ["TSV-012"]
     assert (diags[0].line, diags[0].col) == (1, 6)
 
@@ -419,7 +419,7 @@ def test_tsv012_chain(tree):
         "dbx/conn.py": "import asyncpg\n",
         "__init__.py": "",
     }
-    root, diags = tree(files, project="tangostd")
+    root, diags = tree(files, project="tangstd")
     top = os.path.basename(root)
     found = {d.message.split(" imports ")[0]: d for d in diags if d.code == "TSV-012"}
     assert set(found) == {f"{top}.pay", f"{top}.dbx"}
@@ -435,14 +435,14 @@ def test_tsv012_not_in_custom(tree):
 
 def test_tsv013_contract(tree):
     yaml_text = "ports:\n  - name: get\n    query: SELECT id FROM users\n"
-    root, diags = tree({**GOOD_PAY, "pay/interface.yaml": yaml_text}, project="tangostd")
+    root, diags = tree({**GOOD_PAY, "pay/interface.yaml": yaml_text}, project="tangstd")
     assert codes(diags) == ["TSV-013", "TSV-013"]
     assert {(d.line, d.col) for d in diags} == {(3, 1), (3, 12)}
     assert all(d.file == os.path.join(root, "pay", "interface.yaml") for d in diags)
 
 
 def test_tsv013_clean_contract(tree):
-    _, diags = tree({**GOOD_PAY, "pay/interface.yaml": "store:\n  get: key -> value\n"}, project="tangostd")
+    _, diags = tree({**GOOD_PAY, "pay/interface.yaml": "store:\n  get: key -> value\n"}, project="tangstd")
     assert diags == []
 
 

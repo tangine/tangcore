@@ -1,4 +1,4 @@
-//ff:func feature=tango type=parser control=sequence
+//ff:func feature=tangdown type=parser control=sequence
 //ff:what posErrorKo.Error — render the diagnostic as "path:line: message"
 package ko
 

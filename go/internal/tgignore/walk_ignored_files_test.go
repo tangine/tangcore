@@ -1,4 +1,4 @@
-//ff:func feature=tango type=util control=iteration dimension=1
+//ff:func feature=tangdown type=util control=iteration dimension=1
 //ff:what walkIgnoredFiles — the files of the git parity tree this package ignores: inside a directory Dirs leaves out, or ignored themselves
 package tgignore
 

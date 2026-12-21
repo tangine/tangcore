@@ -10,7 +10,7 @@ import (
 )
 
 // TestAstCmdTransferHasSubjectField saves the transfer fixture to a .geul file,
-// runs "tango ast" against it, and checks that the printed JSON decodes with
+// runs "tangdown ast" against it, and checks that the printed JSON decodes with
 // subject == "transfer".
 func TestAstCmdTransferHasSubjectField(t *testing.T) {
 	path := filepath.Join(t.TempDir(), "transfer.geul")

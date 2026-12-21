@@ -1,4 +1,4 @@
-//ff:func feature=tango type=util control=iteration dimension=1
+//ff:func feature=tangdown type=util control=iteration dimension=1
 //ff:what TestStepRead — stepRead applies controls, rejects a second SOURCE and a statement under a pending SECTION
 package stream
 

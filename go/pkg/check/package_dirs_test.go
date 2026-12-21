@@ -1,5 +1,5 @@
 //ff:func feature=check type=test control=sequence
-//ff:what TestPackageDirs — packageDirs lists the TANGO package directories the walk keeps
+//ff:what TestPackageDirs — packageDirs lists the TANGDOWN package directories the walk keeps
 package check
 
 import (

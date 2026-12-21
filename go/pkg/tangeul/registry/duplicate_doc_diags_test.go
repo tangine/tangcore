@@ -1,16 +1,16 @@
-//ff:func feature=tango type=validator control=sequence
+//ff:func feature=tangdown type=validator control=sequence
 //ff:what TestDuplicateDocDiags — a document name declared again in the same package is TGV-031 at the later document
 package registry
 
 import (
 	"testing"
 
-	"github.com/toulminhq/tangocore/go/pkg/ast"
-	"github.com/toulminhq/tangocore/go/pkg/diag"
+	"github.com/tangine/tangcore/go/pkg/ast"
+	"github.com/tangine/tangcore/go/pkg/diag"
 )
 
 func TestDuplicateDocDiags(t *testing.T) {
-	p := &tangoPackage{Docs: []*packageDoc{
+	p := &tangdownPackage{Docs: []*packageDoc{
 		{Path: "app/a.md", AST: &ast.Document{Subject: "order"}},
 		{Path: "app/b.md", AST: &ast.Document{Subject: "pay"}},
 		{Path: "app/c.md", AST: &ast.Document{Subject: "order"}},

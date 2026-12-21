@@ -1,8 +1,8 @@
-//ff:type feature=tango type=model
+//ff:type feature=tangdown type=model
 //ff:what Doc — the in-memory TANGEUL container (AST + Source Text + Block tiling)
 package doc
 
-import "github.com/toulminhq/tangocore/go/pkg/ast"
+import "github.com/tangine/tangcore/go/pkg/ast"
 
 // Doc is the in-memory representation of a TANGEUL stream: the parsed AST graph
 // (the existing toolchain's input, kept unmodified per README contract §2), the

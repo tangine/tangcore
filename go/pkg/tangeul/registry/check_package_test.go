@@ -1,4 +1,4 @@
-//ff:func feature=tango type=validator control=iteration dimension=1
+//ff:func feature=tangdown type=validator control=iteration dimension=1
 //ff:what TestCheckPackage — CheckPackage returns the documents read with the diagnostics, and none for an unreadable or unresolvable directory
 package registry
 
@@ -7,7 +7,7 @@ import (
 	"path/filepath"
 	"testing"
 
-	"github.com/toulminhq/tangocore/go/pkg/diag"
+	"github.com/tangine/tangcore/go/pkg/diag"
 )
 
 func TestCheckPackage(t *testing.T) {

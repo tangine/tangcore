@@ -38,8 +38,8 @@ export interface NamedImport {
 
 /**
  * SourceFile is one parsed .ts file with the facts the package rules read.
- * toulminNames maps a local name to the toulmin export it imports;
- * toulminSpaces holds the local names of import * as q from "toulmin".
+ * tangineNames maps a local name to the tangine export it imports;
+ * tangineSpaces holds the local names of import * as q from "tangine".
  */
 export interface SourceFile {
   path: string;
@@ -47,16 +47,16 @@ export interface SourceFile {
   sf: ts.SourceFile;
   imports: ImportRef[];
   named: Map<string, NamedImport>;
-  toulminNames: Map<string, string>;
-  toulminSpaces: Set<string>;
+  tangineNames: Map<string, string>;
+  tangineSpaces: Set<string>;
   topNames: TopName[];
   funcs: Map<string, TopFunc>;
   consts: Map<string, ts.Expression>;
   funcsVar?: ts.VariableDeclaration;
 }
 
-/** toulminModule is the module specifier of the toulmin TypeScript port. */
-export const toulminModule = "toulmin";
+/** tangineModule is the module specifier of the tangine TypeScript port. */
+export const tangineModule = "tangine";
 
 /** parseSource parses text (file path) with the TypeScript compiler API; the second result lists its syntax errors. */
 export function parseSource(path: string, text: string): [ts.SourceFile, ts.DiagnosticWithLocation[]] {
@@ -113,7 +113,7 @@ function stringOf(e: ts.Expression | undefined): string | undefined {
 /** readSource collects the facts of the parsed file sf (file path, source text). */
 export function readSource(path: string, text: string, sf: ts.SourceFile): SourceFile {
   const f: SourceFile = {
-    path, text, sf, imports: [], named: new Map(), toulminNames: new Map(), toulminSpaces: new Set(),
+    path, text, sf, imports: [], named: new Map(), tangineNames: new Map(), tangineSpaces: new Set(),
     topNames: [], funcs: new Map(), consts: new Map(),
   };
   const localExports = new Set<string>();
@@ -152,13 +152,13 @@ function readImportClause(f: SourceFile, st: ts.ImportDeclaration): void {
   if (spec === undefined || !clause?.namedBindings) return;
   const nb = clause.namedBindings;
   if (ts.isNamespaceImport(nb)) {
-    if (spec === toulminModule) f.toulminSpaces.add(nb.name.text);
+    if (spec === tangineModule) f.tangineSpaces.add(nb.name.text);
     return;
   }
   for (const el of nb.elements) {
     const orig = (el.propertyName ?? el.name).text;
     f.named.set(el.name.text, { spec, orig });
-    if (spec === toulminModule) f.toulminNames.set(el.name.text, orig);
+    if (spec === tangineModule) f.tangineNames.set(el.name.text, orig);
   }
 }
 
@@ -189,25 +189,25 @@ function readTop(f: SourceFile, st: ts.Statement, localExports: Set<string>): vo
   }
 }
 
-/** typeKey keys a type annotation: toulmin.<Name> for a toulmin type under this file's import names, else "?". */
+/** typeKey keys a type annotation: tangine.<Name> for a tangine type under this file's import names, else "?". */
 export function typeKey(f: SourceFile, t: ts.TypeNode | undefined): string {
   if (!t || !ts.isTypeReferenceNode(t) || t.typeArguments) return "?";
   const n = t.typeName;
   if (ts.isIdentifier(n)) {
-    const orig = f.toulminNames.get(n.text);
-    return orig ? "toulmin." + orig : "?";
+    const orig = f.tangineNames.get(n.text);
+    return orig ? "tangine." + orig : "?";
   }
-  return ts.isIdentifier(n.left) && f.toulminSpaces.has(n.left.text) ? "toulmin." + n.right.text : "?";
+  return ts.isIdentifier(n.left) && f.tangineSpaces.has(n.left.text) ? "tangine." + n.right.text : "?";
 }
 
-/** exprKey keys a value expression the same way: toulmin.<Name> or toulmin.<Name>.<Member>, else "?". */
+/** exprKey keys a value expression the same way: tangine.<Name> or tangine.<Name>.<Member>, else "?". */
 export function exprKey(f: SourceFile, e: ts.Expression): string {
   if (ts.isIdentifier(e)) {
-    const orig = f.toulminNames.get(e.text);
-    return orig ? "toulmin." + orig : "?";
+    const orig = f.tangineNames.get(e.text);
+    return orig ? "tangine." + orig : "?";
   }
   if (ts.isPropertyAccessExpression(e)) {
-    if (ts.isIdentifier(e.expression) && f.toulminSpaces.has(e.expression.text)) return "toulmin." + e.name.text;
+    if (ts.isIdentifier(e.expression) && f.tangineSpaces.has(e.expression.text)) return "tangine." + e.name.text;
     const left = exprKey(f, e.expression);
     return left === "?" ? "?" : left + "." + e.name.text;
   }
@@ -218,7 +218,7 @@ function isKeyword(t: ts.TypeNode, k: ts.SyntaxKind): boolean {
   return t.kind === k;
 }
 
-/** returnKind classifies a declared return type as toulmin's signatureKind does, plus the value form. */
+/** returnKind classifies a declared return type as tangine's signatureKind does, plus the value form. */
 function returnKind(t: ts.TypeNode | undefined): Kind | "value" | undefined {
   if (!t) return undefined;
   if (isKeyword(t, ts.SyntaxKind.VoidKeyword)) return "do";
@@ -245,8 +245,8 @@ const neither =
 
 /**
  * hostShape gives the kind of the function d of f from its declared
- * signature alone, as toulmin's registryCheck reads it: two plain
- * parameters typed toulmin Context and Specs, and a rule
+ * signature alone, as tangine's registryCheck reads it: two plain
+ * parameters typed tangine Context and Specs, and a rule
  * ([number, unknown], or the older [boolean, unknown] and
  * [number | boolean, unknown]) or do (void, Promise<void>) return type. A
  * generic function and a function returning a value (unknown, any or a
@@ -257,7 +257,7 @@ export function hostShape(f: SourceFile, d: ts.FunctionDeclaration): { kind?: Ki
   const ps = d.parameters;
   const plain = (p: ts.ParameterDeclaration) => !p.dotDotDotToken && !p.questionToken && !p.initializer && ts.isIdentifier(p.name);
   const params =
-    ps.length === 2 && plain(ps[0]) && plain(ps[1]) && typeKey(f, ps[0].type) === "toulmin.Context" && typeKey(f, ps[1].type) === "toulmin.Specs";
+    ps.length === 2 && plain(ps[0]) && plain(ps[1]) && typeKey(f, ps[0].type) === "tangine.Context" && typeKey(f, ps[1].type) === "tangine.Specs";
   const ret = returnKind(d.type);
   if (!params || ret === undefined) return { reason: neither };
   if (ret === "value") {
@@ -276,16 +276,16 @@ export function constString(f: SourceFile, e: ts.Expression): string | undefined
   return ts.isIdentifier(e) ? stringOf(f.consts.get(e.text)) : undefined;
 }
 
-/** constKind reads e as FuncKind.Rule or FuncKind.Do of toulmin, directly or through a top-level const of f. */
+/** constKind reads e as FuncKind.Rule or FuncKind.Do of tangine, directly or through a top-level const of f. */
 export function constKind(f: SourceFile, e: ts.Expression): Kind | undefined {
   if (ts.isIdentifier(e)) {
     const bound = f.consts.get(e.text);
     return bound && !ts.isIdentifier(bound) ? constKind(f, bound) : undefined;
   }
   switch (exprKey(f, e)) {
-    case "toulmin.FuncKind.Rule":
+    case "tangine.FuncKind.Rule":
       return "rule";
-    case "toulmin.FuncKind.Do":
+    case "tangine.FuncKind.Do":
       return "do";
     default:
       return undefined;

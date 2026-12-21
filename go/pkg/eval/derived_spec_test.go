@@ -1,4 +1,4 @@
-//ff:type feature=tango type=model
+//ff:type feature=tangdown type=model
 //ff:what derivedSpec — minimal test Spec identified only by name
 package eval
 

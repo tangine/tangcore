@@ -1,11 +1,11 @@
-//ff:func feature=tango type=parser control=iteration dimension=1 pattern=error-collection
+//ff:func feature=tangdown type=parser control=iteration dimension=1 pattern=error-collection
 //ff:what ParseSource — parse TANGEUL v0.3 markdown source into a Document
 package parser
 
 import (
 	"strings"
 
-	"github.com/toulminhq/tangocore/go/pkg/ast"
+	"github.com/tangine/tangcore/go/pkg/ast"
 )
 
 // ParseSource parses TANGEUL v0.3 markdown source (src) into an ast.Document.

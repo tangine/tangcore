@@ -1,8 +1,8 @@
-//ff:func feature=tango type=validator control=iteration dimension=1
+//ff:func feature=tangdown type=validator control=iteration dimension=1
 //ff:what checkDuplicateCaseNames — reports repeated `in case of` names
 package validate
 
-import "github.com/toulminhq/tangocore/go/pkg/ast"
+import "github.com/tangine/tangcore/go/pkg/ast"
 
 // checkDuplicateCaseNames reports every case name declared more than once
 // across the document.

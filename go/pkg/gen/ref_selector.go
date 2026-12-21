@@ -1,8 +1,8 @@
-//ff:func feature=tango type=codegen control=sequence
+//ff:func feature=tangdown type=codegen control=sequence
 //ff:what refSelector — renders a Ref as a Go selector (alias-qualified names exported via hostSelector)
 package gen
 
-import "github.com/toulminhq/tangocore/go/pkg/ast"
+import "github.com/tangine/tangcore/go/pkg/ast"
 
 // refSelector renders a Ref as a Go selector: an aliased reference becomes
 // hostSelector's "alias.Name" with the first letter exported (arm.PlaceCup

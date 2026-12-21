@@ -1,13 +1,13 @@
-//ff:func feature=tango type=parser control=sequence
+//ff:func feature=tangdown type=parser control=sequence
 //ff:what applyNodeUsingKo — resolve a node's '<fn> 쓰는' clause to Using ref or (alias-qualified) Checking case
 package ko
 
 import (
 	"strings"
 
-	"github.com/toulminhq/tangocore/go/pkg/diag"
+	"github.com/tangine/tangcore/go/pkg/diag"
 
-	"github.com/toulminhq/tangocore/go/pkg/ast"
+	"github.com/tangine/tangcore/go/pkg/ast"
 )
 
 // applyNodeUsingKo parses the clause before '쓰는' on a node declaration: either

@@ -1,4 +1,4 @@
-//ff:func feature=tango type=util control=iteration dimension=1
+//ff:func feature=tangdown type=util control=iteration dimension=1
 //ff:what TestRenderStmtBlock — single-line and multi-line statements at indent level 0 and 1, with `- ` and `N. ` markers
 package doc
 

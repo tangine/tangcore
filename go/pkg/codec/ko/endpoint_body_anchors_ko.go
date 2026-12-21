@@ -1,4 +1,4 @@
-//ff:func feature=tango type=parser control=iteration dimension=1
+//ff:func feature=tangdown type=parser control=iteration dimension=1
 //ff:what endpointBodyAnchorsKo — dispatch endpoint-body children to {Provides,[ei,sk,si]} slots
 package ko
 
@@ -6,10 +6,10 @@ import (
 	"errors"
 	"fmt"
 
-	"github.com/geul-org/gogeul/pkg/toulmin"
-	"github.com/toulminhq/tangocore/go/pkg/ast"
-	"github.com/toulminhq/tangocore/go/pkg/codec/scan"
-	"github.com/toulminhq/tangocore/go/pkg/tangeul/doc"
+	tangine "github.com/geul-org/gogeul/pkg/toulmin"
+	"github.com/tangine/tangcore/go/pkg/ast"
+	"github.com/tangine/tangcore/go/pkg/codec/scan"
+	"github.com/tangine/tangcore/go/pkg/tangeul/doc"
 )
 
 // endpointBodyAnchorsKo walks an endpoint's non-struck body children — a require
@@ -43,10 +43,10 @@ func endpointBodyAnchorsKo(ep *ast.Endpoint, ei int, children []scan.Item, path 
 			continue
 		case isReq:
 			ep.Requires = append(ep.Requires, req)
-			anchors = append(anchors, doc.Block{Kind: doc.StmtBlock, Span: ch.Span.Doc(), Ref: doc.StmtRef{Sec: toulmin.SectionProvides, Path: []int{ei, 0, len(ep.Requires) - 1}}})
+			anchors = append(anchors, doc.Block{Kind: doc.StmtBlock, Span: ch.Span.Doc(), Ref: doc.StmtRef{Sec: tangine.SectionProvides, Path: []int{ei, 0, len(ep.Requires) - 1}}})
 		default:
 			ep.Execs = append(ep.Execs, exec)
-			anchors = append(anchors, doc.Block{Kind: doc.StmtBlock, Span: ch.Span.Doc(), Ref: doc.StmtRef{Sec: toulmin.SectionProvides, Path: []int{ei, 3, len(ep.Execs) - 1}}})
+			anchors = append(anchors, doc.Block{Kind: doc.StmtBlock, Span: ch.Span.Doc(), Ref: doc.StmtRef{Sec: tangine.SectionProvides, Path: []int{ei, 3, len(ep.Execs) - 1}}})
 		}
 	}
 	return anchors, errors.Join(errs...)

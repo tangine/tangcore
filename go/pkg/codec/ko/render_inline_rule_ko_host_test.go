@@ -1,4 +1,4 @@
-//ff:func feature=tango type=parser control=sequence
+//ff:func feature=tangdown type=parser control=sequence
 //ff:what TestRenderInlineRuleKoHost — a host rule renders '… 쓰는 규칙이다' with optional 기준/근거 modifiers and a {…} rule argument block, re-parses, and rejects an unrenderable argument
 package ko
 
@@ -6,8 +6,8 @@ import (
 	"reflect"
 	"testing"
 
-	"github.com/toulminhq/tangocore/go/pkg/ast"
-	"github.com/toulminhq/tangocore/go/pkg/codec/scan"
+	"github.com/tangine/tangcore/go/pkg/ast"
+	"github.com/tangine/tangcore/go/pkg/codec/scan"
 )
 
 func TestRenderInlineRuleKoHost(t *testing.T) {

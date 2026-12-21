@@ -1,4 +1,4 @@
-//ff:func feature=tango type=codegen control=sequence
+//ff:func feature=tangdown type=codegen control=sequence
 //ff:what TestRenderStringListDef — a string list renders as a quoted NewStringListSpec var and reports its Spec ident
 package gen
 
@@ -6,13 +6,13 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/toulminhq/tangocore/go/pkg/ast"
+	"github.com/tangine/tangcore/go/pkg/ast"
 )
 
 func TestRenderStringListDef(t *testing.T) {
 	var w strings.Builder
 	info := renderStringListDef(&w, ast.Definition{Name: "allowed domains", Kind: ast.StringListDef}, []string{`a"b`, "c"})
-	want := "var allowedDomainsSpec = toulmin.NewStringListSpec(\"allowed domains\", []string{\"a\\\"b\", \"c\"})\n\n"
+	want := "var allowedDomainsSpec = tangine.NewStringListSpec(\"allowed domains\", []string{\"a\\\"b\", \"c\"})\n\n"
 	if w.String() != want {
 		t.Fatalf("rendered:\n%q\nwant:\n%q", w.String(), want)
 	}

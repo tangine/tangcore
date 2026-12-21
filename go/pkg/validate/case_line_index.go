@@ -1,8 +1,8 @@
-//ff:func feature=tango type=validator control=iteration dimension=1
+//ff:func feature=tangdown type=validator control=iteration dimension=1
 //ff:what caseLineIndex — maps each case name to its declared name span
 package validate
 
-import "github.com/toulminhq/tangocore/go/pkg/ast"
+import "github.com/tangine/tangcore/go/pkg/ast"
 
 // caseLineIndex maps every case name in doc to the span of its declared name (its
 // head statement when the name has none).

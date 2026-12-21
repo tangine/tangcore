@@ -1,4 +1,4 @@
-//ff:func feature=tango type=parser control=sequence
+//ff:func feature=tangdown type=parser control=sequence
 //ff:what renderDefinitionKo — render a 정의 entry head (const `는 <v> 을 뜻한다[, 타입 <ref>]` or struct `는 다음을 뜻한다`)
 package ko
 
@@ -6,10 +6,10 @@ import (
 	"encoding/json"
 	"strconv"
 
-	"github.com/toulminhq/tangocore/go/pkg/ast"
+	"github.com/tangine/tangcore/go/pkg/ast"
 )
 
-// renderDefinitionKo renders a tango:정의 entry back to its head form: a struct is the
+// renderDefinitionKo renders a tangdown:정의 entry back to its head form: a struct is the
 // bare "`x` 는 다음을 뜻한다" head (its 가진다 fields render as separate StmtBlocks), while
 // a constant is "`x` 는 <value> 을 뜻한다" (value quoted by renderLiteralKo when needed) plus an optional ", 타입 <ref>" spec clause. The
 // 는(은/는) and 을(을/를) particles are 받침-selected; either allomorph re-parses the same.

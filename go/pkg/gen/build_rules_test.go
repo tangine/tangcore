@@ -1,11 +1,11 @@
-//ff:func feature=tango type=codegen control=sequence
+//ff:func feature=tangdown type=codegen control=sequence
 //ff:what TestBuildRules — tests buildRules for empty, host rules, rule-argument and missing-host-function errors
 package gen
 
 import (
 	"testing"
 
-	"github.com/toulminhq/tangocore/go/pkg/ast"
+	"github.com/tangine/tangcore/go/pkg/ast"
 )
 
 func TestBuildRules(t *testing.T) {

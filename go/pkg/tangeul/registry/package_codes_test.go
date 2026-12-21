@@ -1,4 +1,4 @@
-//ff:func feature=tango type=util control=iteration dimension=1
+//ff:func feature=tangdown type=util control=iteration dimension=1
 //ff:what packageCodes — test-only: the sorted, deduplicated diagnostic codes of a package check of files written under a fresh directory
 package registry
 

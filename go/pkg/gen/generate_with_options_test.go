@@ -1,4 +1,4 @@
-//ff:func feature=tango type=codegen control=sequence
+//ff:func feature=tangdown type=codegen control=sequence
 //ff:what TestGenerateFileDefinitionEmbedsSnapshot — a file definition is embedded as a loaded snapshot, never read at runtime
 package gen
 
@@ -7,7 +7,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/toulminhq/tangocore/go/pkg/ast"
+	"github.com/tangine/tangcore/go/pkg/ast"
 )
 
 func TestGenerateFileDefinitionEmbedsSnapshot(t *testing.T) {
@@ -16,7 +16,7 @@ func TestGenerateFileDefinitionEmbedsSnapshot(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if !strings.Contains(got, `toulmin.NewStringListSpec("domains", []string{"loaded"})`) || strings.Contains(got, "ReadFile") {
+	if !strings.Contains(got, `tangine.NewStringListSpec("domains", []string{"loaded"})`) || strings.Contains(got, "ReadFile") {
 		t.Fatalf("generated snapshot mismatch:\n%s", got)
 	}
 }

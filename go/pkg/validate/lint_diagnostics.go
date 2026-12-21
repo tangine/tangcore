@@ -1,19 +1,19 @@
-//ff:func feature=tango type=validator control=sequence
+//ff:func feature=tangdown type=validator control=sequence
 //ff:what lintDiagnostics — every TGL warning of a Document, in rule order
 package validate
 
 import (
-	"github.com/toulminhq/tangocore/go/internal/check"
-	"github.com/toulminhq/tangocore/go/pkg/ast"
-	"github.com/toulminhq/tangocore/go/pkg/diag"
-	"github.com/toulminhq/toulmin/go/pkg/toulmin"
+	"github.com/tangine/tangcore/go/internal/check"
+	"github.com/tangine/tangcore/go/pkg/ast"
+	"github.com/tangine/tangcore/go/pkg/diag"
+	"github.com/tangine/tangine/go/pkg/tangine"
 )
 
 // lintDiagnostics returns the warnings of doc: unguarded Internal do
 // statements (TGL-001), certainty gates outside (50%, 100%] (TGL-002/003),
 // then time-of-day schedules (TGL-004).
 func lintDiagnostics(doc *ast.Document) diag.List {
-	ctx := toulmin.NewContext()
+	ctx := tangine.NewContext()
 	actions := map[string]any{}
 	ctx.Set("actions", actions)
 	var out diag.List

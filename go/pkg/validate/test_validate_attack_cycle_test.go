@@ -1,4 +1,4 @@
-//ff:func feature=tango type=validator control=sequence
+//ff:func feature=tangdown type=validator control=sequence
 //ff:what TestValidateAttackCycle — mutually attacking nodes form a forbidden defeat cycle
 package validate
 
@@ -6,14 +6,14 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/toulminhq/tangocore/go/pkg/parser"
+	"github.com/tangine/tangcore/go/pkg/parser"
 )
 
 // TestValidateAttackCycle verifies that node `a` attacking `b` while `b`
 // attacks `a` back, within the same case, is rejected as a don't-edge cycle.
 func TestValidateAttackCycle(t *testing.T) {
-	src := "## tango:Subject\n- this document is `t` of `p`\n\n" +
-		"## tango:Cases\n" +
+	src := "## tangdown:Subject\n- this document is `t` of `p`\n\n" +
+		"## tangdown:Cases\n" +
 		"- in case of `x`\n" +
 		"  1. `a` is a general rule\n" +
 		"  2. `b` is a general rule\n" +

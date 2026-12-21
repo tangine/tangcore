@@ -1,4 +1,4 @@
-//ff:func feature=tango type=parser control=iteration dimension=1
+//ff:func feature=tangdown type=parser control=iteration dimension=1
 //ff:what TestFenceMask — tests fenceMask over closed, unclosed, tilde, and length-mismatched fences
 package scan
 
@@ -14,7 +14,7 @@ func TestFenceMask(t *testing.T) {
 		want []bool
 	}{
 		{"no fence", "a\nb\n", []bool{false, false}},
-		{"closed backtick", "a\n```\n## tango:X\n```\nb\n", []bool{false, true, true, true, false}},
+		{"closed backtick", "a\n```\n## tangdown:X\n```\nb\n", []bool{false, true, true, true, false}},
 		{"tilde with info", "~~~md\nx\n~~~\n", []bool{true, true, true}},
 		{"longer opener needs long closer", "````\n```\n````\nz\n", []bool{true, true, true, false}},
 		{"unclosed runs to EOF", "```\nx\ny\n", []bool{true, true, true}},

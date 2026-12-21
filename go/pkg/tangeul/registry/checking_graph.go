@@ -1,4 +1,4 @@
-//ff:type feature=tango type=model
+//ff:type feature=tangdown type=model
 //ff:what checkingGraph — the case-to-case checking graph over every document a package check read
 package registry
 

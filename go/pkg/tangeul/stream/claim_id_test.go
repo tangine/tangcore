@@ -1,4 +1,4 @@
-//ff:func feature=tango type=util control=sequence
+//ff:func feature=tangdown type=util control=sequence
 //ff:what TestClaimID — a fresh nonzero id registers; zero and repeats fail
 package stream
 

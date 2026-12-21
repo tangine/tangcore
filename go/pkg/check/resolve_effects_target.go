@@ -3,7 +3,7 @@
 package check
 
 import (
-	"github.com/toulminhq/tangocore/go/pkg/ast"
+	"github.com/tangine/tangcore/go/pkg/ast"
 )
 
 // resolveEffectsTarget resolves args into a loaded Document and an

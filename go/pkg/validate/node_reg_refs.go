@@ -1,9 +1,9 @@
-//ff:func feature=tango type=util control=iteration dimension=1
+//ff:func feature=tangdown type=util control=iteration dimension=1
 //ff:what nodeRegRefs — identifiers a node's generated registration statement references
 package validate
 
 import (
-	"github.com/toulminhq/tangocore/go/pkg/ast"
+	"github.com/tangine/tangcore/go/pkg/ast"
 )
 
 // nodeRegRefs returns the identifiers the node's `v := g.Rule(fn).With(...)
@@ -23,7 +23,7 @@ func nodeRegRefs(n ast.Node, idx identIndex) []string {
 		refs = append(refs, withIdent(t, idx))
 	}
 	if n.Level != ast.LevelUnset {
-		refs = append(refs, "toulmin")
+		refs = append(refs, "tangine")
 	}
 	return refs
 }

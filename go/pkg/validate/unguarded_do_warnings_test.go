@@ -1,11 +1,11 @@
-//ff:func feature=tango type=validator control=sequence
+//ff:func feature=tangdown type=validator control=sequence
 //ff:what TestUnguardedDoWarnings — tests unguardedDoWarnings for internal-body non-do-skip, once-guarded-skip, unguarded-warning and provides/case exclusion
 package validate
 
 import (
 	"testing"
 
-	"github.com/toulminhq/tangocore/go/pkg/ast"
+	"github.com/tangine/tangcore/go/pkg/ast"
 )
 
 func TestUnguardedDoWarnings(t *testing.T) {
@@ -39,8 +39,8 @@ func TestUnguardedDoWarnings(t *testing.T) {
 		}
 		warnings := unguardedDoWarnings(doc)
 		want := []string{
-			"doc.md:6: warning: internal line 5: do m.send has no once guard and runs on every tango:Internal trigger",
-			"doc.md:9: warning: internal line 8: do fn has no once guard and runs on every tango:Internal trigger",
+			"doc.md:6: warning: internal line 5: do m.send has no once guard and runs on every tangdown:Internal trigger",
+			"doc.md:9: warning: internal line 8: do fn has no once guard and runs on every tangdown:Internal trigger",
 		}
 		if len(warnings) != 2 || warnings[0].Error() != want[0] || warnings[1].Error() != want[1] {
 			t.Fatalf("warnings = %q, want %q", warnings, want)

@@ -1,22 +1,22 @@
-//ff:func feature=tango type=util control=iteration dimension=1
+//ff:func feature=tangdown type=util control=iteration dimension=1
 //ff:what TestGateOpRoundTrip — Certainty.Op↔GateOp for all 4 ops, roundtrip, unknown errors
 package codebook
 
 import (
 	"testing"
 
-	"github.com/geul-org/gogeul/pkg/toulmin"
+	tangine "github.com/geul-org/gogeul/pkg/toulmin"
 )
 
 func TestGateOpRoundTrip(t *testing.T) {
 	cases := []struct {
 		op   string
-		gate toulmin.GateOp
+		gate tangine.GateOp
 	}{
-		{"at least", toulmin.GateAtLeast},
-		{"above", toulmin.GateAbove},
-		{"less than", toulmin.GateLessThan},
-		{"at most", toulmin.GateAtMost},
+		{"at least", tangine.GateAtLeast},
+		{"above", tangine.GateAbove},
+		{"less than", tangine.GateLessThan},
+		{"at most", tangine.GateAtMost},
 	}
 	for _, c := range cases {
 		gate, err := GateOpFromAST(c.op)
@@ -31,7 +31,7 @@ func TestGateOpRoundTrip(t *testing.T) {
 	if _, err := GateOpFromAST("maybe"); err == nil {
 		t.Error("GateOpFromAST(unknown): expected error")
 	}
-	if _, err := GateOpToAST(toulmin.GateOp(99)); err == nil {
+	if _, err := GateOpToAST(tangine.GateOp(99)); err == nil {
 		t.Error("GateOpToAST(unknown): expected error")
 	}
 }

@@ -1,11 +1,11 @@
-//ff:func feature=tango type=util control=iteration dimension=1
+//ff:func feature=tangdown type=util control=iteration dimension=1
 //ff:what TestFindRel — an empty slice, a matching predicate, and no match after a full scan
 package stream
 
 import (
 	"testing"
 
-	"github.com/geul-org/gogeul/pkg/toulmin"
+	tangine "github.com/geul-org/gogeul/pkg/toulmin"
 )
 
 // TestFindRel covers findRel's loop with zero iterations, a match found
@@ -13,29 +13,29 @@ import (
 func TestFindRel(t *testing.T) {
 	cases := []struct {
 		name   string
-		rel    []toulmin.EdgePacket
-		prop   toulmin.PropCode
-		want   toulmin.EdgePacket
+		rel    []tangine.EdgePacket
+		prop   tangine.PropCode
+		want   tangine.EdgePacket
 		wantOK bool
 	}{
-		{name: "empty", rel: nil, prop: toulmin.PropDo, wantOK: false},
+		{name: "empty", rel: nil, prop: tangine.PropDo, wantOK: false},
 		{
 			name: "matchSecond",
-			rel: []toulmin.EdgePacket{
-				{Prop: toulmin.PropRequires},
-				{Prop: toulmin.PropDo, Src: 3},
+			rel: []tangine.EdgePacket{
+				{Prop: tangine.PropRequires},
+				{Prop: tangine.PropDo, Src: 3},
 			},
-			prop:   toulmin.PropDo,
-			want:   toulmin.EdgePacket{Prop: toulmin.PropDo, Src: 3},
+			prop:   tangine.PropDo,
+			want:   tangine.EdgePacket{Prop: tangine.PropDo, Src: 3},
 			wantOK: true,
 		},
 		{
 			name: "noMatch",
-			rel: []toulmin.EdgePacket{
-				{Prop: toulmin.PropRequires},
-				{Prop: toulmin.PropUndo},
+			rel: []tangine.EdgePacket{
+				{Prop: tangine.PropRequires},
+				{Prop: tangine.PropUndo},
 			},
-			prop:   toulmin.PropDo,
+			prop:   tangine.PropDo,
 			wantOK: false,
 		},
 	}

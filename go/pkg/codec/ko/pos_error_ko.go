@@ -1,4 +1,4 @@
-//ff:type feature=tango type=parser
+//ff:type feature=tangdown type=parser
 //ff:what posErrorKo — a KO parse diagnostic carrying its file path and 1-based line
 package ko
 

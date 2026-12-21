@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { run } from "../src/main.js";
 
-/** call runs tango on args and gives the exit status with stdout and stderr. */
+/** call runs tangdown on args and gives the exit status with stdout and stderr. */
 function call(...args: string[]): { code: number; out: string; err: string } {
   let out = "";
   let err = "";
@@ -79,16 +79,16 @@ describe("exit status", () => {
     const r = call("check", "custom", "a", "b");
     expect(r.code).toBe(2);
     expect(r.out).toBe("");
-    expect(r.err).toMatch(/^Error: accepts at most 1 arg\(s\), received 2\nUsage:\n  tango check custom \[PATH\]\n$/);
+    expect(r.err).toMatch(/^Error: accepts at most 1 arg\(s\), received 2\nUsage:\n  tangdown check custom \[PATH\]\n$/);
   });
 
   it("is 2 for an unknown command", () => {
     const r = call("lint");
     expect(r.code).toBe(2);
-    expect(r.err).toMatch(/^Error: unknown command "lint" for "tango"\n/);
+    expect(r.err).toMatch(/^Error: unknown command "lint" for "tangdown"\n/);
     const s = call("check", "go");
     expect(s.code).toBe(2);
-    expect(s.err).toMatch(/^Error: unknown command "go" for "tango check"\n/);
+    expect(s.err).toMatch(/^Error: unknown command "go" for "tangdown check"\n/);
   });
 
   it("is 2 for an unknown flag", () => {
@@ -99,10 +99,10 @@ describe("exit status", () => {
 
   it("is 0 for help and for a command without its subcommand", () => {
     expect(call().code).toBe(0);
-    expect(call().out).toMatch(/^Usage:\n  tango \[command\]/);
-    expect(call("check").out).toMatch(/^Usage:\n  tango check \[command\]/);
+    expect(call().out).toMatch(/^Usage:\n  tangdown \[command\]/);
+    expect(call("check").out).toMatch(/^Usage:\n  tangdown check \[command\]/);
     const h = call("check", "custom", "--help");
     expect(h.code).toBe(0);
-    expect(h.out).toMatch(/tango check custom \[PATH\]\n$/);
+    expect(h.out).toMatch(/tangdown check custom \[PATH\]\n$/);
   });
 });

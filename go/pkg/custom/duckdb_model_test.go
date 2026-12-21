@@ -10,14 +10,14 @@ import (
 
 func TestDuckDBModel(t *testing.T) {
 	root := writeTree(t, map[string]string{
-		"go.mod":                "module github.com/toulminhq/tangomodel/go\n",
+		"go.mod":                "module github.com/tangine/tangmodel/go\n",
 		"duckdb/go.mod":         "module " + duckDBModule + "\n",
 		"duckdb/read.go":        "package duckdb\nimport \"database/sql\"\nimport driver \"" + duckDBDriver + "\"\n",
 		"duckdb/wrong.go":       "package duckdb\nimport _ \"github.com/lib/pq\"\n",
 		"duckdb/helper/q.go":    "package helper\nimport _ \"database/sql\"\n",
 		"duckdb/interface.yaml": "canonical_queries: []\n",
 		"cache/cache.go":        "package cache\nimport _ \"" + duckDBModule + "\"\n",
-		"other/other.go":        "package other\nimport _ \"github.com/toulminhq/tangomodel/go/cache\"\n",
+		"other/other.go":        "package other\nimport _ \"github.com/tangine/tangmodel/go/cache\"\n",
 		"session/session.go":    "package session\nimport _ \"" + duckDBDriver + "\"\n",
 	})
 	_, diags := ParseDir(root)

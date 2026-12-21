@@ -1,4 +1,4 @@
-//ff:func feature=tango type=parser control=iteration dimension=1
+//ff:func feature=tangdown type=parser control=iteration dimension=1
 //ff:what TestParseArgObjectKo — empty, flat, nested and kebab-keyed objects, rest handoff, and the malformed-object errors
 package ko
 
@@ -6,7 +6,7 @@ import (
 	"reflect"
 	"testing"
 
-	"github.com/toulminhq/tangocore/go/pkg/ast"
+	"github.com/tangine/tangcore/go/pkg/ast"
 )
 
 // TestParseArgObjectKo checks that parseArgObjectKo reads '{}' (nil fields), a

@@ -1,11 +1,11 @@
-//ff:func feature=tango type=validator control=iteration dimension=1
+//ff:func feature=tangdown type=validator control=iteration dimension=1
 //ff:what TestCheckCaseExecs — every do/undo/run held by a case is rejected at its line; a judging-only case passes
 package validate
 
 import (
 	"testing"
 
-	"github.com/toulminhq/tangocore/go/pkg/ast"
+	"github.com/tangine/tangcore/go/pkg/ast"
 )
 
 func TestCheckCaseExecs(t *testing.T) {

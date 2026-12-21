@@ -1,4 +1,4 @@
-//ff:func feature=tango type=parser control=sequence
+//ff:func feature=tangdown type=parser control=sequence
 //ff:what TestParseNodeMods — with and grounded clauses parse in order; a broken clause of either is an error
 package parser
 

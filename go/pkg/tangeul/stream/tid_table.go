@@ -1,9 +1,9 @@
-//ff:type feature=tango type=model
+//ff:type feature=tangdown type=model
 //ff:what tidTable — declaration-order TIDs of primary entities plus name lookups for references
 package stream
 
 import (
-	"github.com/geul-org/gogeul/pkg/toulmin"
+	tangine "github.com/geul-org/gogeul/pkg/toulmin"
 )
 
 // tidTable is the pass-1 result: every primary (referenceable) entity's
@@ -15,9 +15,9 @@ import (
 // primaryEnd is one past the highest primary TID, the base for auxiliary node
 // TIDs. TIDs are issued in stream (declaration) order so §7.2 holds.
 type tidTable struct {
-	byRef       map[string]toulmin.TID
-	aliasByName map[string]toulmin.TID
-	caseByName  map[string]toulmin.TID
-	nodeByCase  map[string]toulmin.TID
-	primaryEnd  toulmin.TID
+	byRef       map[string]tangine.TID
+	aliasByName map[string]tangine.TID
+	caseByName  map[string]tangine.TID
+	nodeByCase  map[string]tangine.TID
+	primaryEnd  tangine.TID
 }

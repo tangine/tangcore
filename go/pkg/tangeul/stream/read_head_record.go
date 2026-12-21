@@ -1,11 +1,11 @@
-//ff:func feature=tango type=util control=selection
+//ff:func feature=tangdown type=util control=selection
 //ff:what readHeadRecord — apply one HEAD Meta record (SPEC-VERSION, PROFILE, DEFAULT-LANGUAGE)
 package stream
 
 import (
 	"fmt"
 
-	"github.com/geul-org/gogeul/pkg/toulmin"
+	tangine "github.com/geul-org/gogeul/pkg/toulmin"
 
 	"github.com/geul-org/gogeul/pkg/core"
 )
@@ -26,7 +26,7 @@ func readHeadRecord(h *headInfo, r core.Record) error {
 		if err != nil {
 			return err
 		}
-		return toulmin.CheckProfile(s)
+		return tangine.CheckProfile(s)
 	case core.MetaDefaultLanguage:
 		s, err := metaText(r, core.CodecLanguageBCP47Even)
 		h.locale = s

@@ -1,14 +1,14 @@
-//ff:func feature=tango type=parser control=sequence
+//ff:func feature=tangdown type=parser control=sequence
 //ff:what TestSectionAnchors — Rules dispatches to collectRuleAnchors, everything else to collectItemAnchors
 package en
 
 import (
 	"testing"
 
-	"github.com/geul-org/gogeul/pkg/toulmin"
+	tangine "github.com/geul-org/gogeul/pkg/toulmin"
 
-	"github.com/toulminhq/tangocore/go/pkg/codec/scan"
-	"github.com/toulminhq/tangocore/go/pkg/tangeul/doc"
+	"github.com/tangine/tangcore/go/pkg/codec/scan"
+	"github.com/tangine/tangcore/go/pkg/tangeul/doc"
 )
 
 // TestSectionAnchors distinguishes the two dispatch targets by their differing
@@ -25,9 +25,9 @@ func TestSectionAnchors(t *testing.T) {
 		t.Fatalf("ScanItems = %d items, want 1", len(items))
 	}
 	headSpan := items[0].Span.Doc()
-	refByLine := map[int]doc.StmtRef{1: {Sec: toulmin.SectionRules, Path: []int{0}}}
+	refByLine := map[int]doc.StmtRef{1: {Sec: tangine.SectionRules, Path: []int{0}}}
 
-	rulesAnchors, err := sectionAnchors(items, toulmin.SectionRules, refByLine)
+	rulesAnchors, err := sectionAnchors(items, tangine.SectionRules, refByLine)
 	if err != nil {
 		t.Fatalf("sectionAnchors(Rules): %v", err)
 	}
@@ -36,10 +36,10 @@ func TestSectionAnchors(t *testing.T) {
 	}
 
 	refByLine = map[int]doc.StmtRef{
-		1: {Sec: toulmin.SectionCases, Path: []int{0}},
-		2: {Sec: toulmin.SectionCases, Path: []int{0, 1, 0}},
+		1: {Sec: tangine.SectionCases, Path: []int{0}},
+		2: {Sec: tangine.SectionCases, Path: []int{0, 1, 0}},
 	}
-	itemAnchors, err := sectionAnchors(items, toulmin.SectionCases, refByLine)
+	itemAnchors, err := sectionAnchors(items, tangine.SectionCases, refByLine)
 	if err != nil {
 		t.Fatalf("sectionAnchors(Cases): %v", err)
 	}

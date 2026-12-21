@@ -1,4 +1,4 @@
-//ff:func feature=tango type=parser control=sequence
+//ff:func feature=tangdown type=parser control=sequence
 //ff:what TestHasFinalKo — only a word token equal to one of the finals counts
 package ko
 

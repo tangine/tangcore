@@ -7,15 +7,15 @@ import (
 	"os"
 	"path/filepath"
 
-	"github.com/toulminhq/toulmin/go/pkg/toulmin"
+	"github.com/tangine/tangine/go/pkg/tangine"
 )
 
-func WriteTranslation(ctx toulmin.Context, b toulmin.Backing) error {
-	files, err := toulmin.Arg[map[string][]byte](ctx, b, "files")
+func WriteTranslation(ctx tangine.Context, b tangine.Backing) error {
+	files, err := tangine.Arg[map[string][]byte](ctx, b, "files")
 	if err != nil {
 		return err
 	}
-	out, err := toulmin.OptArg[string](ctx, b, "out")
+	out, err := tangine.OptArg[string](ctx, b, "out")
 	if err != nil {
 		return err
 	}

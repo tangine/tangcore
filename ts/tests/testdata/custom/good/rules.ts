@@ -1,4 +1,4 @@
-import * as t from "toulmin";
+import * as t from "tangine";
 
 function score(n: number): number {
   return n > 3 ? 1 : -1;

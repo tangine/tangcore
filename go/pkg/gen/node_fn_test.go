@@ -1,11 +1,11 @@
-//ff:func feature=tango type=codegen control=iteration dimension=1
+//ff:func feature=tangdown type=codegen control=iteration dimension=1
 //ff:what TestNodeFn — tests nodeFn for using-ref (its selector), checking-wrapper-hit, checking-wrapper-miss, and plain-name branches
 package gen
 
 import (
 	"testing"
 
-	"github.com/toulminhq/tangocore/go/pkg/ast"
+	"github.com/tangine/tangcore/go/pkg/ast"
 )
 
 func TestNodeFn(t *testing.T) {

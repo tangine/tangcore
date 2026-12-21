@@ -1,4 +1,4 @@
-//ff:func feature=tango type=parser control=sequence
+//ff:func feature=tangdown type=parser control=sequence
 //ff:what TestParseCertaintyClauseFraction — a fractional certainty percent is a number error
 package parser
 
@@ -6,7 +6,7 @@ import (
 	"errors"
 	"testing"
 
-	"github.com/toulminhq/tangocore/go/pkg/diag"
+	"github.com/tangine/tangcore/go/pkg/diag"
 )
 
 // TestParseCertaintyClauseFraction covers parseCertaintyClause's

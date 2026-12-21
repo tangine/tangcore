@@ -1,11 +1,11 @@
-//ff:func feature=tango type=validator control=selection
+//ff:func feature=tangdown type=validator control=selection
 //ff:what armUndoExec — arms a node on do, or reports missing-do on undo
 package validate
 
 import (
-	"github.com/toulminhq/tangocore/go/internal/check"
-	"github.com/toulminhq/tangocore/go/pkg/ast"
-	"github.com/toulminhq/tangocore/go/pkg/diag"
+	"github.com/tangine/tangcore/go/internal/check"
+	"github.com/tangine/tangcore/go/pkg/ast"
+	"github.com/tangine/tangcore/go/pkg/diag"
 )
 
 // armUndoExec updates armed for a do exec, or (for an undo exec) returns an

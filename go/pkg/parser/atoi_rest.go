@@ -1,11 +1,11 @@
-//ff:func feature=tango type=parser control=sequence
+//ff:func feature=tangdown type=parser control=sequence
 //ff:what atoiRest — parse a leading integer of known width and return the rest
 package parser
 
 import (
 	"strconv"
 
-	"github.com/toulminhq/tangocore/go/pkg/diag"
+	"github.com/tangine/tangcore/go/pkg/diag"
 )
 
 // atoiRest parses the first width bytes of s as an integer and returns the

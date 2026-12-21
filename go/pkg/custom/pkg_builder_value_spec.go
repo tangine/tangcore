@@ -6,7 +6,7 @@ import "go/ast"
 
 // valueSpec declares every name of a var or const spec. The first
 // package-level name Funcs is kept with its own initializer (nil when the
-// spec has none for it, as in var Funcs toulmin.Registry or
+// spec has none for it, as in var Funcs tangine.Registry or
 // var a, Funcs = f()); finish reads it.
 func (b *pkgBuilder) valueSpec(f goFile, s *ast.ValueSpec) {
 	for i, id := range s.Names {

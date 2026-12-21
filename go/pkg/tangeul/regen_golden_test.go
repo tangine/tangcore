@@ -1,4 +1,4 @@
-//ff:func feature=tango type=util control=sequence
+//ff:func feature=tangdown type=util control=sequence
 //ff:what regenGolden — (re)write one golden .geul under update, then verify its reload AST
 package tangeul
 
@@ -6,7 +6,7 @@ import (
 	"path/filepath"
 	"testing"
 
-	"github.com/toulminhq/tangocore/go/pkg/parser"
+	"github.com/tangine/tangcore/go/pkg/parser"
 )
 
 // regenGolden handles one fixture for TestGoldenRegen: it parses the .md and

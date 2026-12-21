@@ -1,12 +1,12 @@
-//ff:func feature=tango type=parser control=iteration dimension=1
+//ff:func feature=tangdown type=parser control=iteration dimension=1
 //ff:what TestFieldItemKo — a field takes a type word or a backtick reference; an unclosed delimiter, no 가진다, or a broken form is an error
 package ko
 
 import (
 	"testing"
 
-	"github.com/toulminhq/tangocore/go/pkg/codec/scan"
-	"github.com/toulminhq/tangocore/go/pkg/diag"
+	"github.com/tangine/tangcore/go/pkg/codec/scan"
+	"github.com/tangine/tangcore/go/pkg/diag"
 )
 
 func TestFieldItemKo(t *testing.T) {

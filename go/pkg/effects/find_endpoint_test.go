@@ -1,11 +1,11 @@
-//ff:func feature=tango type=analyzer control=sequence
+//ff:func feature=tangdown type=analyzer control=sequence
 //ff:what TestFindEndpoint — tests findEndpoint for found, not-found, and empty-provides branches
 package effects
 
 import (
 	"testing"
 
-	"github.com/toulminhq/tangocore/go/pkg/ast"
+	"github.com/tangine/tangcore/go/pkg/ast"
 )
 
 func TestFindEndpoint(t *testing.T) {

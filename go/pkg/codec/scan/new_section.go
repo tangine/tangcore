@@ -1,8 +1,8 @@
-//ff:func feature=tango type=parser control=sequence
+//ff:func feature=tangdown type=parser control=sequence
 //ff:what newSection — build the Section headed at lines[i] and return the index after it
 package scan
 
-// newSection builds the `## tango:<name>` Section whose header is lines[i]: its
+// newSection builds the `## tangdown:<name>` Section whose header is lines[i]: its
 // content runs to the next unfenced heading (sectionEnd). It returns the
 // section and the index to resume scanning from.
 func newSection(lines []Line, fenced []bool, i int, name string) (Section, int) {

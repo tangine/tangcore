@@ -1,4 +1,4 @@
-//ff:func feature=tango type=codegen control=sequence dimension=1
+//ff:func feature=tangdown type=codegen control=sequence dimension=1
 //ff:what TestRenderEndpointCheck — tests renderEndpointCheck emits the check-endpoint function with guard and checks
 package gen
 
@@ -12,10 +12,10 @@ func TestRenderEndpointCheck(t *testing.T) {
 		var w strings.Builder
 		renderEndpointCheck(&w, "CheckOrder", []string{"amount"}, []string{"caseA"})
 		out := w.String()
-		if !strings.Contains(out, "func CheckOrder(ctx toulmin.Context) ([]toulmin.EvalResult, error) {") {
+		if !strings.Contains(out, "func CheckOrder(ctx tangine.Context) ([]tangine.EvalResult, error) {") {
 			t.Errorf("missing function signature: %q", out)
 		}
-		if !strings.Contains(out, "tango.Required(ctx,") {
+		if !strings.Contains(out, "tangdown.Required(ctx,") {
 			t.Errorf("missing required guard: %q", out)
 		}
 		if !strings.Contains(out, "caseAGraph.EvaluateTrace(ctx)") {
@@ -27,10 +27,10 @@ func TestRenderEndpointCheck(t *testing.T) {
 		var w strings.Builder
 		renderEndpointCheck(&w, "CheckPlain", nil, nil)
 		out := w.String()
-		if !strings.Contains(out, "func CheckPlain(ctx toulmin.Context) ([]toulmin.EvalResult, error) {") {
+		if !strings.Contains(out, "func CheckPlain(ctx tangine.Context) ([]tangine.EvalResult, error) {") {
 			t.Errorf("missing function signature: %q", out)
 		}
-		if strings.Contains(out, "tango.Required") {
+		if strings.Contains(out, "tangdown.Required") {
 			t.Errorf("unexpected required guard: %q", out)
 		}
 	})

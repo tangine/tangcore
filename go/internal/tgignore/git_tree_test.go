@@ -1,4 +1,4 @@
-//ff:func feature=tango type=util control=sequence
+//ff:func feature=tangdown type=util control=sequence
 //ff:what gitTree — the file tree of the git parity test (paths relative to its root)
 package tgignore
 

@@ -1,4 +1,4 @@
-//ff:func feature=tango type=util control=iteration dimension=1
+//ff:func feature=tangdown type=util control=iteration dimension=1
 //ff:what TestTrimIgnoreTrailingSpaces — trailing spaces go, a backslash-escaped one stays
 package tgignore
 

@@ -1,4 +1,4 @@
-//ff:func feature=tango type=parser control=selection
+//ff:func feature=tangdown type=parser control=selection
 //ff:what takeJSONScalar — decode one leading JSON scalar (string, number, true/false, null) with encoding/json
 package parser
 
@@ -7,8 +7,8 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/toulminhq/tangocore/go/pkg/ast"
-	"github.com/toulminhq/tangocore/go/pkg/diag"
+	"github.com/tangine/tangcore/go/pkg/ast"
+	"github.com/tangine/tangcore/go/pkg/diag"
 )
 
 // takeJSONScalar decodes the JSON scalar at the start of s with encoding/json

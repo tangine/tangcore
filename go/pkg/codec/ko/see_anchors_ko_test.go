@@ -1,14 +1,14 @@
-//ff:func feature=tango type=parser control=sequence
+//ff:func feature=tangdown type=parser control=sequence
 //ff:what TestSeeAnchorsKo — struck item skipped, non-struck indices count only parsed sees, parse error propagated
 package ko
 
 import (
 	"testing"
 
-	"github.com/geul-org/gogeul/pkg/toulmin"
+	tangine "github.com/geul-org/gogeul/pkg/toulmin"
 
-	"github.com/toulminhq/tangocore/go/pkg/ast"
-	"github.com/toulminhq/tangocore/go/pkg/codec/scan"
+	"github.com/tangine/tangcore/go/pkg/ast"
+	"github.com/tangine/tangcore/go/pkg/codec/scan"
 )
 
 func TestSeeAnchorsKo(t *testing.T) {
@@ -29,7 +29,7 @@ func TestSeeAnchorsKo(t *testing.T) {
 		if len(anchors) != 2 {
 			t.Fatalf("anchors = %+v", anchors)
 		}
-		if anchors[0].Ref.Sec != toulmin.SectionSee || len(anchors[0].Ref.Path) != 1 || anchors[0].Ref.Path[0] != 0 {
+		if anchors[0].Ref.Sec != tangine.SectionSee || len(anchors[0].Ref.Path) != 1 || anchors[0].Ref.Path[0] != 0 {
 			t.Fatalf("anchors[0].Ref = %+v", anchors[0].Ref)
 		}
 		if anchors[1].Ref.Path[0] != 1 {

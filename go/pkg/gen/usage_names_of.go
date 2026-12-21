@@ -1,4 +1,4 @@
-//ff:func feature=tango type=analyzer control=sequence
+//ff:func feature=tangdown type=analyzer control=sequence
 //ff:what usageNamesOf — reads the in/out names of a Usage expression (string literal or + of literals)
 package gen
 

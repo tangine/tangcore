@@ -1,11 +1,11 @@
-//ff:func feature=tango type=validator control=iteration dimension=1
+//ff:func feature=tangdown type=validator control=iteration dimension=1
 //ff:what checkAttackCycle — validate default and opt-in attack graphs independently
 package validate
 
 import (
 	"fmt"
 
-	"github.com/toulminhq/tangocore/go/pkg/ast"
+	"github.com/tangine/tangcore/go/pkg/ast"
 )
 
 // Only explicitly enabled internal rebuttal cycles may pass.

@@ -1,4 +1,4 @@
-//ff:func feature=tango type=parser control=sequence
+//ff:func feature=tangdown type=parser control=sequence
 //ff:what stmtPos — the Col, EndLine and EndCol of the statement an item holds (its whole text on its line)
 package parser
 

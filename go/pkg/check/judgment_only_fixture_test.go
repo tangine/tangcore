@@ -1,5 +1,5 @@
 //ff:func feature=check type=test control=sequence
-//ff:what judgmentOnlyFixture — read a corpus document, require `tango encode` to refuse its provides do statements, return its judgment-only part
+//ff:what judgmentOnlyFixture — read a corpus document, require `tangdown encode` to refuse its provides do statements, return its judgment-only part
 package check
 
 import (
@@ -11,7 +11,7 @@ import (
 )
 
 // judgmentOnlyFixture reads the document at path, whose provides body holds do
-// statements, and runs `tango encode` on a copy of it: the .geul stream has no
+// statements, and runs `tangdown encode` on a copy of it: the .geul stream has no
 // slot for a provides do statement yet, so the command must fail with the
 // stream's explicit error naming endpoint. It returns the document's
 // judgment-only part (judgmentOnlySource), which does round-trip.

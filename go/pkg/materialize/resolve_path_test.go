@@ -1,4 +1,4 @@
-//ff:func feature=tango type=engine control=sequence
+//ff:func feature=tangdown type=engine control=sequence
 //ff:what TestResolvePath — absolute paths are cleaned, relative ones join the document directory or fail without one
 package materialize
 

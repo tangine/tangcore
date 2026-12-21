@@ -1,4 +1,4 @@
-"""Output form, order and exit codes (Go tangocli check custom tests)."""
+"""Output form, order and exit codes (Go tangdowncli check custom tests)."""
 from __future__ import annotations
 
 import io
@@ -9,10 +9,10 @@ import sys
 import pytest
 
 from conftest import GOOD_PAY, write_tree
-from tango import cli
-from tango.custom.diagnostic import Diagnostic, sort_diagnostics
+from tangdown import cli
+from tangdown.custom.diagnostic import Diagnostic, sort_diagnostics
 
-TANGOSTD_PY = os.path.expanduser("~/6-github/toulminhq/tangostd/py")
+TANGSTD_PY = os.path.expanduser("~/6-github/tangine/tangstd/py")
 
 
 def run(args, cwd=None):
@@ -92,7 +92,7 @@ def test_file_path_exit_1(tmp_path):
 @pytest.mark.parametrize("args,msg", [
     (["check", "custom", "a", "b"], "Error: accepts at most 1 arg(s), received 2\n"),
     (["check", "custom", "--strict"], "Error: unknown flag: --strict\n"),
-    (["check", "md"], 'Error: unknown command "md" for "tango check"\n'),
+    (["check", "md"], 'Error: unknown command "md" for "tangdown check"\n'),
     (["gen"], 'Error: expected one input, Python target and output path\n'),
 ])
 def test_usage_errors_exit_2(args, msg):
@@ -105,7 +105,7 @@ def test_usage_errors_exit_2(args, msg):
 def test_help_exit_0():
     code, out, err = run(["check", "custom", "--help"])
     assert (code, err) == (0, "")
-    assert "tango check custom [PATH]" in out
+    assert "tangdown check custom [PATH]" in out
 
 
 def test_internal_error_exit_3(monkeypatch, tmp_path):
@@ -114,19 +114,19 @@ def test_internal_error_exit_3(monkeypatch, tmp_path):
     monkeypatch.setattr(cli, "check_dir", boom)
     code, out, err = run(["check", "custom", str(tmp_path)])
     assert code == 3
-    assert err.startswith("tango: internal error (please report this bug): boom\n")
+    assert err.startswith("tangdown: internal error (please report this bug): boom\n")
 
 
-def test_python_m_tango(tmp_path):
+def test_python_m_tangdown(tmp_path):
     root = write_tree(str(tmp_path), GOOD_PAY)
     src = os.path.join(os.path.dirname(__file__), "..", "src")
-    toulmin = os.path.join(os.path.dirname(__file__), "..", "..", "..", "toulmin", "py", "src")
-    env = {**os.environ, "PYTHONPATH": os.pathsep.join([src, toulmin])}
-    r = subprocess.run([sys.executable, "-m", "tango", "check", "custom", root],
+    tangine = os.path.join(os.path.dirname(__file__), "..", "..", "..", "tangine", "py", "src")
+    env = {**os.environ, "PYTHONPATH": os.pathsep.join([src, tangine])}
+    r = subprocess.run([sys.executable, "-m", "tangdown", "check", "custom", root],
                        capture_output=True, text=True, env=env, timeout=60)
     assert (r.returncode, r.stdout, r.stderr) == (0, "check 0, lint 0\n", "")
 
 
-@pytest.mark.skipif(not os.path.isdir(TANGOSTD_PY), reason="tangostd/py is not checked out")
-def test_tangostd_py_has_no_diagnostics():
-    assert run(["check", "custom", TANGOSTD_PY]) == (0, "check 0, lint 0\n", "")
+@pytest.mark.skipif(not os.path.isdir(TANGSTD_PY), reason="tangstd/py is not checked out")
+def test_tangstd_py_has_no_diagnostics():
+    assert run(["check", "custom", TANGSTD_PY]) == (0, "check 0, lint 0\n", "")

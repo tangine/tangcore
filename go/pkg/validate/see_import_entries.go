@@ -1,14 +1,14 @@
-//ff:func feature=tango type=validator control=iteration dimension=1
+//ff:func feature=tangdown type=validator control=iteration dimension=1
 //ff:what seeImportEntries — the package-scope import identifier of every See alias, owned by the alias
 package validate
 
 import (
 	"fmt"
 
-	"github.com/toulminhq/tangocore/go/pkg/ast"
+	"github.com/tangine/tangcore/go/pkg/ast"
 )
 
-// seeImportEntries lists the import name gen binds for every tango:See alias
+// seeImportEntries lists the import name gen binds for every tangdown:See alias
 // (importName), owned by `See alias "<alias>"` at the declaration line, so a
 // See import that collides with a fixed import, with another See import
 // (alias `error` becomes errorpkg) or with a generated identifier is reported.

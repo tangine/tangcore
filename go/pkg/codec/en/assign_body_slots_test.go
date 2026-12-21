@@ -1,4 +1,4 @@
-//ff:func feature=tango type=parser control=sequence
+//ff:func feature=tangdown type=parser control=sequence
 //ff:what TestAssignBodySlots — assign per-kind run/check slot indices, skipping struck and non-body children
 package en
 
@@ -6,10 +6,10 @@ import (
 	"reflect"
 	"testing"
 
-	"github.com/geul-org/gogeul/pkg/toulmin"
+	tangine "github.com/geul-org/gogeul/pkg/toulmin"
 
-	"github.com/toulminhq/tangocore/go/pkg/codec/scan"
-	"github.com/toulminhq/tangocore/go/pkg/tangeul/doc"
+	"github.com/tangine/tangcore/go/pkg/codec/scan"
+	"github.com/tangine/tangcore/go/pkg/tangeul/doc"
 )
 
 // TestAssignBodySlots covers: a `require` child is not a run/check line and is
@@ -33,25 +33,25 @@ func TestAssignBodySlots(t *testing.T) {
 	refByLine := map[int]doc.StmtRef{}
 	runs := []string{"a", "c"}
 	checks := []string{"b"}
-	if err := assignBodySlots(children, toulmin.SectionProvides, 0, runs, checks, refByLine); err != nil {
+	if err := assignBodySlots(children, tangine.SectionProvides, 0, runs, checks, refByLine); err != nil {
 		t.Fatalf("assignBodySlots: %v", err)
 	}
 	want := map[int]doc.StmtRef{
-		4: {Sec: toulmin.SectionProvides, Path: []int{0, 1, 0}},
-		5: {Sec: toulmin.SectionProvides, Path: []int{0, 2, 0}},
-		6: {Sec: toulmin.SectionProvides, Path: []int{0, 1, 1}},
+		4: {Sec: tangine.SectionProvides, Path: []int{0, 1, 0}},
+		5: {Sec: tangine.SectionProvides, Path: []int{0, 2, 0}},
+		6: {Sec: tangine.SectionProvides, Path: []int{0, 1, 1}},
 	}
 	if !reflect.DeepEqual(refByLine, want) {
 		t.Fatalf("refByLine = %v, want %v", refByLine, want)
 	}
 
 	malformedItems, _ := scan.ScanItems(scan.ScanLines([]byte("- provides `ep`\n  - run oops\n")))
-	if err := assignBodySlots(malformedItems[0].Children, toulmin.SectionProvides, 0, nil, nil, map[int]doc.StmtRef{}); err == nil {
+	if err := assignBodySlots(malformedItems[0].Children, tangine.SectionProvides, 0, nil, nil, map[int]doc.StmtRef{}); err == nil {
 		t.Fatal("assignBodySlots accepted a malformed run line")
 	}
 
 	mismatchedItems, _ := scan.ScanItems(scan.ScanLines([]byte("- provides `ep`\n  - run `wrong`\n")))
-	if err := assignBodySlots(mismatchedItems[0].Children, toulmin.SectionProvides, 0, []string{"right"}, nil, map[int]doc.StmtRef{}); err == nil {
+	if err := assignBodySlots(mismatchedItems[0].Children, tangine.SectionProvides, 0, []string{"right"}, nil, map[int]doc.StmtRef{}); err == nil {
 		t.Fatal("assignBodySlots accepted a run name that disagrees with the AST")
 	}
 }

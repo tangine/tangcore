@@ -1,4 +1,4 @@
-//ff:func feature=tango type=parser control=iteration dimension=1
+//ff:func feature=tangdown type=parser control=iteration dimension=1
 //ff:what parseCertaintyKo — parse a '확신 N% <문턱>' confidence gate into an ast.Certainty
 package ko
 
@@ -6,9 +6,9 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/toulminhq/tangocore/go/pkg/diag"
+	"github.com/tangine/tangcore/go/pkg/diag"
 
-	"github.com/toulminhq/tangocore/go/pkg/ast"
+	"github.com/tangine/tangcore/go/pkg/ast"
 )
 
 // parseCertaintyKo parses the confidence gate "확신 <N>% <문턱>" (e.g.

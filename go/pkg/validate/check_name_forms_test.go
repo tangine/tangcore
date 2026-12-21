@@ -1,11 +1,11 @@
-//ff:func feature=tango type=validator control=sequence
+//ff:func feature=tangdown type=validator control=sequence
 //ff:what TestCheckNameForms — malformed names arriving straight in an AST (NUL, bad UTF-8, tab, empty) are rejected
 package validate
 
 import (
 	"testing"
 
-	"github.com/toulminhq/tangocore/go/pkg/ast"
+	"github.com/tangine/tangcore/go/pkg/ast"
 )
 
 // TestCheckNameForms feeds an AST no parser would produce (as a .geul stream

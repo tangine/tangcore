@@ -1,11 +1,11 @@
-//ff:func feature=tango type=validator control=iteration dimension=2
+//ff:func feature=tangdown type=validator control=iteration dimension=2
 //ff:what checkRunCaseRefs — verifies run exec targets name an existing case
 package validate
 
 import (
-	"github.com/toulminhq/tangocore/go/internal/check"
-	"github.com/toulminhq/tangocore/go/pkg/ast"
-	"github.com/toulminhq/tangocore/go/pkg/diag"
+	"github.com/tangine/tangcore/go/internal/check"
+	"github.com/tangine/tangcore/go/pkg/ast"
+	"github.com/tangine/tangcore/go/pkg/diag"
 )
 
 // checkRunCaseRefs verifies that every `run <case> when <node>` edge's

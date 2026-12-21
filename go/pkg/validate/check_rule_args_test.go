@@ -1,4 +1,4 @@
-//ff:func feature=tango type=validator control=iteration dimension=1
+//ff:func feature=tangdown type=validator control=iteration dimension=1
 //ff:what TestCheckRuleArgs — rule arguments of nodes and Rules entries get the do-argument value checks; checking nodes take none
 package validate
 
@@ -6,7 +6,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/toulminhq/tangocore/go/pkg/ast"
+	"github.com/tangine/tangcore/go/pkg/ast"
 )
 
 // TestCheckRuleArgs checks checkRuleArgs: rule arguments on a host-function

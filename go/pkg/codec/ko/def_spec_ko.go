@@ -1,10 +1,10 @@
-//ff:func feature=tango type=parser control=sequence
+//ff:func feature=tangdown type=parser control=sequence
 //ff:what defSpecKo — read a definition's tail after 뜻한다: none, or ', 타입 <심볼>' (defTailPatKo)
 package ko
 
 import (
-	"github.com/toulminhq/tangocore/go/pkg/ast"
-	"github.com/toulminhq/tangocore/go/pkg/codec/scan"
+	"github.com/tangine/tangcore/go/pkg/ast"
+	"github.com/tangine/tangcore/go/pkg/codec/scan"
 )
 
 // defSpecKo reads the tokens after a definition's 뜻한다: none yields no spec

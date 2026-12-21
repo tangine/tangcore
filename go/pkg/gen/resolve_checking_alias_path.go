@@ -1,4 +1,4 @@
-//ff:func feature=tango type=codegen control=sequence
+//ff:func feature=tangdown type=codegen control=sequence
 //ff:what resolveCheckingAliasPath — resolves a checking-alias See.Package into a sibling document path
 package gen
 

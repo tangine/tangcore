@@ -1,4 +1,4 @@
-//ff:type feature=tango type=parser
+//ff:type feature=tangdown type=parser
 //ff:what Line — one raw source line with its byte span, newline-excluded text, and number
 package scan
 

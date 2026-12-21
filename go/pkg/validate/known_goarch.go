@@ -1,4 +1,4 @@
-//ff:type feature=tango type=model
+//ff:type feature=tangdown type=model
 //ff:what knownGOARCH — the GOARCH values a _<GOARCH> file-name suffix turns into a build constraint (Go's internal/syslist.KnownArch)
 package validate
 

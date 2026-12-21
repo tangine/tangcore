@@ -1,4 +1,4 @@
-//ff:func feature=tango type=util control=iteration dimension=1
+//ff:func feature=tangdown type=util control=iteration dimension=1
 //ff:what TestEmitHead — emitHead's HEAD reads back through readHead with the same locale and declares no width
 package stream
 

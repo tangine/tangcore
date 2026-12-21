@@ -1,4 +1,4 @@
-//ff:func feature=tango type=parser control=selection
+//ff:func feature=tangdown type=parser control=selection
 //ff:what boundaryAtKo — the problem of a do statement's block boundary marker at one token (로/으로, 해서, 에), or ""
 package ko
 

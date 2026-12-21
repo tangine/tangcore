@@ -1,4 +1,4 @@
-//ff:func feature=tango type=parser control=sequence
+//ff:func feature=tangdown type=parser control=sequence
 //ff:what TestBareBlock — a {…} block without 'with' or 'into' is TGP-019; anything else is no error
 package parser
 
@@ -6,7 +6,7 @@ import (
 	"errors"
 	"testing"
 
-	"github.com/toulminhq/tangocore/go/pkg/diag"
+	"github.com/tangine/tangcore/go/pkg/diag"
 )
 
 func TestBareBlock(t *testing.T) {

@@ -4,13 +4,13 @@ package check
 
 import (
 	"encoding/json"
-	"github.com/toulminhq/tangocore/go/pkg/tangeul/doc"
-	"github.com/toulminhq/toulmin/go/pkg/toulmin"
+	"github.com/tangine/tangcore/go/pkg/tangeul/doc"
+	"github.com/tangine/tangine/go/pkg/tangine"
 	"os"
 )
 
-func PrintAst(ctx toulmin.Context, b toulmin.Backing) error {
-	d, err := toulmin.Arg[*doc.Doc](ctx, b, "document")
+func PrintAst(ctx tangine.Context, b tangine.Backing) error {
+	d, err := tangine.Arg[*doc.Doc](ctx, b, "document")
 	if err != nil {
 		return err
 	}

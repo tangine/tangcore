@@ -1,4 +1,4 @@
-//ff:func feature=tango type=parser control=sequence
+//ff:func feature=tangdown type=parser control=sequence
 //ff:what renderCtxRefKo — render a ctx reference as 맥락["키"] or 맥락["키"]["키"]
 package ko
 

@@ -1,4 +1,4 @@
-//ff:func feature=tango type=parser control=selection
+//ff:func feature=tangdown type=parser control=selection
 //ff:what literalNeedsQuoteKo — report whether a literal value must be double-quoted to re-parse unchanged
 package ko
 

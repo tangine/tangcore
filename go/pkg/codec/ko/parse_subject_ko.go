@@ -1,16 +1,16 @@
-//ff:func feature=tango type=parser control=sequence
+//ff:func feature=tangdown type=parser control=sequence
 //ff:what parseSubjectKo — parse '이 문서는 `name` 이다' into the subject namespace
 package ko
 
 import (
 	"strings"
 
-	"github.com/toulminhq/tangocore/go/pkg/diag"
+	"github.com/tangine/tangcore/go/pkg/diag"
 
-	"github.com/toulminhq/tangocore/go/pkg/codec/scan"
+	"github.com/tangine/tangcore/go/pkg/codec/scan"
 )
 
-// parseSubjectKo parses the tango:주제 statement "이 문서는 `name` 이다", returning the
+// parseSubjectKo parses the tangdown:주제 statement "이 문서는 `name` 이다", returning the
 // subject namespace. The sentence-final 이다 is consumed first so the shared
 // dispatch never confuses it with the 이 particle.
 func parseSubjectKo(it scan.Item, path string) (string, error) {

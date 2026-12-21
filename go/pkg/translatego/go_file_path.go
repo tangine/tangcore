@@ -1,4 +1,4 @@
-//ff:func feature=tango type=util control=sequence
+//ff:func feature=tangdown type=util control=sequence
 //ff:what goFilePath — the path of a document's generated Go file: the document path with its extension replaced by .go
 package translatego
 

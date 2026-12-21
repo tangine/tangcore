@@ -1,4 +1,4 @@
-//ff:func feature=tango type=util control=sequence
+//ff:func feature=tangdown type=util control=sequence
 //ff:what markerLen — byte length of a leading `- ` or `N. ` list marker and the blanks after it
 package diag
 

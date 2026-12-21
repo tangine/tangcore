@@ -1,8 +1,8 @@
-//ff:func feature=tango type=parser control=sequence
+//ff:func feature=tangdown type=parser control=sequence
 //ff:what parseDoArgValue — parse an argument value (parseDoArgKind) and record its source span as written
 package parser
 
-import "github.com/toulminhq/tangocore/go/pkg/ast"
+import "github.com/tangine/tangcore/go/pkg/ast"
 
 // parseDoArgValue parses the value of one do or rule argument after leading
 // spaces/tabs (parseDoArgKind) and sets its ValueSpan to the value as

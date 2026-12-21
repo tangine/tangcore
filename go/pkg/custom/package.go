@@ -3,7 +3,7 @@
 package custom
 
 // Package is one folder under specs/internal that holds .go files: one
-// Go package. Path is the reference path TANGO uses for it,
+// Go package. Path is the reference path TANGDOWN uses for it,
 // "internal/<folder path>" with slashes (internal/pay/stripe); the
 // generator copies the folder to the same path under arts/backend. Dir
 // is the folder on disk.
@@ -13,8 +13,8 @@ package custom
 // order; _test.go files are not read. A file with syntax errors (TSP-002)
 // adds nothing, so Name is "" and Files is empty when no file parsed.
 //
-// Funcs are the entries of the package's var Funcs = toulmin.Registry{...}
-// in source order (nil without Funcs): the functions TANGO may call.
+// Funcs are the entries of the package's var Funcs = tangine.Registry{...}
+// in source order (nil without Funcs): the functions TANGDOWN may call.
 // Structs every package-level struct type; Imports every import
 // of every file, in file then source order, not deduplicated.
 type Package struct {

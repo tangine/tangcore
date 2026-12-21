@@ -1,4 +1,4 @@
-//ff:func feature=tango type=parser control=sequence
+//ff:func feature=tangdown type=parser control=sequence
 //ff:what TestParseCertainty — "if at least N% certain" gate, not used by the spec's three examples
 package parser
 
@@ -7,11 +7,11 @@ import "testing"
 // TestParseCertainty exercises a provides-body do statement's certainty clause.
 func TestParseCertainty(t *testing.T) {
 	src := "" +
-		"## tango:Subject\n- this document is `t` of `p`\n\n" +
-		"## tango:Cases\n" +
+		"## tangdown:Subject\n- this document is `t` of `p`\n\n" +
+		"## tangdown:Cases\n" +
 		"- in case of `x`\n" +
 		"  1. `a` is a general rule\n\n" +
-		"## tango:Provides\n" +
+		"## tangdown:Provides\n" +
 		"- provides `p`\n" +
 		"  1. do `arm`.`placeCup` once when `x` if at least 75% certain\n"
 	doc, err := ParseSource(src, "certainty.md")

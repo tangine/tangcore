@@ -1,11 +1,11 @@
-//ff:func feature=tango type=codegen control=iteration dimension=2
+//ff:func feature=tangdown type=codegen control=iteration dimension=2
 //ff:what TestNeedsCaseHelper — tests needsCaseHelper for checking-node, until-internal, and no-match branches
 package gen
 
 import (
 	"testing"
 
-	"github.com/toulminhq/tangocore/go/pkg/ast"
+	"github.com/tangine/tangcore/go/pkg/ast"
 )
 
 func TestNeedsCaseHelper(t *testing.T) {

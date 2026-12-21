@@ -7,19 +7,19 @@
 → 결제 환불 → 재고 복원. 결제 단계에서 실패하면 재고만 복원된다.
 
 검증 포인트: 3단계 이상의 사가 체인, `undo`가 같은 case 안에서 선행하는
-`do`를 요구하는 파서 검증(§undo), `tango effects`가 캐스케이드 전체의
+`do`를 요구하는 파서 검증(§undo), `tangdown effects`가 캐스케이드 전체의
 `do`/`undo`를 문서 선언 순서로 열거하는지.
 
-## tango:Subject
+## tangdown:Subject
 - this document is `order` of `test`
 
-## tango:See
+## tangdown:See
 - see `inventory` from `shop/inventory`
 - see `payment` from `shop/payment`
 - see `shipping` from `shop/shipping`
-- see `log` from `tango/log`
+- see `log` from `tangdown/log`
 
-## tango:Cases
+## tangdown:Cases
 - in case of `can reserve inventory`
   1. `sku` is required
   2. `quantity` is required
@@ -38,7 +38,7 @@
   1. `shipping address` is required
   2. `address deliverable` is a general rule using `shipping`.`isDeliverable`
 
-## tango:Provides
+## tangdown:Provides
 - provides `place order`
   1. `sku` is required
   2. `quantity` is required

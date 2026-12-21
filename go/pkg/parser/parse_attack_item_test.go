@@ -1,4 +1,4 @@
-//ff:func feature=tango type=parser control=sequence
+//ff:func feature=tangdown type=parser control=sequence
 //ff:what TestParseAttackItem — tests parseAttackItem for don't/do-not prefix dispatch, backtick/keyword error branches, and success
 package parser
 

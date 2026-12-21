@@ -1,16 +1,16 @@
-//ff:func feature=tango type=validator control=iteration dimension=2
+//ff:func feature=tangdown type=validator control=iteration dimension=2
 //ff:what checkEndpointCaseRefs — verifies provides do condition cases name existing cases
 package validate
 
 import (
-	"github.com/toulminhq/tangocore/go/internal/check"
-	"github.com/toulminhq/tangocore/go/pkg/ast"
-	"github.com/toulminhq/tangocore/go/pkg/diag"
+	"github.com/tangine/tangcore/go/internal/check"
+	"github.com/tangine/tangcore/go/pkg/ast"
+	"github.com/tangine/tangcore/go/pkg/diag"
 )
 
 // checkEndpointCaseRefs verifies that every do statement's condition case in a
-// tango:Provides endpoint body exists in the document. An unconditional do
-// (empty condition) names no case; a condition case of another TANGO package
+// tangdown:Provides endpoint body exists in the document. An unconditional do
+// (empty condition) names no case; a condition case of another TANGDOWN package
 // (`alias`.`case`) is checked by the package check (doCondAliasErr). Legacy
 // run/check statements are rejected as a whole by checkEndpointExecs, so their
 // targets are not checked here.

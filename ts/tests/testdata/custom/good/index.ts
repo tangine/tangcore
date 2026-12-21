@@ -1,7 +1,7 @@
 // A custom package that follows the function contract: every exported rule
 // and do is registered, usage is a literal or a const bound to one, kind
 // is FuncKind or a const bound to it, and a rule may live in another file.
-import { FuncKind, specsSet, type Context, type Registry, type Specs } from "toulmin";
+import { FuncKind, specsSet, type Context, type Registry, type Specs } from "tangine";
 import { join } from "node:path";
 import { IsLong } from "./rules.js";
 

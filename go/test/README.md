@@ -1,15 +1,15 @@
 # test/ — TANGEUL v0.3 검증용 예제 문서
 
 `pkg/{ast,parser,validate,effects,gen}` + `pkg/check`
-구현을 스펙(`files/TANGO문법v0.3.md`, 읽기 전용)에 없는 새 도메인으로 검증하는
+구현을 스펙(`files/TANGDOWN문법v0.3.md`, 읽기 전용)에 없는 새 도메인으로 검증하는
 예제 모음이다. `pkg/parser/testdata/{americano,access,transfer}.md`의
 예시는 재사용하지 않았다.
 
-아래 명령은 `tangocore/go`에서 실행한다. [CLI 빌드 방법](../README.ko.md#설치)에 따라 `tango`를 먼저 빌드한다. `check md`와 `gen`은 마크다운을 직접 읽을 수 있다. 스트림 예제는 `encode`로 변환한 뒤 실행한다.
+아래 명령은 `tangcore/go`에서 실행한다. [CLI 빌드 방법](../README.ko.md#설치)에 따라 `tangdown`를 먼저 빌드한다. `check md`와 `gen`은 마크다운을 직접 읽을 수 있다. 스트림 예제는 `encode`로 변환한 뒤 실행한다.
 
 ```
-$ tango encode test/<file>.md -o /tmp/<file>.geul
-$ tango <sub> /tmp/<file>.geul ...
+$ tangdown encode test/<file>.md -o /tmp/<file>.geul
+$ tangdown <sub> /tmp/<file>.geul ...
 ```
 
 아래 개별 예시의 코드 블록은 Phase 007 이전의 직접 `.md` 실행 형태를 그대로
@@ -18,8 +18,8 @@ $ tango <sub> /tmp/<file>.geul ...
 `check` 단계 진단의 `path:line`이 `<file>.geul:0`으로 정규화되는 점만 다르다
 (Phase 008 step 5 재검증 로그는 문서 하단 참조).
 
-지금 `tango check md`는 `.md`를 그대로 받고(`tango check md test/<file>.md`, 언어는
-`## tango:` 섹션 머리로 정한다), 디렉터리를 주면 그 아래 TANGO 패키지를 모두
+지금 `tangdown check md`는 `.md`를 그대로 받고(`tangdown check md test/<file>.md`, 언어는
+`## tangdown:` 섹션 머리로 정한다), 디렉터리를 주면 그 아래 TANGDOWN 패키지를 모두
 재귀로 패키지 검사한다. 진단은 한 줄에 하나씩 `path:line:col: CODE severity:
 message` 꼴이다(MANUAL.md §Commands). 아래 기록의 `check` 출력은 그 전의
 `path:line: message` 꼴이다. `test/`를 통째로 주면 이 폴더 전체가 한
@@ -27,12 +27,12 @@ message` 꼴이다(MANUAL.md §Commands). 아래 기록의 `check` 출력은 그
 
 ## 현재 상태 — 사안은 판정만 한다
 
-문법이 바뀌어 사안(`tango:Cases`/`tango:사안`)은 판정만 한다. 사안 본문의
-`do`/`undo`/`run`은 파서 에러이고, `do`는 업무(`tango:Provides`/`tango:업무`)
+문법이 바뀌어 사안(`tangdown:Cases`/`tangdown:사안`)은 판정만 한다. 사안 본문의
+`do`/`undo`/`run`은 파서 에러이고, `do`는 업무(`tangdown:Provides`/`tangdown:업무`)
 본문에 `do F when `C`` / `` `C` 면 `F` 한다 `` 꼴로 쓴다(`C`는 같은 문서의 사안
 이름, 부정은 `unless` / `아니면`, 조건 없는 `do F` / `` `F` 한다 ``도 된다).
 업무 본문에는 `is required`/`필수다` 선언과 `do` 문장만 오고, 내부
-(`tango:Internal`/`tango:내부`) 본문에는 `do` 문장만 온다. `run`/`check`
+(`tangdown:Internal`/`tangdown:내부`) 본문에는 `do` 문장만 온다. `run`/`check`
 (`진행한다`/`판정한다`)는 없어져 업무·내부 어디서도 받지 않는다. 사안·업무·
 내부 본문 항목은 `1. `, `2. `, … 번호 목록이다.
 
@@ -43,7 +43,7 @@ message` 꼴이다(MANUAL.md §Commands). 아래 기록의 `check` 출력은 그
 
 - 정상 문서 7종(`library-renewal`, `newsletter-tick-{warn,fixed,ko}`,
   `order-saga{,-ko}`, `factory-line-cascade`)은 모두 업무 본문에 `do`가 있어
-  `tango encode`가 `tangeul/stream: provides "X": a do statement cannot be
+  `tangdown encode`가 `tangeul/stream: provides "X": a do statement cannot be
   encoded: GEUL TOULMIN has no slot for a provides do statement`로 거부한다.
   따라서 `.geul` 위의 `check`/`effects`/`gen`/`decode`는 지금 이 문서들
   그대로는 돌릴 수 없다. 시험(`pkg/check`의 `TestEncodeDecodeEN`,
@@ -56,7 +56,7 @@ message` 꼴이다(MANUAL.md §Commands). 아래 기록의 `check` 출력은 그
 - 아래 "정상 문서" 각 절의 `check`/`effects` 출력, Lint 경고, 보상(undo) 체인
   설명은 문법 변경 **이전의 기록**이다. 특히 `newsletter-tick-warn`의 틱 멱등성
   경고는 이제 내부 본문의 `do`에 대해 난다(`internal line N: do mailer.sendDigest
-  has no once guard and runs on every tango:Internal trigger`) — 아래 기록의 문구와 다르다.
+  has no once guard and runs on every tangdown:Internal trigger`) — 아래 기록의 문구와 다르다.
   `order-saga`의 `undo` 보상 체인, `factory-line-cascade`의 4단계 `run`
   캐스케이드(지금은 네 `do`가 각자 자기 사안을 조건으로 독립 발화), 두 문서의
   check 전용 엔드포인트(`diagnostics`, `renewal eligibility` — 지금은 `필수`
@@ -74,7 +74,7 @@ message` 꼴이다(MANUAL.md §Commands). 아래 기록의 `check` 출력은 그
 
 ### 1. `library-renewal.md` — checking 합성 + 사안으로 조합한 원자 판정
 
-도서관 대출 갱신 심사. `tango:Rules`는 원자 판정 4개(`no overdue`, `not gold
+도서관 대출 갱신 심사. `tangdown:Rules`는 원자 판정 4개(`no overdue`, `not gold
 member`, `few overdue`, `has pending hold from others`)를 `expression` rule
 함수(`IsAtMost`·`NotEquals`·`IsLessThan`)를 쓰는 호스트 규칙으로 선언하고,
 그 조합은 사안이 맡는다: "그리고"는 `is clean gold member`(일반 규칙
@@ -94,17 +94,17 @@ fee` 두 판정을 순수 합성한다. (예전에는 Rules의 `either`/`and`/`o
   경로가 Evaluate로 컴파일되어 순수하다는 것을 직접 확인
 
 ```
-$ tango check md test/library-renewal.md
+$ tangdown check md test/library-renewal.md
 ok
 
-$ tango effects test/library-renewal.md "renew"
+$ tangdown effects test/library-renewal.md "renew"
 do catalog.stampRenewal once (can renew loan / no blocking overdue)
 do log.RenewalResult         (can renew loan / no blocking overdue)
 
-$ tango effects test/library-renewal.md "renewal eligibility"
+$ tangdown effects test/library-renewal.md "renewal eligibility"
 (공집합 — check 엔드포인트는 항상 부수효과 0)
 
-$ tango effects test/library-renewal.md "process renewal"
+$ tangdown effects test/library-renewal.md "process renewal"
 do log.ProcessSummary  (can process renewal request / renewal allowed)
 ```
 
@@ -112,7 +112,7 @@ do log.ProcessSummary  (can process renewal request / renewal allowed)
 
 같은 시나리오(구독 다이제스트 발송)를 두 파일로 대비시켰다.
 
-- `newsletter-tick-warn.md`: `tango:Internal`의 `every 15m`이 `can send
+- `newsletter-tick-warn.md`: `tangdown:Internal`의 `every 15m`이 `can send
   digest`를 직접 `run`하는데, 그 안의 `do mailer.sendDigest`에 `once`도
   완료 가드도 없다 → **Lint 경고 발생**(§틱 멱등성 요구). 경고는 에러가
   아니므로 `check`는 여전히 exit 0.
@@ -121,11 +121,11 @@ do log.ProcessSummary  (can process renewal request / renewal allowed)
   반영하는 가드"(§틱 멱등성 요구의 (c))까지 이중으로 방어한다 → 경고 0건.
 
 ```
-$ tango check md test/newsletter-tick-warn.md
-test/newsletter-tick-warn.md:24: warning: case "can send digest" do mailer.sendDigest has no once guard and is reachable from tango:Internal
+$ tangdown check md test/newsletter-tick-warn.md
+test/newsletter-tick-warn.md:24: warning: case "can send digest" do mailer.sendDigest has no once guard and is reachable from tangdown:Internal
 ok
 
-$ tango check md test/newsletter-tick-fixed.md
+$ tangdown check md test/newsletter-tick-fixed.md
 ok
 ```
 
@@ -147,10 +147,10 @@ sent today` counter 가드를 걸어도 `logDigestSent`에 `once`를 빼면 경�
 캐스케이드 전체가 공유한다(§undo 간선 구현 노트).
 
 ```
-$ tango check md test/order-saga.md
+$ tangdown check md test/order-saga.md
 ok
 
-$ tango effects test/order-saga.md "place order"
+$ tangdown effects test/order-saga.md "place order"
 do   inventory.reserve   once (can reserve inventory / stock available)
 undo inventory.release        (can reserve inventory / stock available)
 do   payment.charge      once (can charge payment / payment method valid)
@@ -174,17 +174,17 @@ do   log.OrderComplete        (can book shipment / address deliverable)
 생산 시작 case에서 `checking`으로만 참조한다.
 
 ```
-$ tango check md test/factory-line-cascade.md
+$ tangdown check md test/factory-line-cascade.md
 ok
 
-$ tango effects test/factory-line-cascade.md "start line"
+$ tangdown effects test/factory-line-cascade.md "start line"
 do plc.energize          once (can power on / breaker closed)
 do plc.openValve         once (can pressurize / pressure in range)
 do plc.enableHeater      once (can heat / temperature in range)
 do plc.startLine         once (can start production / ready to produce)
 do log.ProductionStarted      (can start production / ready to produce)
 
-$ tango effects test/factory-line-cascade.md "diagnostics"
+$ tangdown effects test/factory-line-cascade.md "diagnostics"
 (공집합)
 ```
 
@@ -196,7 +196,7 @@ $ tango effects test/factory-line-cascade.md "diagnostics"
 
 ### gen (기록: 모든 정상 문서 공통)
 
-다섯 정상 문서 전부 `tango gen test/<file>.md`가 exit 0으로
+다섯 정상 문서 전부 `tangdown gen test/<file>.md`가 exit 0으로
 Go 소스를 stdout에 출력했고, `Generate` 내부에서 이미 `go/format.Source`를
 거치므로 별도로 `gofmt -l`을 걸어도 변경 사항 없음(포맷 완료 상태)을
 재확인했다. `order-saga.md`는 실제로 격리된 임시 모듈에 손으로 쓴 stub
@@ -216,20 +216,20 @@ Go 소스를 stdout에 출력했고, `Generate` 내부에서 이미 `go/format.S
 |---|---|---|---|
 | `bad-undo-without-do.md` | 사안 본문의 `undo` | 파서 (encode) | `case "can refund": a case only judges; do/run/undo statements are not allowed in a case (write do in a provides body)` |
 | `bad-run-cycle.md` | 사안 본문의 `run` (예전의 A→B→A 순환) | 파서 (encode) | `case "can start a": a case only judges; …` (`can start b`도 같은 에러) |
-| `bad-section-order.md` | 섹션 순서 위반 (Provides가 Cases보다 앞) | 파서 (encode) | `tango:Cases appears out of order` |
+| `bad-section-order.md` | 섹션 순서 위반 (Provides가 Cases보다 앞) | 파서 (encode) | `tangdown:Cases appears out of order` |
 
 ```
-$ tango encode test/bad-undo-without-do.md -o /tmp/x.geul
+$ tangdown encode test/bad-undo-without-do.md -o /tmp/x.geul
 test/bad-undo-without-do.md:23: case "can refund": a case only judges; do/run/undo statements are not allowed in a case (write do in a provides body)
 (exit 1)
 
-$ tango encode test/bad-run-cycle.md -o /tmp/x.geul
+$ tangdown encode test/bad-run-cycle.md -o /tmp/x.geul
 test/bad-run-cycle.md:22: case "can start a": a case only judges; do/run/undo statements are not allowed in a case (write do in a provides body)
 test/bad-run-cycle.md:26: case "can start b": a case only judges; do/run/undo statements are not allowed in a case (write do in a provides body)
 (exit 1)
 
-$ tango encode test/bad-section-order.md -o /tmp/x.geul
-test/bad-section-order.md:20: tango:Cases appears out of order
+$ tangdown encode test/bad-section-order.md -o /tmp/x.geul
+test/bad-section-order.md:20: tangdown:Cases appears out of order
 (exit 1)
 ```
 
@@ -262,16 +262,16 @@ already succeeded"). 즉 실제 무장 시점은 "**그 do 직후**"가 아니�
 않는 또 다른 `do`가 이어지면** 그 사이에서 조용한 데이터 유실이 생긴다.
 
 **최소 재현 사례** (저장소 밖 스크래치 디렉터리에서 실제로 빌드·실행해
-확인함 — `tango`(루트)은 수정하지 않았다):
+확인함 — `tangdown`(루트)은 수정하지 않았다):
 
 ```
-## tango:Subject
+## tangdown:Subject
 - this document is `repro` of `test`
 
-## tango:See
+## tangdown:See
 - see `ext` from `repro/ext`
 
-## tango:Cases
+## tangdown:Cases
 - in case of `can run`
   - `x` is required
   - `trigger` is a general rule using `ext`.`Always`
@@ -279,7 +279,7 @@ already succeeded"). 즉 실제 무장 시점은 "**그 do 직후**"가 아니�
   - undo `ext`.`UndoA` when `trigger`
   - do `ext`.`StepB` when `trigger`
 
-## tango:Provides
+## tangdown:Provides
 - provides `go`
   - `x` is required
   - run `can run`
@@ -298,7 +298,7 @@ Go() returned error: runOn "Always": StepB: boom
 효과는 세상에 남은 채, 보상도 REVIEW 승급도 없이 조용히 에러만 반환된다.
 
 이 재현은 `test/order-saga.md`를 검증 문서로 그대로 두고(문법상 유효한
-정상 문서이므로 수정하지 않음) 별도로 최소화한 것이다. `tango`(루트) 프로덕션
+정상 문서이므로 수정하지 않음) 별도로 최소화한 것이다. `tangdown`(루트) 프로덕션
 코드는 이번 작업에서 수정하지 않았다(요청 범위 밖 — 버그 수정은 별도
 작업으로 남긴다). 수정한다면 `write_undo_pushes`를 각 `do`문 **직후**로
 옮기거나(도큐먼트 선언 순서와 무관하게, do–undo 페어 단위로 인터리브),
@@ -307,7 +307,7 @@ Go() returned error: runOn "Always": StepB: boom
 
 ## TANGEUL 경로 재검증 (기록: Phase 008 step 5)
 
-EN 인코더(plans/tango-en) 완성 후, 위 8개 예제를 `encode → check`(위반 문서는
+EN 인코더(plans/tangdown-en) 완성 후, 위 8개 예제를 `encode → check`(위반 문서는
 거부, 정상 문서는 추가로 `effects`/`decode`)로 재검증했다. 결과는 직접 `.md`
 파싱 경로와 **동일**하며, 아래 두 지점만 표면적으로 달라진다.
 
@@ -322,18 +322,18 @@ EN 인코더(plans/tango-en) 완성 후, 위 8개 예제를 `encode → check`(�
   줄 번호가 보존된다(`test/bad-section-order.md:20:`).
 
 ```
-$ tango encode test/bad-undo-without-do.md -o /tmp/x.geul
-$ tango check md /tmp/x.geul
+$ tangdown encode test/bad-undo-without-do.md -o /tmp/x.geul
+$ tangdown check md /tmp/x.geul
 /tmp/x.geul:0: case "can refund": undo when "balance sufficient" has no preceding do on that node
 (exit 1)
 
-$ tango encode test/bad-run-cycle.md -o /tmp/x.geul
-$ tango check md /tmp/x.geul
+$ tangdown encode test/bad-run-cycle.md -o /tmp/x.geul
+$ tangdown check md /tmp/x.geul
 /tmp/x.geul:0: run cycle detected at "can start a": "can start a" -> "can start b" -> "can start a"
 (exit 1)
 
-$ tango encode test/bad-section-order.md -o /tmp/x.geul
-test/bad-section-order.md:20: tango:Cases appears out of order
+$ tangdown encode test/bad-section-order.md -o /tmp/x.geul
+test/bad-section-order.md:20: tangdown:Cases appears out of order
 (exit 1 — encode 단계에서 거부, check까지 도달하지 못함)
 ```
 
@@ -342,7 +342,7 @@ test/bad-section-order.md:20: tango:Cases appears out of order
 바이트 항등을 재확인했다(모드 1). 세 위반 문서는 모두 기존과 동일한 위반을
 동일한 메시지로 보고했다.
 
-## 한국어 감사 표면 재검증 (기록: plans/tango-ko Phase 007)
+## 한국어 감사 표면 재검증 (기록: plans/tangdown-ko Phase 007)
 
 KO 코덱(`codec/ko`) 완성 후, 한국어 저작 표면(서술어형 정규형)이
 `encode`로 `.geul`에 흡수되면 EN 경로와 **동일한 AST**로 실행됨을 두 예제로
@@ -352,19 +352,19 @@ KO 코덱(`codec/ko`) 완성 후, 한국어 저작 표면(서술어형 정규형
 - `order-saga-ko.md` — `order-saga.md`의 한국어판(saga 보상 체인). `encode` →
   `check`(ok) → `effects "place order"`가 영어판과 **동일한 do/undo 목록**을
   내고, `decode`(모드 1)가 원본과 바이트 항등이다.
-- `newsletter-tick-ko.md` — `newsletter-tick-warn.md`의 한국어판. `tango:내부`의
+- `newsletter-tick-ko.md` — `newsletter-tick-warn.md`의 한국어판. `tangdown:내부`의
   `매 15분마다`가 무가드 `do`(`mailer.sendDigest`, `한 번만` 없음)를 재-Run하므로
   `check`가 틱 멱등성 Lint 경고를 그대로 발화한다(경고이므로 exit 0).
 
 ```
-$ tango encode test/order-saga-ko.md -o /tmp/saga-ko.geul
-$ tango check md /tmp/saga-ko.geul                 # ok
-$ tango effects /tmp/saga-ko.geul "place order" # order-saga.md와 동일
-$ tango decode /tmp/saga-ko.geul | diff - test/order-saga-ko.md  # 차이 없음
+$ tangdown encode test/order-saga-ko.md -o /tmp/saga-ko.geul
+$ tangdown check md /tmp/saga-ko.geul                 # ok
+$ tangdown effects /tmp/saga-ko.geul "place order" # order-saga.md와 동일
+$ tangdown decode /tmp/saga-ko.geul | diff - test/order-saga-ko.md  # 차이 없음
 
-$ tango encode test/newsletter-tick-ko.md -o /tmp/news-ko.geul
-$ tango check md /tmp/news-ko.geul
-/tmp/news-ko.geul:0: warning: case "can send digest" do mailer.sendDigest has no once guard and is reachable from tango:Internal
+$ tangdown encode test/newsletter-tick-ko.md -o /tmp/news-ko.geul
+$ tangdown check md /tmp/news-ko.geul
+/tmp/news-ko.geul:0: warning: case "can send digest" do mailer.sendDigest has no once guard and is reachable from tangdown:Internal
 ok
 ```
 

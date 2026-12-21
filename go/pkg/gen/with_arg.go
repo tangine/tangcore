@@ -1,4 +1,4 @@
-//ff:func feature=tango type=codegen control=sequence
+//ff:func feature=tangdown type=codegen control=sequence
 //ff:what withArg — resolves a "with" clause term to its .With() Go expression
 package gen
 

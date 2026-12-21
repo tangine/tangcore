@@ -1,4 +1,4 @@
-//ff:func feature=tango type=parser control=selection
+//ff:func feature=tangdown type=parser control=selection
 //ff:what nextTokKo — read the delimiter unit(s) at the start of s (no leading blank)
 package ko
 

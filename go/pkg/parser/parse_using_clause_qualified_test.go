@@ -1,4 +1,4 @@
-//ff:func feature=tango type=parser control=sequence
+//ff:func feature=tangdown type=parser control=sequence
 //ff:what TestParseUsingClause_Qualified — tests parseUsingClause for qualified/with-and-qualified branches
 package parser
 

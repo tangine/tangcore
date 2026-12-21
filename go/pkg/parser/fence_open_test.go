@@ -1,4 +1,4 @@
-//ff:func feature=tango type=parser control=iteration dimension=1
+//ff:func feature=tangdown type=parser control=iteration dimension=1
 //ff:what TestFenceOpen — backtick and tilde fences open; inline code, short runs and deep indents do not
 package parser
 

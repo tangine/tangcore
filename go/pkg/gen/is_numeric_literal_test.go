@@ -1,4 +1,4 @@
-//ff:func feature=tango type=codegen control=iteration dimension=1
+//ff:func feature=tangdown type=codegen control=iteration dimension=1
 //ff:what TestIsNumericLiteral — tests isNumericLiteral for empty, sign-only, digit, decimal, double-dot, and non-numeric branches
 package gen
 

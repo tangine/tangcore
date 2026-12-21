@@ -1,11 +1,11 @@
-//ff:func feature=tango type=util control=sequence
+//ff:func feature=tangdown type=util control=sequence
 //ff:what buildRichDoc — a Doc fixture exercising every section, prose, gates, with/qualified/checking
 package stream
 
 import (
-	"github.com/geul-org/gogeul/pkg/toulmin"
-	"github.com/toulminhq/tangocore/go/pkg/ast"
-	"github.com/toulminhq/tangocore/go/pkg/tangeul/doc"
+	tangine "github.com/geul-org/gogeul/pkg/toulmin"
+	"github.com/tangine/tangcore/go/pkg/ast"
+	"github.com/tangine/tangcore/go/pkg/tangeul/doc"
 )
 
 // buildRichDoc covers the paths the transfer fixture omits: a prose block, a
@@ -57,44 +57,44 @@ func buildRichDoc() *doc.Doc {
 		src = append(src, '-', '-', '-', '-')
 		blocks = append(blocks, doc.Block{Kind: kind, Span: doc.Span{Off: off, Len: 4}, Ref: ref})
 	}
-	sr := func(sec toulmin.SectionCode, p ...int) doc.StmtRef { return doc.StmtRef{Sec: sec, Path: p} }
+	sr := func(sec tangine.SectionCode, p ...int) doc.StmtRef { return doc.StmtRef{Sec: sec, Path: p} }
 
-	add(doc.SectionBlock, sr(toulmin.SectionSubject))
-	add(doc.StmtBlock, sr(toulmin.SectionSubject))
+	add(doc.SectionBlock, sr(tangine.SectionSubject))
+	add(doc.StmtBlock, sr(tangine.SectionSubject))
 	add(doc.ProseBlock, doc.StmtRef{})
-	add(doc.SectionBlock, sr(toulmin.SectionSee))
-	add(doc.StmtBlock, sr(toulmin.SectionSee, 0))
-	add(doc.SectionBlock, sr(toulmin.SectionDefinitions))
-	add(doc.StmtBlock, sr(toulmin.SectionDefinitions, 0))
-	add(doc.StmtBlock, sr(toulmin.SectionDefinitions, 1))
-	add(doc.StmtBlock, sr(toulmin.SectionDefinitions, 1, 0))
-	add(doc.StmtBlock, sr(toulmin.SectionDefinitions, 1, 1))
-	add(doc.SectionBlock, sr(toulmin.SectionRules))
-	add(doc.StmtBlock, sr(toulmin.SectionRules, 0))
-	add(doc.SectionBlock, sr(toulmin.SectionCases))
-	add(doc.StmtBlock, sr(toulmin.SectionCases, 0))
-	add(doc.StmtBlock, sr(toulmin.SectionCases, 0, 0, 0))
-	add(doc.StmtBlock, sr(toulmin.SectionCases, 0, 1, 0))
-	add(doc.StmtBlock, sr(toulmin.SectionCases, 0, 1, 1))
-	add(doc.StmtBlock, sr(toulmin.SectionCases, 0, 1, 2))
-	add(doc.StmtBlock, sr(toulmin.SectionCases, 0, 1, 3))
-	add(doc.StmtBlock, sr(toulmin.SectionCases, 0, 2, 0))
-	add(doc.StmtBlock, sr(toulmin.SectionCases, 0, 3, 0))
-	add(doc.StmtBlock, sr(toulmin.SectionCases, 0, 3, 1))
-	add(doc.StmtBlock, sr(toulmin.SectionCases, 1))
-	add(doc.StmtBlock, sr(toulmin.SectionCases, 1, 1, 0))
-	add(doc.StmtBlock, sr(toulmin.SectionCases, 1, 3, 0))
-	add(doc.SectionBlock, sr(toulmin.SectionProvides))
-	add(doc.StmtBlock, sr(toulmin.SectionProvides, 0))
-	add(doc.StmtBlock, sr(toulmin.SectionProvides, 0, 0, 0))
-	add(doc.StmtBlock, sr(toulmin.SectionProvides, 0, 1, 0))
-	add(doc.StmtBlock, sr(toulmin.SectionProvides, 0, 2, 0))
-	add(doc.SectionBlock, sr(toulmin.SectionInternal))
-	add(doc.StmtBlock, sr(toulmin.SectionInternal, 0))
-	add(doc.StmtBlock, sr(toulmin.SectionInternal, 0, 1, 0))
-	add(doc.StmtBlock, sr(toulmin.SectionInternal, 1))
-	add(doc.StmtBlock, sr(toulmin.SectionInternal, 1, 1, 0))
-	add(doc.StmtBlock, sr(toulmin.SectionInternal, 1, 2, 0))
+	add(doc.SectionBlock, sr(tangine.SectionSee))
+	add(doc.StmtBlock, sr(tangine.SectionSee, 0))
+	add(doc.SectionBlock, sr(tangine.SectionDefinitions))
+	add(doc.StmtBlock, sr(tangine.SectionDefinitions, 0))
+	add(doc.StmtBlock, sr(tangine.SectionDefinitions, 1))
+	add(doc.StmtBlock, sr(tangine.SectionDefinitions, 1, 0))
+	add(doc.StmtBlock, sr(tangine.SectionDefinitions, 1, 1))
+	add(doc.SectionBlock, sr(tangine.SectionRules))
+	add(doc.StmtBlock, sr(tangine.SectionRules, 0))
+	add(doc.SectionBlock, sr(tangine.SectionCases))
+	add(doc.StmtBlock, sr(tangine.SectionCases, 0))
+	add(doc.StmtBlock, sr(tangine.SectionCases, 0, 0, 0))
+	add(doc.StmtBlock, sr(tangine.SectionCases, 0, 1, 0))
+	add(doc.StmtBlock, sr(tangine.SectionCases, 0, 1, 1))
+	add(doc.StmtBlock, sr(tangine.SectionCases, 0, 1, 2))
+	add(doc.StmtBlock, sr(tangine.SectionCases, 0, 1, 3))
+	add(doc.StmtBlock, sr(tangine.SectionCases, 0, 2, 0))
+	add(doc.StmtBlock, sr(tangine.SectionCases, 0, 3, 0))
+	add(doc.StmtBlock, sr(tangine.SectionCases, 0, 3, 1))
+	add(doc.StmtBlock, sr(tangine.SectionCases, 1))
+	add(doc.StmtBlock, sr(tangine.SectionCases, 1, 1, 0))
+	add(doc.StmtBlock, sr(tangine.SectionCases, 1, 3, 0))
+	add(doc.SectionBlock, sr(tangine.SectionProvides))
+	add(doc.StmtBlock, sr(tangine.SectionProvides, 0))
+	add(doc.StmtBlock, sr(tangine.SectionProvides, 0, 0, 0))
+	add(doc.StmtBlock, sr(tangine.SectionProvides, 0, 1, 0))
+	add(doc.StmtBlock, sr(tangine.SectionProvides, 0, 2, 0))
+	add(doc.SectionBlock, sr(tangine.SectionInternal))
+	add(doc.StmtBlock, sr(tangine.SectionInternal, 0))
+	add(doc.StmtBlock, sr(tangine.SectionInternal, 0, 1, 0))
+	add(doc.StmtBlock, sr(tangine.SectionInternal, 1))
+	add(doc.StmtBlock, sr(tangine.SectionInternal, 1, 1, 0))
+	add(doc.StmtBlock, sr(tangine.SectionInternal, 1, 2, 0))
 
 	return &doc.Doc{AST: a, Source: src, Blocks: blocks}
 }

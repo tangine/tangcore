@@ -1,4 +1,4 @@
-//ff:func feature=tango type=util control=sequence
+//ff:func feature=tangdown type=util control=sequence
 //ff:what TestPackageCases — the case names of every document of a package as one set
 package registry
 
@@ -6,11 +6,11 @@ import (
 	"reflect"
 	"testing"
 
-	"github.com/toulminhq/tangocore/go/pkg/ast"
+	"github.com/tangine/tangcore/go/pkg/ast"
 )
 
 func TestPackageCases(t *testing.T) {
-	p := &tangoPackage{Docs: []*packageDoc{
+	p := &tangdownPackage{Docs: []*packageDoc{
 		{AST: &ast.Document{Cases: []ast.Case{{Name: "x"}, {Name: "y"}}}},
 		{AST: &ast.Document{}},
 		{AST: &ast.Document{Cases: []ast.Case{{Name: "z"}}}},

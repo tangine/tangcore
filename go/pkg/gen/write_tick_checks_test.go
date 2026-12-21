@@ -1,4 +1,4 @@
-//ff:func feature=tango type=codegen control=sequence
+//ff:func feature=tangdown type=codegen control=sequence
 //ff:what TestWriteTickChecks — tests writeTickChecks for empty and populated checks branches
 package gen
 

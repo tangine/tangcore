@@ -1,4 +1,4 @@
-//ff:func feature=tango type=util control=sequence
+//ff:func feature=tangdown type=util control=sequence
 //ff:what allowedNames — joins names for an error message, "none" when empty
 package gen
 

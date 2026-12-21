@@ -1,4 +1,4 @@
-//ff:func feature=tango type=parser control=iteration dimension=1
+//ff:func feature=tangdown type=parser control=iteration dimension=1
 //ff:what TestDoCondSplitKo — condition name/text/rest split, unconditional bodies (no backtick, alias half, blank condition), and a condition missing its ref
 package ko
 

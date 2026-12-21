@@ -1,4 +1,4 @@
-//ff:func feature=tango type=parser control=iteration dimension=1
+//ff:func feature=tangdown type=parser control=iteration dimension=1
 //ff:what TestScanSections — tests ScanSections for preamble, scope-closing headings, and verbatim names
 package scan
 
@@ -6,13 +6,13 @@ import "testing"
 
 func TestScanSections(t *testing.T) {
 	src := []byte("intro prose\n- stray list\n\n" +
-		"## tango:Subject\n- this is `x`\n\n" +
+		"## tangdown:Subject\n- this is `x`\n\n" +
 		"## Other Heading\nprose under other\n\n" +
-		"## tango:주제\n- 이것은 `y`\n")
+		"## tangdown:주제\n- 이것은 `y`\n")
 	lines := ScanLines(src)
 	preamble, secs := ScanSections(lines)
 
-	// Preamble is only the lines before the first tango section.
+	// Preamble is only the lines before the first tangdown section.
 	if len(preamble) != 3 {
 		t.Fatalf("preamble = %d lines, want 3: %+v", len(preamble), preamble)
 	}
@@ -24,7 +24,7 @@ func TestScanSections(t *testing.T) {
 		t.Fatalf("got %d sections, want 2: %+v", len(secs), secs)
 	}
 
-	// A non-tango heading closes the Subject section's scope.
+	// A non-tangdown heading closes the Subject section's scope.
 	if secs[0].Name != "Subject" {
 		t.Errorf("secs[0].Name = %q, want Subject", secs[0].Name)
 	}
@@ -43,7 +43,7 @@ func TestScanSections(t *testing.T) {
 	}
 	// HeaderSpan points at the heading line's raw bytes.
 	hs := secs[1].HeaderSpan
-	if string(src[hs.Off:hs.Off+hs.Len]) != "## tango:주제\n" {
+	if string(src[hs.Off:hs.Off+hs.Len]) != "## tangdown:주제\n" {
 		t.Errorf("secs[1].HeaderSpan bytes = %q", string(src[hs.Off:hs.Off+hs.Len]))
 	}
 }

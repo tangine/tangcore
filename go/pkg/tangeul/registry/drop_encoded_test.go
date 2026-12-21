@@ -1,4 +1,4 @@
-//ff:func feature=tango type=util control=sequence
+//ff:func feature=tangdown type=util control=sequence
 //ff:what TestDropEncoded — a .geul beside its .md source is dropped, a lone .geul and other names stay
 package registry
 

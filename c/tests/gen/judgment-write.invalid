@@ -1,5 +1,5 @@
-## tango:Subject
+## tangdown:Subject
 - this document is `Demo` of `sample`
-## tango:Provides
+## tangdown:Provides
 - provides `write`
   1. do `record` into {result: judgments["good"]}

@@ -3,12 +3,12 @@
 package check
 
 import (
-	"github.com/toulminhq/tangocore/go/pkg/custom"
-	"github.com/toulminhq/toulmin/go/pkg/toulmin"
+	"github.com/tangine/tangcore/go/pkg/custom"
+	"github.com/tangine/tangine/go/pkg/tangine"
 )
 
-func ScanCustom(ctx toulmin.Context, b toulmin.Backing) error {
-	path, err := toulmin.Arg[string](ctx, b, "path")
+func ScanCustom(ctx tangine.Context, b tangine.Backing) error {
+	path, err := tangine.Arg[string](ctx, b, "path")
 	if err != nil {
 		return err
 	}

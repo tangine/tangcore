@@ -1,4 +1,4 @@
-//ff:func feature=tango type=parser control=iteration dimension=1
+//ff:func feature=tangdown type=parser control=iteration dimension=1
 //ff:what parseUnitDecimal — parse a leading weight literal (qualifier/force) and check it against [0, 1] at 4 decimals
 package parser
 
@@ -6,8 +6,8 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/toulminhq/tangocore/go/pkg/ast"
-	"github.com/toulminhq/tangocore/go/pkg/diag"
+	"github.com/tangine/tangcore/go/pkg/ast"
+	"github.com/tangine/tangcore/go/pkg/diag"
 )
 
 // parseUnitDecimal parses the weight literal following keyword ("qualified" or

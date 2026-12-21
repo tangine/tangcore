@@ -1,8 +1,8 @@
-//ff:type feature=tango type=model
+//ff:type feature=tangdown type=model
 //ff:what caseVertex — one case of the package check's checking graph: its label, location, document and whether it is in the checked package
 package registry
 
-import "github.com/toulminhq/tangocore/go/pkg/ast"
+import "github.com/tangine/tangcore/go/pkg/ast"
 
 // caseVertex is one case in the checking graph of a package check: Label
 // names it in messages ("<document path>#<case>"), Path and At locate its

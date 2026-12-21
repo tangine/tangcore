@@ -1,3 +1,3 @@
 tests/testdata/tsv006/p/b.c:3:16: TSV-006 [check]: p_is_ok is defined again in p; first defined at tests/testdata/tsv006/p/a.c:3:16
-tests/testdata/tsv006/p/b.c:10:24: TSV-006 [check]: toulmin_registry p_more is a second registry in p; first registry p_funcs at tests/testdata/tsv006/p/a.c:14:24; a package registers its functions in one
+tests/testdata/tsv006/p/b.c:10:24: TSV-006 [check]: tangine_registry p_more is a second registry in p; first registry p_funcs at tests/testdata/tsv006/p/a.c:14:24; a package registers its functions in one
 check 2, lint 0

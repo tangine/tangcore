@@ -1,4 +1,4 @@
-//ff:func feature=tango type=util control=selection
+//ff:func feature=tangdown type=util control=selection
 //ff:what namelessKind — whether a namedItem kind is turned into a Go identifier by gen
 package validate
 

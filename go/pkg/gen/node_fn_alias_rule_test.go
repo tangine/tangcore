@@ -1,11 +1,11 @@
-//ff:func feature=tango type=codegen control=sequence
+//ff:func feature=tangdown type=codegen control=sequence
 //ff:what TestNodeFnAliasAndRule — alias checking targets the sibling Checking rule func (keyword alias renamed); bound host rules supply the function (registered directly)
 package gen
 
 import (
 	"testing"
 
-	"github.com/toulminhq/tangocore/go/pkg/ast"
+	"github.com/tangine/tangcore/go/pkg/ast"
 )
 
 func TestNodeFnAliasAndRule(t *testing.T) {

@@ -1,4 +1,4 @@
-//ff:func feature=tango type=codegen control=sequence
+//ff:func feature=tangdown type=codegen control=sequence
 //ff:what TestDeriveGoImportPath — tests module-root and subdirectory import path derivation via go.mod lookup
 package gen
 

@@ -1,4 +1,4 @@
-//ff:func feature=tango type=parser control=iteration dimension=1
+//ff:func feature=tangdown type=parser control=iteration dimension=1
 //ff:what fenceMask — mark the lines that open, close, or sit inside a fenced code block
 package scan
 
@@ -6,7 +6,7 @@ package scan
 // the opening fence, its content, and the closing fence. A fence closes on a
 // line of at least as many of the same fence character and nothing else; an
 // unclosed fence runs to EOF. Fenced lines are never section headers and never
-// end a section, so a `## tango:` example inside a code block is documentation.
+// end a section, so a `## tangdown:` example inside a code block is documentation.
 func fenceMask(lines []Line) []bool {
 	mask := make([]bool, len(lines))
 	var fence string

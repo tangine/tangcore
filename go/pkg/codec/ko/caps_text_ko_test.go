@@ -1,4 +1,4 @@
-//ff:func feature=tango type=parser control=iteration dimension=2
+//ff:func feature=tangdown type=parser control=iteration dimension=2
 //ff:what capsTextKo — test helper rendering pattern captures as sorted "name=text" pairs
 package ko
 

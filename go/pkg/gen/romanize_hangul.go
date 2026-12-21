@@ -1,4 +1,4 @@
-//ff:func feature=tango type=codegen control=sequence
+//ff:func feature=tangdown type=codegen control=sequence
 //ff:what romanizeHangul — transliterates one precomposed Hangul syllable to Revised Romanization jamo
 package gen
 

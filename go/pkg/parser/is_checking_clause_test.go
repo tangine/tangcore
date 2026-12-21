@@ -1,4 +1,4 @@
-//ff:func feature=tango type=parser control=iteration dimension=1
+//ff:func feature=tangdown type=parser control=iteration dimension=1
 //ff:what TestIsCheckingClause — "checking `case`" opens a checking clause; the keyword alone or another word does not
 package parser
 

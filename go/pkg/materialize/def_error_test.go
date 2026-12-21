@@ -1,11 +1,11 @@
-//ff:func feature=tango type=engine control=sequence
+//ff:func feature=tangdown type=engine control=sequence
 //ff:what TestDefError — the formatted message is prefixed with path, line and definition name
 package materialize
 
 import (
 	"testing"
 
-	"github.com/toulminhq/tangocore/go/pkg/ast"
+	"github.com/tangine/tangcore/go/pkg/ast"
 )
 
 func TestDefError(t *testing.T) {

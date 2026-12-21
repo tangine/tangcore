@@ -1,4 +1,4 @@
-//ff:func feature=tango type=util control=iteration dimension=1
+//ff:func feature=tangdown type=util control=iteration dimension=1
 //ff:what codeConstants — the TG[PVL]-NNN codes defined in this package's codes_*.go files, with duplicates reported
 package diag
 

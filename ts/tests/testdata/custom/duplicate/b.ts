@@ -1,4 +1,4 @@
-import type { Context, Specs } from "toulmin";
+import type { Context, Specs } from "tangine";
 
 // Dup is exported by a.ts too; local is file scoped, so it may repeat.
 export function Dup(ctx: Context, specs: Specs): void {

@@ -1,4 +1,4 @@
-//ff:type feature=tango type=parser
+//ff:type feature=tangdown type=parser
 //ff:what KoCodec — the Korean surface codec (doc.Codec) over its own parser and the shared scanner
 package ko
 

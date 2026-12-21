@@ -1,10 +1,10 @@
-//ff:func feature=tango type=util control=iteration dimension=1
+//ff:func feature=tangdown type=util control=iteration dimension=1
 //ff:what assignTIDs — pass 1: issue declaration-order TIDs to every primary entity
 package stream
 
 import (
-	"github.com/geul-org/gogeul/pkg/toulmin"
-	"github.com/toulminhq/tangocore/go/pkg/tangeul/doc"
+	tangine "github.com/geul-org/gogeul/pkg/toulmin"
+	"github.com/tangine/tangcore/go/pkg/tangeul/doc"
 )
 
 // assignTIDs is the Writer's first pass: it walks Blocks in stream order and, via
@@ -14,12 +14,12 @@ import (
 // no entity and take no TID. primaryEnd is the base for auxiliary node TIDs.
 func assignTIDs(d *doc.Doc) (*tidTable, error) {
 	tt := &tidTable{
-		byRef:       map[string]toulmin.TID{},
-		aliasByName: map[string]toulmin.TID{},
-		caseByName:  map[string]toulmin.TID{},
-		nodeByCase:  map[string]toulmin.TID{},
+		byRef:       map[string]tangine.TID{},
+		aliasByName: map[string]tangine.TID{},
+		caseByName:  map[string]tangine.TID{},
+		nodeByCase:  map[string]tangine.TID{},
 	}
-	next := toulmin.TID(1)
+	next := tangine.TID(1)
 	for _, b := range d.Blocks {
 		if b.Kind != doc.StmtBlock {
 			continue

@@ -1,4 +1,4 @@
-//ff:func feature=tango type=parser control=iteration dimension=1
+//ff:func feature=tangdown type=parser control=iteration dimension=1
 //ff:what internalBodyAnchorsKo — dispatch internal-body do children to {Internal,[ii,3,si]}
 package ko
 
@@ -6,10 +6,10 @@ import (
 	"errors"
 	"fmt"
 
-	"github.com/geul-org/gogeul/pkg/toulmin"
-	"github.com/toulminhq/tangocore/go/pkg/ast"
-	"github.com/toulminhq/tangocore/go/pkg/codec/scan"
-	"github.com/toulminhq/tangocore/go/pkg/tangeul/doc"
+	tangine "github.com/geul-org/gogeul/pkg/toulmin"
+	"github.com/tangine/tangcore/go/pkg/ast"
+	"github.com/tangine/tangcore/go/pkg/codec/scan"
+	"github.com/tangine/tangcore/go/pkg/tangeul/doc"
 )
 
 // internalBodyAnchorsKo walks an internal trigger's non-struck body children —
@@ -35,7 +35,7 @@ func internalBodyAnchorsKo(in *ast.Internal, ii int, children []scan.Item, path 
 			continue
 		}
 		in.Execs = append(in.Execs, exec)
-		anchors = append(anchors, doc.Block{Kind: doc.StmtBlock, Span: ch.Span.Doc(), Ref: doc.StmtRef{Sec: toulmin.SectionInternal, Path: []int{ii, 3, len(in.Execs) - 1}}})
+		anchors = append(anchors, doc.Block{Kind: doc.StmtBlock, Span: ch.Span.Doc(), Ref: doc.StmtRef{Sec: tangine.SectionInternal, Path: []int{ii, 3, len(in.Execs) - 1}}})
 	}
 	return anchors, errors.Join(errs...)
 }

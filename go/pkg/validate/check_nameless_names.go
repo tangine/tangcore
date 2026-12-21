@@ -1,10 +1,10 @@
-//ff:func feature=tango type=validator control=iteration dimension=1 pattern=error-collection
+//ff:func feature=tangdown type=validator control=iteration dimension=1 pattern=error-collection
 //ff:what checkNamelessNames — rejects names gen would turn into no Go identifier at all
 package validate
 
 import (
-	"github.com/toulminhq/tangocore/go/pkg/ast"
-	"github.com/toulminhq/tangocore/go/pkg/diag"
+	"github.com/tangine/tangcore/go/pkg/ast"
+	"github.com/tangine/tangcore/go/pkg/diag"
 )
 
 // checkNamelessNames rejects every non-empty case, node, expression-rule,

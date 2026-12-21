@@ -1,8 +1,8 @@
-//ff:func feature=tango type=validator control=sequence
+//ff:func feature=tangdown type=validator control=sequence
 //ff:what endpointAt — the source span of an endpoint statement
 package validate
 
-import "github.com/toulminhq/tangocore/go/pkg/ast"
+import "github.com/tangine/tangcore/go/pkg/ast"
 
 // endpointAt returns the span of an endpoint statement: its Line, Col, EndLine and EndCol.
 func endpointAt(x ast.Endpoint) ast.Span {

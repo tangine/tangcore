@@ -1,4 +1,4 @@
-//ff:func feature=tango type=codegen control=sequence
+//ff:func feature=tangdown type=codegen control=sequence
 //ff:what doSpecPath — the Go []string literal of a 1- or 2-step ctx path
 package gen
 

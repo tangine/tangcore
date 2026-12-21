@@ -3,11 +3,11 @@
 package check
 
 import (
-	"github.com/toulminhq/tangocore/go/internal/check"
-	"github.com/toulminhq/tangocore/go/pkg/ast"
-	"github.com/toulminhq/tangocore/go/pkg/diag"
-	"github.com/toulminhq/tangocore/go/pkg/gen"
-	"github.com/toulminhq/toulmin/go/pkg/toulmin"
+	"github.com/tangine/tangcore/go/internal/check"
+	"github.com/tangine/tangcore/go/pkg/ast"
+	"github.com/tangine/tangcore/go/pkg/diag"
+	"github.com/tangine/tangcore/go/pkg/gen"
+	"github.com/tangine/tangine/go/pkg/tangine"
 )
 
 // funcsErrs checks every document of docs against the Funcs registries of the
@@ -15,7 +15,7 @@ import (
 // diagnostics in document order. Nothing is checked when diags holds an error: the Funcs check reads
 // only valid documents.
 func funcsErrs(diags diag.List, docs []*ast.Document) diag.List {
-	ctx := toulmin.NewContext()
+	ctx := tangine.NewContext()
 	ctx.Set("errors", len(diags.Filter(diag.Error)))
 	var out diag.List
 	documents := make([]func() error, 0, len(docs))

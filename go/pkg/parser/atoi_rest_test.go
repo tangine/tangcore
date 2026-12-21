@@ -1,4 +1,4 @@
-//ff:func feature=tango type=parser control=sequence
+//ff:func feature=tangdown type=parser control=sequence
 //ff:what TestAtoiRest — tests atoiRest for valid-numeric and invalid-numeric branches
 package parser
 

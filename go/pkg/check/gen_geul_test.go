@@ -9,8 +9,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/toulminhq/tangocore/go/pkg/ast"
-	"github.com/toulminhq/tangocore/go/pkg/tangeul/registry"
+	"github.com/tangine/tangcore/go/pkg/ast"
+	"github.com/tangine/tangcore/go/pkg/tangeul/registry"
 )
 
 // TestGenGeul calls genGeul on the transfer fixture (stdout and -o folder)

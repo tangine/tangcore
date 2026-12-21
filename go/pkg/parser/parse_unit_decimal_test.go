@@ -1,4 +1,4 @@
-//ff:func feature=tango type=parser control=iteration dimension=1
+//ff:func feature=tangdown type=parser control=iteration dimension=1
 //ff:what TestParseUnitDecimal — weight literal: value and remainder, missing digits, bad float, >4 decimals, out of range
 package parser
 

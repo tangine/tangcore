@@ -1,4 +1,4 @@
-//ff:type feature=tango type=model
+//ff:type feature=tangdown type=model
 //ff:what Attack — a defeat edge (`don't <target> when <attacker>` / `<attacker> attacks <target> with force F`)
 package ast
 

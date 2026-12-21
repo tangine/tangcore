@@ -1,14 +1,14 @@
-//ff:func feature=tango type=parser control=iteration dimension=1
+//ff:func feature=tangdown type=parser control=iteration dimension=1
 //ff:what collectAnchorsKo — walk the KO sections, parsing the AST and building header/statement anchors
 package ko
 
 import (
-	"github.com/toulminhq/tangocore/go/pkg/ast"
-	"github.com/toulminhq/tangocore/go/pkg/codec/scan"
-	"github.com/toulminhq/tangocore/go/pkg/tangeul/doc"
+	"github.com/tangine/tangcore/go/pkg/ast"
+	"github.com/tangine/tangcore/go/pkg/codec/scan"
+	"github.com/tangine/tangcore/go/pkg/tangeul/doc"
 )
 
-// collectAnchorsKo walks the scanned `## tango:` sections in document order
+// collectAnchorsKo walks the scanned `## tangdown:` sections in document order
 // (already checked by checkSectionsKo), mapping each Korean heading to its
 // codebook code. It emits a SectionBlock per heading, reports structural item
 // problems (sectionDiagsKo), and delegates item parsing/anchoring to

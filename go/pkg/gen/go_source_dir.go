@@ -1,5 +1,5 @@
-//ff:func feature=tango type=util control=iteration dimension=1
-//ff:what Locate the Go module for a sibling tango/ and go/ source tree
+//ff:func feature=tangdown type=util control=iteration dimension=1
+//ff:what Locate the Go module for a sibling tangdown/ and go/ source tree
 package gen
 
 import (
@@ -7,7 +7,7 @@ import (
 	"path/filepath"
 )
 
-// Only TANGO source paths opt into the split layout. A nearer module wins.
+// Only TANGDOWN source paths opt into the split layout. A nearer module wins.
 func goSourceDir(dir string) string {
 	abs, err := filepath.Abs(dir)
 	if err != nil {
@@ -17,7 +17,7 @@ func goSourceDir(dir string) string {
 		if _, err := os.Stat(filepath.Join(here, "go.mod")); err == nil {
 			return dir
 		}
-		if filepath.Base(here) != "tango" {
+		if filepath.Base(here) != "tangdown" {
 			continue
 		}
 		goDir := filepath.Join(filepath.Dir(here), "go")

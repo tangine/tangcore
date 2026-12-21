@@ -1,5 +1,5 @@
 //ff:func feature=custom type=test control=iteration dimension=1
-//ff:what readEntry — 타입 생략·toulmin FuncEntry 타입의 keyed 리터럴은 Fn·Usage로, 리터럴 아님·다른 타입·필드 문제는 까닭
+//ff:what readEntry — 타입 생략·tangine FuncEntry 타입의 keyed 리터럴은 Fn·Usage로, 리터럴 아님·다른 타입·필드 문제는 까닭
 package custom
 
 import (
@@ -8,7 +8,7 @@ import (
 )
 
 func TestReadEntry(t *testing.T) {
-	q := qualifiers{toulmin: "tm"}
+	q := qualifiers{tangine: "tm"}
 	cases := []struct {
 		src, fn, usage string
 		bad            bool

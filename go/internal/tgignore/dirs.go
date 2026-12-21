@@ -1,4 +1,4 @@
-//ff:func feature=tango type=util control=sequence
+//ff:func feature=tangdown type=util control=sequence
 //ff:what Dirs — every directory under root, root included, that rules do not ignore, not descending into ignored ones
 package tgignore
 

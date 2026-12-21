@@ -1,4 +1,4 @@
-//ff:func feature=tango type=engine control=sequence
+//ff:func feature=tangdown type=engine control=sequence
 //ff:what resolvePath — resolve a definition file path (absolute as-is, relative to the document's directory)
 package materialize
 

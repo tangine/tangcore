@@ -1,8 +1,8 @@
-//ff:func feature=tango type=parser control=iteration dimension=1
+//ff:func feature=tangdown type=parser control=iteration dimension=1
 //ff:what expandSupersedeChain — desugar a priority chain into every earlier-to-later supersede edge
 package parser
 
-import "github.com/toulminhq/tangocore/go/pkg/ast"
+import "github.com/tangine/tangcore/go/pkg/ast"
 
 // expandSupersedeChain returns the transitive closure of the chain as pair
 // edges in canonical (i, j>i) order. The first edge carries a copy of the full

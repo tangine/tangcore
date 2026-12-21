@@ -1,4 +1,4 @@
-//ff:type feature=tango type=model
+//ff:type feature=tangdown type=model
 //ff:what caseBodyKeywords, bodyKeywords — the EN form keywords of a case body and of a provides/internal body
 package parser
 

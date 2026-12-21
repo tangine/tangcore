@@ -1,12 +1,12 @@
-//ff:func feature=tango type=parser control=iteration dimension=1
+//ff:func feature=tangdown type=parser control=iteration dimension=1
 //ff:what TestRequiredSectionsKo — missing 주제, none of 사안/업무/내부 at line 1, 사안 without a case at its header, case-less 업무/내부 accepted
 package ko
 
 import (
 	"testing"
 
-	"github.com/toulminhq/tangocore/go/pkg/ast"
-	"github.com/toulminhq/tangocore/go/pkg/codec/scan"
+	"github.com/tangine/tangcore/go/pkg/ast"
+	"github.com/tangine/tangcore/go/pkg/codec/scan"
 )
 
 func TestRequiredSectionsKo(t *testing.T) {
@@ -24,9 +24,9 @@ func TestRequiredSectionsKo(t *testing.T) {
 		{"ok", withCase, []scan.Section{subj, cases}, ""},
 		{"provides only", &ast.Document{}, []scan.Section{subj, provides}, ""},
 		{"internal only", &ast.Document{}, []scan.Section{subj, internal}, ""},
-		{"no subject", withCase, []scan.Section{cases}, "t.md:1: tango:주제 section is required"},
-		{"none of 사안/업무/내부", withCase, []scan.Section{subj}, "t.md:1: at least one of tango:사안, tango:업무, tango:내부 sections is required"},
-		{"empty cases", &ast.Document{}, []scan.Section{subj, cases, provides}, "t.md:6: tango:사안 requires at least one '`이름` 의 경우에' or '`이름` 의 경우를 정하라' item"},
+		{"no subject", withCase, []scan.Section{cases}, "t.md:1: tangdown:주제 section is required"},
+		{"none of 사안/업무/내부", withCase, []scan.Section{subj}, "t.md:1: at least one of tangdown:사안, tangdown:업무, tangdown:내부 sections is required"},
+		{"empty cases", &ast.Document{}, []scan.Section{subj, cases, provides}, "t.md:6: tangdown:사안 requires at least one '`이름` 의 경우에' or '`이름` 의 경우를 정하라' item"},
 	}
 	for _, c := range tests {
 		err := requiredSectionsKo(c.a, c.secs, "t.md")

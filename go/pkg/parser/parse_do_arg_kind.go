@@ -1,12 +1,12 @@
-//ff:func feature=tango type=parser control=selection
+//ff:func feature=tangdown type=parser control=selection
 //ff:what parseDoArgKind — parse an argument value by its first byte: ctx["key"]["sub"], {…} object, […] array, or a JSON scalar (encoding/json)
 package parser
 
 import (
 	"strings"
 
-	"github.com/toulminhq/tangocore/go/pkg/ast"
-	"github.com/toulminhq/tangocore/go/pkg/diag"
+	"github.com/tangine/tangcore/go/pkg/ast"
+	"github.com/tangine/tangcore/go/pkg/diag"
 )
 
 // parseDoArgKind parses the value of one do or rule argument (s starts at it): a ctx reference

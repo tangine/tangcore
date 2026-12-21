@@ -1,14 +1,14 @@
 #define _POSIX_C_SOURCE 200809L
-#include "tango.h"
+#include "tangdown.h"
 
 #include <errno.h>
 #include <stdarg.h>
 #include <stdlib.h>
 #include <string.h>
 
-/* An allocation failure is a tango bug class of its own: internal error, exit 3. */
+/* An allocation failure is a tangdown bug class of its own: internal error, exit 3. */
 static void out_of_memory(void) {
-    fputs("tango: internal error (please report this bug): out of memory\n", stderr);
+    fputs("tangdown: internal error (please report this bug): out of memory\n", stderr);
     exit(3);
 }
 

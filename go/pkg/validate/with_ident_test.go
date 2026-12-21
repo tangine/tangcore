@@ -1,4 +1,4 @@
-//ff:func feature=tango type=util control=sequence
+//ff:func feature=tangdown type=util control=sequence
 //ff:what TestWithIdent — Definition identifier when declared, the term's own identifier otherwise
 package validate
 

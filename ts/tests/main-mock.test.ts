@@ -44,6 +44,6 @@ describe("exit status (parseDir replaced)", () => {
     });
     const r = call("check", "custom", ".");
     expect(r.code).toBe(3);
-    expect(r.err).toMatch(/^tango: internal error \(please report this bug\): Error: boom/);
+    expect(r.err).toMatch(/^tangdown: internal error \(please report this bug\): Error: boom/);
   });
 });

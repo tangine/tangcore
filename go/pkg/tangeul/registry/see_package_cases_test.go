@@ -1,5 +1,5 @@
-//ff:func feature=tango type=validator control=sequence
-//ff:what TestSeePackageCases — a TANGO package's case names per alias, nil and TGV-032 for an unreadable one, a Go alias left out
+//ff:func feature=tangdown type=validator control=sequence
+//ff:what TestSeePackageCases — a TANGDOWN package's case names per alias, nil and TGV-032 for an unreadable one, a Go alias left out
 package registry
 
 import (
@@ -7,14 +7,14 @@ import (
 	"reflect"
 	"testing"
 
-	"github.com/toulminhq/tangocore/go/pkg/ast"
-	"github.com/toulminhq/tangocore/go/pkg/diag"
+	"github.com/tangine/tangcore/go/pkg/ast"
+	"github.com/tangine/tangcore/go/pkg/diag"
 )
 
 func TestSeePackageCases(t *testing.T) {
-	lib := &tangoPackage{Dir: "lib", Docs: []*packageDoc{{AST: &ast.Document{Cases: []ast.Case{{Name: "y"}}}}}}
-	bad := &tangoPackage{Dir: "bad", Err: errors.New("denied")}
-	d := &packageDoc{Path: "app/a.md", Tango: map[string]*tangoPackage{"lib": lib, "bad": bad}, AST: &ast.Document{Sees: []ast.See{
+	lib := &tangdownPackage{Dir: "lib", Docs: []*packageDoc{{AST: &ast.Document{Cases: []ast.Case{{Name: "y"}}}}}}
+	bad := &tangdownPackage{Dir: "bad", Err: errors.New("denied")}
+	d := &packageDoc{Path: "app/a.md", Tangdown: map[string]*tangdownPackage{"lib": lib, "bad": bad}, AST: &ast.Document{Sees: []ast.See{
 		{Alias: "gopkg", Package: "gopkg", Line: 3},
 		{Alias: "bad", Package: "../bad", Line: 4},
 		{Alias: "lib", Package: "../lib", Line: 5},

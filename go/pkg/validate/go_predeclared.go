@@ -1,4 +1,4 @@
-//ff:func feature=tango type=util control=sequence
+//ff:func feature=tangdown type=util control=sequence
 //ff:what goPredeclared — every Go predeclared identifier (types, constants, zero value, builtin functions)
 package validate
 

@@ -1,11 +1,11 @@
-//ff:func feature=tango type=codegen control=iteration dimension=1
+//ff:func feature=tangdown type=codegen control=iteration dimension=1
 //ff:what TestTickFuncName — tests tickFuncName for first-do-condition seed, unconditional first do, and no do statements, after the document name
 package gen
 
 import (
 	"testing"
 
-	"github.com/toulminhq/tangocore/go/pkg/ast"
+	"github.com/tangine/tangcore/go/pkg/ast"
 )
 
 func TestTickFuncName(t *testing.T) {

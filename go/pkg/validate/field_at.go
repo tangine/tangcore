@@ -1,8 +1,8 @@
-//ff:func feature=tango type=validator control=sequence
+//ff:func feature=tangdown type=validator control=sequence
 //ff:what fieldAt — the source span of a field statement
 package validate
 
-import "github.com/toulminhq/tangocore/go/pkg/ast"
+import "github.com/tangine/tangcore/go/pkg/ast"
 
 // fieldAt returns the span of a field statement: its Line, Col, EndLine and EndCol.
 func fieldAt(x ast.Field) ast.Span {

@@ -1,4 +1,4 @@
-//ff:func feature=tango type=parser control=sequence
+//ff:func feature=tangdown type=parser control=sequence
 //ff:what verifyName — check a scanned backtick name matches the AST slice value at a slot index
 package en
 

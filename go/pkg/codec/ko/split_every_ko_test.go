@@ -1,4 +1,4 @@
-//ff:func feature=tango type=parser control=iteration dimension=1
+//ff:func feature=tangdown type=parser control=iteration dimension=1
 //ff:what TestSplitEveryKo — interval split at 마다, else at the first comma or blank
 package ko
 

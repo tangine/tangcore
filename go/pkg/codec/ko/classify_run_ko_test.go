@@ -1,4 +1,4 @@
-//ff:func feature=tango type=parser control=iteration dimension=1
+//ff:func feature=tangdown type=parser control=iteration dimension=1
 //ff:what TestClassifyRunKo — a bare run becomes a number, a percent, or a word; a particle flush after a non-Hangul character is peeled
 package ko
 

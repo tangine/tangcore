@@ -1,5 +1,5 @@
-//ff:func feature=tango type=util control=sequence
-//ff:what goImportPath — the Go import path of a TANGO package's generated code: nearest go.mod's module path plus the directory below its root
+//ff:func feature=tangdown type=util control=sequence
+//ff:what goImportPath — the Go import path of a TANGDOWN package's generated code: nearest go.mod's module path plus the directory below its root
 package registry
 
 import (
@@ -10,7 +10,7 @@ import (
 )
 
 // goImportPath returns the Go import path of the package generated from the
-// TANGO package in the absolute directory dir: each document's generated .go
+// TANGDOWN package in the absolute directory dir: each document's generated .go
 // file sits beside it, so the import path is the module path declared by the
 // nearest go.mod at or above dir (findGoModDir, moduleLine) joined with dir's
 // path relative to that module root.

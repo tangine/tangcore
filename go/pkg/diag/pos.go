@@ -1,4 +1,4 @@
-//ff:type feature=tango type=model
+//ff:type feature=tangdown type=model
 //ff:what Pos — a 1-based line and byte column in a TANGEUL source (0 = unknown)
 package diag
 

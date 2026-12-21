@@ -1,4 +1,4 @@
-//ff:func feature=tango type=analyzer control=iteration dimension=2
+//ff:func feature=tangdown type=analyzer control=iteration dimension=2
 //ff:what findFuncsVar — finds the package-level Funcs variable and its initializer
 package gen
 

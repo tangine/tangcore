@@ -1,8 +1,8 @@
-//ff:func feature=tango type=parser control=sequence
+//ff:func feature=tangdown type=parser control=sequence
 //ff:what renderSupersede — render an exclusion edge (`` `X` supersedes `Y` ``)
 package en
 
-import "github.com/toulminhq/tangocore/go/pkg/ast"
+import "github.com/tangine/tangcore/go/pkg/ast"
 
 // renderSupersede renders a supersede edge back to "`<superseder>` supersedes
 // `<superseded>`", the canonical form of the parser's crisp-exclusion edge —

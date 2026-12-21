@@ -1,4 +1,4 @@
-//ff:func feature=tango type=engine control=iteration dimension=1
+//ff:func feature=tangdown type=engine control=iteration dimension=1
 //ff:what uniqueTerms — concatenate term groups keeping each term's first occurrence
 package eval
 

@@ -1,4 +1,4 @@
-//ff:func feature=tango type=parser control=sequence
+//ff:func feature=tangdown type=parser control=sequence
 //ff:what TestParseItems — tests parseItems for the checkOrderedSiblings error and success branches
 package parser
 

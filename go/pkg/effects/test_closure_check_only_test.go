@@ -1,11 +1,11 @@
-//ff:func feature=tango type=analyzer control=sequence
+//ff:func feature=tangdown type=analyzer control=sequence
 //ff:what TestClosureCheckOnly — an endpoint without do statements yields an empty, non-nil summary
 package effects
 
 import (
 	"testing"
 
-	"github.com/toulminhq/tangocore/go/pkg/ast"
+	"github.com/tangine/tangcore/go/pkg/ast"
 )
 
 // TestClosureCheckOnly checks that an endpoint with no do statement — here

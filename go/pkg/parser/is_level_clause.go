@@ -1,4 +1,4 @@
-//ff:func feature=tango type=parser control=sequence
+//ff:func feature=tangdown type=parser control=sequence
 //ff:what isLevelClause — report whether text is a ", level fail|review" clause
 package parser
 

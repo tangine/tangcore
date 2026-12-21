@@ -2,7 +2,7 @@
 //ff:what diagLines — the check output lines of sorted diagnostics, a line equal to the one before dropped
 package check
 
-import "github.com/toulminhq/tangocore/go/pkg/diag"
+import "github.com/tangine/tangcore/go/pkg/diag"
 
 // diagLines formats every diagnostic of the sorted list l (formatDiag) and
 // drops a line equal to the one before it: two package checks of one

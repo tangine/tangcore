@@ -1,4 +1,4 @@
-//ff:func feature=tango type=engine control=sequence
+//ff:func feature=tangdown type=engine control=sequence
 //ff:what Validate — test spec validation (always nil)
 package eval
 

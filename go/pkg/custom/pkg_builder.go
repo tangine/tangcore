@@ -9,7 +9,7 @@ package custom
 // source order. funcs is the first package-level Funcs variable, read by
 // finish once every file is in.
 type pkgBuilder struct {
-	std    bool // tangostd: no TSV-011
+	std    bool // tangstd: no TSV-011
 	pkg    Package
 	names  map[string]Pos
 	fns    map[string]topFunc

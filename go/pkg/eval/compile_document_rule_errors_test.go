@@ -1,4 +1,4 @@
-//ff:func feature=tango type=engine control=sequence
+//ff:func feature=tangdown type=engine control=sequence
 //ff:what TestCompileDocumentRuleErrors — rules without a host function and unresolvable host predicates are compile errors
 package eval
 
@@ -6,7 +6,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/toulminhq/tangocore/go/pkg/ast"
+	"github.com/tangine/tangcore/go/pkg/ast"
 )
 
 func TestCompileDocumentRuleErrors(t *testing.T) {

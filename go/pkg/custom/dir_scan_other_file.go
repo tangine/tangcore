@@ -3,7 +3,7 @@
 package custom
 
 // otherFile judges file p (base name) that is neither a .go file nor a
-// .md note. In the tangostd module an interface.yaml is read for a
+// .md note. In the tangstd module an interface.yaml is read for a
 // database contract (TSV-013). In the specs layout every such file is
 // TSP-004: the internal folder holds Go packages only. Anywhere else
 // (go.mod, README, data files of a package tree) it is not looked at.

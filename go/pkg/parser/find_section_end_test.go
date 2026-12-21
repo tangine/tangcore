@@ -1,4 +1,4 @@
-//ff:func feature=tango type=parser control=sequence
+//ff:func feature=tangdown type=parser control=sequence
 //ff:what TestFindSectionEnd — tests findSectionEnd for reaching a heading line, reaching end of lines, and starting past the end
 package parser
 
@@ -6,7 +6,7 @@ import "testing"
 
 func TestFindSectionEnd(t *testing.T) {
 	t.Run("StopsAtHeading", func(t *testing.T) {
-		lines := []string{"- a", "- b", "## tango:Next", "- c"}
+		lines := []string{"- a", "- b", "## tangdown:Next", "- c"}
 		got := findSectionEnd(lines, 0)
 		if got != 2 {
 			t.Fatalf("expected end index 2 (heading line), got %d", got)

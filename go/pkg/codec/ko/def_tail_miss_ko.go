@@ -1,10 +1,10 @@
-//ff:func feature=tango type=parser control=iteration dimension=1
+//ff:func feature=tangdown type=parser control=iteration dimension=1
 //ff:what defTailMissKo — the error for the tokens after 뜻한다 that are no ', 타입 <심볼>' tail
 package ko
 
 import (
-	"github.com/toulminhq/tangocore/go/pkg/codec/scan"
-	"github.com/toulminhq/tangocore/go/pkg/diag"
+	"github.com/tangine/tangcore/go/pkg/codec/scan"
+	"github.com/tangine/tangcore/go/pkg/diag"
 )
 
 // defTailMissKo reports tail, the tokens after a definition's 뜻한다 that do

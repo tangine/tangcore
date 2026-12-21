@@ -12,28 +12,28 @@
    서로 다른 방어선이며 함께 두어도 안전하다(둘 다 있어도 중복 실행은
    일어나지 않는다).
 
-`tango check md`는 경고 없이 통과해야 한다.
+`tangdown check md`는 경고 없이 통과해야 한다.
 
-## tango:Subject
+## tangdown:Subject
 - this document is `newsletterfixed` of `test`
 
-## tango:See
+## tangdown:See
 - see `mailer` from `newsletter/mailer`
 
-## tango:Cases
+## tangdown:Cases
 - in case of `can send digest`
   1. `subscriber id` is required
   2. `subscription active` is a general rule using `mailer`.`isSubscribed`
   3. `already sent today` is a counter rule using `mailer`.`hasSentToday`
   4. don't `subscription active` when `already sent today`
 
-## tango:Provides
+## tangdown:Provides
 - provides `send now`
   1. `subscriber id` is required
   2. do `mailer`.`sendDigest` once when `can send digest`
   3. do `mailer`.`logDigestSent` once when `can send digest`
 
-## tango:Internal
+## tangdown:Internal
 - every 15m
   1. do `mailer`.`sendDigest` once when `can send digest`
   2. do `mailer`.`logDigestSent` once when `can send digest`

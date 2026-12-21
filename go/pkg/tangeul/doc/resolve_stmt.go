@@ -1,4 +1,4 @@
-//ff:func feature=tango type=util control=selection
+//ff:func feature=tangdown type=util control=selection
 //ff:what ResolveStmt — resolve a StmtRef to its AST element per the README §2 path table
 package doc
 
@@ -6,7 +6,7 @@ import (
 	"errors"
 	"fmt"
 
-	"github.com/geul-org/gogeul/pkg/toulmin"
+	tangine "github.com/geul-org/gogeul/pkg/toulmin"
 )
 
 // ResolveStmt returns the AST element that ref coordinates into, implementing the
@@ -19,12 +19,12 @@ func ResolveStmt(d *Doc, ref StmtRef) (any, error) {
 	}
 	a := d.AST
 	switch ref.Sec {
-	case toulmin.SectionSubject:
+	case tangine.SectionSubject:
 		if len(ref.Path) != 0 {
 			return nil, fmt.Errorf("tangeul/doc: Subject Path must be nil, got %v", ref.Path)
 		}
 		return Subject{Package: a.Package, Name: a.Subject}, nil
-	case toulmin.SectionSee:
+	case tangine.SectionSee:
 		if len(ref.Path) != 1 {
 			return nil, fmt.Errorf("tangeul/doc: See Path must be [i], got %v", ref.Path)
 		}
@@ -32,7 +32,7 @@ func ResolveStmt(d *Doc, ref StmtRef) (any, error) {
 			return nil, fmt.Errorf("tangeul/doc: See index %d out of range (%d)", ref.Path[0], len(a.Sees))
 		}
 		return a.Sees[ref.Path[0]], nil
-	case toulmin.SectionDefinitions:
+	case tangine.SectionDefinitions:
 		if len(ref.Path) < 1 || len(ref.Path) > 2 {
 			return nil, fmt.Errorf("tangeul/doc: Definitions Path must be [i] or [i,j], got %v", ref.Path)
 		}
@@ -47,7 +47,7 @@ func ResolveStmt(d *Doc, ref StmtRef) (any, error) {
 			return nil, fmt.Errorf("tangeul/doc: Definition field index %d out of range (%d)", ref.Path[1], len(def.Fields))
 		}
 		return def.Fields[ref.Path[1]], nil
-	case toulmin.SectionRules:
+	case tangine.SectionRules:
 		if len(ref.Path) != 1 {
 			return nil, fmt.Errorf("tangeul/doc: Rules Path must be [i], got %v", ref.Path)
 		}
@@ -55,7 +55,7 @@ func ResolveStmt(d *Doc, ref StmtRef) (any, error) {
 			return nil, fmt.Errorf("tangeul/doc: Rules index %d out of range (%d)", ref.Path[0], len(a.Rules))
 		}
 		return a.Rules[ref.Path[0]], nil
-	case toulmin.SectionCases:
+	case tangine.SectionCases:
 		if len(ref.Path) == 2 && ref.Path[1] == 0 && ref.Path[0] >= 0 && ref.Path[0] < len(a.AbstractCases) {
 			return a.AbstractCases[ref.Path[0]], nil
 		}
@@ -69,7 +69,7 @@ func ResolveStmt(d *Doc, ref StmtRef) (any, error) {
 			return a.Cases[ref.Path[0]], nil
 		}
 		return resolveCaseSlot(&a.Cases[ref.Path[0]], ref.Path[1], ref.Path[2])
-	case toulmin.SectionProvides:
+	case tangine.SectionProvides:
 		if len(ref.Path) != 1 && len(ref.Path) != 3 {
 			return nil, fmt.Errorf("tangeul/doc: Provides Path must be [i] or [i,sk,si], got %v", ref.Path)
 		}
@@ -80,7 +80,7 @@ func ResolveStmt(d *Doc, ref StmtRef) (any, error) {
 			return a.Provides[ref.Path[0]], nil
 		}
 		return resolveEndpointSlot(&a.Provides[ref.Path[0]], ref.Path[1], ref.Path[2])
-	case toulmin.SectionInternal:
+	case tangine.SectionInternal:
 		if len(ref.Path) != 1 && len(ref.Path) != 3 {
 			return nil, fmt.Errorf("tangeul/doc: Internal Path must be [i] or [i,sk,si], got %v", ref.Path)
 		}

@@ -1,4 +1,4 @@
-//ff:func feature=tango type=codegen control=sequence
+//ff:func feature=tangdown type=codegen control=sequence
 //ff:what TestImportNamesExport — import names follow the same gates as docImports, a keyword alias under its pkg-suffixed name
 package gen
 
@@ -6,11 +6,11 @@ import (
 	"reflect"
 	"testing"
 
-	"github.com/toulminhq/tangocore/go/pkg/ast"
+	"github.com/tangine/tangcore/go/pkg/ast"
 )
 
 func TestImportNamesExport(t *testing.T) {
-	if got := ImportNames(&ast.Document{}); !reflect.DeepEqual(got, []string{"toulmin"}) {
+	if got := ImportNames(&ast.Document{}); !reflect.DeepEqual(got, []string{"tangine"}) {
 		t.Fatalf("empty: %v", got)
 	}
 	doc := &ast.Document{
@@ -18,7 +18,7 @@ func TestImportNamesExport(t *testing.T) {
 		Cases:     []ast.Case{{Name: "c", Nodes: []ast.Node{{Name: "a", Using: &ast.Ref{Alias: "arm", Name: "f"}, Checking: nil}}}},
 		Internals: []ast.Internal{{Kind: ast.EveryTick, Interval: "1s", Execs: []ast.Exec{{Kind: ast.DoExec, Func: &ast.Ref{Alias: "error", Name: "Log"}, Node: "c", Once: true}}}},
 	}
-	want := []string{"arm", "errorpkg", "tango", "time", "toulmin"}
+	want := []string{"arm", "errorpkg", "tangdown", "tangine", "time"}
 	if got := ImportNames(doc); !reflect.DeepEqual(got, want) {
 		t.Fatalf("got %v, want %v", got, want)
 	}

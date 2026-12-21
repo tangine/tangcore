@@ -1,4 +1,4 @@
-//ff:func feature=tango type=parser control=sequence
+//ff:func feature=tangdown type=parser control=sequence
 //ff:what TestStripStrike — tests stripStrike for no-prefix, no-suffix, too-short, and struck branches
 package parser
 

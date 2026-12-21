@@ -1,11 +1,11 @@
-//ff:func feature=tango type=validator control=sequence pattern=error-collection
+//ff:func feature=tangdown type=validator control=sequence pattern=error-collection
 //ff:what checkGoIdents — rejects names gen would turn into uncompilable Go (nameless, colliding, reserved, shadowing)
 package validate
 
 import (
-	"github.com/toulminhq/tangocore/go/internal/check"
-	"github.com/toulminhq/tangocore/go/pkg/ast"
-	"github.com/toulminhq/toulmin/go/pkg/toulmin"
+	"github.com/tangine/tangcore/go/internal/check"
+	"github.com/tangine/tangcore/go/pkg/ast"
+	"github.com/tangine/tangine/go/pkg/tangine"
 )
 
 // checkGoIdents predicts, with gen's own name-to-identifier functions, every
@@ -15,7 +15,7 @@ import (
 // reserved names, shadowed later references, and an unusable package name.
 // Passing it is what makes "check ok" imply "gen output builds".
 func checkGoIdents(doc *ast.Document, pkgCases map[string]bool) []error {
-	ctx := toulmin.NewContext()
+	ctx := tangine.NewContext()
 	actions := map[string]any{}
 	ctx.Set("actions", actions)
 	var out []error

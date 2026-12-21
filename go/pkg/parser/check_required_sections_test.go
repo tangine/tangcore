@@ -1,4 +1,4 @@
-//ff:func feature=tango type=parser control=sequence
+//ff:func feature=tangdown type=parser control=sequence
 //ff:what TestCheckRequiredSections — missing Subject, none of Cases/Provides/Internal, empty Cases, case-less Provides/Internal, and the success path
 package parser
 
@@ -6,7 +6,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/toulminhq/tangocore/go/pkg/ast"
+	"github.com/tangine/tangcore/go/pkg/ast"
 )
 
 func TestCheckRequiredSections(t *testing.T) {
@@ -25,13 +25,13 @@ func TestCheckRequiredSections(t *testing.T) {
 	if err := checkRequiredSections(empty, []section{subj, internal}, "f.md"); err != nil {
 		t.Fatalf("Internal without Cases: unexpected error: %v", err)
 	}
-	if err := checkRequiredSections(full, []section{cases}, "f.md"); err == nil || !strings.Contains(err.Error(), "f.md:1: tango:Subject section is required") {
+	if err := checkRequiredSections(full, []section{cases}, "f.md"); err == nil || !strings.Contains(err.Error(), "f.md:1: tangdown:Subject section is required") {
 		t.Fatalf("expected missing Subject, got %v", err)
 	}
-	if err := checkRequiredSections(full, []section{subj}, "f.md"); err == nil || !strings.Contains(err.Error(), "f.md:1: at least one of tango:Cases, tango:Provides, tango:Internal sections is required") {
+	if err := checkRequiredSections(full, []section{subj}, "f.md"); err == nil || !strings.Contains(err.Error(), "f.md:1: at least one of tangdown:Cases, tangdown:Provides, tangdown:Internal sections is required") {
 		t.Fatalf("expected none of Cases/Provides/Internal, got %v", err)
 	}
-	if err := checkRequiredSections(empty, []section{subj, cases, provides}, "f.md"); err == nil || !strings.Contains(err.Error(), "f.md:4: tango:Cases requires at least one") {
+	if err := checkRequiredSections(empty, []section{subj, cases, provides}, "f.md"); err == nil || !strings.Contains(err.Error(), "f.md:4: tangdown:Cases requires at least one") {
 		t.Fatalf("expected empty Cases at line 4, got %v", err)
 	}
 }

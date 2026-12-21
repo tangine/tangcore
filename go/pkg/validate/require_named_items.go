@@ -1,8 +1,8 @@
-//ff:func feature=tango type=util control=iteration dimension=1
+//ff:func feature=tangdown type=util control=iteration dimension=1
 //ff:what requireNamedItems — required-field declarations as namedItems
 package validate
 
-import "github.com/toulminhq/tangocore/go/pkg/ast"
+import "github.com/tangine/tangcore/go/pkg/ast"
 
 // requireNamedItems returns every `is required` field as a namedItem.
 func requireNamedItems(reqs []ast.Require) []namedItem {

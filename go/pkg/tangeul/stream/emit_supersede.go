@@ -1,13 +1,13 @@
-//ff:func feature=tango type=util control=iteration dimension=1
+//ff:func feature=tangdown type=util control=iteration dimension=1
 //ff:what emitSupersede — encode a supersede edge, or every expanded edge of a priority chain head
 package stream
 
 import (
-	"github.com/geul-org/gogeul/pkg/toulmin"
+	tangine "github.com/geul-org/gogeul/pkg/toulmin"
 
 	"github.com/geul-org/gogeul/pkg/core"
-	"github.com/toulminhq/tangocore/go/pkg/ast"
-	"github.com/toulminhq/tangocore/go/pkg/tangeul/doc"
+	"github.com/tangine/tangcore/go/pkg/ast"
+	"github.com/tangine/tangcore/go/pkg/tangeul/doc"
 )
 
 // emitSupersede encodes a supersede edge (superseder -> superseded, §6.2) whose
@@ -16,7 +16,7 @@ import (
 // source line, so its statement carries every expanded pair edge in canonical
 // order under one span; the reader rebuilds the chain from that edge run. An
 // undeclared node is a hard error.
-func emitSupersede(e *enc, ref doc.StmtRef, s ast.Supersede, span toulmin.Span) ([]core.Word, error) {
+func emitSupersede(e *enc, ref doc.StmtRef, s ast.Supersede, span tangine.Span) ([]core.Word, error) {
 	caseIdx := ref.Path[0]
 	edges := []ast.Supersede{s}
 	if len(s.Chain) > 0 {

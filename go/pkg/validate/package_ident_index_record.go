@@ -1,4 +1,4 @@
-//ff:func feature=tango type=validator control=iteration dimension=1
+//ff:func feature=tangdown type=validator control=iteration dimension=1
 //ff:what packageIdentIndex.record — remembers a document's declarations (not reserved in it) and import bindings, first one winning
 package validate
 

@@ -1,4 +1,4 @@
-//ff:func feature=tango type=codegen control=sequence
+//ff:func feature=tangdown type=codegen control=sequence
 //ff:what renderConstDef — writes one ConstDef as a Go const plus an optional Spec var
 package gen
 
@@ -7,7 +7,7 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/toulminhq/tangocore/go/pkg/ast"
+	"github.com/tangine/tangcore/go/pkg/ast"
 )
 
 // renderConstDef writes one ConstDef as a Go const (a numeric literal is

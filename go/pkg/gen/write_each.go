@@ -1,4 +1,4 @@
-//ff:func feature=tango type=codegen control=iteration dimension=1
+//ff:func feature=tangdown type=codegen control=iteration dimension=1
 //ff:what writeEach — generate one scoped action body per contiguous loop
 package gen
 
@@ -19,7 +19,7 @@ func writeEach(w *strings.Builder, subject, owner string, steps []bodyStep) []bo
 		s.Exec = &e
 		body = append(body, s)
 	}
-	fmt.Fprintf(w, "if err := tango.Each(ctx, %q, %q, func(ctx toulmin.Context) error {\n", loop.List, loop.Item)
+	fmt.Fprintf(w, "if err := tangdown.Each(ctx, %q, %q, func(ctx tangine.Context) error {\n", loop.List, loop.Item)
 	writeDoBody(w, subject, owner, body)
 	fmt.Fprintln(w, "}); err != nil { return err }")
 	return steps[len(body):]

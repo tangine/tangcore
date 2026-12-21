@@ -1,8 +1,8 @@
-//ff:func feature=tango type=validator control=sequence
+//ff:func feature=tangdown type=validator control=sequence
 //ff:what ruleAt — the source span of a rule statement
 package validate
 
-import "github.com/toulminhq/tangocore/go/pkg/ast"
+import "github.com/tangine/tangcore/go/pkg/ast"
 
 // ruleAt returns the span of a rule statement: its Line, Col, EndLine and EndCol.
 func ruleAt(x ast.InlineRule) ast.Span {

@@ -1,4 +1,4 @@
-//ff:func feature=tango type=parser control=sequence
+//ff:func feature=tangdown type=parser control=sequence
 //ff:what TestParseCasesSection — tests parseCasesSection for parseItems errors, empty sections, item errors, and successful accumulation
 package parser
 

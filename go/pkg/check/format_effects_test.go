@@ -5,8 +5,8 @@ package check
 import (
 	"testing"
 
-	"github.com/toulminhq/tangocore/go/pkg/ast"
-	"github.com/toulminhq/tangocore/go/pkg/effects"
+	"github.com/tangine/tangcore/go/pkg/ast"
+	"github.com/tangine/tangcore/go/pkg/effects"
 )
 
 // TestFormatEffects covers every branch of formatEffects: the zero-iteration

@@ -1,14 +1,14 @@
 #define _POSIX_C_SOURCE 200809L
-#include "tango.h"
+#include "tangdown.h"
 
 #include <ctype.h>
 #include <stdlib.h>
 #include <string.h>
 
-#include <toulmin/toulmin.h>
+#include <tangine/tangine.h>
 
 /* The function contract rules of one package (a folder with .c files):
-   TSV-006 duplicate definitions, TSV-007 … TSV-010 the toulmin_registry,
+   TSV-006 duplicate definitions, TSV-007 … TSV-010 the tangine_registry,
    and for custom code TSV-011 I/O. */
 
 static bool is_punct(const token *t, char c) { return t->kind == T_PUNCT && t->len == 1 && t->s[0] == c; }
@@ -132,7 +132,7 @@ static void read_entry(reader *r, const cfile *f, size_t s, size_t e, size_t num
     en.usage_ok = true;
     if (!(is_punct(&f->toks[s], '{') && f->match[s] + 1 == e)) {
         diags_add(r->d, f->path, en.at->line, en.at->col, CODE_FUNCS_LITERAL,
-                  "entry %zu of %s is not a toulmin_func_entry literal {name, rule, do_fn, usage}, so its name cannot be read",
+                  "entry %zu of %s is not a tangine_func_entry literal {name, rule, do_fn, usage}, so its name cannot be read",
                   number, r->reg);
         r->known = false;
         return;
@@ -151,7 +151,7 @@ static void read_entry(reader *r, const cfile *f, size_t s, size_t e, size_t num
                 if (tok_is(&f->toks[a + 1], entry_fields[k])) field = k;
             if (field == 4) {
                 char *fname = tok_str(&f->toks[a + 1]);
-                bad = xasprintf("has the unknown field .%s; a toulmin_func_entry has name, rule, do_fn and usage", fname);
+                bad = xasprintf("has the unknown field .%s; a tangine_func_entry has name, rule, do_fn and usage", fname);
                 free(fname);
                 break;
             }
@@ -250,7 +250,7 @@ static const cobj *find_entries(const cdecls *c, const cfile *f, const token *t)
 
 /* read_registry reads the initializer of registry reg into r. It must be
    {entries, n} (or designated .entries/.n) where entries is a
-   toulmin_func_entry array of the same file and n counts it, or an empty
+   tangine_func_entry array of the same file and n counts it, or an empty
    registry {NULL, 0} / {0} / {}. */
 static void read_registry(reader *r, const cobj *reg) {
     const cfile *f = reg->file;
@@ -285,7 +285,7 @@ static void read_registry(reader *r, const cobj *reg) {
         why = "has no entries but a nonzero n";
     if (!why && !empty) {
         if (to[0] == from[0] + 1 && f->toks[from[0]].kind == T_IDENT) arr = find_entries(r->c, f, &f->toks[from[0]]);
-        if (!arr) why = "does not point at a toulmin_func_entry array defined with an initializer in its file";
+        if (!arr) why = "does not point at a tangine_func_entry array defined with an initializer in its file";
     }
     size_t *es = NULL, *ee = NULL, ne = 0;
     if (!why && arr) {
@@ -298,8 +298,8 @@ static void read_registry(reader *r, const cobj *reg) {
     }
     if (why) {
         diags_add(r->d, f->path, reg->line, reg->col, CODE_FUNCS_LITERAL,
-                  "toulmin_registry %s in %s %s, so its entries cannot be read; write {entries, sizeof entries / sizeof entries[0]} "
-                  "over a toulmin_func_entry array of the same file, or {NULL, 0}",
+                  "tangine_registry %s in %s %s, so its entries cannot be read; write {entries, sizeof entries / sizeof entries[0]} "
+                  "over a tangine_func_entry array of the same file, or {NULL, 0}",
                   reg->name, r->p->rel, why);
         r->known = false;
     }
@@ -308,7 +308,7 @@ static void read_registry(reader *r, const cobj *reg) {
     free(ee);
 }
 
-/* snake turns a registered name into snake_case the way toulmin/c's
+/* snake turns a registered name into snake_case the way tangine/c's
    Registry.Check does: an acronym is one word (VerifyOTP → verify_otp). */
 static char *snake(const char *name) {
     size_t n = strlen(name);
@@ -341,8 +341,8 @@ static const cfunc *find_func(const cdecls *c, const char *name) {
 }
 
 static const char *const neither =
-    "which is neither a rule toulmin_status f(toulmin_context *, toulmin_spec *const *, size_t, void *, double *, void **) "
-    "nor a do toulmin_error *f(toulmin_context *, toulmin_spec *const *, size_t, void *)";
+    "which is neither a rule tangine_status f(tangine_context *, tangine_spec *const *, size_t, void *, double *, void **) "
+    "nor a do tangine_error *f(tangine_context *, tangine_spec *const *, size_t, void *)";
 
 /* entry_kind gives the kind (SHAPE_RULE, SHAPE_DO) of entry en, or
    SHAPE_NONE with why set (to follow "Funcs entry <name>"). */
@@ -377,7 +377,7 @@ static int entry_kind(const reader *r, const entry *en, char **why) {
         *why = xasprintf("has %s %s, which is a %s function; put it in %s", slot, id, fn->shape == SHAPE_RULE ? "rule" : "do",
                          fn->shape == SHAPE_RULE ? "rule" : "do_fn");
     else if (fn->shape == SHAPE_BOOL_RULE)
-        *why = xasprintf("has %s %s, which has the old bool rule signature (bool *out_activated); a toulmin_func_entry holds "
+        *why = xasprintf("has %s %s, which has the old bool rule signature (bool *out_activated); a tangine_func_entry holds "
                          "a verdict rule (double *out_verdict)", slot, id);
     else
         *why = xasprintf("has %s %s, %s", slot, id, neither);
@@ -397,25 +397,25 @@ static void check_entry(const reader *r, const entry *en) {
         free(why);
     }
     if (!en->usage_ok) return;
-    toulmin_usage  u;
-    toulmin_error *err = toulmin_parse_usage(en->usage, &u);
+    tangine_usage  u;
+    tangine_error *err = tangine_parse_usage(en->usage, &u);
     if (err) {
         diags_add(r->d, f->path, en->at->line, en->at->col, CODE_FUNCS_USAGE, "Funcs entry %s has an invalid Usage: %s", en->name,
-                  toulmin_error_message(err));
-        toulmin_error_free(err);
+                  tangine_error_message(err));
+        tangine_error_free(err);
         return;
     }
     if (kind == SHAPE_RULE && u.has_out)
         diags_add(r->d, f->path, en->at->line, en->at->col, CODE_FUNCS_USAGE, "Funcs entry %s has an invalid Usage: a rule has no out:",
                   en->name);
-    toulmin_usage_free(&u);
+    tangine_usage_free(&u);
 }
 
 static bool registered(const reader *r, const char *fn) {
     for (size_t i = 0; i < r->n; i++)
         for (int k = 0; k < 2; k++)
             if (r->v[i].ident[k] && strcmp(r->v[i].ident[k], fn) == 0) return true;
-    for (size_t i = 0; i < r->n; i++) { /* an unreadable entry registers its name: match it as toulmin does */
+    for (size_t i = 0; i < r->n; i++) { /* an unreadable entry registers its name: match it as tangine does */
         if (!r->v[i].unreadable) continue;
         char *sn = snake(r->v[i].name);
         bool  ok = sym_matches(fn, sn);
@@ -437,7 +437,7 @@ static void registry(const pkg *p, const cdecls *c, diags *d) {
         }
         if (strcmp(o->name, reg->name) == 0) continue; /* TSV-006 already */
         diags_add(d, o->file->path, o->line, o->col, CODE_DUPLICATE,
-                  "toulmin_registry %s is a second registry in %s; first registry %s at %s:%d:%d; a package registers its functions in one",
+                  "tangine_registry %s is a second registry in %s; first registry %s at %s:%d:%d; a package registers its functions in one",
                   o->name, p->rel, reg->name, reg->file->path, reg->line, reg->col);
     }
     if (reg) {
@@ -449,7 +449,7 @@ static void registry(const pkg *p, const cdecls *c, diags *d) {
         const cfunc *fn = &c->funcs[i];
         if (fn->is_static || (fn->shape != SHAPE_RULE && fn->shape != SHAPE_DO) || registered(&r, fn->name)) continue;
         diags_add(d, fn->file->path, fn->line, fn->col, CODE_UNREGISTERED,
-                  "exported %s function %s is not in the toulmin_registry of %s; TANGO calls only the functions registered there",
+                  "exported %s function %s is not in the tangine_registry of %s; TANGDOWN calls only the functions registered there",
                   fn->shape == SHAPE_RULE ? "rule" : "do", fn->name, p->rel);
     }
     for (size_t i = 0; i < r.n; i++) {

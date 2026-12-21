@@ -1,4 +1,4 @@
-//ff:func feature=tango type=util control=sequence
+//ff:func feature=tangdown type=util control=sequence
 //ff:what TestMetaText — a single text Value payload is read; trailing words, bad records and wrong codecs fail
 package stream
 

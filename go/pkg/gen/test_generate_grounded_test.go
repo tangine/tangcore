@@ -1,4 +1,4 @@
-//ff:func feature=tango type=codegen control=iteration dimension=1
+//ff:func feature=tangdown type=codegen control=iteration dimension=1
 //ff:what TestGenerateGrounded — generates a grounded-clause fixture and checks gofmt-clean, deterministic output with the Grounds API call
 package gen
 
@@ -7,7 +7,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/toulminhq/tangocore/go/pkg/parser"
+	"github.com/tangine/tangcore/go/pkg/parser"
 )
 
 // TestGenerateGrounded parses a fixture that exercises the grounded clause

@@ -1,4 +1,4 @@
-//ff:func feature=tango type=parser control=iteration dimension=1
+//ff:func feature=tangdown type=parser control=iteration dimension=1
 //ff:what TestParseEveryClauseShape — an every interval must look like a clock time or an ASCII duration token (KO shape)
 package parser
 

@@ -1,4 +1,4 @@
-//ff:func feature=tango type=parser control=iteration dimension=1
+//ff:func feature=tangdown type=parser control=iteration dimension=1
 //ff:what TestMatchDoubleStar — a trailing ** needs one part, otherwise ** skips parts until the rest matches
 package tgignore
 

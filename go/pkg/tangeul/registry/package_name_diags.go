@@ -1,11 +1,11 @@
-//ff:func feature=tango type=validator control=iteration dimension=1
+//ff:func feature=tangdown type=validator control=iteration dimension=1
 //ff:what packageNameDiags — one package name per directory (TGV-029) and the package name against the directory name (TGL-005)
 package registry
 
 import (
 	"path/filepath"
 
-	"github.com/toulminhq/tangocore/go/pkg/diag"
+	"github.com/tangine/tangcore/go/pkg/diag"
 )
 
 // packageNameDiags checks the package names the documents of p declare
@@ -14,7 +14,7 @@ import (
 // directory's base name is a warning (TGL-005). Both point at the
 // package name in the subject statement (Document.PackageSpan; the document
 // path alone when the AST carries no position).
-func packageNameDiags(p *tangoPackage) diag.List {
+func packageNameDiags(p *tangdownPackage) diag.List {
 	if len(p.Docs) == 0 {
 		return nil
 	}

@@ -1,21 +1,21 @@
-//ff:func feature=tango type=validator control=iteration dimension=1 pattern=error-collection
+//ff:func feature=tangdown type=validator control=iteration dimension=1 pattern=error-collection
 //ff:what checkPackages — the package check of every directory: the documents read and all the diagnostics
 package translatego
 
 import (
-	"github.com/toulminhq/tangocore/go/pkg/diag"
-	"github.com/toulminhq/tangocore/go/pkg/tangeul/registry"
+	"github.com/tangine/tangcore/go/pkg/diag"
+	"github.com/tangine/tangcore/go/pkg/tangeul/registry"
 )
 
 // checkPackages runs registry.CheckPackage on every directory of dirs, in
-// order, and returns one tangoPackage per directory (no documents for one
+// order, and returns one tangdownPackage per directory (no documents for one
 // that cannot be read) and the diagnostics of all of them.
-func checkPackages(dirs []string) ([]tangoPackage, diag.List) {
-	pkgs := make([]tangoPackage, 0, len(dirs))
+func checkPackages(dirs []string) ([]tangdownPackage, diag.List) {
+	pkgs := make([]tangdownPackage, 0, len(dirs))
 	var diags diag.List
 	for _, dir := range dirs {
 		docs, ds := registry.CheckPackage(dir)
-		pkgs = append(pkgs, tangoPackage{Dir: dir, Docs: docs})
+		pkgs = append(pkgs, tangdownPackage{Dir: dir, Docs: docs})
 		diags = append(diags, ds...)
 	}
 	return pkgs, diags

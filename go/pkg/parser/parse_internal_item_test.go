@@ -1,4 +1,4 @@
-//ff:func feature=tango type=parser control=sequence
+//ff:func feature=tangdown type=parser control=sequence
 //ff:what TestParseInternalItem — tests parseInternalItem for head errors, an empty body, rejected children and do children
 package parser
 

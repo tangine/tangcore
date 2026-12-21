@@ -1,4 +1,4 @@
-//ff:func feature=tango type=parser control=sequence
+//ff:func feature=tangdown type=parser control=sequence
 //ff:what TestLineIndent — tests lineIndent for space, tab, mixed, non-whitespace-terminated, and all-whitespace branches
 package parser
 

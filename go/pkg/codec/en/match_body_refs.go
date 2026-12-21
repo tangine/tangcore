@@ -1,12 +1,12 @@
-//ff:func feature=tango type=parser control=iteration dimension=1
+//ff:func feature=tangdown type=parser control=iteration dimension=1
 //ff:what matchBodyRefs — index the Line-less Provides/Internal run·check bodies into refByLine
 package en
 
 import (
-	"github.com/geul-org/gogeul/pkg/toulmin"
-	"github.com/toulminhq/tangocore/go/pkg/ast"
-	"github.com/toulminhq/tangocore/go/pkg/codec/scan"
-	"github.com/toulminhq/tangocore/go/pkg/tangeul/doc"
+	tangine "github.com/geul-org/gogeul/pkg/toulmin"
+	"github.com/tangine/tangcore/go/pkg/ast"
+	"github.com/tangine/tangcore/go/pkg/codec/scan"
+	"github.com/tangine/tangcore/go/pkg/tangeul/doc"
 )
 
 // matchBodyRefs fills refByLine for the Line-less run/check bodies of Provides and
@@ -16,7 +16,7 @@ import (
 func matchBodyRefs(a *ast.Document, secs []scan.Section, refByLine map[int]doc.StmtRef) error {
 	for _, sec := range secs {
 		code, ok := sectionCode(sec.Name)
-		if !ok || (code != toulmin.SectionProvides && code != toulmin.SectionInternal) {
+		if !ok || (code != tangine.SectionProvides && code != tangine.SectionInternal) {
 			continue
 		}
 		if err := matchSectionBodies(a, code, sec, refByLine); err != nil {

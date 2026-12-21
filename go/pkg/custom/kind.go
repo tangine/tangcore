@@ -3,12 +3,12 @@
 package custom
 
 // Kind is the kind of a registered function, from its signature
-// (toulmin.KindOf, tango gen). do and undo have the same signature; TANGO
-// has no undo any more, so a do is KindDo whatever its TANGO place.
+// (tangine.KindOf, tangdown gen). do and undo have the same signature; TANGDOWN
+// has no undo any more, so a do is KindDo whatever its TANGDOWN place.
 type Kind string
 
 // Function kinds by signature.
 const (
-	KindRule Kind = "rule" // func(toulmin.Context, toulmin.Backing) (float64, any); (bool, any) is deprecated, removed at the next cleanup
-	KindDo   Kind = "do"   // func(toulmin.Context, toulmin.Backing) error
+	KindRule Kind = "rule" // func(tangine.Context, tangine.Backing) (float64, any); (bool, any) is deprecated, removed at the next cleanup
+	KindDo   Kind = "do"   // func(tangine.Context, tangine.Backing) error
 )

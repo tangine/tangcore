@@ -1,4 +1,4 @@
-//ff:func feature=tango type=codegen control=sequence
+//ff:func feature=tangdown type=codegen control=sequence
 //ff:what TestWriteCaseJudgment — unconditional writes nothing; the first reference judges, a later one reuses the verdict variable; an alias case calls alias.Checking<Case>
 package gen
 
@@ -16,7 +16,7 @@ func TestWriteCaseJudgment(t *testing.T) {
 	if v := writeCaseJudgment(&w, verdicts, "", "can pay"); v != "canPayVerdict" {
 		t.Fatalf("first reference: v=%q", v)
 	}
-	want := "\tcanPayVerdict, _, err := tangoCaseVerdict(canPayGraph, ctx)\n\tif err != nil {\n\t\treturn err\n\t}\n"
+	want := "\tcanPayVerdict, _, err := tangdownCaseVerdict(canPayGraph, ctx)\n\tif err != nil {\n\t\treturn err\n\t}\n"
 	if w.String() != want {
 		t.Fatalf("got %q, want %q", w.String(), want)
 	}

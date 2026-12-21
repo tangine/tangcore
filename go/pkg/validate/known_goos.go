@@ -1,4 +1,4 @@
-//ff:type feature=tango type=model
+//ff:type feature=tangdown type=model
 //ff:what knownGOOS — the GOOS values a _<GOOS> file-name suffix turns into a build constraint (Go's internal/syslist.KnownOS)
 package validate
 

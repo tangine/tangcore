@@ -1,11 +1,11 @@
-//ff:func feature=tango type=codegen control=iteration dimension=1
+//ff:func feature=tangdown type=codegen control=iteration dimension=1
 //ff:what runTarget — returns the single case name a node's run edge Runs
 package gen
 
 import (
 	"fmt"
 
-	"github.com/toulminhq/tangocore/go/pkg/ast"
+	"github.com/tangine/tangcore/go/pkg/ast"
 )
 
 // runTarget returns the single case name a node's "run" edge Runs, or ""

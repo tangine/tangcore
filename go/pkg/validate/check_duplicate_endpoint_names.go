@@ -1,8 +1,8 @@
-//ff:func feature=tango type=validator control=iteration dimension=1
-//ff:what checkDuplicateEndpointNames — reports repeated tango:Provides endpoint names
+//ff:func feature=tangdown type=validator control=iteration dimension=1
+//ff:what checkDuplicateEndpointNames — reports repeated tangdown:Provides endpoint names
 package validate
 
-import "github.com/toulminhq/tangocore/go/pkg/ast"
+import "github.com/tangine/tangcore/go/pkg/ast"
 
 // checkDuplicateEndpointNames reports every `provides` endpoint name
 // declared more than once.

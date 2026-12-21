@@ -1,4 +1,4 @@
-//ff:func feature=tango type=analyzer control=iteration dimension=1
+//ff:func feature=tangdown type=analyzer control=iteration dimension=1
 //ff:what TestIsAnyType — any, empty interface, interface with methods, other identifiers
 package gen
 

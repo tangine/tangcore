@@ -5,14 +5,14 @@ package custom
 import (
 	"go/ast"
 
-	"github.com/toulminhq/tangocore/go/internal/check"
+	"github.com/tangine/tangcore/go/internal/check"
 )
 
 // valueShape is the signature key of the deprecated value form.
-const valueShape = "toulmin.Context,toulmin.Backing->any,error"
+const valueShape = "tangine.Context,tangine.Backing->any,error"
 
 // hostShape gives the kind of the package function d from its signature
-// alone (q names the toulmin package in its file). A generic function is
+// alone (q names the tangine package in its file). A generic function is
 // no rule or do. A signature in shapes gives its kind. Otherwise the kind
 // is "" and the second result says why, to follow "Fn <name>" in a
 // TSV-008 message.
@@ -25,8 +25,8 @@ func hostShape(d *ast.FuncDecl, q qualifiers) (Kind, string) {
 	case ok:
 		return kind, ""
 	case contract(check.CheckingValuesignature, map[string]any{"signature": sig, "deprecated": valueShape}):
-		return "", "has the deprecated value signature (toulmin.Context, toulmin.Backing) (any, error); write a do function that gives its results through out: in its Usage"
+		return "", "has the deprecated value signature (tangine.Context, tangine.Backing) (any, error); write a do function that gives its results through out: in its Usage"
 	default:
-		return "", "is neither a rule func(toulmin.Context, toulmin.Backing) (float64, any) nor a do func(toulmin.Context, toulmin.Backing) error"
+		return "", "is neither a rule func(tangine.Context, tangine.Backing) (float64, any) nor a do func(tangine.Context, tangine.Backing) error"
 	}
 }

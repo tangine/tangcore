@@ -1,4 +1,4 @@
-//ff:func feature=tango type=parser control=iteration dimension=1
+//ff:func feature=tangdown type=parser control=iteration dimension=1
 //ff:what TestUsageParamName — valid line, no colon, empty name, quoted name, quoted wildcard "*", empty type
 package gen
 

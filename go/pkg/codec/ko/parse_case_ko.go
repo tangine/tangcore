@@ -1,17 +1,17 @@
-//ff:func feature=tango type=parser control=sequence
+//ff:func feature=tangdown type=parser control=sequence
 //ff:what parseCaseKo — parse a case head '`X` 의 경우에' into an ast.Case (name + line, no body)
 package ko
 
 import (
 	"strings"
 
-	"github.com/toulminhq/tangocore/go/pkg/diag"
+	"github.com/tangine/tangcore/go/pkg/diag"
 
-	"github.com/toulminhq/tangocore/go/pkg/ast"
-	"github.com/toulminhq/tangocore/go/pkg/codec/scan"
+	"github.com/tangine/tangcore/go/pkg/ast"
+	"github.com/tangine/tangcore/go/pkg/codec/scan"
 )
 
-// parseCaseKo parses the tango:사안 case head "`X` 의 경우에", returning an ast.Case
+// parseCaseKo parses the tangdown:사안 case head "`X` 의 경우에", returning an ast.Case
 // with its Name and Line but no body — the caller walks the item's children and
 // dispatches each via applyCaseChildKo so it can assign body slot coordinates. The
 // sentence-final 경우에 is consumed as one keyword (the 에 is not a standalone

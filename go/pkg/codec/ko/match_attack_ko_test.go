@@ -1,4 +1,4 @@
-//ff:func feature=tango type=parser control=iteration dimension=1
+//ff:func feature=tangdown type=parser control=iteration dimension=1
 //ff:what TestMatchAttackKo — 무효다 and 공격한다 edges; a missing 면 or a bad force is an error
 package ko
 
@@ -6,8 +6,8 @@ import (
 	"fmt"
 	"testing"
 
-	"github.com/toulminhq/tangocore/go/pkg/codec/scan"
-	"github.com/toulminhq/tangocore/go/pkg/diag"
+	"github.com/tangine/tangcore/go/pkg/codec/scan"
+	"github.com/tangine/tangcore/go/pkg/diag"
 )
 
 func TestMatchAttackKo(t *testing.T) {

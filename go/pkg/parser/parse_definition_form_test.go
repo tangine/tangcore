@@ -1,4 +1,4 @@
-//ff:func feature=tango type=parser control=iteration dimension=1
+//ff:func feature=tangdown type=parser control=iteration dimension=1
 //ff:what TestParseDefinitionForm — constant, struct, string-list and file definitions parse; each malformed form is a coded error
 package parser
 
@@ -6,8 +6,8 @@ import (
 	"errors"
 	"testing"
 
-	"github.com/toulminhq/tangocore/go/pkg/ast"
-	"github.com/toulminhq/tangocore/go/pkg/diag"
+	"github.com/tangine/tangcore/go/pkg/ast"
+	"github.com/tangine/tangcore/go/pkg/diag"
 )
 
 // TestParseDefinitionForm covers every branch of parseDefinitionForm.

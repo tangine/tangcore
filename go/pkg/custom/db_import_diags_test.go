@@ -1,5 +1,5 @@
 //ff:func feature=custom type=test control=sequence
-//ff:what dbImportDiags — tangostd 모듈: DB 접근 import는 직접이든 읽은 다른 패키지를 거치든 TSV-012(사슬을 문구에), pgtype·시험 파일은 허용, I/O 규칙(TSV-011)은 돌지 않는다. 다른 모듈은 custom이라 TSV-011
+//ff:what dbImportDiags — tangstd 모듈: DB 접근 import는 직접이든 읽은 다른 패키지를 거치든 TSV-012(사슬을 문구에), pgtype·시험 파일은 허용, I/O 규칙(TSV-011)은 돌지 않는다. 다른 모듈은 custom이라 TSV-011
 package custom
 
 import (
@@ -21,20 +21,20 @@ func TestDBImportDiags(t *testing.T) {
 			"e/e.go":           "package e\n",
 		}
 	}
-	std := writeTree(t, tree("github.com/toulminhq/tangostd/go"))
+	std := writeTree(t, tree("github.com/tangine/tangstd/go"))
 	pkgs, diags := ParseDir(std)
-	if len(pkgs) != 5 || pkgs[0].Path != "github.com/toulminhq/tangostd/go/a" {
+	if len(pkgs) != 5 || pkgs[0].Path != "github.com/tangine/tangstd/go/a" {
 		t.Fatalf("packages %+v", pkgs)
 	}
 	want := []string{"a/a.go:3:10 " + CodeDBImport, "b/b.go:3:8 " + CodeDBImport}
 	if got := diagCodes(std, diags); !slices.Equal(got, want) {
 		t.Fatalf("std diags = %v, want %v", got, want)
 	}
-	if !strings.Contains(diags[0].Message, "github.com/toulminhq/tangostd/go/a → github.com/toulminhq/tangostd/go/b → database/sql") {
+	if !strings.Contains(diags[0].Message, "github.com/tangine/tangstd/go/a → github.com/tangine/tangstd/go/b → database/sql") {
 		t.Errorf("chain message: %s", diags[0].Message)
 	}
 
-	// Below the tangostd module (one package folder given) is std too.
+	// Below the tangstd module (one package folder given) is std too.
 	if _, d := ParseDir(std + "/b"); len(d) != 1 || d[0].Code != CodeDBImport {
 		t.Errorf("std package folder: %v", d)
 	}

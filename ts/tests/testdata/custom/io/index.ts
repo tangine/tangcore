@@ -3,7 +3,7 @@ import { writeFile } from "fs/promises";
 import { join } from "node:path";
 import axios from "axios";
 import * as s3 from "@aws-sdk/client-s3";
-import type { Context } from "toulmin";
+import type { Context } from "tangine";
 export { request } from "http";
 import net = require("node:net");
 

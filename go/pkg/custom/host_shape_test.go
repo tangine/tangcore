@@ -9,7 +9,7 @@ import (
 )
 
 func TestHostShape(t *testing.T) {
-	head := "package p\n\nimport (\n\tstd \"context\"\n\ttm \"github.com/toulminhq/toulmin/go/pkg/toulmin\"\n)\n\n"
+	head := "package p\n\nimport (\n\tstd \"context\"\n\ttm \"github.com/tangine/tangine/go/pkg/tangine\"\n)\n\n"
 	cases := []struct {
 		decl   string
 		kind   Kind

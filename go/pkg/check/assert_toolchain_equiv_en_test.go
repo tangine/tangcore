@@ -7,11 +7,11 @@ import (
 	"path/filepath"
 	"testing"
 
-	"github.com/toulminhq/tangocore/go/pkg/codec/en"
-	"github.com/toulminhq/tangocore/go/pkg/effects"
-	"github.com/toulminhq/tangocore/go/pkg/gen"
-	"github.com/toulminhq/tangocore/go/pkg/parser"
-	"github.com/toulminhq/tangocore/go/pkg/tangeul"
+	"github.com/tangine/tangcore/go/pkg/codec/en"
+	"github.com/tangine/tangcore/go/pkg/effects"
+	"github.com/tangine/tangcore/go/pkg/gen"
+	"github.com/tangine/tangcore/go/pkg/parser"
+	"github.com/tangine/tangcore/go/pkg/tangeul"
 )
 
 // assertToolchainEquiv takes the judgment-only part (judgmentOnlySource) of the

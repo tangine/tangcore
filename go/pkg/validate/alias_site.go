@@ -1,8 +1,8 @@
-//ff:type feature=tango type=validator
+//ff:type feature=tangdown type=validator
 //ff:what aliasSite — one function called through a package alias, with its statement line and owner
 package validate
 
-import "github.com/toulminhq/tangocore/go/pkg/ast"
+import "github.com/tangine/tangcore/go/pkg/ast"
 
 // aliasSite is one place doc calls a function through a See alias: the alias,
 // the span of the call (or its statement) and the statement's owner phrase for messages

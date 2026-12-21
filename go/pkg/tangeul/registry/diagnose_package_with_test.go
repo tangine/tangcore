@@ -1,4 +1,4 @@
-//ff:func feature=tango type=validator control=iteration dimension=1
+//ff:func feature=tangdown type=validator control=iteration dimension=1
 //ff:what TestDiagnosePackageWith — reads before a later write, through do arguments and first-judged condition cases of this and a referenced package; unwritten keys only with host keys
 package registry
 
@@ -6,20 +6,20 @@ import (
 	"path/filepath"
 	"testing"
 
-	"github.com/toulminhq/tangocore/go/pkg/diag"
+	"github.com/tangine/tangcore/go/pkg/diag"
 )
 
 func TestDiagnosePackageWith(t *testing.T) {
 	root := t.TempDir()
-	writeTestFile(t, filepath.Join(root, "adm", "a.md"), "## tango:주제\n- 이 문서는 `adm` 의 `a` 이다\n\n## tango:참조\n- `f` 는 `app/f` 에서 참조한다\n\n"+
-		"## tango:규칙\n- `s` 은 {v: 맥락[\"x\"]} 을 기준으로 하는 `f`.`R` 쓰는 규칙이다\n\n"+
-		"## tango:사안\n- `D` 의 경우에\n  1. `s` 은 일반 규칙이다\n")
+	writeTestFile(t, filepath.Join(root, "adm", "a.md"), "## tangdown:주제\n- 이 문서는 `adm` 의 `a` 이다\n\n## tangdown:참조\n- `f` 는 `app/f` 에서 참조한다\n\n"+
+		"## tangdown:규칙\n- `s` 은 {v: 맥락[\"x\"]} 을 기준으로 하는 `f`.`R` 쓰는 규칙이다\n\n"+
+		"## tangdown:사안\n- `D` 의 경우에\n  1. `s` 은 일반 규칙이다\n")
 	p := filepath.Join(root, "p")
-	writeTestFile(t, filepath.Join(p, "a.md"), "## tango:주제\n- 이 문서는 `p` 의 `a` 이다\n\n"+ // 1-3
-		"## tango:참조\n- `f` 는 `app/f` 에서 참조한다\n- `adm` 은 `../adm` 에서 참조한다\n\n"+ // 4-7
-		"## tango:규칙\n- `r` 은 {v: 맥락[\"late\"]} 을 기준으로 하는 `f`.`R` 쓰는 규칙이다\n\n"+ // 8-10
-		"## tango:사안\n- `C` 의 경우에\n  1. `r` 은 일반 규칙이다\n\n"+ // 11-14
-		"## tango:업무\n- `e` 를 한다면\n"+ // 15-16
+	writeTestFile(t, filepath.Join(p, "a.md"), "## tangdown:주제\n- 이 문서는 `p` 의 `a` 이다\n\n"+ // 1-3
+		"## tangdown:참조\n- `f` 는 `app/f` 에서 참조한다\n- `adm` 은 `../adm` 에서 참조한다\n\n"+ // 4-7
+		"## tangdown:규칙\n- `r` 은 {v: 맥락[\"late\"]} 을 기준으로 하는 `f`.`R` 쓰는 규칙이다\n\n"+ // 8-10
+		"## tangdown:사안\n- `C` 의 경우에\n  1. `r` 은 일반 규칙이다\n\n"+ // 11-14
+		"## tangdown:업무\n- `e` 를 한다면\n"+ // 15-16
 		"  1. `client` 는 필수다\n"+ // 17
 		"  2. {a: 맥락[\"x\"], b: {c: 맥락[\"client\"]}} 로 `f`.`G` 한다\n"+ // 18
 		"  3. `C` 이면 `f`.`G` 한다\n"+ // 19

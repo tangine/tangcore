@@ -1,4 +1,4 @@
-//ff:func feature=tango type=codegen control=iteration dimension=2
+//ff:func feature=tangdown type=codegen control=iteration dimension=2
 //ff:what registerCaseNodes — writes one rule registration statement per case node
 package gen
 
@@ -6,14 +6,14 @@ import (
 	"fmt"
 	"strings"
 
-	"github.com/toulminhq/tangocore/go/pkg/ast"
+	"github.com/tangine/tangcore/go/pkg/ast"
 )
 
 // registerCaseNodes writes one g.Rule/Counter/Except(...) registration
 // statement per case node, in document order, chaining
 // With/Qualifier/Grounds/Level clauses — one With per definition term, then one
-// With(toulmin.InSpec{…}) per `{…}` rule argument (ruleArgs; doInSpecExpr — a
-// ctx reference at any depth is a toulmin.CtxRef the rule resolves against the
+// With(tangine.InSpec{…}) per `{…}` rule argument (ruleArgs; doInSpecExpr — a
+// ctx reference at any depth is a tangine.CtxRef the rule resolves against the
 // Context it is evaluated with) — and returns the node name
 // -> Go variable map later steps use to attach defeat and supersede edges.
 func registerCaseNodes(w *strings.Builder, gc *genContext, c ast.Case) map[string]nodeInfo {

@@ -1,13 +1,13 @@
-//ff:func feature=tango type=util control=iteration dimension=1
+//ff:func feature=tangdown type=util control=iteration dimension=1
 //ff:what TestExecFlags — once/certainty combinations set F_ONCE/F_GATE, and an unknown Certainty op errors
 package stream
 
 import (
 	"testing"
 
-	"github.com/geul-org/gogeul/pkg/toulmin"
+	tangine "github.com/geul-org/gogeul/pkg/toulmin"
 
-	"github.com/toulminhq/tangocore/go/pkg/ast"
+	"github.com/tangine/tangcore/go/pkg/ast"
 )
 
 // TestExecFlags walks every combination of Once and Certainty (absent, valid,
@@ -50,10 +50,10 @@ func TestExecFlags(t *testing.T) {
 		if err != nil {
 			t.Fatalf("%s: execFlags: %v", c.name, err)
 		}
-		if got := ep.Flags&toulmin.EdgeFlagOnce != 0; got != c.wantOnce {
+		if got := ep.Flags&tangine.EdgeFlagOnce != 0; got != c.wantOnce {
 			t.Errorf("%s: F_ONCE = %v, want %v", c.name, got, c.wantOnce)
 		}
-		gateSet := ep.Flags&toulmin.EdgeFlagGate != 0
+		gateSet := ep.Flags&tangine.EdgeFlagGate != 0
 		if gateSet != c.wantGate {
 			t.Errorf("%s: F_GATE = %v, want %v", c.name, gateSet, c.wantGate)
 		}

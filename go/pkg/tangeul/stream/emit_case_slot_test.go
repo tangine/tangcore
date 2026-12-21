@@ -1,14 +1,14 @@
-//ff:func feature=tango type=util control=iteration dimension=1
+//ff:func feature=tangdown type=util control=iteration dimension=1
 //ff:what TestEmitCaseSlot — routes require/node/attack/exec slot kinds and errors on an unknown slotKind
 package stream
 
 import (
 	"testing"
 
-	"github.com/geul-org/gogeul/pkg/toulmin"
+	tangine "github.com/geul-org/gogeul/pkg/toulmin"
 
-	"github.com/toulminhq/tangocore/go/pkg/ast"
-	"github.com/toulminhq/tangocore/go/pkg/tangeul/doc"
+	"github.com/tangine/tangcore/go/pkg/ast"
+	"github.com/tangine/tangcore/go/pkg/tangeul/doc"
 )
 
 // TestEmitCaseSlot drives every emitCaseSlot switch arm: slotKind 0 (Require),
@@ -16,15 +16,15 @@ import (
 // that falls to the default hard error.
 func TestEmitCaseSlot(t *testing.T) {
 	e := testEnc(&tidTable{
-		byRef: map[string]toulmin.TID{},
-		nodeByCase: map[string]toulmin.TID{
+		byRef: map[string]tangine.TID{},
+		nodeByCase: map[string]tangine.TID{
 			nodeKey(0, "atk-a"): 10,
 			nodeKey(0, "atk-b"): 11,
 			nodeKey(0, "trig"):  12,
 		},
-		caseByName: map[string]toulmin.TID{"target-case": 20},
+		caseByName: map[string]tangine.TID{"target-case": 20},
 	})
-	span := toulmin.Span{Off: 0, Len: 1}
+	span := tangine.Span{Off: 0, Len: 1}
 
 	cases := []struct {
 		name    string

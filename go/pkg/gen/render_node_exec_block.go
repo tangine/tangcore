@@ -1,4 +1,4 @@
-//ff:func feature=tango type=codegen control=sequence
+//ff:func feature=tangdown type=codegen control=sequence
 //ff:what renderNodeExecBlock — writes one node's do/undo/run execution attachment
 package gen
 
@@ -6,7 +6,7 @@ import (
 	"fmt"
 	"strings"
 
-	"github.com/toulminhq/tangocore/go/pkg/ast"
+	"github.com/tangine/tangcore/go/pkg/ast"
 )
 
 // renderNodeExecBlock writes one node's execution attachment: a RunOn
@@ -23,7 +23,7 @@ func renderNodeExecBlock(w *strings.Builder, subject, caseName string, ni nodeIn
 	}
 	fmt.Fprintf(w, "\t%s", ni.Var)
 	if hasDoOrUndo(execs) {
-		fmt.Fprintln(w, ".RunOn(func(self toulmin.TraceEntry, t toulmin.Trace) error {")
+		fmt.Fprintln(w, ".RunOn(func(self tangine.TraceEntry, t tangine.Trace) error {")
 		writeNodeExecs(w, subject, caseName, ni.Node.Name, execs)
 		fmt.Fprintln(w, "\t\treturn nil")
 		fmt.Fprint(w, "\t})")

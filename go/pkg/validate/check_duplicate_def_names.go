@@ -1,8 +1,8 @@
-//ff:func feature=tango type=validator control=iteration dimension=1
-//ff:what checkDuplicateDefNames — reports repeated tango:Definitions terms
+//ff:func feature=tangdown type=validator control=iteration dimension=1
+//ff:what checkDuplicateDefNames — reports repeated tangdown:Definitions terms
 package validate
 
-import "github.com/toulminhq/tangocore/go/pkg/ast"
+import "github.com/tangine/tangcore/go/pkg/ast"
 
 // checkDuplicateDefNames reports every Definitions term name declared more
 // than once.

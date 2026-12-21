@@ -1,10 +1,10 @@
-//ff:func feature=tango type=parser control=sequence
+//ff:func feature=tangdown type=parser control=sequence
 //ff:what ruleSettledKo — parse one 규칙 entry, its statement error settled by trailOrMissKo
 package ko
 
 import (
-	"github.com/toulminhq/tangocore/go/pkg/ast"
-	"github.com/toulminhq/tangocore/go/pkg/codec/scan"
+	"github.com/tangine/tangcore/go/pkg/ast"
+	"github.com/tangine/tangcore/go/pkg/codec/scan"
 )
 
 // ruleSettledKo parses the 규칙 entry it (ruleItemKo); a statement error is

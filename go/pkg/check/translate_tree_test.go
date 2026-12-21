@@ -8,7 +8,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/toulminhq/toulmin/go/pkg/toulmin"
+	"github.com/tangine/tangine/go/pkg/tangine"
 )
 
 func TestTranslationPaths(t *testing.T) {
@@ -19,7 +19,7 @@ func TestTranslationPaths(t *testing.T) {
 		t.Fatal(err)
 	}
 	name := filepath.Join(nested, "motion.md")
-	const original = "## tango:주제\n- 이 문서는 `robot` 의 `motion` 이다\n## tango:사안\n- `advance` 의 경우에\n  1. `ready` 는 일반 규칙이다\n"
+	const original = "## tangdown:주제\n- 이 문서는 `robot` 의 `motion` 이다\n## tangdown:사안\n- `advance` 의 경우에\n  1. `ready` 는 일반 규칙이다\n"
 	if err := os.WriteFile(name, []byte(original), 0600); err != nil {
 		t.Fatal(err)
 	}
@@ -33,31 +33,31 @@ func TestTranslationPaths(t *testing.T) {
 		t.Fatal("accepted symlink into input")
 	}
 	out := filepath.Join(root, "en")
-	ctx := toulmin.NewContext()
-	in := toulmin.InSpec{Name: "path", Value: src}
-	dest := toulmin.InSpec{Name: "out", Value: out}
-	lang := toulmin.InSpec{Name: "to", Value: "en"}
-	result := toulmin.OutSpec{Name: "files", Path: []string{"files"}}
-	files := toulmin.InSpec{Name: "files", Path: []string{"files"}}
-	if err := TranslateTree(ctx, toulmin.Backing{in, dest, lang, result}); err != nil {
+	ctx := tangine.NewContext()
+	in := tangine.InSpec{Name: "path", Value: src}
+	dest := tangine.InSpec{Name: "out", Value: out}
+	lang := tangine.InSpec{Name: "to", Value: "en"}
+	result := tangine.OutSpec{Name: "files", Path: []string{"files"}}
+	files := tangine.InSpec{Name: "files", Path: []string{"files"}}
+	if err := TranslateTree(ctx, tangine.Backing{in, dest, lang, result}); err != nil {
 		t.Fatal(err)
 	}
-	if err := WriteTranslation(ctx, toulmin.Backing{files, dest}); err != nil {
+	if err := WriteTranslation(ctx, tangine.Backing{files, dest}); err != nil {
 		t.Fatal(err)
 	}
 	text, err := os.ReadFile(filepath.Join(out, "nested", "motion.md"))
 	if err != nil || !strings.Contains(string(text), "in case of `advance`") {
 		t.Fatalf("%s: %v", text, err)
 	}
-	if err := WriteTranslation(ctx, toulmin.Backing{files, dest}); err == nil {
+	if err := WriteTranslation(ctx, tangine.Backing{files, dest}); err == nil {
 		t.Fatal("overwrote directory")
 	}
 	in.Value = name
 	dest.Value = name
-	if err := TranslateFile(ctx, toulmin.Backing{in, lang, result}); err != nil {
+	if err := TranslateFile(ctx, tangine.Backing{in, lang, result}); err != nil {
 		t.Fatal(err)
 	}
-	if err := WriteTranslation(ctx, toulmin.Backing{files, dest}); err == nil {
+	if err := WriteTranslation(ctx, tangine.Backing{files, dest}); err == nil {
 		t.Fatal("overwrote input")
 	}
 	text, err = os.ReadFile(name)

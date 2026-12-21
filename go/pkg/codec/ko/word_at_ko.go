@@ -1,4 +1,4 @@
-//ff:func feature=tango type=parser control=sequence
+//ff:func feature=tangdown type=parser control=sequence
 //ff:what wordAtKo — the text of toks[i] when it is a bare word in range, else ""
 package ko
 

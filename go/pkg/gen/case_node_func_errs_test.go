@@ -1,11 +1,11 @@
-//ff:func feature=tango type=validator control=sequence
+//ff:func feature=tangdown type=validator control=sequence
 //ff:what TestCaseNodeFuncErrs — skips unaliased, local and checking nodes; checks aliased using functions against Funcs (kind, `{…}` names)
 package gen
 
 import (
 	"testing"
 
-	"github.com/toulminhq/tangocore/go/pkg/ast"
+	"github.com/tangine/tangcore/go/pkg/ast"
 )
 
 func TestCaseNodeFuncErrs(t *testing.T) {

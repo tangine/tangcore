@@ -1,4 +1,4 @@
-//ff:func feature=tango type=util control=iteration dimension=1
+//ff:func feature=tangdown type=util control=iteration dimension=1
 //ff:what applyLateNames — fill every deferred node-name reference, erroring on an undeclared Edge Id
 package stream
 

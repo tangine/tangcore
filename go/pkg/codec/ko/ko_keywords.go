@@ -1,4 +1,4 @@
-//ff:type feature=tango type=model
+//ff:type feature=tangdown type=model
 //ff:what koKeywords — the KO keyword words (TANGEUL.ko.md §한국어 키워드 목록) that open a statement's clause
 package ko
 

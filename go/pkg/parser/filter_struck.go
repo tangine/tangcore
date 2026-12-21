@@ -1,4 +1,4 @@
-//ff:func feature=tango type=parser control=iteration dimension=1 pattern=recursive
+//ff:func feature=tangdown type=parser control=iteration dimension=1 pattern=recursive
 //ff:what filterStruck — drop strikethrough (commented-out) items and their subtrees
 package parser
 

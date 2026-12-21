@@ -1,4 +1,4 @@
-//ff:func feature=tango type=parser control=sequence
+//ff:func feature=tangdown type=parser control=sequence
 //ff:what TestErrAt — tests errAt formats path, line, and message into a single error
 package parser
 

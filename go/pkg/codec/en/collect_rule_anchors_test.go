@@ -1,14 +1,14 @@
-//ff:func feature=tango type=parser control=sequence
+//ff:func feature=tangdown type=parser control=sequence
 //ff:what TestCollectRuleAnchors — anchor each Rules head with its absorbed subtree span, skip struck heads
 package en
 
 import (
 	"testing"
 
-	"github.com/geul-org/gogeul/pkg/toulmin"
+	tangine "github.com/geul-org/gogeul/pkg/toulmin"
 
-	"github.com/toulminhq/tangocore/go/pkg/codec/scan"
-	"github.com/toulminhq/tangocore/go/pkg/tangeul/doc"
+	"github.com/tangine/tangcore/go/pkg/codec/scan"
+	"github.com/tangine/tangcore/go/pkg/tangeul/doc"
 )
 
 // TestCollectRuleAnchors feeds two Rules heads, the first struck (skipped
@@ -29,7 +29,7 @@ func TestCollectRuleAnchors(t *testing.T) {
 		t.Fatal("expected the first Rules head to be struck")
 	}
 
-	refByLine := map[int]doc.StmtRef{2: {Sec: toulmin.SectionRules, Path: []int{0}}}
+	refByLine := map[int]doc.StmtRef{2: {Sec: tangine.SectionRules, Path: []int{0}}}
 	anchors, err := collectRuleAnchors(items, refByLine)
 	if err != nil {
 		t.Fatalf("collectRuleAnchors: %v", err)

@@ -1,11 +1,11 @@
-//ff:func feature=tango type=codegen control=sequence
+//ff:func feature=tangdown type=codegen control=sequence
 //ff:what TestBuildAliasImports — tests buildAliasImports for no-alias, seen-alias, and unseen-alias branches
 package gen
 
 import (
 	"testing"
 
-	"github.com/toulminhq/tangocore/go/pkg/ast"
+	"github.com/tangine/tangcore/go/pkg/ast"
 )
 
 func TestBuildAliasImports(t *testing.T) {
@@ -41,8 +41,8 @@ func TestBuildAliasImports(t *testing.T) {
 		if specs[0].Alias != "known" || specs[0].Path != "external/pkg" {
 			t.Errorf("expected known alias with See path, got %+v", specs[0])
 		}
-		if specs[1].Alias != "unseen" || specs[1].Path != "github.com/toulminhq/tangocore/go/pkg/unseen" {
-			t.Errorf("expected unseen alias with default tango/ path, got %+v", specs[1])
+		if specs[1].Alias != "unseen" || specs[1].Path != "github.com/tangine/tangcore/go/pkg/unseen" {
+			t.Errorf("expected unseen alias with default tangdown/ path, got %+v", specs[1])
 		}
 	})
 }

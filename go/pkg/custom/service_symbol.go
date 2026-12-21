@@ -1,5 +1,5 @@
 //ff:func feature=custom type=rule control=iteration dimension=1
-//ff:what serviceSymbol — resolve a tangostd/errors reference by its import path.
+//ff:what serviceSymbol — resolve a tangstd/errors reference by its import path.
 package custom
 
 import "go/ast"

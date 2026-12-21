@@ -1,11 +1,11 @@
-//ff:func feature=tango type=parser control=selection
+//ff:func feature=tangdown type=parser control=selection
 //ff:what parseCtxRef — parse a ctx reference 'ctx["key"]' or 'ctx["key"]["sub"]' (at most two levels)
 package parser
 
 import (
 	"strings"
 
-	"github.com/toulminhq/tangocore/go/pkg/diag"
+	"github.com/tangine/tangcore/go/pkg/diag"
 )
 
 // parseCtxRef parses a ctx reference at the start of s (after spaces/tabs): the

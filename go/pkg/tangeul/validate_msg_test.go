@@ -1,10 +1,10 @@
-//ff:func feature=tango type=util control=sequence
+//ff:func feature=tangdown type=util control=sequence
 //ff:what validateMsg — normalizeLoc'd validate.Validate message ("" when the AST is clean)
 package tangeul
 
 import (
-	"github.com/toulminhq/tangocore/go/pkg/ast"
-	"github.com/toulminhq/tangocore/go/pkg/validate"
+	"github.com/tangine/tangcore/go/pkg/ast"
+	"github.com/tangine/tangcore/go/pkg/validate"
 )
 
 // validateMsg runs validate.Validate and returns its error text with every

@@ -1,10 +1,10 @@
-//ff:func feature=tango type=validator control=iteration dimension=2
+//ff:func feature=tangdown type=validator control=iteration dimension=2
 //ff:what duplicateNameDiags — a case, definition, rule or endpoint name declared by two documents of one package (TGV-030)
 package registry
 
 import (
-	"github.com/toulminhq/tangocore/go/pkg/ast"
-	"github.com/toulminhq/tangocore/go/pkg/diag"
+	"github.com/tangine/tangcore/go/pkg/ast"
+	"github.com/tangine/tangcore/go/pkg/diag"
 )
 
 // duplicateNameDiags reports every case, definition, rule or endpoint name a document
@@ -12,7 +12,7 @@ import (
 // kind of name (TGV-030), at the later declaration (if-else, one level). A
 // repeat within one document is TGV-002's (validate), so it is not reported
 // again here.
-func duplicateNameDiags(p *tangoPackage) diag.List {
+func duplicateNameDiags(p *tangdownPackage) diag.List {
 	first := make(map[declaredName]*packageDoc)
 	var out diag.List
 	for _, d := range p.Docs {

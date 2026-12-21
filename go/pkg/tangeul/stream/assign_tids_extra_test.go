@@ -1,14 +1,14 @@
-//ff:func feature=tango type=util control=sequence
+//ff:func feature=tangdown type=util control=sequence
 //ff:what TestAssignTIDsExtra — assignTIDs on an empty Doc (zero iterations) and on a ResolveStmt-rejected StmtRef
 package stream
 
 import (
 	"testing"
 
-	"github.com/geul-org/gogeul/pkg/toulmin"
+	tangine "github.com/geul-org/gogeul/pkg/toulmin"
 
-	"github.com/toulminhq/tangocore/go/pkg/ast"
-	"github.com/toulminhq/tangocore/go/pkg/tangeul/doc"
+	"github.com/tangine/tangcore/go/pkg/ast"
+	"github.com/tangine/tangcore/go/pkg/tangeul/doc"
 )
 
 // TestAssignTIDsExtra supplements TestAssignTIDs (tid_table_test.go), which
@@ -20,7 +20,7 @@ import (
 //
 // classifyTID's own "unknown section" error branch is not reachable through
 // assignTIDs: doc.ResolveStmt and classifyTID switch over the exact same set
-// of seven toulmin.SectionCode values, so any ref.Sec that would fall to
+// of seven tangine.SectionCode values, so any ref.Sec that would fall to
 // classifyTID's default has already been rejected by ResolveStmt's default —
 // assignTIDs never reaches classifyTID with an unrecognized section.
 func TestAssignTIDsExtra(t *testing.T) {
@@ -42,7 +42,7 @@ func TestAssignTIDsExtra(t *testing.T) {
 		d := &doc.Doc{
 			AST: &ast.Document{Package: "p", Subject: "sys"},
 			Blocks: []doc.Block{
-				{Kind: doc.StmtBlock, Ref: doc.StmtRef{Sec: toulmin.SectionSubject, Path: []int{0}}},
+				{Kind: doc.StmtBlock, Ref: doc.StmtRef{Sec: tangine.SectionSubject, Path: []int{0}}},
 			},
 		}
 		if _, err := assignTIDs(d); err == nil {

@@ -1,4 +1,4 @@
-//ff:func feature=tango type=util control=sequence
+//ff:func feature=tangdown type=util control=sequence
 //ff:what Load — recursively loads every document reachable via checking-alias See references
 package registry
 

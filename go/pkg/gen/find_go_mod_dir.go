@@ -1,4 +1,4 @@
-//ff:func feature=tango type=codegen control=iteration dimension=1
+//ff:func feature=tangdown type=codegen control=iteration dimension=1
 //ff:what findGoModDir — walks up from dir to the nearest directory containing a go.mod
 package gen
 

@@ -1,4 +1,4 @@
-//ff:func feature=tango type=util control=iteration dimension=1
+//ff:func feature=tangdown type=util control=iteration dimension=1
 //ff:what findGoModDir — walks up from a directory to the nearest directory containing a go.mod
 package registry
 

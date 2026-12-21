@@ -7,9 +7,9 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/toulminhq/tangocore/go/pkg/ast"
-	"github.com/toulminhq/tangocore/go/pkg/diag"
-	"github.com/toulminhq/tangocore/go/pkg/tangeul/registry"
+	"github.com/tangine/tangcore/go/pkg/ast"
+	"github.com/tangine/tangcore/go/pkg/diag"
+	"github.com/tangine/tangcore/go/pkg/tangeul/registry"
 )
 
 // TestFuncsErrs reads, in a throwaway module, a document calling a package
@@ -20,9 +20,9 @@ func TestFuncsErrs(t *testing.T) {
 	dir := t.TempDir()
 	writeCheckFile(t, filepath.Join(dir, "go.mod"), "module example.com/clifx\n\ngo 1.22\n")
 	writeCheckFile(t, filepath.Join(dir, "nofuncs", "nofuncs.go"), "package nofuncs\n")
-	writeCheckFile(t, filepath.Join(dir, "policy.md"), "# clifx\n\n## tango:Subject\n- this document is `clifx` of `p`\n\n## tango:See\n- see `ext` from `nofuncs`\n\n"+
-		"## tango:Cases\n- in case of `can pass`\n  1. `passes` is a general rule using `ext`.`Check`\n")
-	writeCheckFile(t, filepath.Join(dir, "plain.md"), "# plain\n\n## tango:Subject\n- this document is `plain` of `p`\n\n## tango:Cases\n- in case of `ok`\n  1. `fine` is a general rule\n")
+	writeCheckFile(t, filepath.Join(dir, "policy.md"), "# clifx\n\n## tangdown:Subject\n- this document is `clifx` of `p`\n\n## tangdown:See\n- see `ext` from `nofuncs`\n\n"+
+		"## tangdown:Cases\n- in case of `can pass`\n  1. `passes` is a general rule using `ext`.`Check`\n")
+	writeCheckFile(t, filepath.Join(dir, "plain.md"), "# plain\n\n## tangdown:Subject\n- this document is `plain` of `p`\n\n## tangdown:Cases\n- in case of `ok`\n  1. `fine` is a general rule\n")
 	calling, diags := registry.ReadDocument(filepath.Join(dir, "policy.md"))
 	if calling == nil {
 		t.Fatalf("policy.md: %v", diags)

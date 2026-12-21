@@ -1,4 +1,4 @@
-//ff:func feature=tango type=validator control=iteration dimension=1
+//ff:func feature=tangdown type=validator control=iteration dimension=1
 //ff:what TestIntervalGraph — a non-positive or unreadable interval violates, except a time of day
 package validate
 

@@ -1,4 +1,4 @@
-//ff:func feature=tango type=util control=iteration dimension=1
+//ff:func feature=tangdown type=util control=iteration dimension=1
 //ff:what TestRomanizeHangul — tests romanizeHangul for full jamo, no-final, silent-initial, and non-syllable branches
 package validate
 

@@ -5,14 +5,14 @@ import textwrap
 
 import pytest
 
-from tango.custom import check_dir
+from tangdown.custom import check_dir
 
 GOOD_RULE = '''\
 from __future__ import annotations
 
 from typing import Any
 
-from toulmin import Context, Specs
+from tangine import Context, Specs
 
 
 def is_paid(ctx: Context, specs: Specs) -> tuple[float, Any]:
@@ -20,7 +20,7 @@ def is_paid(ctx: Context, specs: Specs) -> tuple[float, Any]:
 '''
 
 GOOD_DO = '''\
-from toulmin import Context, Specs
+from tangine import Context, Specs
 
 
 def charge(ctx: Context, specs: Specs) -> None:
@@ -28,7 +28,7 @@ def charge(ctx: Context, specs: Specs) -> None:
 '''
 
 GOOD_FUNCS = '''\
-from toulmin import FuncEntry, Registry
+from tangine import FuncEntry, Registry
 
 from .charge import charge
 from .is_paid import is_paid

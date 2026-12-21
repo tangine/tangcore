@@ -1,4 +1,4 @@
-//ff:func feature=tango type=util control=sequence
+//ff:func feature=tangdown type=util control=sequence
 //ff:what TestDeferName — a known node name is set at once, an unknown one is queued
 package stream
 

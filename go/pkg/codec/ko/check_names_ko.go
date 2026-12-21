@@ -1,10 +1,10 @@
-//ff:func feature=tango type=parser control=iteration dimension=1 pattern=recursive
+//ff:func feature=tangdown type=parser control=iteration dimension=1 pattern=recursive
 //ff:what checkNamesKo — report malformed backtick names in every non-struck item of a tree
 package ko
 
 import (
-	"github.com/toulminhq/tangocore/go/pkg/codec/scan"
-	"github.com/toulminhq/tangocore/go/pkg/diag"
+	"github.com/tangine/tangcore/go/pkg/codec/scan"
+	"github.com/tangine/tangcore/go/pkg/diag"
 )
 
 // checkNamesKo walks the non-struck items of a section tree (a struck item's

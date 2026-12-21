@@ -1,8 +1,4 @@
 github.com/geul-org/gogeul v0.0.0-20261030172829-fa01bc88711c h1:LlCTepdZ6X8eIVDPuzdPwiEwoQVxo+JN5ccy2EkUiY8=
 github.com/geul-org/gogeul v0.0.0-20261030172829-fa01bc88711c/go.mod h1:Tk+96pdiRaY3fCBmbDPzHjs467785ed5+C45L3wbyVQ=
-github.com/toulminhq/tangostd/go v0.0.0-20261214164259-c3915d0a2f56 h1:6exZeZ2yRqPD6sZ0QRvj5frkCLs7GbN4p3HBGly5iRA=
-github.com/toulminhq/tangostd/go v0.0.0-20261214164259-c3915d0a2f56/go.mod h1:1g59OhazluABiQWqADFbxMBwkVSy3pobkSh8+ma8Sqc=
-github.com/toulminhq/toulmin/go v0.10.1-0.20261214151855-84f7dc320058 h1:BeF/SVtbbp2bBXk2yo9yAhETdJrY1tKyEIZh3GAcdls=
-github.com/toulminhq/toulmin/go v0.10.1-0.20261214151855-84f7dc320058/go.mod h1:izx6oZSQP24qybMLx7wJE+pMd41KaXJfvAEu6/iYbTY=
 go.yaml.in/yaml/v3 v3.0.6 h1:zcDfvjXEqTQmpjniUBLc91xYJMB2c4QOFxEF/LCEckM=
 go.yaml.in/yaml/v3 v3.0.6/go.mod h1:HVTZu1O7/Vkt2N+BFy8Zza+lnLsABggaTM2ZpNIGuKg=

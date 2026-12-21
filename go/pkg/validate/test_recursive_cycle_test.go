@@ -1,9 +1,9 @@
-//ff:func feature=tango type=validator control=iteration dimension=1
+//ff:func feature=tangdown type=validator control=iteration dimension=1
 //ff:what TestRecursiveCycle — only internal rebuttal cycles can opt in
 package validate
 
 import (
-	"github.com/toulminhq/tangocore/go/pkg/ast"
+	"github.com/tangine/tangcore/go/pkg/ast"
 	"testing"
 )
 

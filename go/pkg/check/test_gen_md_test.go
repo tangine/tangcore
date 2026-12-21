@@ -9,9 +9,9 @@ import (
 	"testing"
 )
 
-// TestGenMD runs `tango gen shop/order.md --target go -o <out>` on
+// TestGenMD runs `tangdown gen shop/order.md --target go -o <out>` on
 // writeGenTree's module: the whole package shop (the document's directory)
-// is generated straight into out — order.go, payment.go and tango_helpers.go
+// is generated straight into out — order.go, payment.go and tangdown_helpers.go
 // — and package bank, only referenced, is not.
 func TestGenMD(t *testing.T) {
 	genGoEnv(t)
@@ -21,7 +21,7 @@ func TestGenMD(t *testing.T) {
 	if code := runCLI(t, []string{"gen", filepath.Join(root, "shop", "order.md"), "--target", "go", "-o", out}, &stdout, &stderr); code != 0 {
 		t.Fatalf("gen: exit %d: %s", code, stderr.String())
 	}
-	for _, name := range []string{"order.go", "payment.go", "tango_helpers.go"} {
+	for _, name := range []string{"order.go", "payment.go", "tangdown_helpers.go"} {
 		if _, err := os.Stat(filepath.Join(out, name)); err != nil {
 			t.Errorf("%s: %v", name, err)
 		}

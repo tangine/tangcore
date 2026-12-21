@@ -1,4 +1,4 @@
-//ff:func feature=tango type=parser control=iteration dimension=1
+//ff:func feature=tangdown type=parser control=iteration dimension=1
 //ff:what TestQuoteEndKo — a "…" string honours backslash escapes, a backtick name does not; unclosed is -1
 package ko
 

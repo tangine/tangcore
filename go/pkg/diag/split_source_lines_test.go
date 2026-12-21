@@ -1,4 +1,4 @@
-//ff:func feature=tango type=util control=sequence
+//ff:func feature=tangdown type=util control=sequence
 //ff:what TestSplitSourceLines — lines lose their "\n" and a "\r" before it; a trailing newline leaves an empty last line
 package diag
 

@@ -1,4 +1,4 @@
-//ff:func feature=tango type=codegen control=sequence
+//ff:func feature=tangdown type=codegen control=sequence
 //ff:what deriveGoImportPath — derives a resolved document's generated-package Go import path from its location
 package gen
 
@@ -10,10 +10,10 @@ import (
 
 // deriveGoImportPath finds the nearest go.mod above tangeulPath's directory
 // and joins the module's declared path with the directory's path relative to
-// the module root — mirroring how tango gen's own output is expected to live
+// the module root — mirroring how tangdown gen's own output is expected to live
 // alongside its source .geul (the generated .go file sits in the same
 // directory, same Go package). This generalizes resolveSeePath's hard-coded
-// "tango/" convention to any module via go.mod lookup (§ design 4).
+// "tangdown/" convention to any module via go.mod lookup (§ design 4).
 func deriveGoImportPath(tangeulPath string) (string, error) {
 	abs, err := filepath.Abs(tangeulPath)
 	if err != nil {

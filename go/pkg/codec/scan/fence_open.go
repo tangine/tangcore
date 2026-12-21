@@ -1,4 +1,4 @@
-//ff:func feature=tango type=parser control=sequence
+//ff:func feature=tangdown type=parser control=sequence
 //ff:what fenceOpen — return the fence run (``` or ~~~, 3+) opening a code block, or ""
 package scan
 

@@ -1,10 +1,10 @@
-//ff:func feature=tango type=validator control=iteration dimension=1 pattern=error-collection
+//ff:func feature=tangdown type=validator control=iteration dimension=1 pattern=error-collection
 //ff:what execFuncErrs — checks each aliased do statement against Funcs (kind do, in/out names)
 package gen
 
 import (
-	"github.com/toulminhq/tangocore/go/pkg/ast"
-	"github.com/toulminhq/tangocore/go/pkg/diag"
+	"github.com/tangine/tangcore/go/pkg/ast"
+	"github.com/tangine/tangcore/go/pkg/diag"
 )
 
 // execFuncErrs checks every alias-qualified do statement of one body: the

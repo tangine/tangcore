@@ -1,4 +1,4 @@
-//ff:func feature=tango type=parser control=iteration dimension=1
+//ff:func feature=tangdown type=parser control=iteration dimension=1
 //ff:what TestIndexOutsideQuotesKo — keyword search skips backtick names and escaped JSON strings
 package ko
 

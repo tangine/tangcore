@@ -1,11 +1,11 @@
-//ff:func feature=tango type=util control=iteration dimension=1
+//ff:func feature=tangdown type=util control=iteration dimension=1
 //ff:what TestEmitCaseEdge — undeclared case target is a hard error, a declared target encodes an edge
 package stream
 
 import (
 	"testing"
 
-	"github.com/geul-org/gogeul/pkg/toulmin"
+	tangine "github.com/geul-org/gogeul/pkg/toulmin"
 )
 
 // TestEmitCaseEdge covers both emitCaseEdge branches: an undeclared case name
@@ -14,18 +14,18 @@ import (
 // since PropTriggers/PropEvaluates/PropAttacks all take the fixed-width DstTID
 // slot with no gate flag, so EncodeEdge cannot fail for these fixed shapes.
 func TestEmitCaseEdge(t *testing.T) {
-	e := testEnc(&tidTable{caseByName: map[string]toulmin.TID{"can deposit": 9}})
-	span := toulmin.Span{Off: 0, Len: 1}
+	e := testEnc(&tidTable{caseByName: map[string]tangine.TID{"can deposit": 9}})
+	span := tangine.Span{Off: 0, Len: 1}
 
 	cases := []struct {
 		name    string
-		prop    toulmin.PropCode
+		prop    tangine.PropCode
 		target  string
 		wantErr bool
 	}{
-		{"undeclared run", toulmin.PropTriggers, "missing", true},
-		{"undeclared check", toulmin.PropEvaluates, "missing", true},
-		{"declared", toulmin.PropTriggers, "can deposit", false},
+		{"undeclared run", tangine.PropTriggers, "missing", true},
+		{"undeclared check", tangine.PropEvaluates, "missing", true},
+		{"declared", tangine.PropTriggers, "can deposit", false},
 	}
 	for _, c := range cases {
 		got, err := emitCaseEdge(e, c.prop, 4, c.target, span)

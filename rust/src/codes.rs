@@ -23,9 +23,9 @@ pub const FUNCS_USAGE: &str = "TSV-009";
 pub const UNREGISTERED: &str = "TSV-010";
 /// TSV-011: custom code does I/O.
 pub const IO: &str = "TSV-011";
-/// TSV-012: tangostd reaches a database crate.
+/// TSV-012: tangstd reaches a database crate.
 pub const DB_IMPORT: &str = "TSV-012";
-/// TSV-013: a tangostd interface.yaml declares a database contract.
+/// TSV-013: a tangstd interface.yaml declares a database contract.
 pub const DB_CONTRACT: &str = "TSV-013";
 
 /// The level of code, from its letter as in Go (`codeLevel`): TSP and

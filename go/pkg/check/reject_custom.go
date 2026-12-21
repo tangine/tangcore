@@ -5,15 +5,15 @@ package check
 import (
 	"fmt"
 
-	"github.com/toulminhq/toulmin/go/pkg/toulmin"
+	"github.com/tangine/tangine/go/pkg/tangine"
 )
 
-func RejectCustom(ctx toulmin.Context, b toulmin.Backing) error {
-	path, err := toulmin.Arg[string](ctx, b, "path")
+func RejectCustom(ctx tangine.Context, b tangine.Backing) error {
+	path, err := tangine.Arg[string](ctx, b, "path")
 	if err != nil {
 		return err
 	}
-	checks, err := toulmin.Arg[int64](ctx, b, "checks")
+	checks, err := tangine.Arg[int64](ctx, b, "checks")
 	if err != nil {
 		return err
 	}

@@ -7,8 +7,8 @@ import (
 	"os"
 	"path/filepath"
 
-	"github.com/toulminhq/tangocore/go/pkg/tangeul/doc"
-	"github.com/toulminhq/tangocore/go/pkg/validate"
+	"github.com/tangine/tangcore/go/pkg/tangeul/doc"
+	"github.com/tangine/tangcore/go/pkg/validate"
 )
 
 func encodeWith(in string, lookup func(string) (doc.Codec, bool)) (*doc.Doc, error) {

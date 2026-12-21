@@ -1,4 +1,4 @@
-//ff:func feature=tango type=util control=sequence
+//ff:func feature=tangdown type=util control=sequence
 //ff:what CheckUnitInterval — rejects a weight (qualifier/force) that is NaN, outside [0, 1], or finer than 4 decimals
 package ast
 

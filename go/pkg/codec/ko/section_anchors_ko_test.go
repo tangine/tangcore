@@ -1,26 +1,26 @@
-//ff:func feature=tango type=parser control=iteration dimension=1
+//ff:func feature=tangdown type=parser control=iteration dimension=1
 //ff:what TestSectionAnchorsKo — each SectionCode dispatches to its per-section walker, unmapped code hits the default (Internal) walker
 package ko
 
 import (
 	"testing"
 
-	"github.com/geul-org/gogeul/pkg/toulmin"
+	tangine "github.com/geul-org/gogeul/pkg/toulmin"
 
-	"github.com/toulminhq/tangocore/go/pkg/ast"
-	"github.com/toulminhq/tangocore/go/pkg/codec/scan"
+	"github.com/tangine/tangcore/go/pkg/ast"
+	"github.com/tangine/tangcore/go/pkg/codec/scan"
 )
 
 func TestSectionAnchorsKo(t *testing.T) {
 	cases := []struct {
 		name  string
-		code  toulmin.SectionCode
+		code  tangine.SectionCode
 		items []scan.Item
 		check func(t *testing.T, a *ast.Document)
 	}{
 		{
 			name:  "Subject",
-			code:  toulmin.SectionSubject,
+			code:  tangine.SectionSubject,
 			items: []scan.Item{{Text: "이 문서는 `p` 의 `아메리카노` 이다", No: 1}},
 			check: func(t *testing.T, a *ast.Document) {
 				if a.Subject != "아메리카노" {
@@ -30,7 +30,7 @@ func TestSectionAnchorsKo(t *testing.T) {
 		},
 		{
 			name:  "See",
-			code:  toulmin.SectionSee,
+			code:  tangine.SectionSee,
 			items: []scan.Item{{Text: "`a` 는 `b` 에서 참조한다", No: 1}},
 			check: func(t *testing.T, a *ast.Document) {
 				if len(a.Sees) != 1 {
@@ -40,7 +40,7 @@ func TestSectionAnchorsKo(t *testing.T) {
 		},
 		{
 			name:  "Definitions",
-			code:  toulmin.SectionDefinitions,
+			code:  tangine.SectionDefinitions,
 			items: []scan.Item{{Text: "`문턱` 은 10 을 뜻한다", No: 1}},
 			check: func(t *testing.T, a *ast.Document) {
 				if len(a.Defs) != 1 {
@@ -50,7 +50,7 @@ func TestSectionAnchorsKo(t *testing.T) {
 		},
 		{
 			name:  "Rules",
-			code:  toulmin.SectionRules,
+			code:  tangine.SectionRules,
 			items: []scan.Item{{Text: "`신용 충분` 은 `심사`.`creditOK` 쓰는 규칙이다", No: 1}},
 			check: func(t *testing.T, a *ast.Document) {
 				if len(a.Rules) != 1 {
@@ -60,7 +60,7 @@ func TestSectionAnchorsKo(t *testing.T) {
 		},
 		{
 			name:  "Cases",
-			code:  toulmin.SectionCases,
+			code:  tangine.SectionCases,
 			items: []scan.Item{{Text: "`컵 놓기 가능` 의 경우에", No: 1}},
 			check: func(t *testing.T, a *ast.Document) {
 				if len(a.Cases) != 1 {
@@ -70,7 +70,7 @@ func TestSectionAnchorsKo(t *testing.T) {
 		},
 		{
 			name:  "Provides",
-			code:  toulmin.SectionProvides,
+			code:  tangine.SectionProvides,
 			items: []scan.Item{{Text: "`X` 를 한다면", No: 1, Children: []scan.Item{{Ordered: true, Text: "`c` 면 `f` 한다", No: 2}}}},
 			check: func(t *testing.T, a *ast.Document) {
 				if len(a.Provides) != 1 {
@@ -80,7 +80,7 @@ func TestSectionAnchorsKo(t *testing.T) {
 		},
 		{
 			name:  "DefaultInternal",
-			code:  toulmin.SectionInternal,
+			code:  tangine.SectionInternal,
 			items: []scan.Item{{Text: "`버튼 눌림` 발생 시", No: 1, Children: []scan.Item{{Ordered: true, Text: "`f` 한다", No: 2}}}},
 			check: func(t *testing.T, a *ast.Document) {
 				if len(a.Internals) != 1 {
@@ -90,7 +90,7 @@ func TestSectionAnchorsKo(t *testing.T) {
 		},
 		{
 			name:  "DefaultUnmapped",
-			code:  toulmin.SectionCode(99),
+			code:  tangine.SectionCode(99),
 			items: nil,
 			check: func(t *testing.T, a *ast.Document) {
 				if len(a.Internals) != 0 {

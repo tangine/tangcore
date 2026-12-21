@@ -1,4 +1,4 @@
-//ff:func feature=tango type=codegen control=iteration dimension=1
+//ff:func feature=tangdown type=codegen control=iteration dimension=1
 //ff:what TestHostSelector — hostSelector upper-cases the first letter of alias-qualified host names
 package gen
 

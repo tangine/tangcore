@@ -1,4 +1,4 @@
-//ff:func feature=tango type=codegen control=sequence
+//ff:func feature=tangdown type=codegen control=sequence
 //ff:what TestRenderInternalOn — tests renderInternalOn writes a do func for an empty and a non-empty body
 package gen
 
@@ -6,7 +6,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/toulminhq/tangocore/go/pkg/ast"
+	"github.com/tangine/tangcore/go/pkg/ast"
 )
 
 func TestRenderInternalOn(t *testing.T) {
@@ -14,7 +14,7 @@ func TestRenderInternalOn(t *testing.T) {
 		var w strings.Builder
 		renderInternalOn(&w, "s", ast.Internal{Kind: ast.OnEvent, Event: "sensor.press"}, 0)
 		want := "// onSSensorpress0 handles the \"sensor.press\" event. TODO: wire this to the event source.\n" +
-			"func onSSensorpress0(ctx toulmin.Context, backing toulmin.Backing) error {\n\treturn nil\n}\n\n"
+			"func onSSensorpress0(ctx tangine.Context, backing tangine.Backing) error {\n\treturn nil\n}\n\n"
 		if got := w.String(); got != want {
 			t.Errorf("got %q, want %q", got, want)
 		}
@@ -29,10 +29,10 @@ func TestRenderInternalOn(t *testing.T) {
 		renderInternalOn(&w, "s", in, 1)
 		out := w.String()
 		for _, want := range []string{
-			"func onSStart1(ctx toulmin.Context, backing toulmin.Backing) error {\n",
+			"func onSStart1(ctx tangine.Context, backing tangine.Backing) error {\n",
 			"\tif err := boot(ctx, nil); err != nil {\n",
-			"\treadyVerdict, _, err := tangoCaseVerdict(readyGraph, ctx)\n",
-			`tango.OnceDone(ctx, "once:s.onSStart1#1")`,
+			"\treadyVerdict, _, err := tangdownCaseVerdict(readyGraph, ctx)\n",
+			`tangdown.OnceDone(ctx, "once:s.onSStart1#1")`,
 		} {
 			if !strings.Contains(out, want) {
 				t.Errorf("missing %q in:\n%s", want, out)

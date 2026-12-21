@@ -1,10 +1,10 @@
-//ff:func feature=tango type=util control=iteration dimension=1
+//ff:func feature=tangdown type=util control=iteration dimension=1
 //ff:what ruleNamedItems — Rules entries with their uses / with / grounds names as namedItems
 package validate
 
-import "github.com/toulminhq/tangocore/go/pkg/ast"
+import "github.com/tangine/tangcore/go/pkg/ast"
 
-// ruleNamedItems returns every tango:Rules entry name with its `uses`
+// ruleNamedItems returns every tangdown:Rules entry name with its `uses`
 // reference, `with` terms and grounds as namedItems.
 func ruleNamedItems(rules []ast.InlineRule) []namedItem {
 	var out []namedItem

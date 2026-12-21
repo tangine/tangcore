@@ -1,18 +1,18 @@
-//ff:func feature=tango type=test control=iteration dimension=1
+//ff:func feature=tangdown type=test control=iteration dimension=1
 //ff:what Compare generated case verdicts with the original warrants and exceptions.
 package validate
 
 import (
-	"github.com/toulminhq/tangocore/go/pkg/ast"
-	"github.com/toulminhq/toulmin/go/pkg/toulmin"
+	"github.com/tangine/tangcore/go/pkg/ast"
+	"github.com/tangine/tangine/go/pkg/tangine"
 	"testing"
 )
 
 func TestGeneratedGraphs(t *testing.T) {
-	type question = func(toulmin.Context, toulmin.Backing) (float64, any)
+	type question = func(tangine.Context, tangine.Backing) (float64, any)
 	compare := func(fact any, got bool, warrant question, exceptions ...question) {
 		t.Helper()
-		ctx := toulmin.NewContext()
+		ctx := tangine.NewContext()
 		ctx.Set("fact", fact)
 		score, _ := warrant(ctx, nil)
 		want := score > 0

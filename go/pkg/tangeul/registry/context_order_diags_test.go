@@ -1,4 +1,4 @@
-//ff:func feature=tango type=validator control=sequence
+//ff:func feature=tangdown type=validator control=sequence
 //ff:what TestContextOrderDiags — every endpoint and internal body is checked, host keys from the options
 package registry
 
@@ -6,7 +6,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/toulminhq/tangocore/go/pkg/ast"
+	"github.com/tangine/tangcore/go/pkg/ast"
 )
 
 func TestContextOrderDiags(t *testing.T) {
@@ -22,7 +22,7 @@ func TestContextOrderDiags(t *testing.T) {
 			{Line: 8, Outputs: []ast.DoOutput{{Key: "t", Name: "o"}}},
 		}}},
 	}}
-	p := &tangoPackage{Dir: "p", Docs: []*packageDoc{d}}
+	p := &tangdownPackage{Dir: "p", Docs: []*packageDoc{d}}
 	got := contextOrderDiags(p, PackageOptions{})
 	if len(got) != 2 || !strings.Contains(got[0].Message, `of "e"`) || !strings.Contains(got[1].Message, "of internal every 30s") {
 		t.Fatalf("host unknown: %v", got)
@@ -41,7 +41,7 @@ func TestPhaseContextOrder(t *testing.T) {
 	sys := ast.System{Name: "move", Observations: []ast.Exec{sense}, Actions: []ast.Exec{act}}
 	ep := ast.Endpoint{Name: "start", Execs: []ast.Exec{{Line: 10, System: "move"}, {Line: 11, Args: []ast.DoArg{{Name: "id", Kind: ast.CtxArg, Value: "receipt"}}}}}
 	d := &packageDoc{Path: "p/a.md", AST: &ast.Document{Systems: []ast.System{sys}, Provides: []ast.Endpoint{ep}}}
-	p := &tangoPackage{Dir: "p", Docs: []*packageDoc{d}}
+	p := &tangdownPackage{Dir: "p", Docs: []*packageDoc{d}}
 	opts := PackageOptions{HostKeys: []string{}}
 	if ds := contextOrderDiags(p, opts); len(ds) != 0 {
 		t.Fatal(ds)

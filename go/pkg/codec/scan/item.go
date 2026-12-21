@@ -1,4 +1,4 @@
-//ff:type feature=tango type=parser
+//ff:type feature=tangdown type=parser
 //ff:what Item — one markdown list item with its whole-line span and nested children
 package scan
 

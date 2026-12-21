@@ -1,11 +1,11 @@
-//ff:func feature=tango type=codegen control=iteration dimension=1
+//ff:func feature=tangdown type=codegen control=iteration dimension=1
 //ff:what sanitizeWord — romanizes Hangul then strips non letter/digit runes from a word
 package gen
 
 import "strings"
 
 // sanitizeWord first transliterates any Hangul syllables to Revised
-// Romanization (so a Korean tango name like "출금" becomes "chulgeum"
+// Romanization (so a Korean tangdown name like "출금" becomes "chulgeum"
 // instead of collapsing to nothing) and then strips every rune that is not
 // an ASCII letter or digit, so stray punctuation never leaks into a Go
 // identifier. ASCII input passes through the romanize pre-pass unchanged, so

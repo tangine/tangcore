@@ -1,4 +1,4 @@
-//ff:func feature=tango type=parser control=iteration dimension=1
+//ff:func feature=tangdown type=parser control=iteration dimension=1
 //ff:what delimEndKo — offset just past the bracket closing s[0] ({…} or […]), JSON strings respected
 package ko
 

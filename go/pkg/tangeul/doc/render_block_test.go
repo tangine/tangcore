@@ -1,4 +1,4 @@
-//ff:func feature=tango type=util control=sequence
+//ff:func feature=tangdown type=util control=sequence
 //ff:what TestRenderBlock — every BlockKind's success and error branch, plus the unknown-kind default
 package doc
 
@@ -6,7 +6,7 @@ import (
 	"math"
 	"testing"
 
-	"github.com/geul-org/gogeul/pkg/toulmin"
+	tangine "github.com/geul-org/gogeul/pkg/toulmin"
 )
 
 // TestRenderBlock drives renderBlock directly for each BlockKind: a ProseBlock
@@ -41,21 +41,21 @@ func TestRenderBlock(t *testing.T) {
 	}
 
 	// SectionBlock: known locale succeeds.
-	got, err = renderBlock(d, c, Block{Kind: SectionBlock, Ref: StmtRef{Sec: toulmin.SectionCases}}, 3)
+	got, err = renderBlock(d, c, Block{Kind: SectionBlock, Ref: StmtRef{Sec: tangine.SectionCases}}, 3)
 	if err != nil {
 		t.Fatalf("SectionBlock known locale: unexpected error: %v", err)
 	}
-	if string(got) != "## tango:Cases\n" {
-		t.Errorf("SectionBlock known locale = %q, want %q", got, "## tango:Cases\n")
+	if string(got) != "## tangdown:Cases\n" {
+		t.Errorf("SectionBlock known locale = %q, want %q", got, "## tangdown:Cases\n")
 	}
 
 	// SectionBlock: unknown locale propagates sectionHeader's error.
-	if _, err := renderBlock(d, stubCodec{locale: "xx"}, Block{Kind: SectionBlock, Ref: StmtRef{Sec: toulmin.SectionCases}}, 4); err == nil {
+	if _, err := renderBlock(d, stubCodec{locale: "xx"}, Block{Kind: SectionBlock, Ref: StmtRef{Sec: tangine.SectionCases}}, 4); err == nil {
 		t.Errorf("SectionBlock unknown locale: expected error")
 	}
 
 	// StmtBlock: top-level path (len(Path) < 2) renders at indent level 0.
-	got, err = renderBlock(d, c, Block{Kind: StmtBlock, Ref: StmtRef{Sec: toulmin.SectionCases, Path: []int{0}}}, 5)
+	got, err = renderBlock(d, c, Block{Kind: StmtBlock, Ref: StmtRef{Sec: tangine.SectionCases, Path: []int{0}}}, 5)
 	if err != nil {
 		t.Fatalf("StmtBlock level 0: unexpected error: %v", err)
 	}
@@ -64,7 +64,7 @@ func TestRenderBlock(t *testing.T) {
 	}
 
 	// StmtBlock: nested path (len(Path) >= 2) renders at indent level 1.
-	got, err = renderBlock(d, c, Block{Kind: StmtBlock, Ref: StmtRef{Sec: toulmin.SectionCases, Path: []int{0, 1, 0}}}, 6)
+	got, err = renderBlock(d, c, Block{Kind: StmtBlock, Ref: StmtRef{Sec: tangine.SectionCases, Path: []int{0, 1, 0}}}, 6)
 	if err != nil {
 		t.Fatalf("StmtBlock level 1: unexpected error: %v", err)
 	}
@@ -74,7 +74,7 @@ func TestRenderBlock(t *testing.T) {
 
 	// StmtBlock: a nested body item keeps its authored numbered marker.
 	numbered := &Doc{Source: []byte("  12. `a` is a general rule\n")}
-	got, err = renderBlock(numbered, c, Block{Kind: StmtBlock, Span: Span{Off: 0, Len: uint32(len(numbered.Source))}, Ref: StmtRef{Sec: toulmin.SectionCases, Path: []int{0, 1, 0}}}, 9)
+	got, err = renderBlock(numbered, c, Block{Kind: StmtBlock, Span: Span{Off: 0, Len: uint32(len(numbered.Source))}, Ref: StmtRef{Sec: tangine.SectionCases, Path: []int{0, 1, 0}}}, 9)
 	if err != nil {
 		t.Fatalf("StmtBlock numbered: unexpected error: %v", err)
 	}
@@ -83,7 +83,7 @@ func TestRenderBlock(t *testing.T) {
 	}
 
 	// StmtBlock: a section stubCodec has no canned text for propagates RenderStmt's error.
-	if _, err := renderBlock(d, c, Block{Kind: StmtBlock, Ref: StmtRef{Sec: toulmin.SectionSubject}}, 7); err == nil {
+	if _, err := renderBlock(d, c, Block{Kind: StmtBlock, Ref: StmtRef{Sec: tangine.SectionSubject}}, 7); err == nil {
 		t.Errorf("StmtBlock unrenderable section: expected error")
 	}
 

@@ -1,14 +1,14 @@
-//ff:func feature=tango type=codegen control=iteration dimension=1
-//ff:what buildInternals — renders every tango:Internal entry in document order
+//ff:func feature=tangdown type=codegen control=iteration dimension=1
+//ff:what buildInternals — renders every tangdown:Internal entry in document order
 package gen
 
 import (
 	"strings"
 
-	"github.com/toulminhq/tangocore/go/pkg/ast"
+	"github.com/tangine/tangcore/go/pkg/ast"
 )
 
-// buildInternals renders every tango:Internal entry — an "on" event
+// buildInternals renders every tangdown:Internal entry — an "on" event
 // handler or an "every" tick runner — in document order, stopping at the
 // first entry that carries the legacy run/check lists
 // (checkLegacyRunsChecks), a do statement with a number argument int64

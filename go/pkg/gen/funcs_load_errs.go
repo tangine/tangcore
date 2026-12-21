@@ -1,10 +1,10 @@
-//ff:func feature=tango type=validator control=iteration dimension=1 pattern=error-collection
+//ff:func feature=tangdown type=validator control=iteration dimension=1 pattern=error-collection
 //ff:what funcsLoadErrs — one TGV-040 per See whose Go package's Funcs could not be read, at the See's path
 package gen
 
 import (
-	"github.com/toulminhq/tangocore/go/pkg/ast"
-	"github.com/toulminhq/tangocore/go/pkg/diag"
+	"github.com/tangine/tangcore/go/pkg/ast"
+	"github.com/tangine/tangcore/go/pkg/diag"
 )
 
 // funcsLoadErrs reports, in See order, every See alias that some call site

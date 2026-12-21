@@ -1,4 +1,4 @@
-//ff:func feature=tango type=util control=iteration dimension=1
+//ff:func feature=tangdown type=util control=iteration dimension=1
 //ff:what TestAddSpanBlock — a pending SECTION yields a SectionBlock and clears; otherwise a ProseBlock
 package stream
 
@@ -6,9 +6,9 @@ import (
 	"reflect"
 	"testing"
 
-	"github.com/geul-org/gogeul/pkg/toulmin"
+	tangine "github.com/geul-org/gogeul/pkg/toulmin"
 
-	"github.com/toulminhq/tangocore/go/pkg/tangeul/doc"
+	"github.com/tangine/tangcore/go/pkg/tangeul/doc"
 )
 
 // TestAddSpanBlock covers both branches of addSpanBlock: a non-negative
@@ -22,7 +22,7 @@ func TestAddSpanBlock(t *testing.T) {
 		wantKind       doc.BlockKind
 		wantPending    int
 	}{
-		{"pending section consumed", int(toulmin.SectionSee), doc.SectionBlock, -1},
+		{"pending section consumed", int(tangine.SectionSee), doc.SectionBlock, -1},
 		{"no pending section", -1, doc.ProseBlock, -1},
 	}
 
@@ -32,7 +32,7 @@ func TestAddSpanBlock(t *testing.T) {
 		ps := c.pendingSection
 		span := doc.Span{Off: 3, Len: 5}
 
-		if err := addSpanBlock(d, &ps, toulmin.Span{Off: 3, Len: 5}); err != nil {
+		if err := addSpanBlock(d, &ps, tangine.Span{Off: 3, Len: 5}); err != nil {
 			t.Fatal(err)
 		}
 
@@ -50,7 +50,7 @@ func TestAddSpanBlock(t *testing.T) {
 			t.Errorf("pendingSection = %d, want %d", ps, c.wantPending)
 		}
 		if c.wantKind == doc.SectionBlock {
-			want := toulmin.SectionCode(c.pendingSection)
+			want := tangine.SectionCode(c.pendingSection)
 			if got.Ref.Sec != want {
 				t.Errorf("Ref.Sec = %v, want %v", got.Ref.Sec, want)
 			}
@@ -63,7 +63,7 @@ func TestAddSpanBlock(t *testing.T) {
 		t.Run(cases[i].name, func(t *testing.T) { run(t, i) })
 	}
 	ps := -1
-	if err := addSpanBlock(&dec{}, &ps, toulmin.Span{Off: 1 << 32}); err == nil {
+	if err := addSpanBlock(&dec{}, &ps, tangine.Span{Off: 1 << 32}); err == nil {
 		t.Error("span past 32 bits: want error")
 	}
 }

@@ -1,4 +1,4 @@
-//ff:func feature=tango type=codegen control=sequence
+//ff:func feature=tangdown type=codegen control=sequence
 //ff:what TestCollectMemoWrappers — one wrapper per distinct using selector across cases; colliding names get a numeric suffix
 
 //go:build ignore
@@ -9,7 +9,7 @@ import (
 	"reflect"
 	"testing"
 
-	"github.com/toulminhq/tangocore/go/pkg/ast"
+	"github.com/tangine/tangcore/go/pkg/ast"
 )
 
 func TestCollectMemoWrappers(t *testing.T) {
@@ -26,9 +26,9 @@ func TestCollectMemoWrappers(t *testing.T) {
 	}}
 	gc := &genContext{Doc: doc, Rules: map[string]ast.InlineRule{"bound": {Name: "bound", Using: &ast.Ref{Alias: "pw", Name: "Check"}}}}
 	want := map[string]string{
-		"auth.Verify": "tangoRuleAuthVerify",
-		"authVerify":  "tangoRuleAuthVerify2",
-		"pw.Check":    "tangoRulePwCheck",
+		"auth.Verify": "tangdownRuleAuthVerify",
+		"authVerify":  "tangdownRuleAuthVerify2",
+		"pw.Check":    "tangdownRulePwCheck",
 	}
 	if got := collectMemoWrappers(gc); !reflect.DeepEqual(got, want) {
 		t.Errorf("got %v, want %v", got, want)

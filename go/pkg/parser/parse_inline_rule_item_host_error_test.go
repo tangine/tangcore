@@ -1,4 +1,4 @@
-//ff:func feature=tango type=parser control=iteration dimension=1
+//ff:func feature=tangdown type=parser control=iteration dimension=1
 //ff:what TestParseInlineRuleItemHostErrors — host rule declarations reject bad refs, qualified weights and trailing text
 package parser
 

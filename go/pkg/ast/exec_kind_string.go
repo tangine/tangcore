@@ -1,4 +1,4 @@
-//ff:func feature=tango type=model control=selection
+//ff:func feature=tangdown type=model control=selection
 //ff:what String — human-readable name of an ExecKind
 package ast
 

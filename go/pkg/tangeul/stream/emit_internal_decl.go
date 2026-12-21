@@ -1,25 +1,25 @@
-//ff:func feature=tango type=util control=sequence
-//ff:what emitInternalDecl — encode a tango:Internal trigger head (`on`/`every … until`)
+//ff:func feature=tangdown type=util control=sequence
+//ff:what emitInternalDecl — encode a tangdown:Internal trigger head (`on`/`every … until`)
 package stream
 
 import (
 	"fmt"
 
-	"github.com/geul-org/gogeul/pkg/toulmin"
+	tangine "github.com/geul-org/gogeul/pkg/toulmin"
 
 	"github.com/geul-org/gogeul/pkg/core"
-	"github.com/toulminhq/tangocore/go/pkg/ast"
-	"github.com/toulminhq/tangocore/go/pkg/tangeul/doc"
+	"github.com/tangine/tangcore/go/pkg/ast"
+	"github.com/tangine/tangcore/go/pkg/tangeul/doc"
 )
 
-// emitInternalDecl encodes the head line of a tango:Internal entry as a Trigger
+// emitInternalDecl encodes the head line of a tangdown:Internal entry as a Trigger
 // node whose role bits carry the InternalKind. A single label holds the `on`
 // event (OnEvent) or the `every` interval (EveryTick) source verbatim; an
 // EveryTick with an `until` condition adds an until Edge to that case.
-func emitInternalDecl(e *enc, ref doc.StmtRef, in ast.Internal, span toulmin.Span) ([]core.Word, error) {
+func emitInternalDecl(e *enc, ref doc.StmtRef, in ast.Internal, span tangine.Span) ([]core.Word, error) {
 	self := e.tt.byRef[tidKey(ref)]
 	var pre, body []core.Word
-	appendNode(e, &body, toulmin.NodePacket{TID: toulmin.TID(self), Type: toulmin.NodeTrigger, Role: toulmin.RoleCode(in.Kind), Span: span})
+	appendNode(e, &body, tangine.NodePacket{TID: tangine.TID(self), Type: tangine.NodeTrigger, Role: tangine.RoleCode(in.Kind), Span: span})
 	head := in.Event
 	if in.Kind == ast.EveryTick {
 		head = in.Interval
@@ -30,7 +30,7 @@ func emitInternalDecl(e *enc, ref doc.StmtRef, in ast.Internal, span toulmin.Spa
 		if !ok {
 			return nil, fmt.Errorf("tangeul/stream: internal until references undeclared case %q", in.Until)
 		}
-		appendEdge(e, &body, toulmin.EdgePacket{Prop: toulmin.PropUntil, Src: toulmin.TID(self), DstTID: toulmin.TID(dst), Span: span})
+		appendEdge(e, &body, tangine.EdgePacket{Prop: tangine.PropUntil, Src: tangine.TID(self), DstTID: tangine.TID(dst), Span: span})
 	}
 	return append(pre, body...), nil
 }

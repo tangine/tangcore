@@ -1,11 +1,11 @@
-## tango:Subject
+## tangdown:Subject
 - this document is `접근제어` of `testdata`
 
-## tango:See
+## tangdown:See
 - see `정책` from `bank/policy`
-- see `기록` from `tango/log`
+- see `기록` from `tangdown/log`
 
-## tango:Cases
+## tangdown:Cases
 - in case of `접근 가능`
   1. `사용자` is required
   2. `인증` is a general rule
@@ -14,7 +14,7 @@
   5. don't `인증` when `IP 차단`
   6. don't `IP 차단` when `내부 IP 예외`
 
-## tango:Provides
+## tangdown:Provides
 - provides `접근`
   1. `사용자` is required
   2. do `정책`.`Allow` when `접근 가능`

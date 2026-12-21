@@ -1,4 +1,4 @@
-//ff:func feature=tango type=analyzer control=sequence
+//ff:func feature=tangdown type=analyzer control=sequence
 //ff:what TestExecEntries — one entry per do statement in source order; other kinds skipped; an alias-qualified case is alias.case; empty gives a non-nil slice
 package effects
 
@@ -6,7 +6,7 @@ import (
 	"reflect"
 	"testing"
 
-	"github.com/toulminhq/tangocore/go/pkg/ast"
+	"github.com/tangine/tangcore/go/pkg/ast"
 )
 
 func TestExecEntries(t *testing.T) {

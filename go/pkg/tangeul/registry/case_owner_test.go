@@ -1,17 +1,17 @@
-//ff:func feature=tango type=util control=sequence
+//ff:func feature=tangdown type=util control=sequence
 //ff:what TestCaseOwner — the first document declaring a case name, nil when none does
 package registry
 
 import (
 	"testing"
 
-	"github.com/toulminhq/tangocore/go/pkg/ast"
+	"github.com/tangine/tangcore/go/pkg/ast"
 )
 
 func TestCaseOwner(t *testing.T) {
 	a := &packageDoc{Path: "a.md", AST: &ast.Document{Cases: []ast.Case{{Name: "x"}}}}
 	b := &packageDoc{Path: "b.md", AST: &ast.Document{Cases: []ast.Case{{Name: "y"}, {Name: "z"}}}}
-	p := &tangoPackage{Docs: []*packageDoc{a, b}}
+	p := &tangdownPackage{Docs: []*packageDoc{a, b}}
 	if got := caseOwner(p, "z"); got != b {
 		t.Fatalf("caseOwner(z) = %v, want b", got)
 	}

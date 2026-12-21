@@ -2,10 +2,10 @@
 //ff:what paramNames — Usage 매개변수 목록의 이름만(순서대로, 없으면 nil)
 package custom
 
-import "github.com/toulminhq/toulmin/go/pkg/toulmin"
+import "github.com/tangine/tangine/go/pkg/tangine"
 
 // paramNames returns the names of ps in order, nil when there are none.
-func paramNames(ps []toulmin.Param) []string {
+func paramNames(ps []tangine.Param) []string {
 	var names []string
 	for _, p := range ps {
 		names = append(names, p.Name)

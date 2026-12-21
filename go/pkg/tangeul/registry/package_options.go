@@ -1,4 +1,4 @@
-//ff:type feature=tango type=model
+//ff:type feature=tangdown type=model
 //ff:what PackageOptions — what the host tells the package check: the context keys it puts in before a body runs
 package registry
 

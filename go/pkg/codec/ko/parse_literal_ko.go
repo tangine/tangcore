@@ -1,4 +1,4 @@
-//ff:func feature=tango type=parser control=iteration dimension=1
+//ff:func feature=tangdown type=parser control=iteration dimension=1
 //ff:what parseLiteralKo — validate one literal value: quoted string, or an unquoted value without stray words
 package ko
 
@@ -6,7 +6,7 @@ import (
 	"strings"
 	"unicode"
 
-	"github.com/toulminhq/tangocore/go/pkg/diag"
+	"github.com/tangine/tangcore/go/pkg/diag"
 )
 
 // parseLiteralKo reads one literal value (its trailing standalone particles

@@ -1,4 +1,4 @@
-//ff:func feature=tango type=parser control=sequence
+//ff:func feature=tangdown type=parser control=sequence
 //ff:what takeBacktick — consume a leading backtick-quoted name token
 package parser
 

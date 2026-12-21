@@ -1,11 +1,11 @@
-//ff:func feature=tango type=parser control=iteration dimension=1
+//ff:func feature=tangdown type=parser control=iteration dimension=1
 //ff:what TestMergeProseKo — unsorted anchors are sorted and gaps become tiling ProseBlocks
 package ko
 
 import (
 	"testing"
 
-	"github.com/toulminhq/tangocore/go/pkg/tangeul/doc"
+	"github.com/tangine/tangcore/go/pkg/tangeul/doc"
 )
 
 // TestMergeProseKo feeds anchors out of order with a leading gap, an interior gap,

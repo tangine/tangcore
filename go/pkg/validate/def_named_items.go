@@ -1,8 +1,8 @@
-//ff:func feature=tango type=util control=iteration dimension=2
+//ff:func feature=tangdown type=util control=iteration dimension=2
 //ff:what defNamedItems — Definition terms, their fields and `as` SpecRefs as namedItems
 package validate
 
-import "github.com/toulminhq/tangocore/go/pkg/ast"
+import "github.com/tangine/tangcore/go/pkg/ast"
 
 // defNamedItems returns every Definition term, its struct fields and its
 // `as` SpecRef as namedItems.

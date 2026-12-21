@@ -1,4 +1,4 @@
-//ff:type feature=tango type=parser
+//ff:type feature=tangdown type=parser
 //ff:what Span — a raw-source byte range [Off, Off+Len) preserved by the scanner
 package scan
 

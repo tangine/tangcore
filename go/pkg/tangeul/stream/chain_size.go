@@ -1,4 +1,4 @@
-//ff:func feature=tango type=util control=iteration dimension=1
+//ff:func feature=tangdown type=util control=iteration dimension=1
 //ff:what chainSize — the name count n ≥ 3 whose chain expands to exactly m pair edges, or 0
 package stream
 

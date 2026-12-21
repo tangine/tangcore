@@ -1,4 +1,4 @@
-//ff:func feature=tango type=parser control=sequence
+//ff:func feature=tangdown type=parser control=sequence
 //ff:what parseQualifiedClause — parse the weight value of a "qualified" clause ([0, 1], at most 4 decimals)
 package parser
 

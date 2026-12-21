@@ -1,11 +1,11 @@
-//ff:func feature=tango type=util control=iteration dimension=1
+//ff:func feature=tangdown type=util control=iteration dimension=1
 //ff:what TestFieldTypeToAST — every code maps to its surface value; an unknown code fails
 package codebook
 
 import (
 	"testing"
 
-	"github.com/geul-org/gogeul/pkg/toulmin"
+	tangine "github.com/geul-org/gogeul/pkg/toulmin"
 )
 
 func TestFieldTypeToAST(t *testing.T) {
@@ -15,7 +15,7 @@ func TestFieldTypeToAST(t *testing.T) {
 			t.Fatalf("%v: got %v %v", v, got, err)
 		}
 	}
-	if _, err := FieldTypeToAST(toulmin.FieldTypeCode(0x9999)); err == nil {
+	if _, err := FieldTypeToAST(tangine.FieldTypeCode(0x9999)); err == nil {
 		t.Fatal("unknown code: want error")
 	}
 }

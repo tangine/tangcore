@@ -1,4 +1,4 @@
-//ff:func feature=tango type=parser control=sequence
+//ff:func feature=tangdown type=parser control=sequence
 //ff:what TestErrorLine — line of a lineError (also when wrapped), 0 for other errors
 package parser
 

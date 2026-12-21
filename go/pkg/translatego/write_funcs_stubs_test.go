@@ -1,4 +1,4 @@
-//ff:func feature=tango type=util control=iteration dimension=2
+//ff:func feature=tangdown type=util control=iteration dimension=2
 //ff:what writeFuncsStubs — test helper: a go.work under a directory with stub modules listing the host functions its documents call, so the Funcs check can locate them
 package translatego
 

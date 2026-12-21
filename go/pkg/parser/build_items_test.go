@@ -1,4 +1,4 @@
-//ff:func feature=tango type=parser control=sequence
+//ff:func feature=tangdown type=parser control=sequence
 //ff:what TestBuildItems — tests buildItems for empty input, nested children, ordered items, struck items, and mismatched-indent error
 package parser
 

@@ -5,8 +5,8 @@ package check
 import (
 	"testing"
 
-	"github.com/toulminhq/tangocore/go/pkg/tangeul"
-	"github.com/toulminhq/tangocore/go/pkg/tangeul/doc"
+	"github.com/tangine/tangcore/go/pkg/tangeul"
+	"github.com/tangine/tangcore/go/pkg/tangeul/doc"
 )
 
 // saveTangeul serializes d to path via tangeul.Save (path must end in .geul)

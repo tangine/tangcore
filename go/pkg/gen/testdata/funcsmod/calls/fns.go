@@ -1,6 +1,6 @@
 package calls
 
-import "example.com/funcsmod/toulmin"
+import "example.com/funcsmod/tangine"
 
 type helper struct{}
 
@@ -8,16 +8,16 @@ type helper struct{}
 func (helper) Allow() {}
 
 // Respond is a do.
-func Respond(ctx toulmin.Context, backing toulmin.Backing) error { return nil }
+func Respond(ctx tangine.Context, backing tangine.Backing) error { return nil }
 
 // Allow is a rule.
-func Allow(toulmin.Context, toulmin.Backing) (float64, any) { return 1, nil }
+func Allow(tangine.Context, tangine.Backing) (float64, any) { return 1, nil }
 
 // Gate is a bool rule.
-func Gate(_ toulmin.Context, _ toulmin.Backing) (bool, interface{}) { return true, nil }
+func Gate(_ tangine.Context, _ tangine.Backing) (bool, interface{}) { return true, nil }
 
 // Echo is a do taking any input names (Usage in: wildcard "*").
-func Echo(ctx toulmin.Context, backing toulmin.Backing) error { return nil }
+func Echo(ctx tangine.Context, backing tangine.Backing) error { return nil }
 
 // Bad matches neither form.
 func Bad(x, y int) error { return nil }

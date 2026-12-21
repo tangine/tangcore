@@ -1,4 +1,4 @@
-//ff:func feature=tango type=parser control=selection
+//ff:func feature=tangdown type=parser control=selection
 //ff:what nameProblemKo — describe why a backtick name is invalid, or ""
 package ko
 

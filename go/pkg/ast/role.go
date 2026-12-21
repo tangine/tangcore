@@ -1,4 +1,4 @@
-//ff:type feature=tango type=model
+//ff:type feature=tangdown type=model
 //ff:what Role — case node role (general/counter/except rule)
 package ast
 
@@ -6,10 +6,10 @@ package ast
 type Role int
 
 const (
-	// GeneralRule maps to a toulmin Rule (Warrant).
+	// GeneralRule maps to a tangine Rule (Warrant).
 	GeneralRule Role = iota
-	// CounterRule maps to a toulmin Counter (Rebuttal).
+	// CounterRule maps to a tangine Counter (Rebuttal).
 	CounterRule
-	// ExceptRule maps to a toulmin Except (Defeater).
+	// ExceptRule maps to a tangine Except (Defeater).
 	ExceptRule
 )

@@ -1,4 +1,4 @@
-//ff:func feature=tango type=util control=sequence
+//ff:func feature=tangdown type=util control=sequence
 //ff:what TestSaveErrors — Save surfaces WriteDoc, temp-file, write and rename failures unchanged
 package tangeul
 

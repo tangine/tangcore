@@ -1,8 +1,8 @@
-//ff:func feature=tango type=parser control=iteration dimension=1 pattern=recursive
+//ff:func feature=tangdown type=parser control=iteration dimension=1 pattern=recursive
 //ff:what absorbRuleSubtree — compute the end offset and last line of a Rules head plus its condition subtree
 package en
 
-import "github.com/toulminhq/tangocore/go/pkg/codec/scan"
+import "github.com/tangine/tangcore/go/pkg/codec/scan"
 
 // absorbRuleSubtree returns the past-the-end byte offset and last source line of a
 // Rules inline-rule head together with its whole nested condition subtree (README

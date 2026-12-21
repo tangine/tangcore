@@ -1,4 +1,4 @@
-//ff:func feature=tango type=parser control=iteration dimension=1
+//ff:func feature=tangdown type=parser control=iteration dimension=1
 //ff:what TestIsListMarkerLike — bullet-like and number-like lines that are not "- "/"N. " items
 package parser
 

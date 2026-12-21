@@ -1,4 +1,4 @@
-//ff:func feature=tango type=util control=iteration dimension=1
+//ff:func feature=tangdown type=util control=iteration dimension=1
 //ff:what splitSourceLines — split source bytes into lines without their newline (and a trailing \r)
 package diag
 

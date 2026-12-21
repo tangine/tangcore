@@ -1,4 +1,4 @@
-//ff:func feature=tango type=parser control=selection
+//ff:func feature=tangdown type=parser control=selection
 //ff:what translateGlobToken — turns the glob token at i into a regexp piece and returns the bytes it consumed
 package tgignore
 

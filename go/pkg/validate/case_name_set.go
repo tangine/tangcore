@@ -1,8 +1,8 @@
-//ff:func feature=tango type=validator control=iteration dimension=1
+//ff:func feature=tangdown type=validator control=iteration dimension=1
 //ff:what caseNameSet — the set of all declared case names in the document
 package validate
 
-import "github.com/toulminhq/tangocore/go/pkg/ast"
+import "github.com/tangine/tangcore/go/pkg/ast"
 
 // caseNameSet returns the set of every case name declared in doc.
 func caseNameSet(doc *ast.Document) map[string]bool {

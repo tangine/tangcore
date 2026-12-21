@@ -3,17 +3,17 @@
 ## 변경이력
 
 - 2026-12-04: (yongol `pkg/custom`) 초기 작성. 사용자 Go 코드 `specs/internal/**/*.go`를 Go 표준 AST로 파싱하는 `ParseDir`, 모델(`Package`·`Func`·`Kind`·`Struct`·`Field`·`Import`), 진단 코드 `CFP-`/`CFV-`(`codes.yaml`, `CodeInfos`), 문법서 `GRAMMAR.md`(`Grammar`)
-- 2026-12-05: (yongol) host 함수 판별을 시그니처 꼴에서 `var Funcs = toulmin.Registry{…}` 레지스트리(toulmin R2)로 바꿨다. `Func`는 `Funcs` 항목(`Name`, `Kind`, `In`, `Out`, `UsageKnown`, `Pos`), `Kind`는 `KindRule`·`KindDo`뿐(value 꼴 거절, undo 없음). CFV-004·CFV-005 은퇴, CFV-007~CFV-010 신설. Usage는 `toulmin.ParseUsage`로 읽는다
-- 2026-12-11: (yongol) 10번 SSOT "TS (tangostd·커스텀 함수)". 진단 접두사 `CFP`/`CFV` → `TSP`/`TSV`(번호 그대로, 옛 코드는 `codes.yaml`의 `legacy`). 커스텀 함수 I/O 금지 TSV-011 신설
-- 2026-12-11: yongol `pkg/custom`을 tango `pkg/custom`으로 옮겼다(사용자 결정, 이곳이 유일한 원본이고 yongol은 import한다). 진단 형식(`Diagnostic`, `Pos`, `Level`, `CodeInfo`, `Compare`, `Sort`, `String`)을 yongol `pkg/diagnostic` 규격대로 이 패키지에 두었다. 명령 `tango check custom [PATH]`. 검사 대상을 specs 폴더뿐 아니라 Go 패키지·패키지 트리로 넓히고, 가장 가까운 `go.mod`의 모듈로 tangostd(std)와 custom을 가른다: TSV-011은 custom만, 새 TSV-012(DB import, 직접·간접)·TSV-013(`interface.yaml` DB 계약)은 std만(tangostd 루트 시험 `TestNoDBImport`·`TestNoDBContract`가 하던 검사)
+- 2026-12-05: (yongol) host 함수 판별을 시그니처 꼴에서 `var Funcs = tangine.Registry{…}` 레지스트리(tangine R2)로 바꿨다. `Func`는 `Funcs` 항목(`Name`, `Kind`, `In`, `Out`, `UsageKnown`, `Pos`), `Kind`는 `KindRule`·`KindDo`뿐(value 꼴 거절, undo 없음). CFV-004·CFV-005 은퇴, CFV-007~CFV-010 신설. Usage는 `tangine.ParseUsage`로 읽는다
+- 2026-12-11: (yongol) 10번 SSOT "TS (tangstd·커스텀 함수)". 진단 접두사 `CFP`/`CFV` → `TSP`/`TSV`(번호 그대로, 옛 코드는 `codes.yaml`의 `legacy`). 커스텀 함수 I/O 금지 TSV-011 신설
+- 2026-12-11: yongol `pkg/custom`을 tangdown `pkg/custom`으로 옮겼다(사용자 결정, 이곳이 유일한 원본이고 yongol은 import한다). 진단 형식(`Diagnostic`, `Pos`, `Level`, `CodeInfo`, `Compare`, `Sort`, `String`)을 yongol `pkg/diagnostic` 규격대로 이 패키지에 두었다. 명령 `tangdown check custom [PATH]`. 검사 대상을 specs 폴더뿐 아니라 Go 패키지·패키지 트리로 넓히고, 가장 가까운 `go.mod`의 모듈로 tangstd(std)와 custom을 가른다: TSV-011은 custom만, 새 TSV-012(DB import, 직접·간접)·TSV-013(`interface.yaml` DB 계약)은 std만(tangstd 루트 시험 `TestNoDBImport`·`TestNoDBContract`가 하던 검사)
 - 2026-12-11: 레거시 XFF-40, PRV-10~PRV-16을 옮겼다. TSV-014(rule·do 함수 스텁, std·custom), custom만 TSV-015(`panic`)·TSV-016(`Context`·`Backing` `Get` 값의 comma-ok 없는 단언)·TSV-017(`Unmarshal` 오류 무시)·TSV-018(길이 확인 없는 `x[0]`)·TSV-019(포인터 값 맵 원소의 필드 읽기)·TSV-020(`Get*`·`Find*` 결과의 필드 읽기). PRV-13(`Scan`)·PRV-17(`defer Close`)은 TSV-011로 대상이 없어 옮기지 않았다
 
 ## 역할
 
-TANGO가 부르는 Go host 함수(rule, do — 패키지의 `var Funcs = toulmin.Registry{…}`에 등록한 것)와 그 보조 코드를 읽어 함수 계약으로 검사한다. 대상은 둘이다:
+TANGDOWN이 부르는 Go host 함수(rule, do — 패키지의 `var Funcs = tangine.Registry{…}`에 등록한 것)와 그 보조 코드를 읽어 함수 계약으로 검사한다. 대상은 둘이다:
 
 - **custom**: 사용자가 쓴 커스텀 함수(yongol specs의 `specs/internal/**`, 또는 아무 Go 모듈). 받은 값만 처리하고 I/O를 하지 않는다(TSV-011).
-- **std** 그룹은 tangostd, tangomodel, tangoauth, tangoweb, tangobiz, tangoinfra, tangoast의 Go 모듈과 하위 모듈이다. SQL 접근은 TSV-012·TSV-013으로 제한한다. 별도 `tangomodel/go/duckdb` 모듈의 루트 패키지에만 `database/sql`과 DuckDB Go 드라이버 직접 참조를 허용한다.
+- **std** 그룹은 tangstd, tangmodel, tangauth, tangweb, tangbiz, tanginfra, tangast의 Go 모듈과 하위 모듈이다. SQL 접근은 TSV-012·TSV-013으로 제한한다. 별도 `tangmodel/go/duckdb` 모듈의 루트 패키지에만 `database/sql`과 DuckDB Go 드라이버 직접 참조를 허용한다.
 
 파싱 결과는 모델(`[]Package`)이고, yongol은 `yongol.Fullstack.Custom`에 담아 교차 검사에 쓴다.
 
@@ -42,7 +42,7 @@ std·custom은 PATH에서 위로 가장 가까운 `go.mod`의 `module`로 정한
 
 ## 진단 형식
 
-`Diagnostic{Pos{File, Line, Col}, Phase, Level, Code, Message, Advice, Basis}`. 열은 바이트 단위(go/token 그대로), `Level`은 `check`·`lint`, 코드는 `TS[PVL]-NNN`(`checkCode`가 강제: P·V는 check, L은 lint). yongol `pkg/diagnostic`과 같은 규격이고, yongol은 필드를 그대로 옮겨 쓴다. tango `pkg/diag`(TGP/TGV/TGL, severity error·warning, 줄 기준 열)와는 따로 둔다: 이 코드는 yongol 진단표(`codes.yaml`의 `CodeInfo` 항목, `yongl explain`)에도 들어가야 하기 때문이다.
+`Diagnostic{Pos{File, Line, Col}, Phase, Level, Code, Message, Advice, Basis}`. 열은 바이트 단위(go/token 그대로), `Level`은 `check`·`lint`, 코드는 `TS[PVL]-NNN`(`checkCode`가 강제: P·V는 check, L은 lint). yongol `pkg/diagnostic`과 같은 규격이고, yongol은 필드를 그대로 옮겨 쓴다. tangdown `pkg/diag`(TGP/TGV/TGL, severity error·warning, 줄 기준 열)와는 따로 둔다: 이 코드는 yongol 진단표(`codes.yaml`의 `CodeInfo` 항목, `yongl explain`)에도 들어가야 하기 때문이다.
 
 ## 모델
 
@@ -73,14 +73,14 @@ std·custom은 PATH에서 위로 가장 가까운 `go.mod`의 `module`로 정한
 | TSV-006 | 공통 | 패키지 수준 이름 중복 |
 | TSV-007 | 공통 | `var Funcs`를 정적으로 읽을 수 없음 |
 | TSV-008 | 공통 | `Funcs` 항목이 이 패키지의 공개 rule·do 함수가 아님 |
-| TSV-009 | 공통 | `Funcs` 항목의 Usage 무효(`toulmin.ParseUsage` 오류, rule의 `out:`) |
+| TSV-009 | 공통 | `Funcs` 항목의 Usage 무효(`tangine.ParseUsage` 오류, rule의 `out:`) |
 | TSV-010 | 공통 | rule·do 꼴의 공개 함수가 `Funcs`에 없음 |
 | TSV-011 | custom | I/O 패키지 import나 `os` 파일 함수(`yongl import` 생성 파일 제외) |
 | TSV-012 | std | SQL Model 경계 밖의 DB 패키지·DuckDB 모델 직접 참조와 같은 실행에서 발견한 간접 참조 |
 | TSV-013 | std | `interface.yaml`이 DB 계약을 적음(SQL 포트, canonical DDL·쿼리, SQL 문, postgres 구현) |
 | TSV-014 | 공통 | rule·do 꼴 함수가 스텁(빈 본문, `panic` 하나, 영값만 돌려주는 `return` 하나) |
 | TSV-015 | custom | `panic` 호출 |
-| TSV-016 | custom | `toulmin.Context`·`Backing`의 `Get` 값을 comma-ok 없이 단언 |
+| TSV-016 | custom | `tangine.Context`·`Backing`의 `Get` 값을 comma-ok 없이 단언 |
 | TSV-017 | custom | `json`·`yaml`·`toml`·`xml` `Unmarshal` 오류를 확인하지 않음 |
 | TSV-018 | custom | 길이를 확인하지 않은 `x[0]` |
 | TSV-019 | custom | 포인터 값 맵 원소의 필드를 바로 읽음(`m[k].F`) |
@@ -90,10 +90,10 @@ std·custom은 PATH에서 위로 가장 가까운 `go.mod`의 `module`로 정한
 
 ## CLI
 
-`tango check custom [PATH]`(PATH 기본 `.`): 진단을 정렬해 한 줄에 하나씩 `String()`으로 stdout에 쓰고 `check N, lint M`을 붙인다. check 진단이 있으면 종료 1. yongol은 `yongl check`(specs 전체)에서 `yongol.ParseAll`로 이 패키지를 부르고, `yongl explain`은 `CodeInfos`로 TS 코드를 찾는다.
+`tangdown check custom [PATH]`(PATH 기본 `.`): 진단을 정렬해 한 줄에 하나씩 `String()`으로 stdout에 쓰고 `check N, lint M`을 붙인다. check 진단이 있으면 종료 1. yongol은 `yongl check`(specs 전체)에서 `yongol.ParseAll`로 이 패키지를 부르고, `yongl explain`은 `CodeInfos`로 TS 코드를 찾는다.
 
 ### TSV-021 · DoFunc의 HTTP 오류 상태 지정 금지
 
-일반 DoFunc은 조회 결과를 맥락에 쓰고 실패 원인을 전달한다. HTTP 상태 선택은 Controller와 업무에 명시한 `tangostd/errors.Response`가 담당한다. 예를 들어 세션이 없으면 `found=false`를 반환하고, 업무에서 필요한 거절을 결정한다.
+일반 DoFunc은 조회 결과를 맥락에 쓰고 실패 원인을 전달한다. HTTP 상태 선택은 Controller와 업무에 명시한 `tangstd/errors.Response`가 담당한다. 예를 들어 세션이 없으면 `found=false`를 반환하고, 업무에서 필요한 거절을 결정한다.
 
-Go AST에서 DoFunc과 같은 패키지의 이름 있는 보조 함수를 따라가며 `tangostd/errors`의 `New`, `Wrap`, `Response` 호출과 `ServiceError`의 상태 지정을 검사한다. 외부 패키지 내부와 동적 디스패치는 추적하지 않는다.
+Go AST에서 DoFunc과 같은 패키지의 이름 있는 보조 함수를 따라가며 `tangstd/errors`의 `New`, `Wrap`, `Response` 호출과 `ServiceError`의 상태 지정을 검사한다. 외부 패키지 내부와 동적 디스패치는 추적하지 않는다.

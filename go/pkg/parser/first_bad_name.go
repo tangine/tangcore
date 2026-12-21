@@ -1,4 +1,4 @@
-//ff:func feature=tango type=parser control=iteration dimension=1
+//ff:func feature=tangdown type=parser control=iteration dimension=1
 //ff:what firstBadName — find the first ill-formed backtick-quoted name in an item's text
 package parser
 

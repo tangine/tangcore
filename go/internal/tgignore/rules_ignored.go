@@ -1,4 +1,4 @@
-//ff:func feature=tango type=util control=iteration dimension=1
+//ff:func feature=tangdown type=util control=iteration dimension=1
 //ff:what Rules.Ignored — whether a slash-separated path relative to the root is ignored (the last matching pattern wins)
 //ff:why a path inside an ignored directory cannot be re-included with ! — Dirs keeps that rule by not descending into an ignored directory
 package tgignore

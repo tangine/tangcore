@@ -12,7 +12,7 @@ import (
 // .md gives its document and no diagnostic.
 func TestCheckDocument(t *testing.T) {
 	if _, _, err := checkDocument("notes.txt"); err == nil {
-		t.Error("notes.txt: err = nil, want not a TANGO document file")
+		t.Error("notes.txt: err = nil, want not a TANGDOWN document file")
 	}
 	d, diags, err := checkDocument(filepath.Join(t.TempDir(), "none.md"))
 	if err != nil || d != nil || len(diags) == 0 {

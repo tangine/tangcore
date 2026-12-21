@@ -1,4 +1,4 @@
-//ff:func feature=tango type=codegen control=iteration dimension=1
+//ff:func feature=tangdown type=codegen control=iteration dimension=1
 //ff:what TestSanitizeWord — tests sanitizeWord for alnum-kept and non-alnum-dropped branches
 package gen
 

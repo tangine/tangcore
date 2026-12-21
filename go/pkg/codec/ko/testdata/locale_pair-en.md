@@ -1,14 +1,14 @@
 # Locale pairing test document
 
-## tango:Subject
+## tangdown:Subject
 - this document is `대응` of `testdata`
 
-## tango:See
+## tangdown:See
 - see `정책` from `app/policy`
-- see `expression` from `tangostd/expression`
+- see `expression` from `tangstd/expression`
 - see `관리자` from `admin`
 
-## tango:Definitions
+## tangdown:Definitions
 - `신용 기준` means 650 as `정책`.`Threshold`
 - `차단 목록` means ["203.0.113.7", "198.51.100.9"]
 - `파일 목록` reads `JSON list` from "./blocked.json"
@@ -16,7 +16,7 @@
   - has `연소득` as Currency
   - has `신용점수` as Integer
 
-## tango:Rules
+## tangdown:Rules
 - `신용 충분` uses `expression`.`IsAtLeast` with {value: ctx["신용점수"], target: 650}
 - `IP 차단` uses `정책`.`IsIPBlocked` with `차단 목록` and {ip: ctx["request"]["ip"]}
 - `소스에 없음` uses `정책`.`Lacks` with `차단 목록` grounded on `source-body`
@@ -25,7 +25,7 @@
 - `우선 2` uses `정책`.`P2`
 - `우선 3` uses `정책`.`P3`
 
-## tango:Cases
+## tangdown:Cases
 - in case of `접근 가능`
   1. `사용자` is required as Text
   2. `신용 충분` is a general rule
@@ -50,7 +50,7 @@
   5. don't `우선 1` when `우선 2`
   6. don't `우선 1` when `우선 3`
 
-## tango:Provides
+## tangdown:Provides
 - provides `접근`
   1. `사용자` is required
   2. do `정책`.`Load` into {user: ctx["user"], hash: ctx["hash"]}
@@ -60,7 +60,7 @@
   6. do `정책`.`Elevate` when `관리자`.`관리 가능`
   7. do `정책`.`Drop` unless `관리자`.`관리 가능`
 
-## tango:Internal
+## tangdown:Internal
 - on start
   1. do `정책`.`Boot` once
 - on `정책`.`buttonPress`

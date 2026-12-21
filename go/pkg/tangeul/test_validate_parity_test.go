@@ -1,4 +1,4 @@
-//ff:func feature=tango type=util control=iteration dimension=1
+//ff:func feature=tangdown type=util control=iteration dimension=1
 //ff:what TestGoldenValidateParity — validate/Lint agree between routes after path:line normalization
 package tangeul
 

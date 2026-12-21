@@ -1,4 +1,4 @@
-//ff:func feature=tango type=analyzer control=sequence
+//ff:func feature=tangdown type=analyzer control=sequence
 //ff:what isAnyType — reports whether a type expression is any or the empty interface
 package gen
 

@@ -1,10 +1,10 @@
-//ff:func feature=tango type=util control=iteration dimension=1
-//ff:what goIdent — converts a tango backtick name to an unexported camelCase Go identifier (mirror of gen's; see goIdentMirrorNote)
+//ff:func feature=tangdown type=util control=iteration dimension=1
+//ff:what goIdent — converts a tangdown backtick name to an unexported camelCase Go identifier (mirror of gen's; see goIdentMirrorNote)
 package validate
 
 import "strings"
 
-// goIdent converts a tango backtick name to an unexported Go identifier:
+// goIdent converts a tangdown backtick name to an unexported Go identifier:
 // space-separated words become camelCase ("order received" becomes
 // "orderReceived"). A single-word name passes through sanitized but
 // otherwise unchanged.

@@ -6,12 +6,12 @@ import (
 	"fmt"
 	"path/filepath"
 
-	"github.com/toulminhq/tangocore/go/internal/check"
-	"github.com/toulminhq/tangocore/go/pkg/ast"
-	"github.com/toulminhq/tangocore/go/pkg/diag"
-	"github.com/toulminhq/tangocore/go/pkg/tangeul/registry"
-	"github.com/toulminhq/tangocore/go/pkg/validate"
-	"github.com/toulminhq/toulmin/go/pkg/toulmin"
+	"github.com/tangine/tangcore/go/internal/check"
+	"github.com/tangine/tangcore/go/pkg/ast"
+	"github.com/tangine/tangcore/go/pkg/diag"
+	"github.com/tangine/tangcore/go/pkg/tangeul/registry"
+	"github.com/tangine/tangcore/go/pkg/validate"
+	"github.com/tangine/tangine/go/pkg/tangine"
 )
 
 // checkDocument checks the document file at path as a package of one
@@ -21,12 +21,12 @@ import (
 // read gives its diagnostics (TGP, or TGV-032) and a nil document. A read
 // document gives validate.Diagnose (TGV errors, then TGL warnings) and, when
 // that holds no error, the gen.CheckFuncs diagnostics (funcsErrs) after them;
-// the document is returned too, so tango gen generates the one it checked.
+// the document is returned too, so tangdown gen generates the one it checked.
 func checkDocument(path string) (*ast.Document, diag.List, error) {
-	ctx := toulmin.NewContext()
+	ctx := tangine.NewContext()
 	ctx.Set("extension", filepath.Ext(path))
 	if score, _ := check.CheckingInvalidextension(ctx, nil); score > 0 {
-		return nil, nil, fmt.Errorf("%s: not a TANGO document file; tango check md and tango gen take a .md, a .geul or a directory", path)
+		return nil, nil, fmt.Errorf("%s: not a TANGDOWN document file; tangdown check md and tangdown gen take a .md, a .geul or a directory", path)
 	}
 	d, diags := registry.ReadDocument(path)
 	if d == nil {

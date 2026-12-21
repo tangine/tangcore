@@ -1,11 +1,11 @@
-//ff:func feature=tango type=util control=selection
+//ff:func feature=tangdown type=util control=selection
 //ff:what internalFuncName — the function name gen emits for the idx-th Internal entry of document subject (mirror of gen's)
 package validate
 
 import (
 	"fmt"
 
-	"github.com/toulminhq/tangocore/go/pkg/ast"
+	"github.com/tangine/tangcore/go/pkg/ast"
 )
 
 // internalFuncName mirrors gen.InternalFuncName: tick<Doc><FirstCondition><idx>

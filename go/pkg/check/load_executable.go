@@ -6,18 +6,18 @@ import (
 	"fmt"
 	"path/filepath"
 
-	"github.com/toulminhq/tangocore/go/pkg/tangeul"
-	"github.com/toulminhq/tangocore/go/pkg/tangeul/doc"
+	"github.com/tangine/tangcore/go/pkg/tangeul"
+	"github.com/tangine/tangcore/go/pkg/tangeul/doc"
 )
 
 // loadExecutable is the single entry point the executing commands (ast,
 // effects, gen) use to read their input. TANGEUL is the only executable surface
 // (README §5), so a text `.md` path is rejected up front with a message pointing
-// the user at `tango encode`; anything else is handed to tangeul.Load, whose own
+// the user at `tangdown encode`; anything else is handed to tangeul.Load, whose own
 // extension check enforces `.geul`.
 func loadExecutable(path string) (*doc.Doc, error) {
 	if filepath.Ext(path) == ".md" {
-		return nil, fmt.Errorf("text surface is not executable; run 'tango encode %s' first", path)
+		return nil, fmt.Errorf("text surface is not executable; run 'tangdown encode %s' first", path)
 	}
 	return tangeul.Load(path)
 }

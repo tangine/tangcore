@@ -1,4 +1,4 @@
-//ff:func feature=tango type=codegen control=sequence
+//ff:func feature=tangdown type=codegen control=sequence
 //ff:what generateDocument — check calls against Funcs, snapshot file definitions, then emit one document as one formatted Go file (shared helpers inline or not)
 package gen
 
@@ -6,8 +6,8 @@ import (
 	"fmt"
 	"strings"
 
-	"github.com/toulminhq/tangocore/go/pkg/ast"
-	"github.com/toulminhq/tangocore/go/pkg/materialize"
+	"github.com/tangine/tangcore/go/pkg/ast"
+	"github.com/tangine/tangcore/go/pkg/materialize"
 )
 
 // generateDocument generates the Go file of doc after checking every
@@ -15,14 +15,14 @@ import (
 // snapshotting file definitions: definitions, the Checking rule funcs, case
 // graph builders, provided endpoints and internal triggers, in that order
 // (Rules entries are checked, buildRules, and render no code). With
-// inlineHelpers the shared tango* helper the document needs
+// inlineHelpers the shared tangdown* helper the document needs
 // (writeSharedHelpers) follows the definitions — a single-document package;
 // dynamic case options also require fmt for validation errors.
 // Without them the file holds only the document's own declarations, and the
 // package's helper file (renderHelperFile) supplies the helper.
-// Case nodes register their using functions directly, so the toulmin engine
+// Case nodes register their using functions directly, so the tangine engine
 // memoizes them (within one Context generation) and traces show the host
-// function's own name. The See aliases naming TANGO packages are imported by
+// function's own name. The See aliases naming TANGDOWN packages are imported by
 // opts.Imports.
 func generateDocument(doc *ast.Document, opts GenerateOptions, inlineHelpers bool) (string, error) {
 	if err := CheckFuncs(doc); err != nil {
@@ -39,7 +39,7 @@ func generateDocument(doc *ast.Document, opts GenerateOptions, inlineHelpers boo
 	gc.Defs = buildDefinitions(&body, doc.Defs, lists)
 	if inlineHelpers {
 		if gc.Flags.DynamicOptions {
-			imports = append(imports, importSpec{Alias: "tangoFmt", Path: "fmt"})
+			imports = append(imports, importSpec{Alias: "tangdownFmt", Path: "fmt"})
 		}
 		writeSharedHelpers(&body, gc.Flags)
 	}

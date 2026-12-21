@@ -1,4 +1,4 @@
-//ff:func feature=tango type=codegen control=iteration dimension=1
+//ff:func feature=tangdown type=codegen control=iteration dimension=1
 //ff:what writeRunSequence — writes one Run+compensate block per endpoint run case
 package gen
 
@@ -18,11 +18,11 @@ func writeRunSequence(w *strings.Builder, runs []string, returnsResults bool) {
 	}
 	for _, c := range runs {
 		fmt.Fprintf(w, "\tif _, _, err := %sGraph.Run(ctx); err != nil {\n", goIdent(c))
-		fmt.Fprintln(w, "\t\tif cerr := tango.Compensate(ctx); cerr != nil {")
+		fmt.Fprintln(w, "\t\tif cerr := tangdown.Compensate(ctx); cerr != nil {")
 		if returnsResults {
-			fmt.Fprintln(w, "\t\t\treturn nil, tango.Review(ctx, err, cerr)")
+			fmt.Fprintln(w, "\t\t\treturn nil, tangdown.Review(ctx, err, cerr)")
 		} else {
-			fmt.Fprintln(w, "\t\t\treturn tango.Review(ctx, err, cerr)")
+			fmt.Fprintln(w, "\t\t\treturn tangdown.Review(ctx, err, cerr)")
 		}
 		fmt.Fprintln(w, "\t\t}")
 		fmt.Fprintf(w, "\t\treturn %s\n", zero)

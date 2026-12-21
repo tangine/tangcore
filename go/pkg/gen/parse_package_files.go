@@ -1,4 +1,4 @@
-//ff:func feature=tango type=analyzer control=iteration dimension=1
+//ff:func feature=tangdown type=analyzer control=iteration dimension=1
 //ff:what parsePackageFiles — locates a Go package from a directory with go/build and parses its non-test files
 package gen
 

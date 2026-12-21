@@ -1,4 +1,4 @@
-//ff:func feature=tango type=parser control=iteration dimension=1
+//ff:func feature=tangdown type=parser control=iteration dimension=1
 //ff:what renderSupersedeChainNamesKo — render a supersede chain as backtick names joined by " > "
 package ko
 

@@ -1,4 +1,4 @@
-//ff:func feature=tango type=util control=iteration dimension=1
+//ff:func feature=tangdown type=util control=iteration dimension=1
 //ff:what TestGoIdentExported — tests goIdentExported for underscore-passthrough and uppercase-first-letter branches
 package validate
 

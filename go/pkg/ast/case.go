@@ -1,5 +1,5 @@
-//ff:type feature=tango type=model
-//ff:what Case — a tango:Cases entry (judgment graph + attached execution)
+//ff:type feature=tangdown type=model
+//ff:what Case — a tangdown:Cases entry (judgment graph + attached execution)
 package ast
 
 // Case is a single "in case of `name`" block: a judgment graph with

@@ -1,8 +1,8 @@
-//ff:type feature=tango type=model
+//ff:type feature=tangdown type=model
 //ff:what ctxRead — one context key a body step reads: the key, what reads it and where
 package registry
 
-import "github.com/toulminhq/tangocore/go/pkg/ast"
+import "github.com/tangine/tangcore/go/pkg/ast"
 
 // ctxRead is one context key read by a body step: Key is the top-level key
 // (맥락["k"] and 맥락["k"]["s"] both read "k"), Via says what reads it for the

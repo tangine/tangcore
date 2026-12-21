@@ -1,4 +1,4 @@
-//ff:func feature=tango type=parser control=iteration dimension=1
+//ff:func feature=tangdown type=parser control=iteration dimension=1
 //ff:what parseTypeRefKo — parse a '타입' clause's type token (built-in or Ref)
 package ko
 

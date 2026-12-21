@@ -1,4 +1,4 @@
-import type { Context, Specs } from "toulmin";
+import type { Context, Specs } from "tangine";
 
 export function Other(ctx: Context, specs: Specs): [number, unknown] {
   return [ctx === specs ? 1 : 0, null];

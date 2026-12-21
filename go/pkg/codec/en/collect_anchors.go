@@ -1,15 +1,15 @@
-//ff:func feature=tango type=parser control=iteration dimension=1
+//ff:func feature=tangdown type=parser control=iteration dimension=1
 //ff:what collectAnchors — build section-header and statement anchor Blocks from the scanned sections
 package en
 
 import (
 	"fmt"
 
-	"github.com/toulminhq/tangocore/go/pkg/codec/scan"
-	"github.com/toulminhq/tangocore/go/pkg/tangeul/doc"
+	"github.com/tangine/tangcore/go/pkg/codec/scan"
+	"github.com/tangine/tangcore/go/pkg/tangeul/doc"
 )
 
-// collectAnchors produces one SectionBlock per `## tango:` heading and delegates
+// collectAnchors produces one SectionBlock per `## tangdown:` heading and delegates
 // the section's statement anchors to collectRuleAnchors (a Rules head absorbs its
 // condition subtree into one StmtBlock) or collectItemAnchors (every other section,
 // one StmtBlock per non-struck list item). Struck items are left for mergeProse to
@@ -22,7 +22,7 @@ func collectAnchors(secs []scan.Section, refByLine map[int]doc.StmtRef) ([]doc.B
 		} // Markdown only
 		code, ok := sectionCode(sec.Name)
 		if !ok {
-			return nil, fmt.Errorf("tango/codec/en: unknown tango section %q", sec.Name)
+			return nil, fmt.Errorf("tangdown/codec/en: unknown tangdown section %q", sec.Name)
 		}
 		anchors = append(anchors, doc.Block{
 			Kind: doc.SectionBlock,

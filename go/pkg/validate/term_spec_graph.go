@@ -1,10 +1,10 @@
-//ff:func feature=tango type=validator control=sequence
-//ff:what termSpecGraph — TGV-014 as a toulmin graph: a with term's definition is no Spec, except a list/file or a typed value
+//ff:func feature=tangdown type=validator control=sequence
+//ff:what termSpecGraph — TGV-014 as a tangine graph: a with term's definition is no Spec, except a list/file or a typed value
 package validate
 
 import (
-	"github.com/toulminhq/tangocore/go/internal/check"
-	"github.com/toulminhq/tangocore/go/pkg/ast"
+	"github.com/tangine/tangcore/go/internal/check"
+	"github.com/tangine/tangcore/go/pkg/ast"
 )
 
 func termSpecGraph(f ast.Definition) bool {

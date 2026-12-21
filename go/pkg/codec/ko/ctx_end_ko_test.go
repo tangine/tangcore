@@ -1,4 +1,4 @@
-//ff:func feature=tango type=parser control=iteration dimension=1
+//ff:func feature=tangdown type=parser control=iteration dimension=1
 //ff:what TestCtxEndKo — a 맥락[…] reference ends after its last index group; an unclosed index is -1
 package ko
 

@@ -1,4 +1,4 @@
-//ff:func feature=tango type=parser control=sequence
+//ff:func feature=tangdown type=parser control=sequence
 //ff:what TestRenderRuleRoundtrip — round-trip Rules host declarations (with terms, rule arguments, grounds) and reject the removed when form
 package en
 
@@ -6,10 +6,10 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/toulminhq/tangocore/go/pkg/diag"
-	"github.com/toulminhq/tangocore/go/pkg/parser"
-	"github.com/toulminhq/tangocore/go/pkg/tangeul"
-	"github.com/toulminhq/tangocore/go/pkg/tangeul/doc"
+	"github.com/tangine/tangcore/go/pkg/diag"
+	"github.com/tangine/tangcore/go/pkg/parser"
+	"github.com/tangine/tangcore/go/pkg/tangeul"
+	"github.com/tangine/tangcore/go/pkg/tangeul/doc"
 )
 
 // TestRenderRuleRoundtrip drives the Rules renderer over host declarations — a
@@ -17,14 +17,14 @@ import (
 // asserts encode -> render -> re-parse yields the same AST. The removed
 // expression rule form is rejected with TGP-020.
 func TestRenderRuleRoundtrip(t *testing.T) {
-	head := "## tango:Subject\n- this document is `demo` of `p`\n\n" +
-		"## tango:See\n- see `expression` from `tangostd/expression`\n\n" +
-		"## tango:Definitions\n- `limit` means [\"a\", \"b\"]\n\n"
-	src := head + "## tango:Rules\n" +
+	head := "## tangdown:Subject\n- this document is `demo` of `p`\n\n" +
+		"## tangdown:See\n- see `expression` from `tangstd/expression`\n\n" +
+		"## tangdown:Definitions\n- `limit` means [\"a\", \"b\"]\n\n"
+	src := head + "## tangdown:Rules\n" +
 		"- `a` uses `expression`.`IsNotEmpty` with {value: ctx[\"users\"]}\n" +
 		"- `b` uses `expression`.`IsIn` with `limit` and {value: ctx[\"x\"], list: [\"a\", \"b\"]}\n" +
 		"- `c` uses `expression`.`IsTrue` grounded on `source-body`\n\n" +
-		"## tango:Cases\n- in case of `x`\n  1. `a` is a general rule\n"
+		"## tangdown:Cases\n- in case of `x`\n  1. `a` is a general rule\n"
 
 	d, err := ENCodec{}.Encode([]byte(src), "rule.md")
 	if err != nil {
@@ -42,7 +42,7 @@ func TestRenderRuleRoundtrip(t *testing.T) {
 		t.Errorf("re-parsed AST differs\n--- rendered ---\n%s", rendered)
 	}
 
-	removed := head + "## tango:Rules\n- `a` when `x` is empty\n\n## tango:Cases\n- in case of `x`\n  1. `a` is a general rule\n"
+	removed := head + "## tangdown:Rules\n- `a` when `x` is empty\n\n## tangdown:Cases\n- in case of `x`\n  1. `a` is a general rule\n"
 	_, err = ENCodec{}.Encode([]byte(removed), "rule.md")
 	ds, ok := diag.FromError(err)
 	if !ok || len(ds) != 1 || ds[0].Code != diag.CodeRemovedForm || !strings.Contains(ds[0].Message, "was removed") {

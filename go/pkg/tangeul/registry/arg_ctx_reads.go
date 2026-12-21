@@ -1,9 +1,9 @@
-//ff:func feature=tango type=util control=iteration dimension=1
+//ff:func feature=tangdown type=util control=iteration dimension=1
 //ff:what argCtxReads — the context keys an argument block reads, nested objects and arrays included
 package registry
 
 import (
-	"github.com/toulminhq/tangocore/go/pkg/ast"
+	"github.com/tangine/tangcore/go/pkg/ast"
 )
 
 // argCtxReads returns one ctxRead per context reference in args (a do's

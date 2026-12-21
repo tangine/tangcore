@@ -1,4 +1,4 @@
-//ff:func feature=tango type=parser control=selection
+//ff:func feature=tangdown type=parser control=selection
 //ff:what renderRunCheckKo — render a 업무/내부 body run/check line (`` `C` 진행한다 `` / `` `C` 판정한다 ``)
 package ko
 

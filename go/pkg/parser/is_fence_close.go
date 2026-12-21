@@ -1,4 +1,4 @@
-//ff:func feature=tango type=parser control=sequence
+//ff:func feature=tangdown type=parser control=sequence
 //ff:what isFenceClose — report whether a line closes a fence opened with ch repeated n times
 package parser
 

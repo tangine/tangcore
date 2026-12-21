@@ -1,4 +1,4 @@
-//ff:func feature=tango type=parser control=sequence
+//ff:func feature=tangdown type=parser control=sequence
 //ff:what TestParseSubjectSection — tests parseSubjectSection for parseItems errors, empty items, keyword/backtick/trailing/success branches
 package parser
 
@@ -22,7 +22,7 @@ func TestParseSubjectSection(t *testing.T) {
 		if err == nil {
 			t.Fatal("expected an error for an empty section")
 		}
-		if !strings.Contains(err.Error(), "tango:Subject requires 'this document is `name` of `package`'") {
+		if !strings.Contains(err.Error(), "tangdown:Subject requires 'this document is `name` of `package`'") {
 			t.Errorf("unexpected error: %v", err)
 		}
 	})

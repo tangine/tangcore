@@ -9,11 +9,11 @@ import (
 )
 
 func TestPkgBuilderFuncDecl(t *testing.T) {
-	src := "package p\n\nimport \"github.com/toulminhq/toulmin/go/pkg/toulmin\"\n\n" +
+	src := "package p\n\nimport \"github.com/tangine/tangine/go/pkg/tangine\"\n\n" +
 		"type T struct{}\n" + // 5
 		"func (T) M() {}\n" + // 6
 		"func helper() {}\n" + // 7
-		"func Do(ctx toulmin.Context, s toulmin.Backing) error { return nil }\n" + // 8
+		"func Do(ctx tangine.Context, s tangine.Backing) error { return nil }\n" + // 8
 		"func Do() {}\n" // 9
 	f := mustGoFile(t, "p/a.go", src)
 	b := newBuilder()

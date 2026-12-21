@@ -1,27 +1,27 @@
-//ff:func feature=tango type=util control=iteration dimension=1
+//ff:func feature=tangdown type=util control=iteration dimension=1
 //ff:what TestEmitAttack — undeclared attacker, undeclared target, and a successful defeat edge
 package stream
 
 import (
 	"testing"
 
-	"github.com/geul-org/gogeul/pkg/toulmin"
+	tangine "github.com/geul-org/gogeul/pkg/toulmin"
 
-	"github.com/toulminhq/tangocore/go/pkg/ast"
-	"github.com/toulminhq/tangocore/go/pkg/tangeul/doc"
+	"github.com/tangine/tangcore/go/pkg/ast"
+	"github.com/tangine/tangcore/go/pkg/tangeul/doc"
 )
 
 // TestEmitAttack drives emitAttack's two undeclared-node hard errors (attacker,
 // then target) and the success path where both resolve through nodeByCase.
 func TestEmitAttack(t *testing.T) {
 	e := testEnc(&tidTable{
-		nodeByCase: map[string]toulmin.TID{
+		nodeByCase: map[string]tangine.TID{
 			nodeKey(0, "a"): 7,
 			nodeKey(0, "b"): 8,
 		},
 	})
 	ref := doc.StmtRef{Sec: 5, Path: []int{0, 2, 0}}
-	span := toulmin.Span{Off: 1, Len: 2}
+	span := tangine.Span{Off: 1, Len: 2}
 
 	cases := []struct {
 		name    string

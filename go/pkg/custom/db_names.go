@@ -3,14 +3,14 @@ package custom
 import "regexp"
 
 const (
-	duckDBModule = "github.com/toulminhq/tangomodel/go/duckdb"
+	duckDBModule = "github.com/tangine/tangmodel/go/duckdb"
 	duckDBDriver = "github.com/duckdb/duckdb-go/v2"
 )
 
-// dbImports are the import paths a tangostd function may not use, each
+// dbImports are the import paths a tangstd function may not use, each
 // with its sub-paths (TSV-012): the SQL database access packages. pgx's
 // value types (ioImportsAllowed) stay allowed. The database belongs to
-// yongol models called by TANGO documents (tangostd README "No Database
+// yongol models called by TANGDOWN documents (tangstd README "No Database
 // Access", formerly its root test TestNoDBImport).
 var dbImports = []string{
 	"database/sql",
@@ -25,7 +25,7 @@ var dbImports = []string{
 // dbContractSigns are the independent signs that an interface.yaml makes
 // a package's injected store a SQL database (TSV-013), each with the
 // reason the message names; any one is a violation. They are the checks
-// of tangostd's former root test TestNoDBContract.
+// of tangstd's former root test TestNoDBContract.
 var dbContractSigns = []struct {
 	re     *regexp.Regexp
 	reason string
@@ -38,4 +38,4 @@ var dbContractSigns = []struct {
 }
 
 // dbRoute is the way out every TSV-012 and TSV-013 message ends with.
-const dbRoute = "keep SQL access in the model called from TANGO and pass its results to standard functions"
+const dbRoute = "keep SQL access in the model called from TANGDOWN and pass its results to standard functions"

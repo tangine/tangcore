@@ -1,4 +1,4 @@
-//ff:func feature=tango type=codegen control=sequence
+//ff:func feature=tangdown type=codegen control=sequence
 //ff:what TestBuildDefinitionsLists — string-list and file definitions render from the snapshot map
 package gen
 
@@ -6,7 +6,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/toulminhq/tangocore/go/pkg/ast"
+	"github.com/tangine/tangcore/go/pkg/ast"
 )
 
 func TestBuildDefinitionsLists(t *testing.T) {
@@ -17,7 +17,7 @@ func TestBuildDefinitionsLists(t *testing.T) {
 		{Name: "limit", Kind: ast.ConstDef, Value: "3"},
 	}, map[string][]string{"inline": {"a"}, "file": {"b", "c"}})
 	out := w.String()
-	if !strings.Contains(out, `toulmin.NewStringListSpec("inline", []string{"a"})`) || !strings.Contains(out, `toulmin.NewStringListSpec("file", []string{"b", "c"})`) {
+	if !strings.Contains(out, `tangine.NewStringListSpec("inline", []string{"a"})`) || !strings.Contains(out, `tangine.NewStringListSpec("file", []string{"b", "c"})`) {
 		t.Fatalf("list definitions not rendered from snapshots:\n%s", out)
 	}
 	if index["inline"].Kind != ast.StringListDef || index["file"].Kind != ast.FileSpecDef || index["file"].Spec != "fileSpec" {

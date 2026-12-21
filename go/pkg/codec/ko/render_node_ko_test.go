@@ -1,11 +1,11 @@
-//ff:func feature=tango type=parser control=iteration dimension=1
+//ff:func feature=tangdown type=parser control=iteration dimension=1
 //ff:what TestRenderNodeKo — renderNodeKo covers role words, using/(alias) checking, and 0~4 adnominal modifiers incl. 근거
 package ko
 
 import (
 	"testing"
 
-	"github.com/toulminhq/tangocore/go/pkg/ast"
+	"github.com/tangine/tangcore/go/pkg/ast"
 )
 
 // TestRenderNodeKo checks the node variants in the adnominal canonical form: a bare

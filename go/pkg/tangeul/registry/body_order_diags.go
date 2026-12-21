@@ -1,10 +1,10 @@
-//ff:func feature=tango type=validator control=iteration dimension=2 pattern=error-collection
+//ff:func feature=tangdown type=validator control=iteration dimension=2 pattern=error-collection
 //ff:what bodyOrderDiags — TGV-041 for one body: every context key a step reads before it can be there
 package registry
 
 import (
-	"github.com/toulminhq/tangocore/go/pkg/ast"
-	"github.com/toulminhq/tangocore/go/pkg/diag"
+	"github.com/tangine/tangcore/go/pkg/ast"
+	"github.com/tangine/tangcore/go/pkg/diag"
 )
 
 // bodyOrderDiags reports (TGV-041) each context key that a do statement of
@@ -14,7 +14,7 @@ import (
 // reported once per step, at the first read (the argument value, or the
 // condition for a case's reads; the statement when the parser gave no
 // position).
-func bodyOrderDiags(p *tangoPackage, d *packageDoc, label string, steps []bodyStep, host map[string]bool) diag.List {
+func bodyOrderDiags(p *tangdownPackage, d *packageDoc, label string, steps []bodyStep, host map[string]bool) diag.List {
 	steps = expandSystemSteps(d, steps)
 	writes, requires := firstSteps(visibleSteps(steps, nil))
 	judged := make(map[string]bool)

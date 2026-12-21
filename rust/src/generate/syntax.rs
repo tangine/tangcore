@@ -45,7 +45,7 @@ pub(super) fn parse(src: &str) -> Res<Document> {
         if line.starts_with('#') {
             current.clear();
             section = None;
-            if let Some(name) = line.strip_prefix("## tango:") {
+            if let Some(name) = line.strip_prefix("## tangdown:") {
                 let index = names
                     .iter()
                     .position(|n| *n == name)
@@ -109,7 +109,7 @@ pub(super) fn parse(src: &str) -> Res<Document> {
                     insert(
                         &mut doc.definitions,
                         &c[1],
-                        format!("toulmin::StringListSpec::new({:?},&[{items}])", c[1]),
+                        format!("tangine::StringListSpec::new({:?},&[{items}])", c[1]),
                     )
                 }
                 3 => {
@@ -228,7 +228,7 @@ pub(super) fn parse(src: &str) -> Res<Document> {
 }
 
 fn case_property(
-    opt: &mut toulmin::EvalOption,
+    opt: &mut tangine::EvalOption,
     paths: &mut [Vec<String>; 2],
     text: &str,
     ko: bool,
@@ -240,10 +240,10 @@ fn case_property(
             "Cycles are allowed."
         }
     {
-        if opt.method == toulmin::EvalMethod::Recursive {
+        if opt.method == tangine::EvalMethod::Recursive {
             return Err("duplicate cycle permission");
         }
-        opt.method = toulmin::EvalMethod::Recursive;
+        opt.method = tangine::EvalMethod::Recursive;
         return Ok(());
     }
     let m = pair(

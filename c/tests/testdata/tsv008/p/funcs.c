@@ -1,25 +1,25 @@
-#include <toulmin/toulmin.h>
+#include <tangine/tangine.h>
 
-toulmin_status p_is_ok(toulmin_context *ctx, toulmin_spec *const *specs, size_t n_specs,
+tangine_status p_is_ok(tangine_context *ctx, tangine_spec *const *specs, size_t n_specs,
     void *user_data, double *out_verdict, void **out_evidence) {
     (void)ctx; (void)specs; (void)n_specs; (void)user_data; (void)out_evidence;
     *out_verdict = 1;
-    return TOULMIN_OK;
+    return TANGINE_OK;
 }
 
-toulmin_status p_is_old(toulmin_context *ctx, toulmin_spec *const *specs, size_t n_specs,
+tangine_status p_is_old(tangine_context *ctx, tangine_spec *const *specs, size_t n_specs,
     void *user_data, bool *out_activated, void **out_evidence) {
     (void)ctx; (void)specs; (void)n_specs; (void)user_data; (void)out_evidence;
     *out_activated = 1;
-    return TOULMIN_OK;
+    return TANGINE_OK;
 }
 
-toulmin_error *p_save(toulmin_context *ctx, toulmin_spec *const *specs, size_t n_specs, void *user_data) {
+tangine_error *p_save(tangine_context *ctx, tangine_spec *const *specs, size_t n_specs, void *user_data) {
     (void)ctx; (void)specs; (void)n_specs; (void)user_data;
     return NULL;
 }
 
-static const toulmin_func_entry entries[] = {
+static const tangine_func_entry entries[] = {
     {"IsOk", p_is_ok, NULL, "\nin:\n  amount: int64\n"},
     {"Missing", NULL, NULL, "\nin:\n  amount: int64\n"},
     {"IsGone", p_is_gone, NULL, "\nin:\n  amount: int64\n"},
@@ -28,4 +28,4 @@ static const toulmin_func_entry entries[] = {
     {"Wrong", p_is_ok, NULL, "\nin:\n  amount: int64\n"},
 };
 
-const toulmin_registry p_funcs = {entries, sizeof entries / sizeof entries[0]};
+const tangine_registry p_funcs = {entries, sizeof entries / sizeof entries[0]};

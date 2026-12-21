@@ -1,13 +1,13 @@
-//ff:func feature=tango type=util control=sequence
-//ff:what loadDocument — reads one TANGO document file, a .geul stream or a .md text, into its AST
+//ff:func feature=tangdown type=util control=sequence
+//ff:what loadDocument — reads one TANGDOWN document file, a .geul stream or a .md text, into its AST
 package registry
 
 import (
 	"os"
 	"path/filepath"
 
-	"github.com/toulminhq/tangocore/go/pkg/ast"
-	"github.com/toulminhq/tangocore/go/pkg/tangeul"
+	"github.com/tangine/tangcore/go/pkg/ast"
+	"github.com/tangine/tangcore/go/pkg/tangeul"
 )
 
 // loadDocument reads the document at path: a .geul file through tangeul.Load

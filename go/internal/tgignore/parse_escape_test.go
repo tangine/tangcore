@@ -1,4 +1,4 @@
-//ff:func feature=tango type=util control=sequence
+//ff:func feature=tangdown type=util control=sequence
 //ff:what TestParse_Escape — \# and \! escapes, trailing spaces, CRLF, blank-only lines
 package tgignore
 

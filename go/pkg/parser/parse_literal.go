@@ -1,4 +1,4 @@
-//ff:func feature=tango type=parser control=selection
+//ff:func feature=tangdown type=parser control=selection
 //ff:what parseLiteral — read a definition's literal value: a closed quoted string alone, or an unquoted value without backticks or control characters
 package parser
 
@@ -6,7 +6,7 @@ import (
 	"strings"
 	"unicode"
 
-	"github.com/toulminhq/tangocore/go/pkg/diag"
+	"github.com/tangine/tangcore/go/pkg/diag"
 )
 
 // parseLiteral reads the literal value of a 'means' definition (the same

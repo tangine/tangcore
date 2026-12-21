@@ -1,8 +1,8 @@
-//ff:func feature=tango type=validator control=sequence pattern=error-collection
+//ff:func feature=tangdown type=validator control=sequence pattern=error-collection
 //ff:what funcSiteErrs — checks one call site against its package's Funcs: listed, kind, usage names
 package gen
 
-import "github.com/toulminhq/tangocore/go/pkg/diag"
+import "github.com/tangine/tangcore/go/pkg/diag"
 
 // funcSiteErrs checks one call site against t (none when t has a Problem —
 // CheckFuncs reports that once, TGV-040): the
@@ -17,7 +17,7 @@ func funcSiteErrs(path string, site funcSite, t *funcsTable) diag.List {
 	}
 	where := site.Label + " `" + site.Ref.Alias + "`.`" + site.Ref.Name + "`"
 	if !t.Declared {
-		return diag.List{locatedErr(diag.CodeFuncsMissing, path, site.Ref.Span, site.At, "%s: package %q has no Funcs; TANGO can call only functions listed in Funcs", where, t.ImportPath)}
+		return diag.List{locatedErr(diag.CodeFuncsMissing, path, site.Ref.Span, site.At, "%s: package %q has no Funcs; TANGDOWN can call only functions listed in Funcs", where, t.ImportPath)}
 	}
 	e, ok := t.Entries[site.Ref.Name]
 	if !ok {

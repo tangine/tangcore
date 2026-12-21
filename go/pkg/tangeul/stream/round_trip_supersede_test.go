@@ -1,4 +1,4 @@
-//ff:func feature=tango type=util control=sequence
+//ff:func feature=tangdown type=util control=sequence
 //ff:what TestRoundTripSupersede — a supersede+level Doc round-trips on AST/Source/Blocks and re-writes byte-identically
 package stream
 
@@ -7,7 +7,7 @@ import (
 	"reflect"
 	"testing"
 
-	"github.com/toulminhq/tangocore/go/pkg/tangeul/doc"
+	"github.com/tangine/tangcore/go/pkg/tangeul/doc"
 )
 
 // TestRoundTripSupersede serializes the Phase 012 supersede+level fixture, reads

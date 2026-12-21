@@ -21,9 +21,9 @@ function short(path: string): string[] {
 }
 
 const ioRoute =
-  "a custom function only computes on the values it receives: read and write the database through a model, call an external API through a yongl import client, and use files, sessions, caches and the like through tangostd functions, all called from TANGO";
+  "a custom function only computes on the values it receives: read and write the database through a model, call an external API through a yongl import client, and use files, sessions, caches and the like through tangstd functions, all called from TANGDOWN";
 const dbRoute =
-  "tangostd does not access a database: the database belongs to yongol models called by TANGO documents";
+  "tangstd does not access a database: the database belongs to yongol models called by TANGDOWN documents";
 
 describe("good examples give no diagnostic", () => {
   it("custom good (aliases, imports from a sibling file, string keys, multi-line usage)", () => {
@@ -61,7 +61,7 @@ describe("TSP-002 syntax", () => {
 describe("TSV-006 duplicate", () => {
   it("reports a name declared twice in a file and an export declared in two files", () => {
     expect(lines(`${C}/duplicate`)).toEqual([
-      `${C}/duplicate/a.ts:3:17: TSV-010 [check]: exported do function Dup is not in Funcs of app/duplicate; TANGO calls only the functions registered there`,
+      `${C}/duplicate/a.ts:3:17: TSV-010 [check]: exported do function Dup is not in Funcs of app/duplicate; TANGDOWN calls only the functions registered there`,
       `${C}/duplicate/a.ts:13:5: TSV-006 [check]: twice is declared again in app/duplicate; first declared at ${C}/duplicate/a.ts:12:7`,
       `${C}/duplicate/b.ts:4:17: TSV-006 [check]: Dup is declared again in app/duplicate; first declared at ${C}/duplicate/a.ts:3:17`,
     ]);
@@ -117,13 +117,13 @@ describe("TSV-008 Funcs entry", () => {
       `${f}:15:3: TSV-008 [check]: Funcs entry Renamed has fn Renamed, which is the function Other; the key must be the function name`,
       `${f}:16:3: TSV-008 [check]: Funcs entry Sibling has kind FuncKind.Rule, but its fn Sibling is a do function`,
       `${f}:17:3: TSV-008 [check]: Funcs entry IsRight has kind FuncKind.Do, but its fn IsRight is a rule function`,
-      `${C}/funcs-entry/other.ts:3:17: TSV-010 [check]: exported rule function Other is not in Funcs of app/funcs-entry; TANGO calls only the functions registered there`,
+      `${C}/funcs-entry/other.ts:3:17: TSV-010 [check]: exported rule function Other is not in Funcs of app/funcs-entry; TANGDOWN calls only the functions registered there`,
     ]);
   });
 });
 
 describe("TSV-009 Funcs usage", () => {
-  it("reports a usage toulmin parseUsage rejects and a rule with out:", () => {
+  it("reports a usage tangine parseUsage rejects and a rule with out:", () => {
     const f = `${C}/funcs-usage/index.ts`;
     expect(lines(`${C}/funcs-usage`)).toEqual([
       `${f}:4:3: TSV-009 [check]: Funcs entry BadName has an invalid usage: usage: in.Bad_Name: name must be lowercase kebab-case`,
@@ -137,7 +137,7 @@ describe("TSV-009 Funcs usage", () => {
 describe("TSV-010 unregistered", () => {
   it("reports each exported rule or do function left out of Funcs", () => {
     const m = (kind: string, name: string) =>
-      `exported ${kind} function ${name} is not in Funcs of app/unregistered; TANGO calls only the functions registered there`;
+      `exported ${kind} function ${name} is not in Funcs of app/unregistered; TANGDOWN calls only the functions registered there`;
     expect(lines(`${C}/unregistered`)).toEqual([
       `${C}/unregistered/dos.ts:3:23: TSV-010 [check]: ${m("do", "Send")}`,
       `${C}/unregistered/index.ts:11:17: TSV-010 [check]: ${m("rule", "IsOut")}`,
@@ -147,7 +147,7 @@ describe("TSV-010 unregistered", () => {
 
   it("reports them when the package has no Funcs", () => {
     expect(lines(`${C}/no-funcs`)).toEqual([
-      `${C}/no-funcs/index.ts:4:17: TSV-010 [check]: exported do function Run is not in Funcs of app/no-funcs; TANGO calls only the functions registered there`,
+      `${C}/no-funcs/index.ts:4:17: TSV-010 [check]: exported do function Run is not in Funcs of app/no-funcs; TANGDOWN calls only the functions registered there`,
     ]);
   });
 });
@@ -174,7 +174,7 @@ describe("TSV-011 I/O import (custom)", () => {
     );
   });
 
-  it("does not hold for tangostd", () => {
+  it("does not hold for tangstd", () => {
     expect(lines(`${S}/db/user`).some((l) => l.includes("TSV-011"))).toBe(false);
   });
 });
@@ -184,9 +184,9 @@ describe("TSV-012 DB import (std)", () => {
     const m = (p: string, spec: string, chain: string) =>
       `${p} imports "${spec}", which accesses a database (${chain}); ${dbRoute}`;
     expect(lines(`${S}/db`)).toEqual([
-      `${S}/db/store/index.ts:1:22: TSV-012 [check]: ${m("tangostd/db/store", "pg", "tangostd/db/store → pg")}`,
-      `${S}/db/store/index.ts:2:29: TSV-012 [check]: ${m("tangostd/db/store", "mysql2/promise", "tangostd/db/store → mysql2/promise")}`,
-      `${S}/db/user/index.ts:2:28: TSV-012 [check]: ${m("tangostd/db/user", "../store/index.js", "tangostd/db/user → tangostd/db/store → pg")}`,
+      `${S}/db/store/index.ts:1:22: TSV-012 [check]: ${m("tangstd/db/store", "pg", "tangstd/db/store → pg")}`,
+      `${S}/db/store/index.ts:2:29: TSV-012 [check]: ${m("tangstd/db/store", "mysql2/promise", "tangstd/db/store → mysql2/promise")}`,
+      `${S}/db/user/index.ts:2:28: TSV-012 [check]: ${m("tangstd/db/user", "../store/index.js", "tangstd/db/user → tangstd/db/store → pg")}`,
     ]);
   });
 
@@ -210,17 +210,17 @@ describe("TSV-013 DB contract (std)", () => {
   });
 });
 
-const tangostd = join(homedir(), "6-github/toulminhq/tangostd/ts");
+const tangstd = join(homedir(), "6-github/tangine/tangstd/ts");
 
-describe.skipIf(!existsSync(join(tangostd, "package.json")))("tangostd/ts", () => {
+describe.skipIf(!existsSync(join(tangstd, "package.json")))("tangstd/ts", () => {
   it("has no diagnostic", () => {
-    expect(lines(tangostd)).toEqual([]);
+    expect(lines(tangstd)).toEqual([]);
   });
 });
 
 describe("std and custom", () => {
   it("reads the target from the nearest package.json", () => {
-    // custom/good/interface.yaml declares canonical_ddl, which only tangostd may not
+    // custom/good/interface.yaml declares canonical_ddl, which only tangstd may not
     expect(lines(`${C}`).some((l) => l.includes("TSV-013") || l.includes("TSV-012"))).toBe(false);
     expect(lines(`${S}`).some((l) => l.includes("TSV-011"))).toBe(false);
   });

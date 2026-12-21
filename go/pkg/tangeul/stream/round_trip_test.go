@@ -1,4 +1,4 @@
-//ff:func feature=tango type=util control=sequence
+//ff:func feature=tangdown type=util control=sequence
 //ff:what TestRoundTrip — ReadDoc(WriteDoc(d)) equals d (AST/Source/Blocks) and re-write is byte-identical
 package stream
 
@@ -7,7 +7,7 @@ import (
 	"reflect"
 	"testing"
 
-	"github.com/toulminhq/tangocore/go/pkg/tangeul/doc"
+	"github.com/tangine/tangcore/go/pkg/tangeul/doc"
 )
 
 // TestRoundTrip serializes the §10 account-transfer fixture, reads it back, and

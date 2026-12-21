@@ -1,10 +1,10 @@
-//ff:func feature=tango type=validator control=selection
+//ff:func feature=tangdown type=validator control=selection
 //ff:what certaintyGateReach — classify a do edge's certainty gate as never passing or always passing once the handler fires
 package validate
 
 import (
-	"github.com/toulminhq/tangocore/go/internal/check"
-	"github.com/toulminhq/tangocore/go/pkg/ast"
+	"github.com/tangine/tangcore/go/internal/check"
+	"github.com/tangine/tangcore/go/pkg/ast"
 )
 
 // certaintyGateReach reports whether gate g can never pass (never) or always

@@ -1,8 +1,8 @@
-//ff:func feature=tango type=util control=iteration dimension=1
+//ff:func feature=tangdown type=util control=iteration dimension=1
 //ff:what caseNodeNames — every node name of one case in declaration order
 package validate
 
-import "github.com/toulminhq/tangocore/go/pkg/ast"
+import "github.com/tangine/tangcore/go/pkg/ast"
 
 // caseNodeNames returns every node name registered in c in declaration
 // order (the deterministic DFS root order of the per-case cycle checks).

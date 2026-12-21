@@ -1,4 +1,4 @@
-//ff:func feature=tango type=util control=sequence
+//ff:func feature=tangdown type=util control=sequence
 //ff:what TestLoad — round-trips a saved Doc, stamps Path, rejects wrong extension and tiling violations
 package tangeul
 
@@ -8,11 +8,11 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/geul-org/gogeul/pkg/toulmin"
+	tangine "github.com/geul-org/gogeul/pkg/toulmin"
 
-	"github.com/toulminhq/tangocore/go/pkg/ast"
-	"github.com/toulminhq/tangocore/go/pkg/tangeul/doc"
-	"github.com/toulminhq/tangocore/go/pkg/tangeul/stream"
+	"github.com/tangine/tangcore/go/pkg/ast"
+	"github.com/tangine/tangcore/go/pkg/tangeul/doc"
+	"github.com/tangine/tangcore/go/pkg/tangeul/stream"
 )
 
 // TestLoad checks that a saved Doc loads back with the same graph shape and the
@@ -51,7 +51,7 @@ func TestLoad(t *testing.T) {
 	bad := &doc.Doc{
 		AST:    &ast.Document{Package: "p", Subject: "x"},
 		Source: []byte("----X"),
-		Blocks: []doc.Block{{Kind: doc.SectionBlock, Span: doc.Span{Off: 0, Len: 4}, Ref: doc.StmtRef{Sec: toulmin.SectionSubject}}},
+		Blocks: []doc.Block{{Kind: doc.SectionBlock, Span: doc.Span{Off: 0, Len: 4}, Ref: doc.StmtRef{Sec: tangine.SectionSubject}}},
 	}
 	b, err := stream.WriteDoc(bad)
 	if err != nil {

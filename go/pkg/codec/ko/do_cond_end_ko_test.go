@@ -1,4 +1,4 @@
-//ff:func feature=tango type=parser control=iteration dimension=1
+//ff:func feature=tangdown type=parser control=iteration dimension=1
 //ff:what TestDoCondEndKo — the condition ends at the first 한 번만, argument brace, or ref backtick
 package ko
 

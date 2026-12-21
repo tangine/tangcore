@@ -1,10 +1,10 @@
-//ff:type feature=tango type=model
+//ff:type feature=tangdown type=model
 //ff:what enc — the Writer's state: pass-1 TID table, SPAN width, next free Edge Id and the first encoding error
 package stream
 
 import (
-	"github.com/geul-org/gogeul/pkg/toulmin"
-	"github.com/toulminhq/tangocore/go/pkg/ast"
+	tangine "github.com/geul-org/gogeul/pkg/toulmin"
+	"github.com/tangine/tangcore/go/pkg/ast"
 )
 
 // enc is the mutable state threaded through the Writer while it serializes a
@@ -18,8 +18,8 @@ import (
 // document being written (nil in unit tests), used to name a case in errors.
 type enc struct {
 	tt   *tidTable
-	wire toulmin.Wire
-	next toulmin.TID
+	wire tangine.Wire
+	next tangine.TID
 	err  error
 	ast  *ast.Document
 }

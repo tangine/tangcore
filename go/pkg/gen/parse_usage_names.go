@@ -1,4 +1,4 @@
-//ff:func feature=tango type=parser control=iteration dimension=1
+//ff:func feature=tangdown type=parser control=iteration dimension=1
 //ff:what parseUsageNames — extracts in/out names from the block-style Usage YAML subset
 package gen
 

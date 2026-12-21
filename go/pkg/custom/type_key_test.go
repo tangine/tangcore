@@ -8,16 +8,16 @@ import (
 )
 
 func TestTypeKey(t *testing.T) {
-	q := qualifiers{toulmin: "toulmin"}
+	q := qualifiers{tangine: "tangine"}
 	cases := map[string]string{
 		"bool":                        "bool",
 		"interface{}":                 "any",
 		"interface{ M() }":            "?",
 		"*int":                        "?",
-		"toulmin.Context":             "toulmin.Context",
+		"tangine.Context":             "tangine.Context",
 		"other.Context":               "?",
-		"[]toulmin.Context":           "?",
-		"func(toulmin.Context) error": "?",
+		"[]tangine.Context":           "?",
+		"func(tangine.Context) error": "?",
 	}
 	for src, want := range cases {
 		e, err := parser.ParseExpr(src)

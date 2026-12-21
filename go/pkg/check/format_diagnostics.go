@@ -3,12 +3,12 @@
 package check
 
 import (
-	"github.com/toulminhq/tangocore/go/pkg/diag"
-	"github.com/toulminhq/toulmin/go/pkg/toulmin"
+	"github.com/tangine/tangcore/go/pkg/diag"
+	"github.com/tangine/tangine/go/pkg/tangine"
 )
 
-func FormatDiagnostics(ctx toulmin.Context, b toulmin.Backing) error {
-	diagnostics, err := toulmin.Arg[diag.List](ctx, b, "diagnostics")
+func FormatDiagnostics(ctx tangine.Context, b tangine.Backing) error {
+	diagnostics, err := tangine.Arg[diag.List](ctx, b, "diagnostics")
 	if err != nil {
 		return err
 	}

@@ -1,4 +1,4 @@
-//ff:func feature=tango type=validator control=iteration dimension=1
+//ff:func feature=tangdown type=validator control=iteration dimension=1
 //ff:what cycleSearch.record — records the cycle closed by a back edge to name, once
 package validate
 

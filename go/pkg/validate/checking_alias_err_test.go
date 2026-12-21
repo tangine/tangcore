@@ -1,17 +1,17 @@
-//ff:func feature=tango type=validator control=iteration dimension=1
+//ff:func feature=tangdown type=validator control=iteration dimension=1
 //ff:what TestCheckingAliasErr — every branch: no clause, unqualified, undeclared, Go alias, unreadable package, present and missing case
 package validate
 
 import (
 	"testing"
 
-	"github.com/toulminhq/tangocore/go/pkg/ast"
-	"github.com/toulminhq/tangocore/go/pkg/diag"
+	"github.com/tangine/tangcore/go/pkg/ast"
+	"github.com/tangine/tangcore/go/pkg/diag"
 )
 
 func TestCheckingAliasErr(t *testing.T) {
 	declared := map[string]bool{"go": true, "t": true, "u": true}
-	tango := map[string]map[string]bool{"t": {"x": true}, "u": nil}
+	tangdown := map[string]map[string]bool{"t": {"x": true}, "u": nil}
 	tests := []struct {
 		name string
 		ref  *ast.Ref
@@ -21,12 +21,12 @@ func TestCheckingAliasErr(t *testing.T) {
 		{"unqualified", &ast.Ref{Name: "x"}, ""},
 		{"undeclared alias", &ast.Ref{Alias: "z", Name: "x"}, ""},
 		{"Go package alias", &ast.Ref{Alias: "go", Name: "x"}, diag.CodeRefKind},
-		{"unreadable TANGO package", &ast.Ref{Alias: "u", Name: "x"}, ""},
+		{"unreadable TANGDOWN package", &ast.Ref{Alias: "u", Name: "x"}, ""},
 		{"present case", &ast.Ref{Alias: "t", Name: "x"}, ""},
 		{"missing case", &ast.Ref{Alias: "t", Name: "y"}, diag.CodeMissingCase},
 	}
 	for _, tt := range tests {
-		err := checkingAliasErr("a.md", "c", ast.Node{Name: "n", Checking: tt.ref, Line: 4}, declared, tango)
+		err := checkingAliasErr("a.md", "c", ast.Node{Name: "n", Checking: tt.ref, Line: 4}, declared, tangdown)
 		got := ""
 		if err != nil {
 			got = err.(diag.Diagnostic).Code

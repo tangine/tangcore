@@ -5,10 +5,10 @@ package check
 import (
 	"fmt"
 
-	"github.com/toulminhq/tangocore/go/pkg/diag"
+	"github.com/tangine/tangcore/go/pkg/diag"
 )
 
-// formatDiag renders d as one line of `tango check md` output:
+// formatDiag renders d as one line of `tangdown check md` output:
 // "path:line:col: CODE severity: message". It is diag.Diagnostic.Error
 // ("path:line: message") with the column and the code and severity added;
 // an unknown line or column is 0.

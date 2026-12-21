@@ -1,4 +1,4 @@
-//ff:func feature=tango type=parser control=iteration dimension=1
+//ff:func feature=tangdown type=parser control=iteration dimension=1
 //ff:what parseUnitDecimalKo — parse a leading weight literal (가중치/세기) and check it against [0, 1] at 4 decimals
 package ko
 
@@ -6,9 +6,9 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/toulminhq/tangocore/go/pkg/diag"
+	"github.com/tangine/tangcore/go/pkg/diag"
 
-	"github.com/toulminhq/tangocore/go/pkg/ast"
+	"github.com/tangine/tangcore/go/pkg/ast"
 )
 
 // parseUnitDecimalKo parses the weight literal following keyword (가중치 or 세기)

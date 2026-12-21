@@ -1,5 +1,5 @@
-//ff:func feature=tango type=codegen control=iteration dimension=1
-//ff:what TestResolveSeePath — tests resolveSeePath for the tango/ and tangostd/ prefixes, a module-relative path and no module
+//ff:func feature=tangdown type=codegen control=iteration dimension=1
+//ff:what TestResolveSeePath — tests resolveSeePath for the tangdown/ and tangstd/ prefixes, a module-relative path and no module
 package gen
 
 import "testing"
@@ -11,17 +11,17 @@ func TestResolveSeePath(t *testing.T) {
 		module string
 		want   string
 	}{
-		{"tango prefix maps to the tango module's pkg", "tango/orders", "example.com/m", "github.com/toulminhq/tangocore/go/pkg/orders"},
-		{"tangostd prefix maps to the tangostd module", "tangostd/errors", "example.com/m", "github.com/toulminhq/tangostd/go/errors"},
-		{"check", "tango/check", "example.com/app", "github.com/toulminhq/tangocore/go/pkg/check"},
-		{"source", "tangostd/source", "", "github.com/toulminhq/tangoast/go/source"},
-		{"file", "tangostd/file", "example.com/app", "github.com/toulminhq/tangomodel/go/file"},
-		{"policy", "tangostd/policy", "example.com/app", "github.com/toulminhq/tangobiz/go/policy"},
-		{"mail", "tangostd/mail", "example.com/app", "github.com/toulminhq/tangoinfra/go/mail"},
-		{"auth", "tangostd/auth", "example.com/app", "github.com/toulminhq/tangoauth/go/auth"},
+		{"tangdown prefix maps to the tangdown module's pkg", "tangdown/orders", "example.com/m", "github.com/tangine/tangcore/go/pkg/orders"},
+		{"tangstd prefix maps to the tangstd module", "tangstd/errors", "example.com/m", "github.com/tangine/tangstd/go/errors"},
+		{"check", "tangdown/check", "example.com/app", "github.com/tangine/tangcore/go/pkg/check"},
+		{"source", "tangstd/source", "", "github.com/tangine/tangast/go/source"},
+		{"file", "tangstd/file", "example.com/app", "github.com/tangine/tangmodel/go/file"},
+		{"policy", "tangstd/policy", "example.com/app", "github.com/tangine/tangbiz/go/policy"},
+		{"mail", "tangstd/mail", "example.com/app", "github.com/tangine/tanginfra/go/mail"},
+		{"auth", "tangstd/auth", "example.com/app", "github.com/tangine/tangauth/go/auth"},
 		{"other path goes under the module", "internal/pay", "example.com/m", "example.com/m/internal/pay"},
 		{"no module keeps the path as written", "app/log", "", "app/log"},
-		{"tangostd prefix without a module", "tangostd/response", "", "github.com/toulminhq/tangoweb/go/response"},
+		{"tangstd prefix without a module", "tangstd/response", "", "github.com/tangine/tangweb/go/response"},
 	}
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {

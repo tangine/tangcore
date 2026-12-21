@@ -1,14 +1,14 @@
-//ff:func feature=tango type=util control=iteration dimension=1
+//ff:func feature=tangdown type=util control=iteration dimension=1
 //ff:what TestEmitTermDecl — const vs struct term declarations, an `as` spec ref, and an undeclared alias error
 package stream
 
 import (
 	"testing"
 
-	"github.com/geul-org/gogeul/pkg/toulmin"
+	tangine "github.com/geul-org/gogeul/pkg/toulmin"
 
-	"github.com/toulminhq/tangocore/go/pkg/ast"
-	"github.com/toulminhq/tangocore/go/pkg/tangeul/doc"
+	"github.com/tangine/tangcore/go/pkg/ast"
+	"github.com/tangine/tangcore/go/pkg/tangeul/doc"
 )
 
 // TestEmitTermDecl covers d.Kind != ast.ConstDef (struct terms return after the
@@ -21,7 +21,7 @@ import (
 // exercised.
 func TestEmitTermDecl(t *testing.T) {
 	ref := doc.StmtRef{Sec: 3, Path: []int{0}}
-	span := toulmin.Span{}
+	span := tangine.Span{}
 
 	cases := []struct {
 		name    string
@@ -38,8 +38,8 @@ func TestEmitTermDecl(t *testing.T) {
 
 	check := func(t *testing.T, d ast.Definition, wantErr bool) {
 		tt := &tidTable{
-			byRef:       map[string]toulmin.TID{},
-			aliasByName: map[string]toulmin.TID{"sensor": 2},
+			byRef:       map[string]tangine.TID{},
+			aliasByName: map[string]tangine.TID{"sensor": 2},
 		}
 		e := &enc{tt: tt, wire: testWire, next: 100}
 		got, err := emitTermDecl(e, ref, d, span)

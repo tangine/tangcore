@@ -1,13 +1,13 @@
-//ff:func feature=tango type=parser control=selection
+//ff:func feature=tangdown type=parser control=selection
 //ff:what parseDoOutputKo — parse a do statement's output tail '해서 {이름: 맥락["k"], …} 에' (쓴다 already consumed)
 package ko
 
 import (
 	"strings"
 
-	"github.com/toulminhq/tangocore/go/pkg/diag"
+	"github.com/tangine/tangcore/go/pkg/diag"
 
-	"github.com/toulminhq/tangocore/go/pkg/ast"
+	"github.com/tangine/tangcore/go/pkg/ast"
 )
 
 // parseDoOutputKo parses what follows the function ref of a do statement that

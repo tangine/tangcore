@@ -1,11 +1,11 @@
-//ff:func feature=tango type=parser control=sequence
+//ff:func feature=tangdown type=parser control=sequence
 //ff:what TestScanSectionsFence — tests ScanSections ignores fenced headers, keeps `#tag` lines, and records HeaderNo
 package scan
 
 import "testing"
 
 func TestScanSectionsFence(t *testing.T) {
-	src := "\ufeff## tango:주제\n- a\n#2 note\n- b\n```\n## tango:사안\n```\n## Notes\n## tango:사안\n- c\n"
+	src := "\ufeff## tangdown:주제\n- a\n#2 note\n- b\n```\n## tangdown:사안\n```\n## Notes\n## tangdown:사안\n- c\n"
 	_, secs := ScanSections(ScanLines([]byte(src)))
 	if len(secs) != 2 {
 		t.Fatalf("got %d sections, want 2", len(secs))

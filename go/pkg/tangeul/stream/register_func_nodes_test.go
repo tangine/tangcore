@@ -1,4 +1,4 @@
-//ff:func feature=tango type=util control=iteration dimension=1
+//ff:func feature=tangdown type=util control=iteration dimension=1
 //ff:what TestRegisterFuncNodes — records alias/name per Func node TID, zero and non-zero alias, empty input
 package stream
 
@@ -6,7 +6,7 @@ import (
 	"reflect"
 	"testing"
 
-	"github.com/geul-org/gogeul/pkg/toulmin"
+	tangine "github.com/geul-org/gogeul/pkg/toulmin"
 )
 
 // TestRegisterFuncNodes drives registerFuncNodes directly (white-box) over the
@@ -18,54 +18,54 @@ import (
 func TestRegisterFuncNodes(t *testing.T) {
 	tests := []struct {
 		name      string
-		funcNodes []toulmin.NodePacket
-		labels    map[toulmin.TID][]string
-		want      map[toulmin.TID]funcInfo
+		funcNodes []tangine.NodePacket
+		labels    map[tangine.TID][]string
+		want      map[tangine.TID]funcInfo
 	}{
 		{
 			name:      "no func nodes",
 			funcNodes: nil,
-			labels:    map[toulmin.TID][]string{1: {"withdraw"}},
-			want:      map[toulmin.TID]funcInfo{},
+			labels:    map[tangine.TID][]string{1: {"withdraw"}},
+			want:      map[tangine.TID]funcInfo{},
 		},
 		{
 			name: "nil Func slot and labeled node",
-			funcNodes: []toulmin.NodePacket{
+			funcNodes: []tangine.NodePacket{
 				{TID: 5, Func: nil},
 			},
-			labels: map[toulmin.TID][]string{5: {"withdraw", "extra"}},
-			want: map[toulmin.TID]funcInfo{
+			labels: map[tangine.TID][]string{5: {"withdraw", "extra"}},
+			want: map[tangine.TID]funcInfo{
 				5: {alias: 0, name: "withdraw"},
 			},
 		},
 		{
 			name: "non-nil Func slot with alias",
-			funcNodes: []toulmin.NodePacket{
-				{TID: 7, Func: &toulmin.FuncRef{Alias: 3}},
+			funcNodes: []tangine.NodePacket{
+				{TID: 7, Func: &tangine.FuncRef{Alias: 3}},
 			},
-			labels: map[toulmin.TID][]string{7: {"log"}},
-			want: map[toulmin.TID]funcInfo{
+			labels: map[tangine.TID][]string{7: {"log"}},
+			want: map[tangine.TID]funcInfo{
 				7: {alias: 3, name: "log"},
 			},
 		},
 		{
 			name: "unlabeled TID falls back to empty name",
-			funcNodes: []toulmin.NodePacket{
-				{TID: 9, Func: &toulmin.FuncRef{Alias: 2}},
+			funcNodes: []tangine.NodePacket{
+				{TID: 9, Func: &tangine.FuncRef{Alias: 2}},
 			},
-			labels: map[toulmin.TID][]string{},
-			want: map[toulmin.TID]funcInfo{
+			labels: map[tangine.TID][]string{},
+			want: map[tangine.TID]funcInfo{
 				9: {alias: 2, name: ""},
 			},
 		},
 		{
 			name: "multiple func nodes in one statement",
-			funcNodes: []toulmin.NodePacket{
+			funcNodes: []tangine.NodePacket{
 				{TID: 10, Func: nil},
-				{TID: 11, Func: &toulmin.FuncRef{Alias: 4}},
+				{TID: 11, Func: &tangine.FuncRef{Alias: 4}},
 			},
-			labels: map[toulmin.TID][]string{10: {"a"}, 11: {"b"}},
-			want: map[toulmin.TID]funcInfo{
+			labels: map[tangine.TID][]string{10: {"a"}, 11: {"b"}},
+			want: map[tangine.TID]funcInfo{
 				10: {alias: 0, name: "a"},
 				11: {alias: 4, name: "b"},
 			},

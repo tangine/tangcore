@@ -3,20 +3,20 @@
 package check
 
 import (
-	"github.com/toulminhq/toulmin/go/pkg/toulmin"
+	"github.com/tangine/tangine/go/pkg/tangine"
 )
 
-func EffectTarget(ctx toulmin.Context, b toulmin.Backing) error {
+func EffectTarget(ctx tangine.Context, b tangine.Backing) error {
 	registerCodecs()
-	path, err := toulmin.Arg[string](ctx, b, "path")
+	path, err := tangine.Arg[string](ctx, b, "path")
 	if err != nil {
 		return err
 	}
-	endpoint, err := toulmin.OptArg[string](ctx, b, "endpoint")
+	endpoint, err := tangine.OptArg[string](ctx, b, "endpoint")
 	if err != nil {
 		return err
 	}
-	dir, err := toulmin.OptArg[string](ctx, b, "dir")
+	dir, err := tangine.OptArg[string](ctx, b, "dir")
 	if err != nil {
 		return err
 	}

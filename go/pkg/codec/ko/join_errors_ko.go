@@ -1,4 +1,4 @@
-//ff:func feature=tango type=parser control=iteration dimension=1
+//ff:func feature=tangdown type=parser control=iteration dimension=1
 //ff:what joinErrorsKo — flatten, order by line, de-duplicate, and join collected KO diagnostics
 package ko
 

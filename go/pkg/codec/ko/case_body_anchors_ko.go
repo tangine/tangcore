@@ -1,14 +1,14 @@
-//ff:func feature=tango type=parser control=iteration dimension=1
+//ff:func feature=tangdown type=parser control=iteration dimension=1
 //ff:what caseBodyAnchorsKo — dispatch case-body children and anchor each as a {Cases,[ci,sk,si]} slot
 package ko
 
 import (
 	"errors"
 
-	"github.com/geul-org/gogeul/pkg/toulmin"
-	"github.com/toulminhq/tangocore/go/pkg/ast"
-	"github.com/toulminhq/tangocore/go/pkg/codec/scan"
-	"github.com/toulminhq/tangocore/go/pkg/tangeul/doc"
+	tangine "github.com/geul-org/gogeul/pkg/toulmin"
+	"github.com/tangine/tangcore/go/pkg/ast"
+	"github.com/tangine/tangcore/go/pkg/codec/scan"
+	"github.com/tangine/tangcore/go/pkg/tangeul/doc"
 )
 
 // caseBodyAnchorsKo walks a case's non-struck body children, dispatching each via
@@ -32,7 +32,7 @@ func caseBodyAnchorsKo(c *ast.Case, ci int, children []scan.Item, path string) (
 			} else if sk == 0 {
 				errs = append(errs, orderedBodyKo([]scan.Item{ch}, "사안", path)...)
 			} else {
-				anchors = append(anchors, doc.Block{Kind: doc.StmtBlock, Span: ch.Span.Doc(), Ref: doc.StmtRef{Sec: toulmin.SectionCases, Path: []int{ci, sk, 0}}})
+				anchors = append(anchors, doc.Block{Kind: doc.StmtBlock, Span: ch.Span.Doc(), Ref: doc.StmtRef{Sec: tangine.SectionCases, Path: []int{ci, sk, 0}}})
 			}
 			continue
 		}
@@ -52,7 +52,7 @@ func caseBodyAnchorsKo(c *ast.Case, ci int, children []scan.Item, path string) (
 			si = supersedeStart
 		}
 		counts[sk]++
-		anchors = append(anchors, doc.Block{Kind: doc.StmtBlock, Span: ch.Span.Doc(), Ref: doc.StmtRef{Sec: toulmin.SectionCases, Path: []int{ci, sk, si}}})
+		anchors = append(anchors, doc.Block{Kind: doc.StmtBlock, Span: ch.Span.Doc(), Ref: doc.StmtRef{Sec: tangine.SectionCases, Path: []int{ci, sk, si}}})
 	}
 	return anchors, errors.Join(errs...)
 }

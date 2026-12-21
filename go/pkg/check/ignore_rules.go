@@ -5,7 +5,7 @@ package check
 import (
 	"path/filepath"
 
-	"github.com/toulminhq/tangocore/go/internal/tgignore"
+	"github.com/tangine/tangcore/go/internal/tgignore"
 )
 
 // ignoreRules compiles defaultIgnorePatterns followed by the lines of

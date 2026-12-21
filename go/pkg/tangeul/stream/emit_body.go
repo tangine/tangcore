@@ -1,11 +1,11 @@
-//ff:func feature=tango type=util control=iteration dimension=1
+//ff:func feature=tangdown type=util control=iteration dimension=1
 //ff:what emitBody — encode the SOURCE record and every Block's records at the given widths
 package stream
 
 import (
 	"github.com/geul-org/gogeul/pkg/core"
-	"github.com/geul-org/gogeul/pkg/toulmin"
-	"github.com/toulminhq/tangocore/go/pkg/tangeul/doc"
+	tangine "github.com/geul-org/gogeul/pkg/toulmin"
+	"github.com/tangine/tangcore/go/pkg/tangeul/doc"
 )
 
 // emitBody encodes the BODY records of d at widths w: the SOURCE record first,
@@ -14,9 +14,9 @@ import (
 // order is the Blocks order, so the TANGEUL order rule holds by construction.
 // A record that fails to encode is recorded on e and reported once the walk
 // ends.
-func emitBody(d *doc.Doc, tt *tidTable, w toulmin.Wire) ([]core.Word, error) {
+func emitBody(d *doc.Doc, tt *tidTable, w tangine.Wire) ([]core.Word, error) {
 	e := &enc{tt: tt, wire: w, next: tt.primaryEnd, ast: d.AST}
-	out, err := toulmin.EncodeSource(toulmin.TextPacket{TID: issueID(e), Bytes: d.Source}, w)
+	out, err := tangine.EncodeSource(tangine.TextPacket{TID: issueID(e), Bytes: d.Source}, w)
 	if err != nil {
 		return nil, err
 	}

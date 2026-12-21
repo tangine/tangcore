@@ -1,15 +1,15 @@
-//ff:func feature=tango type=codegen control=sequence
+//ff:func feature=tangdown type=codegen control=sequence
 //ff:what TestGenerate_ErrorBranches — covers Generate's buildRules-error and buildCases-error propagation branches
 package gen
 
 import (
 	"testing"
 
-	"github.com/toulminhq/tangocore/go/pkg/ast"
+	"github.com/tangine/tangcore/go/pkg/ast"
 )
 
 func TestGenerate_ErrorBranches(t *testing.T) {
-	// verifies that a tango:Rules entry without a host function surfaces as an
+	// verifies that a tangdown:Rules entry without a host function surfaces as an
 	// error from Generate (the buildRules err != nil branch).
 	t.Run("buildRules error propagates", func(t *testing.T) {
 		doc := &ast.Document{

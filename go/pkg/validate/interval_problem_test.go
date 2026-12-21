@@ -1,4 +1,4 @@
-//ff:func feature=tango type=util control=iteration dimension=1
+//ff:func feature=tangdown type=util control=iteration dimension=1
 //ff:what TestIntervalProblem — time of day and positive durations pass; garbage and non-positive durations are refused
 package validate
 

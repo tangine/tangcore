@@ -1,4 +1,4 @@
-//ff:func feature=tango type=util control=selection
+//ff:func feature=tangdown type=util control=selection
 //ff:what isNumeric — reports whether v is any Go integer or floating-point kind
 package types
 

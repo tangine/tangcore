@@ -4,17 +4,17 @@ package check
 
 import (
 	"fmt"
-	"github.com/toulminhq/tangocore/go/pkg/tangeul/doc"
-	"github.com/toulminhq/toulmin/go/pkg/toulmin"
+	"github.com/tangine/tangcore/go/pkg/tangeul/doc"
+	"github.com/tangine/tangine/go/pkg/tangine"
 )
 
-func RenderDocument(ctx toulmin.Context, b toulmin.Backing) error {
+func RenderDocument(ctx tangine.Context, b tangine.Backing) error {
 	registerCodecs()
-	d, err := toulmin.Arg[*doc.Doc](ctx, b, "document")
+	d, err := tangine.Arg[*doc.Doc](ctx, b, "document")
 	if err != nil {
 		return err
 	}
-	locale, err := toulmin.OptArg[string](ctx, b, "locale")
+	locale, err := tangine.OptArg[string](ctx, b, "locale")
 	if err != nil {
 		return err
 	}

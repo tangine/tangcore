@@ -1,28 +1,28 @@
 #define _POSIX_C_SOURCE 200809L
-#include "tango.h"
+#include "tangdown.h"
 
 #include <errno.h>
 #include <string.h>
 #include <sys/stat.h>
 
-/* The command surface of Go's tango check custom: only "check custom
+/* The command surface of Go's tangdown check custom: only "check custom
    [PATH]". Exit status: 0 success (lint only too), 1 a check diagnostic or
    an input/I/O problem, 2 a usage mistake, 3 an internal error. */
 
 static const char *const root_usage =
     "Usage:\n"
-    "  tango [command]\n"
+    "  tangdown [command]\n"
     "\n"
     "Available Commands:\n"
     "  check       Check host functions\n"
     "  gen         Generate C from TANGEUL Markdown\n"
     "\n"
     "Flags:\n"
-    "  -h, --help   help for tango\n";
+    "  -h, --help   help for tangdown\n";
 
 static const char *const check_usage =
     "Usage:\n"
-    "  tango check [command]\n"
+    "  tangdown check [command]\n"
     "\n"
     "Available Commands:\n"
     "  custom      Check C host functions (rule, do) against the function contract\n"
@@ -32,14 +32,14 @@ static const char *const check_usage =
 
 static const char *const custom_usage =
     "Usage:\n"
-    "  tango check custom [PATH] [flags]\n"
+    "  tangdown check custom [PATH] [flags]\n"
     "\n"
     "Flags:\n"
     "  -h, --help   help for custom\n";
 
 static const char *const custom_long =
-    "Check the C host functions (rule and do) under PATH against the toulmin/c\n"
-    "function contract: the toulmin_registry of each package (every exported\n"
+    "Check the C host functions (rule and do) under PATH against the tangine/c\n"
+    "function contract: the tangine_registry of each package (every exported\n"
     "rule or do function registered, every entry a rule or do function of the\n"
     "package, usage valid) and the target's own rule. Only the source is read:\n"
     "nothing is built or run.\n"
@@ -48,7 +48,7 @@ static const char *const custom_long =
     "or a tree of them, read recursively.\n"
     "\n"
     "The target is decided by the nearest pkg-config template (*.pc.in) at or\n"
-    "above PATH, with no flag: Name: tangostd is std and may not access a\n"
+    "above PATH, with no flag: Name: tangstd is std and may not access a\n"
     "database (TSV-012 includes, TSV-013 interface.yaml contracts); any other\n"
     "code is custom and may not do I/O (TSV-011).\n"
     "\n"
@@ -107,15 +107,15 @@ static int run(const char *path, FILE *out, FILE *err) {
     return 0;
 }
 
-int tango_main(int argc, char **argv, FILE *out, FILE *err) {
-    if (argc >= 2 && !strcmp(argv[1], "gen")) return tango_gen(argc, argv, out, err);
+int tangdown_main(int argc, char **argv, FILE *out, FILE *err) {
+    if (argc >= 2 && !strcmp(argv[1], "gen")) return tangdown_gen(argc, argv, out, err);
     if (argc < 2 || is_help(argv[1])) {
-        fprintf(out, "tango checks host functions against the toulmin function contract.\n\n%s", root_usage);
+        fprintf(out, "tangdown checks host functions against the tangine function contract.\n\n%s", root_usage);
         return 0;
     }
     if (strcmp(argv[1], "check") != 0) {
         if (argv[1][0] == '-' && argv[1][1]) return unknown_flag(err, root_usage, argv[1]);
-        return usage_error(err, root_usage, "unknown command \"%s\" for \"tango\"", argv[1]);
+        return usage_error(err, root_usage, "unknown command \"%s\" for \"tangdown\"", argv[1]);
     }
     if (argc < 3 || is_help(argv[2])) {
         fprintf(out, "Check host functions.\n\n%s", check_usage);
@@ -123,7 +123,7 @@ int tango_main(int argc, char **argv, FILE *out, FILE *err) {
     }
     if (strcmp(argv[2], "custom") != 0) {
         if (argv[2][0] == '-' && argv[2][1]) return unknown_flag(err, check_usage, argv[2]);
-        return usage_error(err, check_usage, "unknown command \"%s\" for \"tango check\"", argv[2]);
+        return usage_error(err, check_usage, "unknown command \"%s\" for \"tangdown check\"", argv[2]);
     }
     const char *pos[2] = {NULL, NULL};
     int         npos = 0;

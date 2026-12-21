@@ -1,4 +1,4 @@
-//ff:type feature=tango type=model
+//ff:type feature=tangdown type=model
 //ff:what funcsEntry — one statically read Funcs entry: Fn kind and Usage in/out names
 package gen
 

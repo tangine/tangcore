@@ -1,16 +1,16 @@
-//ff:func feature=tango type=parser control=sequence
+//ff:func feature=tangdown type=parser control=sequence
 //ff:what TestScanLinesBOM — tests ScanLines drops a leading BOM from line 1's Text but keeps it in the span
 package scan
 
 import "testing"
 
 func TestScanLinesBOM(t *testing.T) {
-	src := []byte("\ufeff## tango:주제\n\ufeffx\n")
+	src := []byte("\ufeff## tangdown:주제\n\ufeffx\n")
 	lines := ScanLines(src)
-	if lines[0].Text != "## tango:주제" {
+	if lines[0].Text != "## tangdown:주제" {
 		t.Errorf("line1 Text = %q, want BOM dropped", lines[0].Text)
 	}
-	if lines[0].Span.Off != 0 || int(lines[0].Span.Len) != len("\ufeff## tango:주제\n") {
+	if lines[0].Span.Off != 0 || int(lines[0].Span.Len) != len("\ufeff## tangdown:주제\n") {
 		t.Errorf("line1 span = %+v, want BOM kept in span", lines[0].Span)
 	}
 	if lines[1].Text != "\ufeffx" {

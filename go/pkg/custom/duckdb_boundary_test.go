@@ -9,11 +9,11 @@ import (
 func TestDuckDBBoundary(t *testing.T) {
 	src := "package duckdb\nimport _ \"database/sql\"\nimport _ \"" + duckDBDriver + "\"\n"
 	for _, files := range []map[string]string{
-		{"go.mod": "module github.com/toulminhq/tangomodel/go\n", "duckdb/read.go": src},
-		{"go.mod": "module github.com/toulminhq/tangomodel/go\n", "duckdb/go.mod": "module example.org/other\n", "duckdb/read.go": src},
+		{"go.mod": "module github.com/tangine/tangmodel/go\n", "duckdb/read.go": src},
+		{"go.mod": "module github.com/tangine/tangmodel/go\n", "duckdb/go.mod": "module example.org/other\n", "duckdb/read.go": src},
 		{"go.mod": "module " + duckDBModule + "x\n", "read.go": src},
 		{"go.mod": "module " + duckDBModule + "\n", "read.go": "package other\nimport _ \"database/sql\"\nimport _ \"" + duckDBDriver + "\"\n"},
-		{"go.mod": "module " + tangostdModule + "\n", "duckdb/go.mod": "module " + duckDBModule + "\n", "duckdb/read.go": src},
+		{"go.mod": "module " + tangstdModule + "\n", "duckdb/go.mod": "module " + duckDBModule + "\n", "duckdb/read.go": src},
 	} {
 		if _, got := ParseDir(writeTree(t, files)); len(got) != 2 || got[0].Code != CodeDBImport || got[1].Code != CodeDBImport {
 			t.Fatalf("invalid SQL model boundary %v: %v", files, got)

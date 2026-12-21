@@ -1,4 +1,4 @@
-//ff:func feature=tango type=util control=sequence
+//ff:func feature=tangdown type=util control=sequence
 //ff:what statementSpan — 1-based byte columns where a line's statement starts (after indent and list marker) and ends
 package diag
 

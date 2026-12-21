@@ -1,11 +1,11 @@
-//ff:func feature=tango type=codegen control=sequence
+//ff:func feature=tangdown type=codegen control=sequence
 //ff:what tickFuncName — builds a unique unexported name for an every-ticker runner (tick<Doc><Seed><idx>)
 package gen
 
 import (
 	"fmt"
 
-	"github.com/toulminhq/tangocore/go/pkg/ast"
+	"github.com/tangine/tangcore/go/pkg/ast"
 )
 
 // tickFuncName builds a unique unexported name for an "every" ticker

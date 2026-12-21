@@ -1,4 +1,4 @@
-//ff:func feature=tango type=codegen control=iteration dimension=1
+//ff:func feature=tangdown type=codegen control=iteration dimension=1
 //ff:what TestCompileExampleDocs — gen output for every valid example document go build's against stub host packages
 package gen
 
@@ -8,7 +8,7 @@ import (
 	"path/filepath"
 	"testing"
 
-	"github.com/toulminhq/tangocore/go/internal/demomod"
+	"github.com/tangine/tangcore/go/internal/demomod"
 )
 
 // TestCompileExampleDocs generates Go for every valid example document

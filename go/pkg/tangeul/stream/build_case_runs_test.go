@@ -1,13 +1,13 @@
-//ff:func feature=tango type=util control=iteration dimension=1
+//ff:func feature=tangdown type=util control=iteration dimension=1
 //ff:what TestBuildCaseRuns — endpoint and internal runs route by owner; an undeclared owner errors
 package stream
 
 import (
 	"testing"
 
-	"github.com/geul-org/gogeul/pkg/toulmin"
+	tangine "github.com/geul-org/gogeul/pkg/toulmin"
 
-	"github.com/toulminhq/tangocore/go/pkg/ast"
+	"github.com/tangine/tangcore/go/pkg/ast"
 )
 
 // TestBuildCaseRuns appends a run to an endpoint and to an internal trigger and
@@ -15,14 +15,14 @@ import (
 func TestBuildCaseRuns(t *testing.T) {
 	rows := []struct {
 		name    string
-		prop    toulmin.PropCode
-		src     toulmin.TID
+		prop    tangine.PropCode
+		src     tangine.TID
 		wantErr bool
 	}{
-		{"endpoint run", toulmin.PropRuns, 1, false},
-		{"internal run", toulmin.PropTriggers, 3, false},
-		{"unknown endpoint", toulmin.PropRuns, 9, true},
-		{"unknown trigger", toulmin.PropTriggers, 9, true},
+		{"endpoint run", tangine.PropRuns, 1, false},
+		{"internal run", tangine.PropTriggers, 3, false},
+		{"unknown endpoint", tangine.PropRuns, 9, true},
+		{"unknown trigger", tangine.PropTriggers, 9, true},
 	}
 	for _, r := range rows {
 		d := newDec(testWire)
@@ -30,7 +30,7 @@ func TestBuildCaseRuns(t *testing.T) {
 		d.ast.Provides = []ast.Endpoint{{}}
 		d.ast.Internals = []ast.Internal{{}}
 		d.nodeName[2] = "c"
-		_, err := buildCaseRuns(d, toulmin.EdgePacket{Prop: r.prop, Src: r.src, DstTID: 2})
+		_, err := buildCaseRuns(d, tangine.EdgePacket{Prop: r.prop, Src: r.src, DstTID: 2})
 		if (err != nil) != r.wantErr {
 			t.Errorf("%s: err = %v, wantErr %v", r.name, err, r.wantErr)
 		}

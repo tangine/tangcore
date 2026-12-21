@@ -1,4 +1,4 @@
-//ff:func feature=tango type=model control=sequence
+//ff:func feature=tangdown type=model control=sequence
 //ff:what TestInternalKind_String — tests InternalKind.String for all known kinds and unknown default
 package ast
 

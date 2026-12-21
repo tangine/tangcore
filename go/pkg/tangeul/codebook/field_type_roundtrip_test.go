@@ -1,28 +1,28 @@
-//ff:func feature=tango type=util control=iteration dimension=1
+//ff:func feature=tangdown type=util control=iteration dimension=1
 //ff:what TestFieldTypeRoundTrip — all 10 field-type names map and roundtrip, unknown errors
 package codebook
 
 import (
 	"testing"
 
-	"github.com/geul-org/gogeul/pkg/toulmin"
+	tangine "github.com/geul-org/gogeul/pkg/toulmin"
 )
 
 func TestFieldTypeRoundTrip(t *testing.T) {
 	cases := []struct {
 		name string
-		code toulmin.FieldTypeCode
+		code tangine.FieldTypeCode
 	}{
-		{"Text", toulmin.FieldText},
-		{"Integer", toulmin.FieldInteger},
-		{"Number", toulmin.FieldNumber},
-		{"Boolean", toulmin.FieldBoolean},
-		{"Email", toulmin.FieldEmail},
-		{"Date", toulmin.FieldDate},
-		{"Time", toulmin.FieldTime},
-		{"URL", toulmin.FieldURL},
-		{"Currency", toulmin.FieldCurrency},
-		{"Quantity", toulmin.FieldQuantity},
+		{"Text", tangine.FieldText},
+		{"Integer", tangine.FieldInteger},
+		{"Number", tangine.FieldNumber},
+		{"Boolean", tangine.FieldBoolean},
+		{"Email", tangine.FieldEmail},
+		{"Date", tangine.FieldDate},
+		{"Time", tangine.FieldTime},
+		{"URL", tangine.FieldURL},
+		{"Currency", tangine.FieldCurrency},
+		{"Quantity", tangine.FieldQuantity},
 	}
 	for _, c := range cases {
 		code, err := FieldTypeFromAST(c.name)
@@ -37,7 +37,7 @@ func TestFieldTypeRoundTrip(t *testing.T) {
 	if _, err := FieldTypeFromAST("Blob"); err == nil {
 		t.Error("FieldTypeFromAST(unknown): expected error")
 	}
-	if _, err := FieldTypeToAST(toulmin.FieldTypeCode(0xFFFF)); err == nil {
+	if _, err := FieldTypeToAST(tangine.FieldTypeCode(0xFFFF)); err == nil {
 		t.Error("FieldTypeToAST(unknown): expected error")
 	}
 }

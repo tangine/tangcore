@@ -1,4 +1,4 @@
-//ff:func feature=tango type=util control=iteration dimension=1
+//ff:func feature=tangdown type=util control=iteration dimension=1
 //ff:what checkGitParityCase — for one .tgignore content, the files ignored here and by git are the same
 package tgignore
 

@@ -1,5 +1,5 @@
 #define _POSIX_C_SOURCE 200809L
-#include "tango.h"
+#include "tangdown.h"
 #include <ctype.h>
 #include <dirent.h>
 #include <errno.h>
@@ -179,7 +179,7 @@ static void function(parser *p, statement *s) {
     int i = lookup(p,"see",s->fn);
     if (!i) fail(p,"unknown reference");
     char *fn = name(p);
-    if (i && has_prefix(p->code[i].target,"tangostd/")) {
+    if (i && has_prefix(p->code[i].target,"tangstd/")) {
         s->pkg = p->code[i].target+9;
         if (!*s->pkg || strspn(s->pkg,"abcdefghijklmnopqrstuvwxyz_") != strlen(s->pkg)) fail(p,"invalid standard package");
         s->fn = fn;
@@ -214,22 +214,22 @@ static char *value(parser *p, statement *s, bool out, int depth) {
             n++;
         }
         if ((shorthand && n<2) || n>(judgment?3:2)) fail(p,"invalid context path");
-        if (depth || n>2) return keep(p,xasprintf("toulmin_value_ref((const char*[]){%s},%d)",keys,n));
-        return keep(p,xasprintf("%s,(const char*[]){%s},%d",out?"toulmin_out_spec":"toulmin_in_spec_path",keys,n));
+        if (depth || n>2) return keep(p,xasprintf("tangine_value_ref((const char*[]){%s},%d)",keys,n));
+        return keep(p,xasprintf("%s,(const char*[]){%s},%d",out?"tangine_out_spec":"tangine_in_spec_path",keys,n));
     }
     if (out) { fail(p,"output requires context path"); return "NULL"; }
-    if (*p->tok == 34) return keep(p,xasprintf("toulmin_value_string(%s)",quote(p,literal(p))));
-    if (take(p,"true") || take(p,"참")) return "toulmin_value_bool(true)";
-    if (take(p,"false") || take(p,"거짓")) return "toulmin_value_bool(false)";
-    if (take(p,"nil") || take(p,"null")) return "toulmin_value_nil()";
+    if (*p->tok == 34) return keep(p,xasprintf("tangine_value_string(%s)",quote(p,literal(p))));
+    if (take(p,"true") || take(p,"참")) return "tangine_value_bool(true)";
+    if (take(p,"false") || take(p,"거짓")) return "tangine_value_bool(false)";
+    if (take(p,"nil") || take(p,"null")) return "tangine_value_nil()";
     if (take(p,"[")) {
         int id = ++p->index;
         char *var = keep(p,xasprintf("v%d",id));
-        s->args = keep(p,xasprintf("%s    toulmin_value *%s = toulmin_value_list();\n",s->args,var));
+        s->args = keep(p,xasprintf("%s    tangine_value *%s = tangine_value_list();\n",s->args,var));
         if (!take(p,"]")) {
             do {
                 char *el = value(p,s,false,depth+1);
-                s->args = keep(p,xasprintf("%s    toulmin_value_list_append(%s,%s);\n",s->args,var,el));
+                s->args = keep(p,xasprintf("%s    tangine_value_list_append(%s,%s);\n",s->args,var,el));
             } while (!p->failed && take(p,","));
             need(p,"]");
         }
@@ -239,10 +239,10 @@ static char *value(parser *p, statement *s, bool out, int depth) {
     errno = 0;
     if (strchr(a,'.')) {
         double v = strtod(a,&end);
-        if (*a && !*end && !errno && isfinite(v)) return keep(p,xasprintf("toulmin_value_float(%.17g)",v));
+        if (*a && !*end && !errno && isfinite(v)) return keep(p,xasprintf("tangine_value_float(%.17g)",v));
     } else {
         long long v = strtoll(a,&end,10);
-        if (*a && !*end && !errno) return keep(p,xasprintf("toulmin_value_int(%lldLL)",v));
+        if (*a && !*end && !errno) return keep(p,xasprintf("tangine_value_int(%lldLL)",v));
     }
     fail(p, "invalid literal");
     return "NULL";
@@ -261,10 +261,10 @@ static void args(parser *p, statement *s, bool out) {
         strvec_push(&keys,xstrdup(k));
         need(p,":");
         char *v = value(p,s,out,0), *sep = strchr(v,',');
-        if (has_prefix(v,"toulmin_in_spec_path,") || has_prefix(v,"toulmin_out_spec,")) {
+        if (has_prefix(v,"tangine_in_spec_path,") || has_prefix(v,"tangine_out_spec,")) {
             *sep = 0;
             v = keep(p,xasprintf("%s(%s,%s)",v,quote(p,k),sep+1));
-        } else v = keep(p,xasprintf("toulmin_in_spec_value(%s,%s)",quote(p,k),v));
+        } else v = keep(p,xasprintf("tangine_in_spec_value(%s,%s)",quote(p,k),v));
         s->args = keep(p,xasprintf("%s    a[%d] = %s;\n",s->args,s->argc++,v));
     } while (!p->failed && take(p,","));
     need(p,"}");
@@ -284,7 +284,7 @@ static void strings(parser *p, statement *s) {
         need(p,"]");
     }
     char *array=items?keep(p,xasprintf("(const char*[]){%s}",items)):"NULL";
-    s->target=keep(p,xasprintf("toulmin_new_string_list_spec(%s,%s,%zu)",quote(p,s->name),array,n));
+    s->target=keep(p,xasprintf("tangine_new_string_list_spec(%s,%s,%zu)",quote(p,s->name),array,n));
 }
 
 static void definition(parser *p, statement *s) {
@@ -351,10 +351,10 @@ static void bind_list(parser *p,statement *s) {
         !(eq(s->pkg,"policy") && eq(s->fn,"IsIPInList"))) return;
     int index=s->term-1;
     s->args=keep(p,xasprintf("%s    size_t n = 0;\n"
-        "    const char *const *items = toulmin_string_list_spec_items(a[%d], &n);\n"
-        "    toulmin_value *list = toulmin_value_list();\n"
-        "    for (size_t i=0;i<n;i++) toulmin_value_list_append(list,toulmin_value_string(items[i]));\n"
-        "    a[%d] = toulmin_in_spec_value(\"list\",list);\n",s->args,index,s->argc++));
+        "    const char *const *items = tangine_string_list_spec_items(a[%d], &n);\n"
+        "    tangine_value *list = tangine_value_list();\n"
+        "    for (size_t i=0;i<n;i++) tangine_value_list_append(list,tangine_value_string(items[i]));\n"
+        "    a[%d] = tangine_in_spec_value(\"list\",list);\n",s->args,index,s->argc++));
 }
 
 static void rule(parser *p, statement *s, bool decl) {
@@ -534,12 +534,12 @@ static void line(parser *p, char *raw) {
     char *a=raw;
     while (*a==' ') a++;
     if (!*a) return;
-    if (has_prefix(a,"## tango:")) {
+    if (has_prefix(a,"## tangdown:")) {
         int i=1;
-        for (;i<=7;i++) if (eq(a+9,en[i]) || eq(a+9,ko[i])) break;
+        for (;i<=7;i++) if (eq(a+strlen("## tangdown:"),en[i]) || eq(a+strlen("## tangdown:"),ko[i])) break;
         if (i>7 || i<=p->section) { fail(p,"unsupported, repeated or misordered section"); return; }
         p->section=i;
-        p->ko=eq(a+9,ko[i]);
+        p->ko=eq(a+strlen("## tangdown:"),ko[i]);
         p->parent=0;
         return;
     }
@@ -756,8 +756,8 @@ static void emit(parser *p, FILE *out) {
     fwrite(runtime,1,sizeof runtime,out);
     for (int i=1;i<=p->n;i++) {
         statement *s=p->code+i;
-        if (s->pkg) fprintf(out,"#include <tangostd/%s.h>\n",s->pkg);
-        if (s->argc) fprintf(out,"static void tg_args%d(toulmin_spec **a) {\n%s}\n",i,s->args);
+        if (s->pkg) fprintf(out,"#include <tangstd/%s.h>\n",s->pkg);
+        if (s->argc) fprintf(out,"static void tg_args%d(tangine_spec **a) {\n%s}\n",i,s->args);
     }
     fputs("static const tg_instruction tg_ops[] = {\n    {0},\n",out);
     for (int i=1;i<=p->n;i++) {
@@ -767,30 +767,30 @@ static void emit(parser *p, FILE *out) {
             quote(p,s->op),quote(p,s->name),quote(p,s->fn),quote(p,s->list),quote(p,s->item),quote(p,s->once),
             s->ref,s->from,s->to,s->end,s->quant,s->negate,s->gate,s->percent,s->weight);
         if (eq(s->op,"case")) fprintf(out,", .options={.method=%s,.alpha=%.17g,.n=%.17g}",
-                s->cycles?"TOULMIN_RECURSIVE":"TOULMIN_MATRIX",s->alpha,s->exponent);
+                s->cycles?"TANGINE_RECURSIVE":"TANGINE_MATRIX",s->alpha,s->exponent);
         for (int j=0;j<2;j++) if (s->option_keys[j])
             fprintf(out,", .option_keys[%d]=%s, .option_subs[%d]=%s",j,quote(p,s->option_keys[j]),j,quote(p,s->option_subs[j]));
-        if (s->pkg) fprintf(out,", .registry=&tangostd_%s_funcs, .binding=\"tangostd/%s\"",s->pkg,s->pkg);
+        if (s->pkg) fprintf(out,", .registry=&tangstd_%s_funcs, .binding=\"tangstd/%s\"",s->pkg,s->pkg);
         else if (s->fn) fprintf(out,", .binding=%s",quote(p,keep(p,xasprintf("host/%s",s->fn))));
         if (s->argc) fprintf(out,", .argc=%d, .args=tg_args%d",s->argc,i);
         fputs("},\n",out);
     }
     fputs("};\nstatic const tg_instruction *tg_code(void) { return tg_ops; }\n"
           "static size_t tg_count(void) { return sizeof tg_ops / sizeof *tg_ops; }\n"
-          "toulmin_error *tango_checking(const char *name, toulmin_context *ctx, const toulmin_registry *host, double *v) {\n"
-          "    if (!ctx || !name || !v) return toulmin_errorf(\"invalid case arguments\");\n"
+          "tangine_error *tangdown_checking(const char *name, tangine_context *ctx, const tangine_registry *host, double *v) {\n"
+          "    if (!ctx || !name || !v) return tangine_errorf(\"invalid case arguments\");\n"
           "    for (size_t i=1;i<tg_count();i++) if (!strcmp(tg_ops[i].op,\"case\") && !strcmp(tg_ops[i].name,name))\n"
           "        return tg_judge((int)i,ctx,host,v);\n"
-          "    return toulmin_errorf(\"unknown case: %s\",name);\n}\n"
-          "toulmin_error *tango_provide(const char *name, toulmin_context *ctx, const toulmin_registry *host) {\n"
-          "    if (!ctx || !name) return toulmin_errorf(\"invalid endpoint arguments\");\n"
+          "    return tangine_errorf(\"unknown case: %s\",name);\n}\n"
+          "tangine_error *tangdown_provide(const char *name, tangine_context *ctx, const tangine_registry *host) {\n"
+          "    if (!ctx || !name) return tangine_errorf(\"invalid endpoint arguments\");\n"
           "    for (size_t i=1;i<tg_count();i++) if (!strcmp(tg_ops[i].op,\"provide\") && !strcmp(tg_ops[i].name,name))\n"
           "        return tg_steps((int)i,ctx,ctx,host,\"\");\n"
-          "    return toulmin_errorf(\"unknown endpoint: %s\",name);\n}\n",out);
+          "    return tangine_errorf(\"unknown endpoint: %s\",name);\n}\n",out);
 }
 
 static int is_doc(const struct dirent *e) {
-    return has_suffix(e->d_name, ".tango.md");
+    return has_suffix(e->d_name, ".tangdown.md");
 }
 
 static int generate(const char *path, const char *dest, FILE *out, FILE *err) {
@@ -838,7 +838,7 @@ static int generate(const char *path, const char *dest, FILE *out, FILE *err) {
     if (!p.failed) validate(&p);
     if (!p.failed && dest && !has_suffix(dest,".c")) {
         if (mkdir(dest,0755) && errno!=EEXIST) fail(&p,"cannot create output directory");
-        dest=keep(&p,path_join(dest,"tango_gen.c"));
+        dest=keep(&p,path_join(dest,"tangdown_gen.c"));
     }
     if (!p.failed) {
         FILE *f=dest?fopen(dest,"w"):out;
@@ -855,9 +855,9 @@ static int generate(const char *path, const char *dest, FILE *out, FILE *err) {
     return p.failed?1:0;
 }
 
-int tango_gen(int argc, char **argv, FILE *out, FILE *err) {
+int tangdown_gen(int argc, char **argv, FILE *out, FILE *err) {
     const char *path=NULL,*dest=NULL;
-    const char *usage="Usage: tango gen PATH [-t c] [-o OUT]\n";
+    const char *usage="Usage: tangdown gen PATH [-t c] [-o OUT]\n";
     for (int i=2;i<argc;i++) {
         if (eq(argv[i],"-h") || eq(argv[i],"--help")) { fputs(usage,out); return 0; }
         if ((eq(argv[i],"-t") || eq(argv[i],"--target")) && i+1<argc) {

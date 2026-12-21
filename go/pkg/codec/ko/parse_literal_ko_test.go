@@ -1,4 +1,4 @@
-//ff:func feature=tango type=parser control=iteration dimension=1
+//ff:func feature=tangdown type=parser control=iteration dimension=1
 //ff:what TestParseLiteralKo — quoted values with particles, bare tokens, and rejected backticks, stray words, controls
 package ko
 

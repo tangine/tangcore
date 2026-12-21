@@ -1,4 +1,4 @@
-//ff:func feature=tango type=validator control=sequence
+//ff:func feature=tangdown type=validator control=sequence
 //ff:what buildConstraintName — whether a Go file name (without .go) ends in a _GOOS, _GOARCH or _GOOS_GOARCH build-constraint suffix
 package validate
 

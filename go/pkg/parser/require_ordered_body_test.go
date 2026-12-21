@@ -1,4 +1,4 @@
-//ff:func feature=tango type=parser control=sequence
+//ff:func feature=tangdown type=parser control=sequence
 //ff:what TestRequireOrderedBody — a numbered body item passes; a `- ` body item is an error naming its owner
 package parser
 

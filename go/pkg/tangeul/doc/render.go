@@ -1,4 +1,4 @@
-//ff:func feature=tango type=util control=iteration dimension=1
+//ff:func feature=tangdown type=util control=iteration dimension=1
 //ff:what Render — mode 2 decode: walk Blocks, PROSE verbatim + StmtBlock via codec + section headers
 package doc
 

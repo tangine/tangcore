@@ -1,4 +1,4 @@
-//ff:func feature=tango type=util control=iteration dimension=1
+//ff:func feature=tangdown type=util control=iteration dimension=1
 //ff:what TestValidQuantity — table-driven check of validQuantity across numeric and non-numeric kinds
 package types
 

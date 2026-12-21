@@ -1,4 +1,4 @@
-//ff:func feature=tango type=parser control=sequence
+//ff:func feature=tangdown type=parser control=sequence
 //ff:what TestParseCaseItem — tests parseCaseItem for header parsing errors, empty/populated children, and child-error propagation, and the numbered-body check
 package parser
 

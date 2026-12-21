@@ -1,4 +1,4 @@
-//ff:func feature=tango type=parser control=iteration dimension=1
+//ff:func feature=tangdown type=parser control=iteration dimension=1
 //ff:what TestFenceOpen — tests fenceOpen for backtick/tilde runs, short runs, and non-fence text
 package scan
 

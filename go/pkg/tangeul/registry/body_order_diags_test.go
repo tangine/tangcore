@@ -1,17 +1,17 @@
-//ff:func feature=tango type=validator control=sequence
+//ff:func feature=tangdown type=validator control=sequence
 //ff:what TestBodyOrderDiags — TGV-041 once per key and step at the read, a required line or a host key makes it fine
 package registry
 
 import (
 	"testing"
 
-	"github.com/toulminhq/tangocore/go/pkg/ast"
-	"github.com/toulminhq/tangocore/go/pkg/diag"
+	"github.com/tangine/tangcore/go/pkg/ast"
+	"github.com/tangine/tangcore/go/pkg/diag"
 )
 
 func TestBodyOrderDiags(t *testing.T) {
 	d := &packageDoc{Path: "p/a.md", AST: &ast.Document{}}
-	p := &tangoPackage{Dir: "p", Docs: []*packageDoc{d}}
+	p := &tangdownPackage{Dir: "p", Docs: []*packageDoc{d}}
 	ctx := func(k string, col int) ast.DoArg {
 		return ast.DoArg{Name: k, Kind: ast.CtxArg, Value: k, ValueSpan: ast.Span{Line: 2, Col: col, EndLine: 2, EndCol: col + 3}}
 	}

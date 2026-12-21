@@ -1,4 +1,4 @@
-import { FuncKind, type Context, type Registry, type Specs } from "toulmin";
+import { FuncKind, type Context, type Registry, type Specs } from "tangine";
 import { slugify } from "some-lib";
 import { Other as Renamed, Sibling } from "./other.js";
 

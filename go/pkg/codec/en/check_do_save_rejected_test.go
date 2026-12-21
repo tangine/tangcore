@@ -1,4 +1,4 @@
-//ff:func feature=tango type=util control=sequence
+//ff:func feature=tangdown type=util control=sequence
 //ff:what checkDoSaveRejected — assert Save of a document with provides do statements failed with the explicit error
 package en
 

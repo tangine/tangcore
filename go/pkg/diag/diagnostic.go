@@ -1,4 +1,4 @@
-//ff:type feature=tango type=model
+//ff:type feature=tangdown type=model
 //ff:what Diagnostic — one coded problem (code, severity, start/end position, message) found in a TANGEUL document
 package diag
 

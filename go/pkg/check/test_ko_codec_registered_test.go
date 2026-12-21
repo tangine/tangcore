@@ -5,13 +5,13 @@ package check
 import (
 	"testing"
 
-	"github.com/toulminhq/tangocore/go/pkg/tangeul/doc"
+	"github.com/tangine/tangcore/go/pkg/tangeul/doc"
 )
 
 // TestKOCodecRegistered pins the Phase 007 §1 registration wiring: after
 // registerCodecs (idempotent, called by the document loaders), doc.LookupCodec finds a
 // codec for locale "ko", and that codec reports its locale as "ko". This is the
-// link `tango encode` relies on once detectLocale returns "ko" for a Korean
+// link `tangdown encode` relies on once detectLocale returns "ko" for a Korean
 // surface.
 func TestKOCodecRegistered(t *testing.T) {
 	registerCodecs()

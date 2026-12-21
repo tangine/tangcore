@@ -1,4 +1,4 @@
-//ff:func feature=tango type=util control=sequence
+//ff:func feature=tangdown type=util control=sequence
 //ff:what TestLoadRegistry — tests recursive load, file-load cycle rejection, diamond caching, missing-See, and skipped-node paths via an injected loader
 package registry
 
@@ -6,7 +6,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/toulminhq/tangocore/go/pkg/ast"
+	"github.com/tangine/tangcore/go/pkg/ast"
 )
 
 func TestLoadRegistry(t *testing.T) {

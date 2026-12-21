@@ -1,10 +1,10 @@
-//ff:func feature=tango type=parser control=selection
-//ff:what unreadReasonKo — describe why a non-item line inside a KO tango section cannot be read
+//ff:func feature=tangdown type=parser control=selection
+//ff:what unreadReasonKo — describe why a non-item line inside a KO tangdown section cannot be read
 package ko
 
 import "strings"
 
-// unreadReasonKo describes why trimmed — a non-blank line inside a tango
+// unreadReasonKo describes why trimmed — a non-blank line inside a tangdown
 // section that did not become a list item — cannot be read, with the same
 // wording as the EN parser: an unsupported list marker (`* `, `+ `, `-x`,
 // `-<tab>`, `1) `), a `#` line that is not a heading, a fence line, or plain
@@ -17,8 +17,8 @@ func unreadReasonKo(trimmed string) string {
 	case strings.HasPrefix(trimmed, "#"):
 		return "not a heading ('#' must be followed by a space) and not a list item"
 	case strings.HasPrefix(trimmed, "```"), strings.HasPrefix(trimmed, "~~~"):
-		return "fenced code block inside a tango section (move it outside the section)"
+		return "fenced code block inside a tangdown section (move it outside the section)"
 	default:
-		return "not a list item (text inside a tango section must be \"- \" or \"N. \" items)"
+		return "not a list item (text inside a tangdown section must be \"- \" or \"N. \" items)"
 	}
 }

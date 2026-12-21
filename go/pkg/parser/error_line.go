@@ -1,4 +1,4 @@
-//ff:func feature=tango type=parser control=sequence
+//ff:func feature=tangdown type=parser control=sequence
 //ff:what errorLine — the source line of a parser diagnostic (0 when it has none)
 package parser
 

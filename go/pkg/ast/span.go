@@ -1,4 +1,4 @@
-//ff:type feature=tango type=model
+//ff:type feature=tangdown type=model
 //ff:what Span — the source range of a sub-element of a statement (a name, a reference, an argument key or value)
 package ast
 

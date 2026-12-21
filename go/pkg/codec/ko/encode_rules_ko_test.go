@@ -1,4 +1,4 @@
-//ff:func feature=tango type=parser control=sequence
+//ff:func feature=tangdown type=parser control=sequence
 //ff:what TestEncodeRulesKo — a 규칙 doc (host declarations with 기준·근거 clauses) tiles and matches its EN counterpart's AST
 package ko
 
@@ -8,12 +8,12 @@ import (
 	"path/filepath"
 	"testing"
 
-	"github.com/toulminhq/tangocore/go/pkg/parser"
-	"github.com/toulminhq/tangocore/go/pkg/tangeul"
-	"github.com/toulminhq/tangocore/go/pkg/tangeul/doc"
+	"github.com/tangine/tangcore/go/pkg/parser"
+	"github.com/tangine/tangcore/go/pkg/tangeul"
+	"github.com/tangine/tangcore/go/pkg/tangeul/doc"
 )
 
-// TestEncodeRulesKo exercises the tango:규칙 section (absent from the three example
+// TestEncodeRulesKo exercises the tangdown:규칙 section (absent from the three example
 // fixtures): host rule declarations with a 기준 clause and a 근거 clause. It checks
 // byte-faithful tiling and that the KO-encoded AST matches the EN counterpart's
 // parse (Line ignored, Path aligned).

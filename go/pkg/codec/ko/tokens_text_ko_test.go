@@ -1,4 +1,4 @@
-//ff:func feature=tango type=parser control=sequence
+//ff:func feature=tangdown type=parser control=sequence
 //ff:what TestTokensTextKo — tokens rejoin with single blanks and a percent regains its %
 package ko
 

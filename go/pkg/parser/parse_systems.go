@@ -1,10 +1,10 @@
-//ff:func feature=tango type=parser control=iteration dimension=2
+//ff:func feature=tangdown type=parser control=iteration dimension=2
 //ff:what parseSystems — parse flat judgments or ordered tick phases
 package parser
 
 import (
-	"github.com/toulminhq/tangocore/go/pkg/ast"
-	"github.com/toulminhq/tangocore/go/pkg/diag"
+	"github.com/tangine/tangcore/go/pkg/ast"
+	"github.com/tangine/tangcore/go/pkg/diag"
 	"regexp"
 	"strconv"
 )

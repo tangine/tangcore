@@ -1,11 +1,11 @@
-//ff:func feature=tango type=codegen control=iteration dimension=1
+//ff:func feature=tangdown type=codegen control=iteration dimension=1
 //ff:what TestLevelArg — tests levelArg mapping for fail, review, and unset
 package gen
 
 import (
 	"testing"
 
-	"github.com/toulminhq/tangocore/go/pkg/ast"
+	"github.com/tangine/tangcore/go/pkg/ast"
 )
 
 func TestLevelArg(t *testing.T) {
@@ -13,8 +13,8 @@ func TestLevelArg(t *testing.T) {
 		in   ast.Level
 		want string
 	}{
-		{ast.LevelFail, "toulmin.Fail"},
-		{ast.LevelReview, "toulmin.Review"},
+		{ast.LevelFail, "tangine.Fail"},
+		{ast.LevelReview, "tangine.Review"},
 		{ast.LevelUnset, ""},
 	}
 	for _, c := range cases {

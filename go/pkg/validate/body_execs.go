@@ -1,4 +1,4 @@
-//ff:func feature=tango type=validator control=iteration dimension=2
+//ff:func feature=tangdown type=validator control=iteration dimension=2
 //ff:what bodyExecs — every provides and internal body statement with its owner prefix, in document order
 package validate
 
@@ -6,7 +6,7 @@ import (
 	"fmt"
 	"slices"
 
-	"github.com/toulminhq/tangocore/go/pkg/ast"
+	"github.com/tangine/tangcore/go/pkg/ast"
 )
 
 // bodyExecs lists the execution statements of every provides endpoint body

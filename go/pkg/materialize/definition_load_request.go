@@ -1,4 +1,4 @@
-//ff:type feature=tango type=model
+//ff:type feature=tangdown type=model
 //ff:what DefinitionLoadRequest — one file-backed definition load (name, loader type, source and resolved path)
 package materialize
 

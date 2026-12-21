@@ -1,4 +1,4 @@
-//ff:func feature=tango type=parser control=iteration dimension=1
+//ff:func feature=tangdown type=parser control=iteration dimension=1
 //ff:what TestTrimObjectParticleKo — attached 을/를 is stripped; a bare particle or none is left alone
 package ko
 

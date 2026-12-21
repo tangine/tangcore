@@ -1,8 +1,8 @@
-//ff:func feature=tango type=parser control=sequence
+//ff:func feature=tangdown type=parser control=sequence
 //ff:what renderQuantifierKo — render the list binding before a checking reference
 package ko
 
-import "github.com/toulminhq/tangocore/go/pkg/ast"
+import "github.com/tangine/tangcore/go/pkg/ast"
 
 func renderQuantifierKo(q *ast.Iteration) string {
 	if q == nil {

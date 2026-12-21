@@ -1,4 +1,4 @@
-//ff:func feature=tango type=parser control=sequence
+//ff:func feature=tangdown type=parser control=sequence
 //ff:what TestFilterStruck — tests filterStruck for struck-item removal, kept-item retention, and nested children filtering
 package parser
 

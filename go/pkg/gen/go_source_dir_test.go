@@ -1,9 +1,9 @@
-//ff:func feature=tango type=util control=sequence
+//ff:func feature=tangdown type=util control=sequence
 //ff:what Resolve imports and callable registrations through the sibling go module
 package gen
 
 import (
-	"github.com/toulminhq/tangocore/go/pkg/ast"
+	"github.com/tangine/tangcore/go/pkg/ast"
 	"os"
 	"path/filepath"
 	"testing"
@@ -11,7 +11,7 @@ import (
 
 func TestGoSourceDir(t *testing.T) {
 	root := t.TempDir()
-	dir := filepath.Join(root, "tango", "check")
+	dir := filepath.Join(root, "tangdown", "check")
 	if err := os.MkdirAll(dir, 0755); err != nil {
 		t.Fatal(err)
 	}
@@ -22,7 +22,7 @@ func TestGoSourceDir(t *testing.T) {
 	if err := os.WriteFile(filepath.Join(goDir, "go.mod"), []byte("module example.org/host\n"), 0644); err != nil {
 		t.Fatal(err)
 	}
-	doc := &ast.Document{Path: filepath.Join(dir, "workflow.tango.md")}
+	doc := &ast.Document{Path: filepath.Join(dir, "workflow.tangdown.md")}
 	if got := docModulePath(doc); got != "example.org/host" {
 		t.Fatal(got)
 	}

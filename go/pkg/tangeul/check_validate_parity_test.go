@@ -1,11 +1,11 @@
-//ff:func feature=tango type=util control=iteration dimension=1
+//ff:func feature=tangdown type=util control=iteration dimension=1
 //ff:what checkValidateParity — assert Validate and Lint agree (after normalizeLoc) for one fixture
 package tangeul
 
 import (
 	"testing"
 
-	"github.com/toulminhq/tangocore/go/pkg/validate"
+	"github.com/tangine/tangcore/go/pkg/validate"
 )
 
 // checkValidateParity compares validate.Validate and validate.Lint output between

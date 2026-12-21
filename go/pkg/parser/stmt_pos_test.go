@@ -1,4 +1,4 @@
-//ff:func feature=tango type=parser control=sequence
+//ff:func feature=tangdown type=parser control=sequence
 //ff:what TestStmtPos — an unlocated item has no position; a located one spans its text
 package parser
 

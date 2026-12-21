@@ -6,10 +6,10 @@ import (
 	"fmt"
 	"strings"
 
-	"github.com/geul-org/gogeul/pkg/toulmin"
-	"github.com/toulminhq/tangocore/go/pkg/ast"
-	"github.com/toulminhq/tangocore/go/pkg/codec/scan"
-	"github.com/toulminhq/tangocore/go/pkg/tangeul/doc"
+	tangine "github.com/geul-org/gogeul/pkg/toulmin"
+	"github.com/tangine/tangcore/go/pkg/ast"
+	"github.com/tangine/tangcore/go/pkg/codec/scan"
+	"github.com/tangine/tangcore/go/pkg/tangeul/doc"
 )
 
 func translateLayouts(d *doc.Doc, target doc.Codec, sections []scan.Section, edits map[uint32]string) error {
@@ -35,7 +35,7 @@ func translateLayouts(d *doc.Doc, target doc.Codec, sections []scan.Section, edi
 		// statement view, leaving the parsed document and its grammar untouched.
 		for _, exec := range append(append([]ast.Exec{}, s.Observations...), s.Actions...) {
 			view := &doc.Doc{AST: &ast.Document{Provides: []ast.Endpoint{{Execs: []ast.Exec{exec}}}}}
-			text, err := target.RenderStmt(view, doc.StmtRef{Sec: toulmin.SectionProvides, Path: []int{0, 3, 0}})
+			text, err := target.RenderStmt(view, doc.StmtRef{Sec: tangine.SectionProvides, Path: []int{0, 3, 0}})
 			if err != nil {
 				return err
 			}

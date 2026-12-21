@@ -32,7 +32,7 @@ func TestIsIOImport(t *testing.T) {
 		"fmt":       false,
 		"net/url":   false,
 		"net/httpx": false,
-		"github.com/toulminhq/toulmin/go/pkg/toulmin": false,
+		"github.com/tangine/tangine/go/pkg/tangine": false,
 	} {
 		if got := isIOImport(path); got != want {
 			t.Errorf("isIOImport(%q) = %v, want %v", path, got, want)

@@ -1,4 +1,4 @@
-//ff:func feature=tango type=analyzer control=sequence
+//ff:func feature=tangdown type=analyzer control=sequence
 //ff:what loadFuncsTable — resolves an alias to its Go package and reads its Funcs registry from source
 package gen
 
@@ -6,7 +6,7 @@ import (
 	"path/filepath"
 	"strings"
 
-	"github.com/toulminhq/tangocore/go/pkg/ast"
+	"github.com/tangine/tangcore/go/pkg/ast"
 )
 
 // loadFuncsTable resolves a "using" alias to its Go import path the same way
@@ -28,7 +28,7 @@ func loadFuncsTable(doc *ast.Document, alias string) *funcsTable {
 	}
 	entries, ok := readFuncsEntries(value, files)
 	if !ok {
-		return &funcsTable{ImportPath: spec.Path, Declared: true, Problem: "Funcs of Go package \"" + spec.Path + "\" cannot be read statically: it must be a map literal (toulmin.Registry{…}) whose keys are string literals"}
+		return &funcsTable{ImportPath: spec.Path, Declared: true, Problem: "Funcs of Go package \"" + spec.Path + "\" cannot be read statically: it must be a map literal (tangine.Registry{…}) whose keys are string literals"}
 	}
 	return &funcsTable{ImportPath: spec.Path, Declared: true, Entries: entries}
 }

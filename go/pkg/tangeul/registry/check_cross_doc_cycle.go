@@ -1,4 +1,4 @@
-//ff:func feature=tango type=validator control=iteration dimension=1
+//ff:func feature=tangdown type=validator control=iteration dimension=1
 //ff:what CheckCrossDocCycle — rejects checking cycles that span multiple documents
 package registry
 
@@ -6,8 +6,8 @@ import (
 	"sort"
 	"strings"
 
-	"github.com/toulminhq/tangocore/go/pkg/diag"
-	"github.com/toulminhq/tangocore/go/pkg/validate"
+	"github.com/tangine/tangcore/go/pkg/diag"
+	"github.com/tangine/tangcore/go/pkg/validate"
 )
 
 // CheckCrossDocCycle rejects a checking-composition cycle that spans the

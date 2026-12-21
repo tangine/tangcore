@@ -1,4 +1,4 @@
-//ff:func feature=tango type=parser control=iteration dimension=1
+//ff:func feature=tangdown type=parser control=iteration dimension=1
 //ff:what checkEncodeFenced — encode src and assert wantSections SectionBlocks plus a byte-identical mode-1 render
 package en
 
@@ -6,7 +6,7 @@ import (
 	"bytes"
 	"testing"
 
-	"github.com/toulminhq/tangocore/go/pkg/tangeul/doc"
+	"github.com/tangine/tangcore/go/pkg/tangeul/doc"
 )
 
 // checkEncodeFenced encodes src, then checks the SectionBlock count against

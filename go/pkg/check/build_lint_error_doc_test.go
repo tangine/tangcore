@@ -3,9 +3,9 @@
 package check
 
 import (
-	"github.com/geul-org/gogeul/pkg/toulmin"
-	"github.com/toulminhq/tangocore/go/pkg/ast"
-	"github.com/toulminhq/tangocore/go/pkg/tangeul/doc"
+	tangine "github.com/geul-org/gogeul/pkg/toulmin"
+	"github.com/tangine/tangcore/go/pkg/ast"
+	"github.com/tangine/tangcore/go/pkg/tangeul/doc"
 )
 
 // buildLintErrorDoc builds a Doc that exercises runCheck's failure branch: node
@@ -34,16 +34,16 @@ func buildLintErrorDoc() *doc.Doc {
 		src = append(src, '-', '-', '-', '-')
 		blocks = append(blocks, doc.Block{Kind: kind, Span: doc.Span{Off: off, Len: 4}, Ref: ref})
 	}
-	add(doc.SectionBlock, doc.StmtRef{Sec: toulmin.SectionSubject})
-	add(doc.StmtBlock, doc.StmtRef{Sec: toulmin.SectionSubject})
-	add(doc.SectionBlock, doc.StmtRef{Sec: toulmin.SectionCases})
-	add(doc.StmtBlock, doc.StmtRef{Sec: toulmin.SectionCases, Path: []int{0}})
-	add(doc.StmtBlock, doc.StmtRef{Sec: toulmin.SectionCases, Path: []int{0, 1, 0}})
-	add(doc.StmtBlock, doc.StmtRef{Sec: toulmin.SectionCases, Path: []int{0, 1, 1}})
-	add(doc.StmtBlock, doc.StmtRef{Sec: toulmin.SectionCases, Path: []int{0, 3, 0}})
-	add(doc.StmtBlock, doc.StmtRef{Sec: toulmin.SectionCases, Path: []int{0, 3, 1}})
-	add(doc.SectionBlock, doc.StmtRef{Sec: toulmin.SectionInternal})
-	add(doc.StmtBlock, doc.StmtRef{Sec: toulmin.SectionInternal, Path: []int{0}})
+	add(doc.SectionBlock, doc.StmtRef{Sec: tangine.SectionSubject})
+	add(doc.StmtBlock, doc.StmtRef{Sec: tangine.SectionSubject})
+	add(doc.SectionBlock, doc.StmtRef{Sec: tangine.SectionCases})
+	add(doc.StmtBlock, doc.StmtRef{Sec: tangine.SectionCases, Path: []int{0}})
+	add(doc.StmtBlock, doc.StmtRef{Sec: tangine.SectionCases, Path: []int{0, 1, 0}})
+	add(doc.StmtBlock, doc.StmtRef{Sec: tangine.SectionCases, Path: []int{0, 1, 1}})
+	add(doc.StmtBlock, doc.StmtRef{Sec: tangine.SectionCases, Path: []int{0, 3, 0}})
+	add(doc.StmtBlock, doc.StmtRef{Sec: tangine.SectionCases, Path: []int{0, 3, 1}})
+	add(doc.SectionBlock, doc.StmtRef{Sec: tangine.SectionInternal})
+	add(doc.StmtBlock, doc.StmtRef{Sec: tangine.SectionInternal, Path: []int{0}})
 
 	return &doc.Doc{AST: a, Source: src, Blocks: blocks, Locale: "en"}
 }

@@ -1,25 +1,25 @@
-//ff:func feature=tango type=util control=selection
+//ff:func feature=tangdown type=util control=selection
 //ff:what emitCaseSlot — dispatch a case-body slot (require, rule node, attack, exec)
 package stream
 
 import (
 	"fmt"
 
-	"github.com/geul-org/gogeul/pkg/toulmin"
+	tangine "github.com/geul-org/gogeul/pkg/toulmin"
 
 	"github.com/geul-org/gogeul/pkg/core"
-	"github.com/toulminhq/tangocore/go/pkg/ast"
-	"github.com/toulminhq/tangocore/go/pkg/tangeul/doc"
+	"github.com/tangine/tangcore/go/pkg/ast"
+	"github.com/tangine/tangcore/go/pkg/tangeul/doc"
 )
 
 // emitCaseSlot routes a case-body statement by slotKind (0 Require, 1 Node,
 // 2 Attack, 3 Exec, 4 Supersede) to its emitter, restoring the document order the
 // split AST slices lose.
-func emitCaseSlot(e *enc, ref doc.StmtRef, elem any, span toulmin.Span) ([]core.Word, error) {
+func emitCaseSlot(e *enc, ref doc.StmtRef, elem any, span tangine.Span) ([]core.Word, error) {
 	switch ref.Path[1] {
 	case 0:
 		self := e.tt.byRef[tidKey(ref)]
-		owner := e.tt.byRef[tidKey(doc.StmtRef{Sec: toulmin.SectionCases, Path: ref.Path[:1]})]
+		owner := e.tt.byRef[tidKey(doc.StmtRef{Sec: tangine.SectionCases, Path: ref.Path[:1]})]
 		return emitRequire(e, elem.(ast.Require), self, owner, span)
 	case 1:
 		return emitRuleNode(e, ref, elem.(ast.Node), span)

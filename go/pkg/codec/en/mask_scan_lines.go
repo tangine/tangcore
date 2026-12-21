@@ -1,16 +1,16 @@
-//ff:func feature=tango type=parser control=iteration dimension=1
+//ff:func feature=tangdown type=parser control=iteration dimension=1
 //ff:what maskScanLines — drop a leading BOM and blank fenced-code lines so the scanner's sections match the parser's
 package en
 
 import (
 	"strings"
 
-	"github.com/toulminhq/tangocore/go/pkg/codec/scan"
-	"github.com/toulminhq/tangocore/go/pkg/parser"
+	"github.com/tangine/tangcore/go/pkg/codec/scan"
+	"github.com/tangine/tangcore/go/pkg/parser"
 )
 
 // maskScanLines returns a copy of lines whose Text is "" on every line that
-// parser.FencedLines marks as fenced code, keeping each Span. A `## tango:`
+// parser.FencedLines marks as fenced code, keeping each Span. A `## tangdown:`
 // header or list item inside a fence is code text in Markdown, so the parser
 // never opens a section there; blanking those lines before scan.ScanSections
 // keeps the anchor walk on the same section boundaries. Spans are untouched,

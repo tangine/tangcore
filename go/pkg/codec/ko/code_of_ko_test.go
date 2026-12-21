@@ -1,4 +1,4 @@
-//ff:func feature=tango type=parser control=sequence
+//ff:func feature=tangdown type=parser control=sequence
 //ff:what codeOfKo — test helper returning the TGP code of a KO parser error ("" for nil or another error)
 package ko
 

@@ -1,4 +1,4 @@
-//ff:func feature=tango type=util control=sequence
+//ff:func feature=tangdown type=util control=sequence
 //ff:what isClockTime — whether an every interval is a time-of-day schedule such as 7:00
 package validate
 

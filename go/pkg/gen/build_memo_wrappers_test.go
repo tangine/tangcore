@@ -1,4 +1,4 @@
-//ff:func feature=tango type=codegen control=sequence
+//ff:func feature=tangdown type=codegen control=sequence
 //ff:what TestBuildMemoWrappers — renders every memo wrapper in name order; none for an empty map
 
 //go:build ignore
@@ -12,10 +12,10 @@ import (
 
 func TestBuildMemoWrappers(t *testing.T) {
 	var w strings.Builder
-	buildMemoWrappers(&w, &genContext{Memo: map[string]string{"z.F": "tangoRuleZF", "a.G": "tangoRuleAG"}})
+	buildMemoWrappers(&w, &genContext{Memo: map[string]string{"z.F": "tangdownRuleZF", "a.G": "tangdownRuleAG"}})
 	out := w.String()
-	ag, zf := strings.Index(out, "func tangoRuleAG("), strings.Index(out, "func tangoRuleZF(")
-	if ag < 0 || zf < 0 || ag > zf || !strings.Contains(out, "tangoMemo(ctx, specs, a.G)") || !strings.Contains(out, "tangoMemo(ctx, specs, z.F)") {
+	ag, zf := strings.Index(out, "func tangdownRuleAG("), strings.Index(out, "func tangdownRuleZF(")
+	if ag < 0 || zf < 0 || ag > zf || !strings.Contains(out, "tangdownMemo(ctx, specs, a.G)") || !strings.Contains(out, "tangdownMemo(ctx, specs, z.F)") {
 		t.Errorf("unexpected output:\n%s", out)
 	}
 	w.Reset()

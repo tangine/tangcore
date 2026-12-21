@@ -1,11 +1,11 @@
-//ff:func feature=tango type=parser control=iteration dimension=1
+//ff:func feature=tangdown type=parser control=iteration dimension=1
 //ff:what TestRenderSeeKo — renderSeeKo emits `` `p` 는 `path` 에서 참조한다 `` with 받침-selected 은/는
 package ko
 
 import (
 	"testing"
 
-	"github.com/toulminhq/tangocore/go/pkg/ast"
+	"github.com/tangine/tangcore/go/pkg/ast"
 )
 
 // TestRenderSeeKo checks the 참조 form and its 은/는 allomorph on a 받침 alias (팔→은)

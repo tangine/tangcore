@@ -1,4 +1,4 @@
-//ff:func feature=tango type=codegen control=sequence
+//ff:func feature=tangdown type=codegen control=sequence
 //ff:what TestFindGoModDir — covers upward discovery of go.mod and the no-module error
 package gen
 

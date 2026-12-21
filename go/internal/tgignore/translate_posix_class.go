@@ -1,4 +1,4 @@
-//ff:func feature=tango type=parser control=sequence
+//ff:func feature=tangdown type=parser control=sequence
 //ff:what translatePosixClass — copies a POSIX class such as [:alpha:] inside [...], else takes the [ literally
 package tgignore
 

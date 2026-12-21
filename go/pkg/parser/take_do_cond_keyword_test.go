@@ -1,4 +1,4 @@
-//ff:func feature=tango type=parser control=sequence
+//ff:func feature=tangdown type=parser control=sequence
 //ff:what TestTakeDoCondKeyword — 'when' and 'unless' are consumed with their negation flag; anything else is an error
 package parser
 

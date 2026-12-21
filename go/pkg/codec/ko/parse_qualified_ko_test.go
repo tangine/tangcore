@@ -1,4 +1,4 @@
-//ff:func feature=tango type=parser control=sequence
+//ff:func feature=tangdown type=parser control=sequence
 //ff:what TestParseQualifiedKo — leading-space skip, a valid weight, the missing-digit error, invalid-value, range and precision errors
 package ko
 

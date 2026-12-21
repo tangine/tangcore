@@ -1,4 +1,4 @@
-//ff:type feature=tango type=model
+//ff:type feature=tangdown type=model
 //ff:what Node — a case node registration (`` `x` is a ... rule ... ``)
 package ast
 

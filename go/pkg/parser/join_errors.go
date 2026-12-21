@@ -1,4 +1,4 @@
-//ff:func feature=tango type=parser control=iteration dimension=1 pattern=error-collection
+//ff:func feature=tangdown type=parser control=iteration dimension=1 pattern=error-collection
 //ff:what joinErrors — merge collected diagnostics into one error, in line order without duplicates
 package parser
 

@@ -1,4 +1,4 @@
-//ff:func feature=tango type=parser control=iteration dimension=1
+//ff:func feature=tangdown type=parser control=iteration dimension=1
 //ff:what TestParseCtxRef — one- and two-level ctx references, and the wrong-word, malformed, empty-key, and too-deep errors
 package parser
 

@@ -1,11 +1,11 @@
-//ff:func feature=tango type=util control=iteration dimension=1
+//ff:func feature=tangdown type=util control=iteration dimension=1
 //ff:what checkUniqueRefs — refuse a Doc in which two statement Blocks point at the same AST element
 package stream
 
 import (
 	"fmt"
 
-	"github.com/toulminhq/tangocore/go/pkg/tangeul/doc"
+	"github.com/tangine/tangcore/go/pkg/tangeul/doc"
 )
 
 // checkUniqueRefs requires every StmtBlock to carry a distinct StmtRef. Two

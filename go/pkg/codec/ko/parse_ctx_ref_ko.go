@@ -1,11 +1,11 @@
-//ff:func feature=tango type=parser control=selection
+//ff:func feature=tangdown type=parser control=selection
 //ff:what parseCtxRefKo — parse a ctx reference '맥락["키"]' or '맥락["키"]["키"]' (at most two levels)
 package ko
 
 import (
 	"strings"
 
-	"github.com/toulminhq/tangocore/go/pkg/diag"
+	"github.com/tangine/tangcore/go/pkg/diag"
 )
 
 // parseCtxRefKo parses a ctx reference at the start of s (after spaces/tabs): the

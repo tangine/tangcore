@@ -1,4 +1,4 @@
-//ff:func feature=tango type=parser control=sequence
+//ff:func feature=tangdown type=parser control=sequence
 //ff:what TestIsHeadingLine — tests isHeadingLine for heading and non-heading branches
 package parser
 
@@ -6,7 +6,7 @@ import "testing"
 
 func TestIsHeadingLine(t *testing.T) {
 	t.Run("True", func(t *testing.T) {
-		if !isHeadingLine("  ## tango:Subject") {
+		if !isHeadingLine("  ## tangdown:Subject") {
 			t.Fatal("expected heading line to be detected")
 		}
 	})

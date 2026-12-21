@@ -1,11 +1,11 @@
-//ff:func feature=tango type=parser control=iteration dimension=1
+//ff:func feature=tangdown type=parser control=iteration dimension=1
 //ff:what TestRenderDoArgValueKo — each value kind incl. objects/arrays, and quote, non-digit number, scalar-on-container, and unknown-kind errors
 package ko
 
 import (
 	"testing"
 
-	"github.com/toulminhq/tangocore/go/pkg/ast"
+	"github.com/tangine/tangcore/go/pkg/ast"
 )
 
 // TestRenderDoArgValueKo checks the renderings of every kind (nested and empty

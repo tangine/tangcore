@@ -1,15 +1,15 @@
-//ff:func feature=tango type=validator control=sequence pattern=error-collection
-//ff:what DiagnosePackage — the package check: a directory's documents read as one TANGO package, with the packages they refer to
+//ff:func feature=tangdown type=validator control=sequence pattern=error-collection
+//ff:what DiagnosePackage — the package check: a directory's documents read as one TANGDOWN package, with the packages they refer to
 package registry
 
-import "github.com/toulminhq/tangocore/go/pkg/diag"
+import "github.com/tangine/tangcore/go/pkg/diag"
 
-// DiagnosePackage checks the TANGO documents of directory dir (.md with a
-// `## tango:` section header, Korean or English, and .geul — a .geul beside
+// DiagnosePackage checks the TANGDOWN documents of directory dir (.md with a
+// `## tangdown:` section header, Korean or English, and .geul — a .geul beside
 // its .md source is the same document and is not read again) as one package,
-// reading every TANGO package their See references reach (a See path that is
-// a directory of TANGO documents relative to the declaring document is a
-// TANGO package, anything else a Go package). It returns, in this order:
+// reading every TANGDOWN package their See references reach (a See path that is
+// a directory of TANGDOWN documents relative to the declaring document is a
+// TANGDOWN package, anything else a Go package). It returns, in this order:
 //
 //   - TGV-032 for a directory that cannot be read (then nothing else);
 //   - the parse diagnostics (TGP) of each document that does not parse, or a
@@ -21,7 +21,7 @@ import "github.com/toulminhq/tangocore/go/pkg/diag"
 //     (duplicateDocDiags), TGV-025 for names of different documents that
 //     become the same package-level Go identifier (identCollisionDiags — gen
 //     generates the package as one Go package);
-//   - per document, TGV-032 for a referenced TANGO package that cannot be read
+//   - per document, TGV-032 for a referenced TANGDOWN package that cannot be read
 //     and the document's own TGV errors and TGL warnings, run knowing every
 //     case of the package and the kind of every reference (memberDiags,
 //     validate.DiagnoseInPackage: TGV-009, TGV-028 included);

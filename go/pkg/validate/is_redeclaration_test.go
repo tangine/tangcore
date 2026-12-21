@@ -1,4 +1,4 @@
-//ff:func feature=tango type=validator control=sequence
+//ff:func feature=tangdown type=validator control=sequence
 //ff:what TestIsRedeclaration — same named owner is a redeclaration; different owners or internal entries are not
 package validate
 

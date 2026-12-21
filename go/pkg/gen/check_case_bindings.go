@@ -1,11 +1,11 @@
-//ff:func feature=tango type=validator control=iteration dimension=2
+//ff:func feature=tangdown type=validator control=iteration dimension=2
 //ff:what checkCaseBindings — guard direct generators that bypass package diagnostics
 package gen
 
 import (
 	"fmt"
 
-	"github.com/toulminhq/tangocore/go/pkg/ast"
+	"github.com/tangine/tangcore/go/pkg/ast"
 )
 
 func checkCaseBindings(docs []*ast.Document) error {

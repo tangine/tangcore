@@ -10,12 +10,12 @@ import (
 	"testing"
 )
 
-var generatedCLI, _ = filepath.Abs("../../../../tango/artifacts/tango")
+var generatedCLI, _ = filepath.Abs("../../../../tangdown/artifacts/tangdown")
 
 func runCLI(t *testing.T, args []string, stdout, stderr io.Writer) int {
 	t.Helper()
 	if _, err := os.Stat(generatedCLI); os.IsNotExist(err) {
-		t.Skip("build tango/artifacts/tango to run CLI integration tests")
+		t.Skip("build tangdown/artifacts/tangdown to run CLI integration tests")
 	}
 	cmd := exec.Command(generatedCLI, args...)
 	cmd.Stdout, cmd.Stderr = stdout, stderr

@@ -4,7 +4,7 @@ package check
 
 import "fmt"
 
-// localeOfKeyword maps a `## tango:` section keyword to its authoring locale:
+// localeOfKeyword maps a `## tangdown:` section keyword to its authoring locale:
 // the seven EN keywords give "en", the seven KO keywords give "ko", and any
 // other keyword is an error (encode cannot pick a codec without a locale).
 func localeOfKeyword(keyword string) (string, error) {
@@ -14,6 +14,6 @@ func localeOfKeyword(keyword string) (string, error) {
 	case "주제", "참조", "정의", "규칙", "사안", "업무", "내부":
 		return "ko", nil
 	default:
-		return "", fmt.Errorf("cannot determine locale: unknown section keyword %q in first `## tango:` header", keyword)
+		return "", fmt.Errorf("cannot determine locale: unknown section keyword %q in first `## tangdown:` header", keyword)
 	}
 }

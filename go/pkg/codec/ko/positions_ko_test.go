@@ -1,4 +1,4 @@
-//ff:func feature=tango type=parser control=iteration dimension=1
+//ff:func feature=tangdown type=parser control=iteration dimension=1
 //ff:what TestPositionsKo — Encode fills every statement position and sub-element span of a KO document with the byte columns of its source
 package ko
 
@@ -6,7 +6,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/toulminhq/tangocore/go/pkg/ast"
+	"github.com/tangine/tangcore/go/pkg/ast"
 )
 
 // TestPositionsKo encodes a Korean document (multi-byte Hangul, nested and
@@ -21,23 +21,23 @@ func TestPositionsKo(t *testing.T) {
 	src := strings.Join([]string{
 		"# 위치",
 		"",
-		"## tango:주제",
+		"## tangdown:주제",
 		"- 이 문서는 `가게` 의 `주문서` 이다",
 		"",
-		"## tango:참조",
+		"## tangdown:참조",
 		"- `은행` 은 `../은행` 에서 참조한다",
 		"- `계산` 은 `app/calc` 에서 참조한다",
 		"",
-		"## tango:정의",
+		"## tangdown:정의",
 		"- `한도` 는 650 을 뜻한다, 타입 `계산`.`금액`",
 		"- `손님` 은 다음을 뜻한다",
 		"  - `이름` 을 가진다, 타입 Text",
 		"- `파일 목록` 은 `JSON list` 을 \"./blocked.json\" 파일에서 읽는다",
 		"",
-		"## tango:규칙",
+		"## tangdown:규칙",
 		"- `신용 충분` 은 `한도` 그리고 {값: 맥락[\"점수\"], 옵션: {깊이: [1, \"가\"]}} 을 기준으로 하는 `계산`.`creditOK` 쓰는 규칙이다",
 		"",
-		"## tango:사안",
+		"## tangdown:사안",
 		"- `주문 가능` 의 경우에",
 		"  1. `손님` 은 필수다",
 		"  2. `신용 충분` 은 일반 규칙이다",
@@ -48,13 +48,13 @@ func TestPositionsKo(t *testing.T) {
 		"  7. `가` 면 `잔고 확인` 배제한다",
 		"  8. `신용 충분` > `잔고 확인` > `가` 순서로 배제한다",
 		"",
-		"## tango:업무",
+		"## tangdown:업무",
 		"- `주문` 을 한다면",
 		"  1. `손님` 은 필수다",
 		"  2. `은행`.`잔고 있음` 이면 한 번만 {목록: [맥락[\"가\"][\"나\"], {키: \"값\"}], 수: 3} 로 `계산`.`합계` 해서 {총액: 맥락[\"합\"][\"총\"]} 에 쓴다",
 		"  3. `계산`.`시작` 한다",
 		"",
-		"## tango:내부",
+		"## tangdown:내부",
 		"- 매 1분마다",
 		"  1. `주문 가능` 이면 `계산`.`틱` 한다",
 		"",

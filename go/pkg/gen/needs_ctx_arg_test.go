@@ -1,4 +1,4 @@
-//ff:func feature=tango type=codegen control=sequence
+//ff:func feature=tangdown type=codegen control=sequence
 //ff:what TestNeedsCtxArg — false without nested ctx refs; true for a nested ctx ref in a provides or an internal do
 
 //go:build ignore
@@ -8,7 +8,7 @@ package gen
 import (
 	"testing"
 
-	"github.com/toulminhq/tangocore/go/pkg/ast"
+	"github.com/tangine/tangcore/go/pkg/ast"
 )
 
 func TestNeedsCtxArg(t *testing.T) {

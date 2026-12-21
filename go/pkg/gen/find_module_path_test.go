@@ -1,4 +1,4 @@
-//ff:func feature=tango type=codegen control=sequence
+//ff:func feature=tangdown type=codegen control=sequence
 //ff:what TestFindModulePath — covers success, missing go.mod, unreadable go.mod, and no module line
 package gen
 

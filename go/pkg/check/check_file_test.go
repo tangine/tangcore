@@ -22,27 +22,27 @@ func TestCheckFile(t *testing.T) {
 	}
 
 	broken := filepath.Join(dir, "broken.md")
-	writeCheckFile(t, broken, "# 깨짐\n\n## tango:주제\n- 이 문서는 `p` 의 `d` 이다\n\n## tango:사안\n이건 항목이 아니다\n")
+	writeCheckFile(t, broken, "# 깨짐\n\n## tangdown:주제\n- 이 문서는 `p` 의 `d` 이다\n\n## tangdown:사안\n이건 항목이 아니다\n")
 	diags, err := checkFile(broken)
 	if err != nil || len(diags) == 0 || !strings.HasPrefix(diags[0].Code, "TGP-") {
 		t.Errorf("broken.md: %v, %v", diags, err)
 	}
 
 	ko := filepath.Join(dir, "ko.md")
-	writeCheckFile(t, ko, "# 결제\n\n## tango:주제\n- 이 문서는 `shop` 의 `pay` 이다\n\n## tango:사안\n- `paid` 의 경우에\n  1. `카드` 는 일반 규칙이다\n")
+	writeCheckFile(t, ko, "# 결제\n\n## tangdown:주제\n- 이 문서는 `shop` 의 `pay` 이다\n\n## tangdown:사안\n- `paid` 의 경우에\n  1. `카드` 는 일반 규칙이다\n")
 	if diags, err := checkFile(ko); err != nil || len(diags) != 0 {
 		t.Errorf("ko.md: %v, %v", diags, err)
 	}
 
 	en := filepath.Join(dir, "en.md")
-	writeCheckFile(t, en, "# Pay\n\n## tango:Subject\n- this document is `pay` of `shop`\n\n## tango:Cases\n- in case of `can pay`\n  1. `has card` is a general rule\n  2. `has card` is a general rule\n")
+	writeCheckFile(t, en, "# Pay\n\n## tangdown:Subject\n- this document is `pay` of `shop`\n\n## tangdown:Cases\n- in case of `can pay`\n  1. `has card` is a general rule\n  2. `has card` is a general rule\n")
 	diags, err = checkFile(en)
 	if err != nil || len(diags) != 1 || diags[0].Code != "TGV-002" || diags[0].Pos.Line != 9 {
 		t.Errorf("en.md: %v, %v", diags, err)
 	}
 
 	reserved := filepath.Join(dir, "pay_test.md")
-	writeCheckFile(t, reserved, "# 결제\n\n## tango:주제\n- 이 문서는 `shop` 의 `pay` 이다\n\n## tango:사안\n- `paid` 의 경우에\n  1. `카드` 는 일반 규칙이다\n")
+	writeCheckFile(t, reserved, "# 결제\n\n## tangdown:주제\n- 이 문서는 `shop` 의 `pay` 이다\n\n## tangdown:사안\n- `paid` 의 경우에\n  1. `카드` 는 일반 규칙이다\n")
 	if diags, err := checkFile(reserved); err != nil || len(diags) != 1 || diags[0].Code != "TGV-038" {
 		t.Errorf("pay_test.md: %v, %v", diags, err)
 	}

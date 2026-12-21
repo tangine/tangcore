@@ -1,8 +1,8 @@
-//ff:func feature=tango type=validator control=sequence
+//ff:func feature=tangdown type=validator control=sequence
 //ff:what checkingEdgeTarget — resolves a node's checking target into a cross-document graph key
 package registry
 
-import "github.com/toulminhq/tangocore/go/pkg/ast"
+import "github.com/tangine/tangcore/go/pkg/ast"
 
 // checkingEdgeTarget returns the "<path>#<case>" graph key a node's checking
 // clause points at, or "" when the node has no checking clause (or an alias

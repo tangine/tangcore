@@ -1,11 +1,11 @@
-//ff:func feature=tango type=util control=iteration dimension=1
+//ff:func feature=tangdown type=util control=iteration dimension=1
 //ff:what TestReadPackets — readPackets classifies BODY records and rejects records outside the profile
 package stream
 
 import (
 	"testing"
 
-	"github.com/geul-org/gogeul/pkg/toulmin"
+	tangine "github.com/geul-org/gogeul/pkg/toulmin"
 
 	"github.com/geul-org/gogeul/pkg/core"
 )
@@ -21,9 +21,9 @@ func TestReadPackets(t *testing.T) {
 		return core.Record{Kind: core.KindEdge, Codec: core.CodecIssuer1Word, Issuer: []core.Word{0}, Format: f}
 	}
 	body := []core.Record{
-		iss(toulmin.FormatSource), iss(toulmin.FormatSection), iss(toulmin.FormatText),
-		{Kind: core.KindEdge, Codec: toulmin.CodecRuleDeclare},
-		{Kind: core.KindEdge, Codec: toulmin.CodecAttacks},
+		iss(tangine.FormatSource), iss(tangine.FormatSection), iss(tangine.FormatText),
+		{Kind: core.KindEdge, Codec: tangine.CodecRuleDeclare},
+		{Kind: core.KindEdge, Codec: tangine.CodecAttacks},
 	}
 	want := []recClass{classSource, classControl, classPayload, classNode, classLink}
 	out, err := readPackets(body)
@@ -35,7 +35,7 @@ func TestReadPackets(t *testing.T) {
 			t.Fatalf("record %d: class %d want %d", i, out[i].Class, want[i])
 		}
 	}
-	for _, bad := range []core.Record{{Kind: core.KindValue}, {Kind: core.KindEdge, Codec: 0x66}, {Kind: core.KindEdge, Codec: toulmin.CodecPredicateDeclare}} {
+	for _, bad := range []core.Record{{Kind: core.KindValue}, {Kind: core.KindEdge, Codec: 0x66}, {Kind: core.KindEdge, Codec: tangine.CodecPredicateDeclare}} {
 		if _, err := readPackets([]core.Record{bad}); err == nil {
 			t.Fatalf("%+v: want error", bad)
 		}

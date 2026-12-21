@@ -5,7 +5,7 @@ package custom
 import (
 	"go/ast"
 
-	"github.com/toulminhq/tangocore/go/internal/check"
+	"github.com/tangine/tangcore/go/internal/check"
 )
 
 // entryKind gives the kind of the Funcs entry keyed name whose Fn is fn.

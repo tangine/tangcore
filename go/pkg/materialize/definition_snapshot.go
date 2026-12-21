@@ -1,4 +1,4 @@
-//ff:type feature=tango type=model
+//ff:type feature=tangdown type=model
 //ff:what DefinitionSnapshot — portable loaded definition values shared by eval and gen
 package materialize
 

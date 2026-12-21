@@ -1,5 +1,5 @@
 //ff:func feature=custom type=test control=sequence
-//ff:what pkgBuilder.contextAsserts — Context·Backing의 Get 값을 한 값으로 단언하면 TSV-016, comma-ok·type switch·다른 값·toulmin 아닌 매개변수는 진단 없음
+//ff:what pkgBuilder.contextAsserts — Context·Backing의 Get 값을 한 값으로 단언하면 TSV-016, comma-ok·type switch·다른 값·tangine 아닌 매개변수는 진단 없음
 package custom
 
 import (
@@ -10,7 +10,7 @@ import (
 
 func TestPkgBuilderContextAsserts(t *testing.T) {
 	src := "package p\n\n" +
-		"import tm \"github.com/toulminhq/toulmin/go/pkg/toulmin\"\n\n" +
+		"import tm \"github.com/tangine/tangine/go/pkg/tangine\"\n\n" +
 		"func a(c tm.Context, s tm.Backing) string { v, _ := c.Get(\"k\"); return v.(string) }\n" + // 5
 		"func b(c tm.Context) string { var v, _ = c.Get(\"k\"); x := v.(*T); return x.n }\n" + // 6
 		"func g(s tm.Backing) any { v, _ := s.Get(\"k\"); return v.(int) }\n" + // 7

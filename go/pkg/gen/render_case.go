@@ -1,4 +1,4 @@
-//ff:func feature=tango type=codegen control=sequence
+//ff:func feature=tangdown type=codegen control=sequence
 //ff:what renderCase — writes one case's graph-builder function and package-level var
 package gen
 
@@ -6,7 +6,7 @@ import (
 	"fmt"
 	"strings"
 
-	"github.com/toulminhq/tangocore/go/pkg/ast"
+	"github.com/tangine/tangcore/go/pkg/ast"
 )
 
 // renderCase writes one case's graph-builder function — node
@@ -25,8 +25,8 @@ func renderCase(w *strings.Builder, gc *genContext, c ast.Case) error {
 	fnName := "new" + goIdentExported(c.Name) + "Graph"
 	varName := goIdent(c.Name) + "Graph"
 	writeCaseDoc(w, c)
-	fmt.Fprintf(w, "func %s() *toulmin.Graph {\n", fnName)
-	fmt.Fprintf(w, "\tg := toulmin.NewGraph(%s)\n", quoteGraphName(c.Name))
+	fmt.Fprintf(w, "func %s() *tangine.Graph {\n", fnName)
+	fmt.Fprintf(w, "\tg := tangine.NewGraph(%s)\n", quoteGraphName(c.Name))
 	nodes := registerCaseNodes(w, gc, c)
 	registerCaseAttacks(w, c, nodes)
 	registerCaseSupersedes(w, c, nodes)
@@ -37,9 +37,9 @@ func renderCase(w *strings.Builder, gc *genContext, c ast.Case) error {
 	fmt.Fprintln(w)
 	fmt.Fprintf(w, "var %s = %s()\n", varName, fnName)
 	if c.AllowCycles != nil || c.Alpha != 0 || c.N != 0 || c.AlphaRef != nil || c.NRef != nil {
-		fmt.Fprintf(w, "func init() { tangoCaseOptions[%s] = toulmin.EvalOption{", varName)
+		fmt.Fprintf(w, "func init() { tangdownCaseOptions[%s] = tangine.EvalOption{", varName)
 		if c.AllowCycles != nil {
-			w.WriteString("Method:toulmin.Recursive,")
+			w.WriteString("Method:tangine.Recursive,")
 		}
 		if c.Alpha != 0 {
 			fmt.Fprintf(w, "Alpha:%g,", c.Alpha)
@@ -50,7 +50,7 @@ func renderCase(w *strings.Builder, gc *genContext, c ast.Case) error {
 		w.WriteString("} }\n")
 	}
 	if c.AlphaRef != nil || c.NRef != nil {
-		fmt.Fprintf(w, "func init(){ tangoCaseInputs[%s] = []toulmin.InSpec{", varName)
+		fmt.Fprintf(w, "func init(){ tangdownCaseInputs[%s] = []tangine.InSpec{", varName)
 		for i, ref := range []*ast.DoArg{c.AlphaRef, c.NRef} {
 			if ref != nil {
 				fmt.Fprintf(w, "{Name:%q,Path:%s},", []string{"Alpha", "N"}[i], doSpecPath(ref.Value, ref.Sub))
@@ -59,7 +59,7 @@ func renderCase(w *strings.Builder, gc *genContext, c ast.Case) error {
 		w.WriteString("} }\n")
 	}
 	if caseHasLevel(c) {
-		fmt.Fprintf(w, "func init() { tangoTracedCases[%s] = true }\n", varName)
+		fmt.Fprintf(w, "func init() { tangdownTracedCases[%s] = true }\n", varName)
 	}
 	fmt.Fprintln(w)
 	return nil

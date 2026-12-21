@@ -1,4 +1,4 @@
-//ff:func feature=tango type=codegen control=sequence
+//ff:func feature=tangdown type=codegen control=sequence
 //ff:what goImportName — the Go import name of a See alias (`<name>pkg` when it would be a Go keyword or predeclared identifier)
 package gen
 

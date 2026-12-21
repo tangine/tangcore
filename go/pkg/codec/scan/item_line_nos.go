@@ -1,4 +1,4 @@
-//ff:func feature=tango type=parser control=iteration dimension=1 pattern=recursive
+//ff:func feature=tangdown type=parser control=iteration dimension=1 pattern=recursive
 //ff:what itemLineNos — collect the line numbers of every item in a tree into a set
 package scan
 

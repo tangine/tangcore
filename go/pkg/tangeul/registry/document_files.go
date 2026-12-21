@@ -1,10 +1,10 @@
-//ff:func feature=tango type=util control=iteration dimension=1
-//ff:what documentFiles — the TANGO document file names of a directory, sorted, an encoded .geul beside its .md dropped
+//ff:func feature=tangdown type=util control=iteration dimension=1
+//ff:what documentFiles — the TANGDOWN document file names of a directory, sorted, an encoded .geul beside its .md dropped
 package registry
 
 import "os"
 
-// documentFiles lists the TANGO documents of directory dir (isDocumentFile)
+// documentFiles lists the TANGDOWN documents of directory dir (isDocumentFile)
 // by file name in sorted order, without the .geul encodings of listed .md
 // sources (dropEncoded). The error is the directory's or a .md file's read
 // error.

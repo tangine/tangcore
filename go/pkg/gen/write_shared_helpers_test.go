@@ -1,5 +1,5 @@
-//ff:func feature=tango type=codegen control=sequence
-//ff:what TestWriteSharedHelpers — tangoCaseVerdict only with NeedsCaseHelper
+//ff:func feature=tangdown type=codegen control=sequence
+//ff:what TestWriteSharedHelpers — tangdownCaseVerdict only with NeedsCaseHelper
 package gen
 
 import (
@@ -9,13 +9,13 @@ import (
 
 func TestWriteSharedHelpers(t *testing.T) {
 	var w strings.Builder
-	writeSharedHelpers(&w, genFlags{NeedsTango: true, NeedsTime: true})
+	writeSharedHelpers(&w, genFlags{NeedsTangdown: true, NeedsTime: true})
 	if got := w.String(); got != "" {
 		t.Errorf("no helper: %q", got)
 	}
 	w.Reset()
 	writeSharedHelpers(&w, genFlags{NeedsCaseHelper: true})
-	if got := w.String(); !strings.HasPrefix(got, "func tangoCaseVerdict(") {
+	if got := w.String(); !strings.HasPrefix(got, "func tangdownCaseVerdict(") {
 		t.Errorf("case helper: %q", got)
 	}
 }

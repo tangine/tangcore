@@ -1,4 +1,4 @@
-//ff:func feature=tango type=parser control=iteration dimension=1
+//ff:func feature=tangdown type=parser control=iteration dimension=1
 //ff:what TestTakeQuotedKo — leading spaces, empty and Hangul keys, and the missing/unterminated-quote failures
 package ko
 

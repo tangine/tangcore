@@ -1,5 +1,5 @@
 //ff:type feature=custom type=model
-//ff:what target — 검사 대상의 갈래: specs/internal 배치 규칙을 쓰는지, tangostd 모듈(std)인지, 모듈 경로와 그 안의 상대 경로
+//ff:what target — 검사 대상의 갈래: specs/internal 배치 규칙을 쓰는지, tangstd 모듈(std)인지, 모듈 경로와 그 안의 상대 경로
 package custom
 
 // target is what ParseDir learned about its PATH before reading it.

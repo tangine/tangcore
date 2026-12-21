@@ -1,8 +1,8 @@
-//ff:func feature=tango type=parser control=sequence
+//ff:func feature=tangdown type=parser control=sequence
 //ff:what parseDefinitionItem — parse a definition (parseDefinitionForm) and give it its statement position and name span
 package parser
 
-import "github.com/toulminhq/tangocore/go/pkg/ast"
+import "github.com/tangine/tangcore/go/pkg/ast"
 
 // parseDefinitionItem parses one definition entry (parseDefinitionForm) and,
 // when it parses, sets its statement position (stmtPos) and the span of its

@@ -1,4 +1,4 @@
-//ff:func feature=tango type=parser control=iteration dimension=1
+//ff:func feature=tangdown type=parser control=iteration dimension=1
 //ff:what TestParseMarker — tests parseMarker for unordered/ordered markers, malformed input, and numeric overflow
 package scan
 

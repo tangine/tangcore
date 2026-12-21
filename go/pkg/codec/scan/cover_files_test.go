@@ -1,4 +1,4 @@
-//ff:func feature=tango type=parser control=iteration dimension=1
+//ff:func feature=tangdown type=parser control=iteration dimension=1
 //ff:what TestScanFilesCover — tests full line tiling and lossless section partition over the real corpus
 package scan
 

@@ -1,4 +1,4 @@
-//ff:func feature=tango type=parser control=iteration dimension=1
+//ff:func feature=tangdown type=parser control=iteration dimension=1
 //ff:what TestIndentWidth — tests indentWidth for spaces, tabs, mixed runs, non-whitespace, and empty input
 package scan
 

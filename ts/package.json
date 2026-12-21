@@ -1,10 +1,10 @@
 {
-  "name": "tango",
+  "name": "tangdown",
   "version": "0.10.0",
-  "description": "tango check custom for TypeScript: checks rule and do host functions against the toulmin function contract",
+  "description": "tangdown check custom for TypeScript: checks rule and do host functions against the tangine function contract",
   "type": "module",
   "bin": {
-    "tango": "dist/bin.js"
+    "tangdown": "dist/bin.js"
   },
   "files": [
     "dist"
@@ -14,7 +14,7 @@
     "test": "vitest run"
   },
   "dependencies": {
-    "toulmin": "file:../../toulmin/ts",
+    "tangine": "file:../../tangine/ts",
     "typescript": "^5.8"
   },
   "devDependencies": {

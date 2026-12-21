@@ -1,4 +1,4 @@
-//ff:type feature=tango type=model
+//ff:type feature=tangdown type=model
 //ff:what patKo — a compiled node of a KO sentence-form pattern (compilePatternKo)
 package ko
 

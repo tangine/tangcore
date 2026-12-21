@@ -1,4 +1,4 @@
-//ff:func feature=tango type=parser control=iteration dimension=1
+//ff:func feature=tangdown type=parser control=iteration dimension=1
 //ff:what TestFirstBadName — finds the first ill-formed name, skipping quoted strings and stopping at an unclosed backtick
 package parser
 

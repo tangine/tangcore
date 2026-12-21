@@ -1,5 +1,5 @@
-//ff:func feature=tango type=util control=sequence
-//ff:what TestGoMod — GoMod pins toulmin's and tangostd's versions, replaces tango with the checkout and carries local toulmin and tangostd replaces
+//ff:func feature=tangdown type=util control=sequence
+//ff:what TestGoMod — GoMod pins tangine's and tangstd's versions, replaces tangdown with the checkout and carries local tangine and tangstd replaces
 package demomod
 
 import (
@@ -8,14 +8,14 @@ import (
 	"strings"
 	"testing"
 
-	// Keeps the tangostd require in go.mod (go mod tidy drops it otherwise):
-	// GoMod pins generated demo modules to the tangostd version required here.
-	_ "github.com/toulminhq/tangostd/go/expression"
+	// Keeps the tangstd require in go.mod (go mod tidy drops it otherwise):
+	// GoMod pins generated demo modules to the tangstd version required here.
+	_ "github.com/tangine/tangstd/go/expression"
 )
 
-// TestGoMod checks the rendered go.mod with and without local toulmin and
-// tangostd replaces in the checkout, and the errors for a missing go.mod and a
-// go.mod that does not require toulmin or tangostd.
+// TestGoMod checks the rendered go.mod with and without local tangine and
+// tangstd replaces in the checkout, and the errors for a missing go.mod and a
+// go.mod that does not require tangine or tangstd.
 func TestGoMod(t *testing.T) {
 	root := t.TempDir()
 	if _, err := GoMod("m", root); err == nil {
@@ -28,20 +28,20 @@ func TestGoMod(t *testing.T) {
 	}
 	write("module x\n")
 	if _, err := GoMod("m", root); err == nil {
-		t.Fatal("no toulmin require: expected error")
+		t.Fatal("no tangine require: expected error")
 	}
-	write("module x\n\nrequire " + toulminModule + " v0.9.1\n")
+	write("module x\n\nrequire " + tangineModule + " v0.9.1\n")
 	if _, err := GoMod("m", root); err == nil {
-		t.Fatal("no tangostd require: expected error")
+		t.Fatal("no tangstd require: expected error")
 	}
-	reqs := "module x\n\nrequire " + toulminModule + " v0.9.1\nrequire " + tangostdModule + " v0.1.0\n"
+	reqs := "module x\n\nrequire " + tangineModule + " v0.9.1\nrequire " + tangstdModule + " v0.1.0\n"
 	write(reqs)
 	got, err := GoMod("m", root)
-	if err != nil || !strings.Contains(got, toulminModule+" v0.9.1") || !strings.Contains(got, tangostdModule+" v0.1.0") || !strings.Contains(got, "replace "+tangoModule+" => "+root) || strings.Contains(got, "replace "+toulminModule) || strings.Contains(got, "replace "+tangostdModule) {
+	if err != nil || !strings.Contains(got, tangineModule+" v0.9.1") || !strings.Contains(got, tangstdModule+" v0.1.0") || !strings.Contains(got, "replace "+tangdownModule+" => "+root) || strings.Contains(got, "replace "+tangineModule) || strings.Contains(got, "replace "+tangstdModule) {
 		t.Fatalf("plain = %q, %v", got, err)
 	}
-	write(reqs + "\nreplace " + toulminModule + " => /abs/t\nreplace " + tangostdModule + " => /abs/s\n")
-	if got, err := GoMod("m", root); err != nil || !strings.HasSuffix(got, "replace "+toulminModule+" => /abs/t\nreplace "+tangostdModule+" => /abs/s\n") {
+	write(reqs + "\nreplace " + tangineModule + " => /abs/t\nreplace " + tangstdModule + " => /abs/s\n")
+	if got, err := GoMod("m", root); err != nil || !strings.HasSuffix(got, "replace "+tangineModule+" => /abs/t\nreplace "+tangstdModule+" => /abs/s\n") {
 		t.Fatalf("with replace = %q, %v", got, err)
 	}
 }

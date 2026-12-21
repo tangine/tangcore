@@ -1,11 +1,11 @@
-//ff:func feature=tango type=parser control=iteration dimension=1
+//ff:func feature=tangdown type=parser control=iteration dimension=1
 //ff:what mergeProseKo — fill the gaps between sorted anchor blocks with verbatim ProseBlocks
 package ko
 
 import (
 	"sort"
 
-	"github.com/toulminhq/tangocore/go/pkg/tangeul/doc"
+	"github.com/tangine/tangcore/go/pkg/tangeul/doc"
 )
 
 // mergeProseKo assembles the final stream-order tiling: it sorts the anchor blocks

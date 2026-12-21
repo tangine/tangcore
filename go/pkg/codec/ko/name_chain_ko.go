@@ -1,4 +1,4 @@
-//ff:func feature=tango type=parser control=iteration dimension=1
+//ff:func feature=tangdown type=parser control=iteration dimension=1
 //ff:what nameChainKo — read a backtick name or a dot-joined chain of them (`a`.`b`) at the start of s
 package ko
 

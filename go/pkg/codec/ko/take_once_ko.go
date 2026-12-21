@@ -1,4 +1,4 @@
-//ff:func feature=tango type=parser control=iteration dimension=1
+//ff:func feature=tangdown type=parser control=iteration dimension=1
 //ff:what takeOnceKo — consume a leading 한 번만 (or the attached 한번만) of a do statement
 package ko
 

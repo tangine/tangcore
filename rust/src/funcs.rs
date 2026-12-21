@@ -41,16 +41,16 @@ const VALUE_RESULTS: &[&str] = &[
     "Result<Rc<dynAny>,Box<dynError>>",
 ];
 
-/// Path prefixes that name the same std and toulmin types (toulmin's
+/// Path prefixes that name the same std and tangine types (tangine's
 /// `Registry::check` strips std::rc::, std::any::, std::error:: and
-/// toulmin::; core and alloc name the same items).
+/// tangine::; core and alloc name the same items).
 static TYPE_PREFIX: LazyLock<Regex> = LazyLock::new(|| {
-    Regex::new(r"(?:::)?(?:(?:std|core|alloc)::(?:rc|any|error|boxed|option|result)|toulmin)::")
+    Regex::new(r"(?:::)?(?:(?:std|core|alloc)::(?:rc|any|error|boxed|option|result)|tangine)::")
         .expect("valid regex")
 });
 
-/// The type as compact text without spaces or std/toulmin prefixes, as
-/// toulmin's `Registry::check` compares signatures.
+/// The type as compact text without spaces or std/tangine prefixes, as
+/// tangine's `Registry::check` compares signatures.
 pub fn norm_type(ty: &syn::Type) -> String {
     let s: String = ty
         .to_token_stream()
@@ -60,7 +60,7 @@ pub fn norm_type(ty: &syn::Type) -> String {
     TYPE_PREFIX.replace_all(&s, "").to_string()
 }
 
-/// The kind of a top-level function from its signature, as toulmin's
+/// The kind of a top-level function from its signature, as tangine's
 /// `Func::Rule` (`RuleFn`, or the older bool form) and `Func::Do`
 /// (`DoFn`) take it. Otherwise None and why, to follow "func NAME".
 pub fn host_shape(sig: &syn::Signature) -> (Option<Kind>, String) {
@@ -108,7 +108,7 @@ pub fn host_shape(sig: &syn::Signature) -> (Option<Kind>, String) {
     }
 }
 
-/// toulmin's `snake_case` (pub(crate) there): the function name of a
+/// tangine's `snake_case` (pub(crate) there): the function name of a
 /// registry key. IsCEOOverride → is_ceo_override, JSONStatus → json_status.
 pub fn snake_case(s: &str) -> String {
     let cs: Vec<char> = s.chars().collect();
@@ -234,7 +234,7 @@ impl<'a> Builder<'a> {
     }
 
     /// Records a public name of the folder; a name seen before is TSV-006
-    /// at the later one (toulmin matches FUNCS keys by name across the
+    /// at the later one (tangine matches FUNCS keys by name across the
     /// folder's files).
     fn declare(&mut self, name: &str, at: (usize, usize, usize)) {
         if let Some(&(ffi, fl, fc)) = self.names.get(name) {
@@ -336,7 +336,7 @@ impl<'a> Builder<'a> {
         if let Some(why) = self.entry_problem(name, func, declared.as_ref()) {
             self.diag(at, codes::FUNCS_ENTRY, format!("FUNCS entry {name} {why}"));
         }
-        let bad = match toulmin::parse_usage(usage) {
+        let bad = match tangine::parse_usage(usage) {
             Err(e) => Some(e.to_string()),
             Ok(u)
                 if declared.as_ref().is_some_and(|d| d.0 == Kind::Rule)
@@ -411,7 +411,7 @@ impl<'a> Builder<'a> {
             self.diag(
                 at,
                 codes::UNREGISTERED,
-                format!("public {} function {n} is not in FUNCS of {}; TANGO calls only the functions registered there", kind.as_str(), self.path),
+                format!("public {} function {n} is not in FUNCS of {}; TANGDOWN calls only the functions registered there", kind.as_str(), self.path),
             );
         }
     }
@@ -456,7 +456,7 @@ fn path_idents(e: &Expr) -> Option<Vec<String>> {
 }
 
 /// Whether idents end with want, the rest being an allowed prefix (none,
-/// or toulmin/std/core/alloc paths).
+/// or tangine/std/core/alloc paths).
 fn ends_with(idents: &[String], want: &[&str]) -> bool {
     idents.len() >= want.len()
         && idents[idents.len() - want.len()..]
@@ -465,7 +465,7 @@ fn ends_with(idents: &[String], want: &[&str]) -> bool {
             .all(|(a, b)| a == b)
         && {
             let prefix = &idents[..idents.len() - want.len()];
-            prefix.is_empty() || matches!(prefix[0].as_str(), "toulmin" | "std" | "core" | "alloc")
+            prefix.is_empty() || matches!(prefix[0].as_str(), "tangine" | "std" | "core" | "alloc")
         }
 }
 
@@ -579,7 +579,7 @@ fn func_variant(e: &Expr) -> Option<(Kind, String)> {
 }
 
 /// Extract the same literal registry as check custom, for generator call validation.
-pub(crate) fn signatures(src: &str) -> Result<HashMap<String, (Kind, toulmin::Usage)>, String> {
+pub(crate) fn signatures(src: &str) -> Result<HashMap<String, (Kind, tangine::Usage)>, String> {
     let file = syn::parse_file(src).map_err(|e| e.to_string())?;
     let entries = file
         .items
@@ -600,7 +600,7 @@ pub(crate) fn signatures(src: &str) -> Result<HashMap<String, (Kind, toulmin::Us
         let name = str_lit(&tuple.elems[0]).ok_or("invalid function name")?;
         let (func, usage) = read_entry(&tuple.elems[1])?;
         let (kind, _) = func.and_then(func_variant).ok_or("invalid function kind")?;
-        let usage = toulmin::parse_usage(&usage).map_err(|e| e.to_string())?;
+        let usage = tangine::parse_usage(&usage).map_err(|e| e.to_string())?;
         if result.insert(name.clone(), (kind, usage)).is_some() {
             return Err(format!("duplicate FUNCS entry {name}"));
         }
@@ -619,7 +619,7 @@ mod tests {
     }
 
     #[test]
-    fn snake_case_matches_toulmin() {
+    fn snake_case_matches_tangine() {
         for (k, want) in [
             ("IsCEOOverride", "is_ceo_override"),
             ("JSONStatus", "json_status"),
@@ -635,7 +635,7 @@ mod tests {
     fn host_shapes() {
         let rule = "pub fn r(ctx: &dyn Context, specs: &[Rc<dyn Spec>]) -> Result<(f64, Option<Rc<dyn Any>>), Box<dyn Error>>";
         assert_eq!(host_shape(&sig(rule)).0, Some(Kind::Rule));
-        let full = "pub fn r(_: &dyn toulmin::Context, _: &[std::rc::Rc<dyn toulmin::Spec>]) -> Result<(bool, Option<::std::rc::Rc<dyn std::any::Any>>), Box<dyn std::error::Error>>";
+        let full = "pub fn r(_: &dyn tangine::Context, _: &[std::rc::Rc<dyn tangine::Spec>]) -> Result<(bool, Option<::std::rc::Rc<dyn std::any::Any>>), Box<dyn std::error::Error>>";
         assert_eq!(host_shape(&sig(full)).0, Some(Kind::Rule));
         let d = "pub fn d(ctx: &dyn Context, specs: &[Rc<dyn Spec>]) -> Result<(), Box<dyn Error>>";
         assert_eq!(host_shape(&sig(d)).0, Some(Kind::Do));

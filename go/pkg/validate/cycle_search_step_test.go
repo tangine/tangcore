@@ -1,4 +1,4 @@
-//ff:func feature=tango type=validator control=sequence
+//ff:func feature=tangdown type=validator control=sequence
 //ff:what TestCycleSearchStep — step descends into unvisited, records on-path, skips finished names
 package validate
 

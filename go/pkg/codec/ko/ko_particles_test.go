@@ -1,4 +1,4 @@
-//ff:func feature=tango type=parser control=sequence
+//ff:func feature=tangdown type=parser control=sequence
 //ff:what TestKoParticles — both allomorphs of each ignore pair are present and non-particles are absent
 package ko
 

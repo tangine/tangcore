@@ -1,4 +1,4 @@
-//ff:func feature=tango type=util control=sequence
+//ff:func feature=tangdown type=util control=sequence
 //ff:what validTime — reports whether v is a string in HH:MM:SS or HH:MM format
 package types
 

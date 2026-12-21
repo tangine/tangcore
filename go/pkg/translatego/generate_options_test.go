@@ -1,5 +1,5 @@
-//ff:func feature=tango type=codegen control=sequence
-//ff:what TestGenerateOptions — each document gets the loaders and the registry's TANGO-package imports; an unresolvable import path is an error
+//ff:func feature=tangdown type=codegen control=sequence
+//ff:what TestGenerateOptions — each document gets the loaders and the registry's TANGDOWN-package imports; an unresolvable import path is an error
 package translatego
 
 import (
@@ -7,7 +7,7 @@ import (
 	"reflect"
 	"testing"
 
-	"github.com/toulminhq/tangocore/go/pkg/tangeul/registry"
+	"github.com/tangine/tangcore/go/pkg/tangeul/registry"
 )
 
 func TestGenerateOptions(t *testing.T) {

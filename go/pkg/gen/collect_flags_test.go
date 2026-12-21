@@ -1,11 +1,11 @@
-//ff:func feature=tango type=codegen control=sequence
+//ff:func feature=tangdown type=codegen control=sequence
 //ff:what TestCollectFlags — tests collectFlags aggregates the document flag scans
 package gen
 
 import (
 	"testing"
 
-	"github.com/toulminhq/tangocore/go/pkg/ast"
+	"github.com/tangine/tangcore/go/pkg/ast"
 )
 
 func TestCollectFlags(t *testing.T) {
@@ -20,7 +20,7 @@ func TestCollectFlags(t *testing.T) {
 		doc := &ast.Document{Provides: []ast.Endpoint{{Execs: []ast.Exec{{Kind: ast.DoExec,
 			Args: []ast.DoArg{{Name: "o", Kind: ast.ObjectArg, Items: []ast.DoArg{{Name: "k", Kind: ast.CtxArg, Value: "k"}}}}}}}}}
 		if flags := collectFlags(doc); flags != (genFlags{}) {
-			t.Errorf("expected no flags (toulmin.CtxRef needs no helper), got %+v", flags)
+			t.Errorf("expected no flags (tangine.CtxRef needs no helper), got %+v", flags)
 		}
 	})
 

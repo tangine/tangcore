@@ -1,11 +1,11 @@
-//ff:func feature=tango type=validator control=sequence
+//ff:func feature=tangdown type=validator control=sequence
 //ff:what TestCheckEndpointCaseRefs — tests checkEndpointCaseRefs for no endpoints, missing/unconditional do conditions and ignored legacy run/check via subtests
 package validate
 
 import (
 	"testing"
 
-	"github.com/toulminhq/tangocore/go/pkg/ast"
+	"github.com/tangine/tangcore/go/pkg/ast"
 )
 
 func TestCheckEndpointCaseRefs(t *testing.T) {

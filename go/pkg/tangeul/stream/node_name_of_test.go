@@ -1,4 +1,4 @@
-//ff:func feature=tango type=util control=sequence
+//ff:func feature=tangdown type=util control=sequence
 //ff:what TestNodeNameOf — a declared Edge Id resolves, an undeclared one is an error
 package stream
 

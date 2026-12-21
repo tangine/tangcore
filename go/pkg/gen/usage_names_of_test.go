@@ -1,4 +1,4 @@
-//ff:func feature=tango type=analyzer control=iteration dimension=1
+//ff:func feature=tangdown type=analyzer control=iteration dimension=1
 //ff:what TestUsageNamesOf — non-literal Usage, readable literal concatenation, literal outside the subset
 package gen
 

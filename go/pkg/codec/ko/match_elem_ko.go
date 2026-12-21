@@ -1,4 +1,4 @@
-//ff:func feature=tango type=parser control=iteration dimension=1
+//ff:func feature=tangdown type=parser control=iteration dimension=1
 //ff:what matchElemKo — match one pattern element at toks[i], returning the tokens it spans
 package ko
 

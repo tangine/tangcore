@@ -1,11 +1,11 @@
-//ff:func feature=tango type=util control=sequence
+//ff:func feature=tangdown type=util control=sequence
 //ff:what docPackets — test helper: the classified BODY records and reader state of an encoded document
 package stream
 
 import (
 	"testing"
 
-	"github.com/geul-org/gogeul/pkg/toulmin"
+	tangine "github.com/geul-org/gogeul/pkg/toulmin"
 
 	"github.com/geul-org/gogeul/pkg/core"
 )
@@ -34,5 +34,5 @@ func docPackets(t *testing.T, b []byte) (*dec, []rawPacket) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	return newDec(toulmin.Wire{Span: sw}), packets
+	return newDec(tangine.Wire{Span: sw}), packets
 }

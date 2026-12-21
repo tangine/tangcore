@@ -2,13 +2,13 @@ from io import StringIO
 import runpy
 import pytest
 
-from tango.cli import main
-from toulmin import MapContext
+from tangdown.cli import main
+from tangine import MapContext
 
-EN = """## tango:Subject
+EN = """## tangdown:Subject
 - this document is `Filter` of `demo`
 
-## tango:Cases
+## tangdown:Cases
 - in case of `good`
   1. `positive` is a general rule
 - in case of `bad`
@@ -18,7 +18,7 @@ EN = """## tango:Subject
   2. `deny` is an except rule checking `bad` for any `x` in ctx["xs"]
   3. don't `pass` when `deny`
 
-## tango:Provides
+## tangdown:Provides
 - provides `inspect`
   1. `xs` is required
   2. for each `x` in ctx["xs"]
@@ -27,10 +27,10 @@ EN = """## tango:Subject
       1. do `save` once with {item: [ctx["tmp"], ctx["y"]]} when `good`
 """
 
-KO = """## tango:주제
+KO = """## tangdown:주제
 - 이 문서는 `demo` 의 `Filter` 이다
 
-## tango:사안
+## tangdown:사안
 - `good` 의 경우에
   1. `positive` 는 일반 규칙이다
 - `bad` 의 경우에
@@ -40,7 +40,7 @@ KO = """## tango:주제
   2. `deny` 는 맥락["xs"] 의 `x` 중 하나라도 `bad` 판정 쓰는 예외 규칙이다
   3. `deny` 면 `pass` 무효다
 
-## tango:업무
+## tangdown:업무
 - `inspect` 를 한다면
   1. `xs` 는 필수다
   2. 맥락["xs"] 의 각 `x` 에 대하여
@@ -51,14 +51,14 @@ KO = """## tango:주제
 
 
 def generate(tmp_path, src, expected=0):
-    path = tmp_path / "app.tango.md"
+    path = tmp_path / "app.tangdown.md"
     path.write_text(src)
     err = StringIO()
     assert (
         main(["gen", str(path), "-t", "py", "-o", str(tmp_path)], StringIO(), err)
         == expected
     ), err.getvalue()
-    generated = tmp_path / "demo_tango.py"
+    generated = tmp_path / "demo_tangdown.py"
     if expected:
         assert not generated.exists()
         return
@@ -96,10 +96,10 @@ def test_nested(tmp_path, src):
         EN.replace("checking `bad`", "checking `other`"),
         EN.replace("2. for each", "3. for each"),
         EN.replace("2. for each", "2. for some"),
-        EN.split("## tango:Provides")[0]
+        EN.split("## tangdown:Provides")[0]
         + '  4. for each `x` in ctx["xs"]\n    1. do `save`',
         EN.replace(
-            "## tango:Provides\n- provides `inspect`", "## tango:Internal\n- on inspect"
+            "## tangdown:Provides\n- provides `inspect`", "## tangdown:Internal\n- on inspect"
         ),
     ],
 )
@@ -133,12 +133,12 @@ def test_fractional_quantifier_and_failure(tmp_path):
 
 
 def test_internal_and_certainty(tmp_path, monkeypatch):
-    doc = """## tango:Subject
+    doc = """## tangdown:Subject
 - this document is `clock` of `demo`
-## tango:Cases
+## tangdown:Cases
 - in case of `stop`
   1. `ready` is a general rule
-## tango:Internal
+## tangdown:Internal
 - on start
   1. do `record` once when `stop` if at least 75% certain
 - every 1s until `stop`
@@ -163,24 +163,24 @@ def test_internal_and_certainty(tmp_path, monkeypatch):
 
 
 def test_package_and_typed_definition(tmp_path):
-    (tmp_path / "a.tango.md").write_text("""## tango:Subject
+    (tmp_path / "a.tangdown.md").write_text("""## tangdown:Subject
 - this document is `first` of `demo`
-## tango:Definitions
+## tangdown:Definitions
 - `roles` means ["buyer", "seller"]
-## tango:Rules
+## tangdown:Rules
 - `valid role` uses `matches` with `roles`
-## tango:Cases
+## tangdown:Cases
 - in case of `allowed`
   1. `valid role` is a general rule
 """)
-    (tmp_path / "b.tango.md").write_text("""## tango:Subject
+    (tmp_path / "b.tangdown.md").write_text("""## tangdown:Subject
 - this document is `second` of `demo`
-## tango:Cases
+## tangdown:Cases
 - in case of `gate`
   1. `pass` is a general rule checking `allowed` for all `role` in ctx["roles"]
 """)
     assert main(["gen", str(tmp_path), "-o", str(tmp_path)]) == 0
-    program = runpy.run_path(str(tmp_path / "demo_tango.py"))["Program"]
+    program = runpy.run_path(str(tmp_path / "demo_tangdown.py"))["Program"]
     p = program({"matches": lambda c, b: (c.get("role") in b[0].string_list(), None)})
     c = MapContext()
     c.set("roles", ["buyer", "seller"])
@@ -248,9 +248,10 @@ def test_case_properties(tmp_path, source):
         return .4, None
 
     p = generate(tmp_path, source)(locals())
-    x, y = .9, .7
+    x, y = .8, .4
     for _ in range(100):
-        x, y = .9 / (1 + y*y/1.5), .7 / (1 + x*x/1.5)
+        y = max(0, y)
+        x, y = (1.5*.8 - y*y) / (1.5 + y*y), (1.5*.4 - x*x) / (1.5 + x*x)
     verdict, evidence = p.checking_advance(MapContext())
     assert verdict == pytest.approx(2 / (1 + x*x/1.5) - 1, abs=1e-11)
     assert evidence == "road"
@@ -285,8 +286,8 @@ def test_acyclic_options_are_local(tmp_path):
 
     p = generate(tmp_path, source)({"free": free, "obstacle": obstacle})
     ctx = MapContext()
-    assert p.checking_advance(ctx)[0] == pytest.approx(2 / (1 + .81/1.5) - 1)
-    assert p.checking_plain(ctx)[0] == pytest.approx(2 / 1.9 - 1)
+    assert p.checking_advance(ctx)[0] == pytest.approx(2 / (1 + .64/1.5) - 1)
+    assert p.checking_plain(ctx)[0] == pytest.approx(2 / 1.8 - 1)
 
 @pytest.mark.parametrize("source", [MOTION, MOTION_KO])
 def test_context_case_properties(tmp_path, source):
@@ -302,9 +303,9 @@ def test_context_case_properties(tmp_path, source):
     ctx.set("tune", {"alpha": 1.5})
     for n in [1, 2, 1]:
         ctx.set("n", n)
-        x, y = .9, .7
+        x, y = .8, .4
         for _ in range(100):
-            x,y = .9/(1+y**n/1.5), .7/(1+x**n/1.5)
+            x,y = (1.5*.8 - max(0,y)**n)/(1.5 + max(0,y)**n), (1.5*.4 - max(0,x)**n)/(1.5 + max(0,x)**n)
         assert obj.checking_advance(ctx)[0] == pytest.approx(2/(1+x**n/1.5)-1)
     for bad in [0, -1, True, "2", float("nan"), float("inf")]:
         ctx.set("n", bad)

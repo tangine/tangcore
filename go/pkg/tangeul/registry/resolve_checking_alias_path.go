@@ -1,4 +1,4 @@
-//ff:func feature=tango type=util control=sequence
+//ff:func feature=tangdown type=util control=sequence
 //ff:what resolveCheckingAliasPath — resolves a checking-alias's See.Package into an absolute .geul path
 package registry
 

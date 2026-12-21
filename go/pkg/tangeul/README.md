@@ -1,6 +1,6 @@
 # tangeul
 
-TANGEUL은 `tango` 도구의 **바이너리 단일 진실 공급원(SSOT)**입니다. 마크다운(`.md`)을 언어에 독립적인 작은 `.geul` 파일로 변환합니다.
+TANGEUL은 `tangdown` 도구의 **바이너리 단일 진실 공급원(SSOT)**입니다. 마크다운(`.md`)을 언어에 독립적인 작은 `.geul` 파일로 변환합니다.
 TOULMIN 코덱([문법](https://geul.org/grammar/toulmin/))을 따르는 GEUL DOC(t002) 하나가 들어갑니다. `ast`, `effects`, `gen`은 스트림을 처리하고 디코더는 이를 텍스트로 복원합니다. 이 경로에서는 `.md`를 언어별 코덱으로 읽고 씁니다.
 `check`는 스트림 외에 `.md`나 문서 디렉터리도 검사합니다(MANUAL.md의 Commands 절).
 
@@ -9,7 +9,7 @@ TOULMIN 코덱([문법](https://geul.org/grammar/toulmin/))을 따르는 GEUL DO
                       ├──> .geul (SSOT) ───────┤
  KO .md ──[KO codec]──┘          │             └──[mode 2]── EN/KO normalized rendering
                                  ▼
-                     tango loader: Load → doc.Doc{ AST, Source, Blocks }
+                     tangdown loader: Load → doc.Doc{ AST, Source, Blocks }
                                  │
                   ┌──────────────┼──────────────┐
                   ▼              ▼              ▼
@@ -69,7 +69,7 @@ END
 | `tangeul` | `Load`·`Save`로 `.geul`과 `doc.Doc`을 변환하고 `EqualIgnoringLine`으로 AST 비교 |
 | `github.com/geul-org/gogeul/pkg/core` | 외부 GEUL t002 코어. TAG WORD·Length·ISSUER 레코드, DOC 결합과 분리, UTF-8·정수·소수 값, 폭을 선언한 ID |
 | `github.com/geul-org/gogeul/pkg/toulmin` | 외부 TOULMIN 코덱. 코드표, 형식 번호 대응, VFix/Gate/Span과 NODE/LINK/control/TEXT/SOURCE 레코드 |
-| `tangeul/codebook` | tango AST와 TOULMIN 코드의 역할, 수준, 확신도 연산자, 필드 타입, 실행 종류 대응 |
+| `tangeul/codebook` | tangdown AST와 TOULMIN 코드의 역할, 수준, 확신도 연산자, 필드 타입, 실행 종류 대응 |
 | `tangeul/stream` | Doc과 GEUL DOC 간 직렬화, HEAD, Writer/Reader, Edge Id 발급·해석, 순서 보존 |
 | `tangeul/doc` | `Doc` 컨테이너와 `VerifyTiling`, 언어별 `Codec` 인터페이스, `Register/LookupCodec` |
 
@@ -93,4 +93,4 @@ END
 ## 검증(단계 008)
 
 - **1단계 기준 파일**(`testdata/{transfer,access}.geul`)은 인코더 구현 전에 일반 문장 범위를 임시 값으로 두고 직접 조립했습니다. AST·validate·effects·gen의 동등성을 검사합니다. `Test*Parity`는 스트림이 저장할 수 없는 provides do 문을 뺀 판정 전용 자료에서 `Line`을 제외하고 `Load(golden).AST == parser.Parse(.md)`인지 확인합니다. `TANGEUL_UPDATE=1`로 기준 파일을 다시 생성합니다.
-- **2단계 교차 검사**(`TestEncoderGoldenXCheck`)는 tango-en 인코더 출력과 1단계 기준 파일의 AST(`Line` 제외), 문장·절 블록 순서(`StmtRef` 좌표)를 비교합니다. 일반 문장의 범위는 임시 값과 실제 값이 다르므로 바이트 일치는 인코더 자체 출력에 대한 모드 1의 CLI 종단 간 시험(`pkg/check`의 `TestEncodeDecodeEN`)에서 확인합니다.
+- **2단계 교차 검사**(`TestEncoderGoldenXCheck`)는 tangdown-en 인코더 출력과 1단계 기준 파일의 AST(`Line` 제외), 문장·절 블록 순서(`StmtRef` 좌표)를 비교합니다. 일반 문장의 범위는 임시 값과 실제 값이 다르므로 바이트 일치는 인코더 자체 출력에 대한 모드 1의 CLI 종단 간 시험(`pkg/check`의 `TestEncodeDecodeEN`)에서 확인합니다.

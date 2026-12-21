@@ -1,4 +1,4 @@
-//ff:func feature=tango type=util control=sequence
+//ff:func feature=tangdown type=util control=sequence
 //ff:what TestEqualIgnoringLineValueNilCombinations — equalIgnoringLine's shared Pointer/Interface nil handling
 package tangeul
 

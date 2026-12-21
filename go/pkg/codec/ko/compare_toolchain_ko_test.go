@@ -1,12 +1,12 @@
-//ff:func feature=tango type=parser control=sequence
+//ff:func feature=tangdown type=parser control=sequence
 //ff:what compareToolchainKo — assert validate/Lint/gen agree on one fixture's KO and EN Docs, then defer to effects
 package ko
 
 import (
 	"testing"
 
-	"github.com/toulminhq/tangocore/go/pkg/gen"
-	"github.com/toulminhq/tangocore/go/pkg/validate"
+	"github.com/tangine/tangcore/go/pkg/gen"
+	"github.com/tangine/tangcore/go/pkg/validate"
 )
 
 // compareToolchainKo encodes fixture name's KO and EN sources (encodePairKo) and

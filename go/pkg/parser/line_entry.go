@@ -1,4 +1,4 @@
-//ff:type feature=tango type=parser
+//ff:type feature=tangdown type=parser
 //ff:what lineEntry — a non-blank source line with its indent width and number
 package parser
 

@@ -6,12 +6,12 @@ fn host(doc: &Document, name: &str, kind: &str, inputs: &str, outputs: &str) -> 
             .aliases
             .get(alias)
             .ok_or_else(|| format!("unknown alias {alias}"))?;
-        if let Some(module) = path.strip_prefix("tangostd/") {
+        if let Some(module) = path.strip_prefix("tangstd/") {
             if captures("[a-z][a-z0-9_]*", module).is_none() {
-                return Err("invalid tangostd module".into());
+                return Err("invalid tangstd module".into());
             }
             validate_call(module, key, kind, inputs, outputs)?;
-            return Ok(format!("{kind}(&tangostd::{module}::FUNCS, {key:?})?"));
+            return Ok(format!("{kind}(&tangstd::{module}::FUNCS, {key:?})?"));
         }
     }
     Ok(format!("{kind}(hosts, {name:?})?"))
@@ -19,9 +19,9 @@ fn host(doc: &Document, name: &str, kind: &str, inputs: &str, outputs: &str) -> 
 /// Reuse check custom's literal reader when the standard library source is present.
 fn validate_call(module: &str, key: &str, kind: &str, inputs: &str, outputs: &str) -> Res<()> {
     use crate::funcs::{self, Kind};
-    type Catalog = std::collections::HashMap<String, (Kind, toulmin::Usage)>;
+    type Catalog = std::collections::HashMap<String, (Kind, tangine::Usage)>;
     thread_local! {static MODULES: std::cell::RefCell<BTreeMap<String,Catalog>>=Default::default();}
-    let root = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../../tangostd/rust/src");
+    let root = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../../tangstd/rust/src");
     if !root.is_dir() {
         return Ok(());
     }
@@ -29,7 +29,7 @@ fn validate_call(module: &str, key: &str, kind: &str, inputs: &str, outputs: &st
         let mut modules = modules.borrow_mut();
         if !modules.contains_key(module) {
             let src = fs::read_to_string(root.join(module).join("mod.rs"))
-                .map_err(|e| format!("tangostd/{module}: {e}"))?;
+                .map_err(|e| format!("tangstd/{module}: {e}"))?;
             modules.insert(module.into(), funcs::signatures(&src)?);
         }
         let (actual, usage) = modules[module]
@@ -44,7 +44,7 @@ fn validate_call(module: &str, key: &str, kind: &str, inputs: &str, outputs: &st
                 for (name, _) in values::block(&block[start..], false)? {
                     if !params
                         .iter()
-                        .any(|p| p.name == name || !output && p.name == toulmin::WILDCARD_NAME)
+                        .any(|p| p.name == name || !output && p.name == tangine::WILDCARD_NAME)
                     {
                         return Err(format!(
                             "unknown {} {name} for {module}.{key}",
@@ -257,7 +257,7 @@ fn case(
     lines: &[Line],
     refs: &mut Vec<(String, String)>,
 ) -> Res<String> {
-    let mut code = format!("{name:?} => {{\nlet graph=toulmin::Graph::new({name:?});\n");
+    let mut code = format!("{name:?} => {{\nlet graph=tangine::Graph::new({name:?});\n");
     let opt = doc.options.get(name).copied().unwrap_or_default();
     let mut roles = BTreeMap::new();
     let mut ids = BTreeMap::new();
@@ -313,7 +313,7 @@ fn case(
         return Err(format!("empty case {name}"));
     }
     for supersede in [false, true] {
-        if !supersede && opt.method == toulmin::EvalMethod::Recursive {
+        if !supersede && opt.method == tangine::EvalMethod::Recursive {
             check_recursive(&roles, &edges)?;
             continue;
         }
@@ -345,7 +345,7 @@ fn case(
         }
         format!("{value:?}")
     };
-    code+=&format!("let opt=toulmin::EvalOption{{method:toulmin::EvalMethod::{:?},alpha:{},n:{},..Default::default()}};\n",opt.method,number(0,opt.alpha),number(1,opt.n));
+    code+=&format!("let opt=tangine::EvalOption{{method:tangine::EvalMethod::{:?},alpha:{},n:{},..Default::default()}};\n",opt.method,number(0,opt.alpha),number(1,opt.n));
     code += "Ok(graph.evaluate_ref(ctx,Some(&opt))?)\n}\n";
     Ok(code)
 }

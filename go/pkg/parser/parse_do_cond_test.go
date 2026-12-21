@@ -1,4 +1,4 @@
-//ff:func feature=tango type=parser control=iteration dimension=1
+//ff:func feature=tangdown type=parser control=iteration dimension=1
 //ff:what TestParseDoCond — none (unconditional), when, when + gate, when alias.case, unless, and the keyword/name/gate errors
 package parser
 

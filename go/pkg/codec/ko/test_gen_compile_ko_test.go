@@ -1,4 +1,4 @@
-//ff:func feature=tango type=codegen control=iteration dimension=1
+//ff:func feature=tangdown type=codegen control=iteration dimension=1
 //ff:what TestGenCompileKo — a KO-authored Hangul-named document encodes, generates valid romanized Go (case graphs, host rule binding, checking wrappers), and go build's in an isolated module
 package ko
 
@@ -10,12 +10,12 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/toulminhq/tangocore/go/internal/demomod"
-	"github.com/toulminhq/tangocore/go/pkg/gen"
+	"github.com/tangine/tangcore/go/internal/demomod"
+	"github.com/tangine/tangcore/go/pkg/gen"
 )
 
 // TestGenCompileKo proves the full KO authoring → codegen → compile path
-// (plans/tango-ko §7 step 7, exercising the Phase 006 RR romanization): a
+// (plans/tangdown-ko §7 step 7, exercising the Phase 006 RR romanization): a
 // self-contained Korean surface whose case, rule, definition and provides names are
 // all Hangul is encoded by the KO codec, its AST fed to gen.Generate, and the result
 // must be gofmt-clean, contain the romanized case graphs, checking wrappers and
@@ -29,17 +29,17 @@ import (
 // Hangul name collapsed to "_" and the output could not compile.
 func TestGenCompileKo(t *testing.T) {
 	src := strings.Join([]string{
-		"## tango:주제", "- 이 문서는 `p` 의 `demo` 이다", "",
-		"## tango:참조", "- `expression` 은 `tangostd/expression` 에서 참조한다", "",
-		"## tango:정의", "- `기준값` 는 5 를 뜻한다", "",
-		"## tango:규칙", "- `자격` 은 {value: 맥락[\"점수\"], target: 5} 을 기준으로 하는 `expression`.`IsAtLeast` 쓰는 규칙이다", "",
-		"## tango:사안",
+		"## tangdown:주제", "- 이 문서는 `p` 의 `demo` 이다", "",
+		"## tangdown:참조", "- `expression` 은 `tangstd/expression` 에서 참조한다", "",
+		"## tangdown:정의", "- `기준값` 는 5 를 뜻한다", "",
+		"## tangdown:규칙", "- `자격` 은 {value: 맥락[\"점수\"], target: 5} 을 기준으로 하는 `expression`.`IsAtLeast` 쓰는 규칙이다", "",
+		"## tangdown:사안",
 		"- `출금 가능` 의 경우에",
 		"  1. `금액` 는 필수다",
 		"  2. `자격` 은 일반 규칙이다", "",
 		"- `입금 확인` 의 경우에",
 		"  1. `승인` 은 `출금 가능` 판정 쓰는 일반 규칙이다", "",
-		"## tango:업무",
+		"## tangdown:업무",
 		"- `출금` 를 한다면",
 		"  1. `금액` 는 필수다",
 		"- `조회` 를 한다면",

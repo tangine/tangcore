@@ -1,4 +1,4 @@
-//ff:func feature=tango type=parser control=selection
+//ff:func feature=tangdown type=parser control=selection
 //ff:what parseRunCheck — classify a Provides/Internal body line as run/check and extract its case name
 package en
 

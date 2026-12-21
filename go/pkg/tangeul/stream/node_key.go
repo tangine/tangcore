@@ -1,4 +1,4 @@
-//ff:func feature=tango type=util control=sequence
+//ff:func feature=tangdown type=util control=sequence
 //ff:what nodeKey — the in-case node lookup key (case index + node name)
 package stream
 

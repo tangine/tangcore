@@ -1,11 +1,11 @@
-//ff:func feature=tango type=util control=iteration dimension=1
+//ff:func feature=tangdown type=util control=iteration dimension=1
 //ff:what TestAssignPrefix — assignPrefix records TEXTs and short-circuits on error
 package stream
 
 import (
 	"testing"
 
-	"github.com/geul-org/gogeul/pkg/toulmin"
+	tangine "github.com/geul-org/gogeul/pkg/toulmin"
 
 	"github.com/geul-org/gogeul/pkg/core"
 )
@@ -13,11 +13,11 @@ import (
 // TestAssignPrefix runs an empty prefix, an all-TEXT prefix, and a malformed
 // record.
 func TestAssignPrefix(t *testing.T) {
-	text := func(id toulmin.TID, s string) rawPacket {
-		ws, _ := toulmin.EncodeText(toulmin.TextPacket{TID: id, Bytes: []byte(s)}, testWire)
+	text := func(id tangine.TID, s string) rawPacket {
+		ws, _ := tangine.EncodeText(tangine.TextPacket{TID: id, Bytes: []byte(s)}, testWire)
 		return rawOf(t, ws)
 	}
-	bad := rawPacket{Class: classPayload, Rec: core.Record{Kind: core.KindEdge, Codec: core.CodecIssuer1Word, Issuer: []core.Word{0}, Format: toulmin.FormatText}}
+	bad := rawPacket{Class: classPayload, Rec: core.Record{Kind: core.KindEdge, Codec: core.CodecIssuer1Word, Issuer: []core.Word{0}, Format: tangine.FormatText}}
 	cases := []struct {
 		prefix  []rawPacket
 		wantErr bool

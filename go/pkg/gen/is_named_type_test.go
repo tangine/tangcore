@@ -1,4 +1,4 @@
-//ff:func feature=tango type=analyzer control=iteration dimension=1
+//ff:func feature=tangdown type=analyzer control=iteration dimension=1
 //ff:what TestIsNamedType — plain and qualified names match, other names and expressions do not
 package gen
 
@@ -10,8 +10,8 @@ import (
 func TestIsNamedType(t *testing.T) {
 	cases := map[string]bool{
 		"Context":         true,
-		"toulmin.Context": true,
-		"toulmin.Backing": false,
+		"tangine.Context": true,
+		"tangine.Backing": false,
 		"Backing":         false,
 		"*Context":        false,
 	}

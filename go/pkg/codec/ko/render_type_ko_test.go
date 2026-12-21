@@ -1,4 +1,4 @@
-//ff:func feature=tango type=parser control=sequence
+//ff:func feature=tangdown type=parser control=sequence
 //ff:what TestRenderTypeKo — renderTypeKo emits a bare built-in verbatim and a qualified ref as `a`.`N`
 package ko
 

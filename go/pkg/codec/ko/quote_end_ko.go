@@ -1,4 +1,4 @@
-//ff:func feature=tango type=parser control=iteration dimension=1
+//ff:func feature=tangdown type=parser control=iteration dimension=1
 //ff:what quoteEndKo — offset just past the quote closing s[0] ("…" with escapes, or `…`)
 package ko
 

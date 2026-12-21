@@ -1,14 +1,14 @@
-//ff:func feature=tango type=parser control=sequence
+//ff:func feature=tangdown type=parser control=sequence
 //ff:what TestDefinitionAnchorsKo — struck item skipped, const+struct defs anchor with field delegation, parse error propagated
 package ko
 
 import (
 	"testing"
 
-	"github.com/geul-org/gogeul/pkg/toulmin"
+	tangine "github.com/geul-org/gogeul/pkg/toulmin"
 
-	"github.com/toulminhq/tangocore/go/pkg/ast"
-	"github.com/toulminhq/tangocore/go/pkg/codec/scan"
+	"github.com/tangine/tangcore/go/pkg/ast"
+	"github.com/tangine/tangcore/go/pkg/codec/scan"
 )
 
 func TestDefinitionAnchorsKo(t *testing.T) {
@@ -36,7 +36,7 @@ func TestDefinitionAnchorsKo(t *testing.T) {
 		if len(anchors) != 3 {
 			t.Fatalf("anchors = %+v", anchors)
 		}
-		if anchors[0].Ref.Sec != toulmin.SectionDefinitions || anchors[0].Ref.Path[0] != 0 {
+		if anchors[0].Ref.Sec != tangine.SectionDefinitions || anchors[0].Ref.Path[0] != 0 {
 			t.Fatalf("anchors[0].Ref = %+v", anchors[0].Ref)
 		}
 		if anchors[1].Ref.Path[0] != 1 {

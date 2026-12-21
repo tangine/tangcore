@@ -1,4 +1,4 @@
-//ff:func feature=tango type=util control=sequence pattern=recursive
+//ff:func feature=tangdown type=util control=sequence pattern=recursive
 //ff:what matchIgnoreSegments — whether path components match pattern components, recursively (a nil component is "**")
 package tgignore
 

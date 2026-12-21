@@ -1,8 +1,8 @@
-//ff:func feature=tango type=parser control=sequence
+//ff:func feature=tangdown type=parser control=sequence
 //ff:what renderDoWith — render a do edge's ' with {name: value, …}' clause
 package en
 
-import "github.com/toulminhq/tangocore/go/pkg/ast"
+import "github.com/tangine/tangcore/go/pkg/ast"
 
 // renderDoWith renders the do arguments as " with {name: value, …}" in source
 // order (renderArgObject, values may nest), and "" when there are none. It

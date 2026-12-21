@@ -1,4 +1,4 @@
-//ff:type feature=tango type=interface
+//ff:type feature=tangdown type=interface
 //ff:what DefinitionLoader — reads and parses one file-backed definition
 package materialize
 

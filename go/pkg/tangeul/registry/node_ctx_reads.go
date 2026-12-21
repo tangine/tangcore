@@ -1,4 +1,4 @@
-//ff:func feature=tango type=util control=sequence
+//ff:func feature=tangdown type=util control=sequence
 //ff:what nodeCtxReads — the context keys one case node reads: the checked case's, or its rule arguments
 package registry
 
@@ -6,7 +6,7 @@ import (
 	"fmt"
 	"maps"
 
-	"github.com/toulminhq/tangocore/go/pkg/ast"
+	"github.com/tangine/tangcore/go/pkg/ast"
 )
 
 // nodeCtxReads returns the context keys node n of case caseName (document d
@@ -16,7 +16,7 @@ import (
 // arguments and, when it names no host function itself, those of the rule
 // declaration of its name in p (ruleDecl). Grounds are not context keys —
 // the rule function resolves them itself.
-func nodeCtxReads(p *tangoPackage, d *packageDoc, caseName string, n ast.Node, seen map[string]bool) []ctxRead {
+func nodeCtxReads(p *tangdownPackage, d *packageDoc, caseName string, n ast.Node, seen map[string]bool) []ctxRead {
 	if n.Checking != nil {
 		tp, owner, ok := caseTarget(p, d, n.Checking.Alias, n.Checking.Name)
 		if !ok {

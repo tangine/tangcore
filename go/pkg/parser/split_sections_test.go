@@ -1,4 +1,4 @@
-//ff:func feature=tango type=parser control=sequence
+//ff:func feature=tangdown type=parser control=sequence
 //ff:what TestSplitSections — tests splitSections for no-section, skip-non-heading, single-section, and multi-section branches
 package parser
 
@@ -13,7 +13,7 @@ func TestSplitSections(t *testing.T) {
 	})
 
 	t.Run("SkipsLeadingNonHeadingLines", func(t *testing.T) {
-		lines := []string{"preamble", "## tango:Subject", "- this document is `t` of `p`"}
+		lines := []string{"preamble", "## tangdown:Subject", "- this document is `t` of `p`"}
 		secs, _ := splitSections(lines, "f.md")
 		if len(secs) != 1 {
 			t.Fatalf("expected 1 section, got %+v", secs)
@@ -34,9 +34,9 @@ func TestSplitSections(t *testing.T) {
 
 	t.Run("MultipleSections", func(t *testing.T) {
 		lines := []string{
-			"## tango:Subject",
+			"## tangdown:Subject",
 			"- this document is `t` of `p`",
-			"## tango:Cases",
+			"## tangdown:Cases",
 			"- in case of `x`",
 		}
 		secs, _ := splitSections(lines, "f.md")
@@ -52,7 +52,7 @@ func TestSplitSections(t *testing.T) {
 	})
 
 	t.Run("MalformedHeader", func(t *testing.T) {
-		secs, err := splitSections([]string{"## tango:Subject", "### tango:Cases"}, "f.md")
+		secs, err := splitSections([]string{"## tangdown:Subject", "### tangdown:Cases"}, "f.md")
 		if err == nil || secs != nil || errorLine(err) != 2 {
 			t.Fatalf("expected a malformed-header error at line 2, got %+v %v", secs, err)
 		}

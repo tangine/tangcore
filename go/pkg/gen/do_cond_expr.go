@@ -1,8 +1,8 @@
-//ff:func feature=tango type=codegen control=selection
+//ff:func feature=tangdown type=codegen control=selection
 //ff:what doCondExpr — the Go condition under which a do statement fires, from its case verdict variable
 package gen
 
-import "github.com/toulminhq/tangocore/go/pkg/ast"
+import "github.com/tangine/tangcore/go/pkg/ast"
 
 // doCondExpr returns the Go condition under which do statement e fires, given
 // its condition case's verdict variable v: "" (always fires) for an

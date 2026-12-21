@@ -1,4 +1,4 @@
-//ff:func feature=tango type=parser control=sequence
+//ff:func feature=tangdown type=parser control=sequence
 //ff:what TestParseUsingClause_Grounded — tests parseUsingClause for grounded/combination/error branches
 package parser
 

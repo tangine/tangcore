@@ -1,4 +1,4 @@
-//ff:func feature=tango type=parser control=iteration dimension=1
+//ff:func feature=tangdown type=parser control=iteration dimension=1
 //ff:what renderGroundsKo — render a Korean grounded-on adnominal name list
 package ko
 

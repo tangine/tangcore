@@ -1,4 +1,4 @@
-//! The target rules: custom code does no I/O (TSV-011); tangostd does not
+//! The target rules: custom code does no I/O (TSV-011); tangstd does not
 //! reach a database (TSV-012) nor declare one in interface.yaml (TSV-013).
 
 use std::collections::{HashMap, HashSet};
@@ -11,7 +11,7 @@ use crate::diag::Diagnostic;
 use crate::paths::PathUse;
 use crate::source::offset_pos;
 
-/// SQL database crates, as tangostd/rust/tests/no_db.rs lists them (Go
+/// SQL database crates, as tangstd/rust/tests/no_db.rs lists them (Go
 /// database/sql, pgx, lib/pq).
 pub const DB_CRATES: &[&str] = &[
     "sqlx",
@@ -93,10 +93,10 @@ pub fn io_path(segs: &[String]) -> Option<String> {
 }
 
 /// The way out every TSV-011 message ends with.
-const IO_ROUTE: &str = "a custom function only computes on the values it receives: read and write the database through a model, call an external API through a yongl import client, and use files, sessions, caches and the like through tangostd functions, all called from TANGO";
+const IO_ROUTE: &str = "a custom function only computes on the values it receives: read and write the database through a model, call an external API through a yongl import client, and use files, sessions, caches and the like through tangstd functions, all called from TANGDOWN";
 
 /// The way out every TSV-012 and TSV-013 message ends with.
-const DB_ROUTE: &str = "tangostd does not access a database: the database belongs to yongol models called by TANGO documents";
+const DB_ROUTE: &str = "tangstd does not access a database: the database belongs to yongol models called by TANGDOWN documents";
 
 /// TSV-011 at the first use of each banned path in each file of the
 /// module folder pkg.

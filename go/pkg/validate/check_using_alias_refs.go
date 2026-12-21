@@ -1,14 +1,14 @@
-//ff:func feature=tango type=validator control=iteration dimension=2
+//ff:func feature=tangdown type=validator control=iteration dimension=2
 //ff:what checkUsingAliasRefs — verifies a node's using-clause package alias is declared in See
 package validate
 
 import (
-	"github.com/toulminhq/tangocore/go/pkg/ast"
-	"github.com/toulminhq/tangocore/go/pkg/diag"
+	"github.com/tangine/tangcore/go/pkg/ast"
+	"github.com/tangine/tangcore/go/pkg/diag"
 )
 
 // checkUsingAliasRefs verifies that every node's `using <alias>.<name>`
-// package alias was declared in the document's tango:See section.
+// package alias was declared in the document's tangdown:See section.
 func checkUsingAliasRefs(doc *ast.Document) []error {
 	aliases := seeAliasSet(doc)
 	var errs []error

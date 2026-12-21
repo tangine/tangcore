@@ -1,9 +1,9 @@
-//ff:func feature=tango type=validator control=sequence
-//ff:what undefinedTermGraph — TGV-013 as a toulmin graph: an undefined with term
+//ff:func feature=tangdown type=validator control=sequence
+//ff:what undefinedTermGraph — TGV-013 as a tangine graph: an undefined with term
 package validate
 
 import (
-	"github.com/toulminhq/tangocore/go/internal/check"
+	"github.com/tangine/tangcore/go/internal/check"
 )
 
 func undefinedTermGraph(f termFact) bool {

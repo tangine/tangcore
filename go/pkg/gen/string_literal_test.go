@@ -1,4 +1,4 @@
-//ff:func feature=tango type=analyzer control=sequence
+//ff:func feature=tangdown type=analyzer control=sequence
 //ff:what TestStringLiteral — string literal, non-string literal, non-literal and malformed quoting
 package gen
 

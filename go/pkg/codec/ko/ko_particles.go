@@ -1,4 +1,4 @@
-//ff:type feature=tango type=model
+//ff:type feature=tangdown type=model
 //ff:what koParticles — the set of ignored Korean particle tokens (문법 v0.3 §조사 정책)
 package ko
 

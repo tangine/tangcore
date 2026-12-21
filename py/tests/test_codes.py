@@ -7,8 +7,8 @@ import re
 import pytest
 import yaml
 
-from tango.custom import codes
-from tango.custom.diagnostic import Diagnostic, code_level
+from tangdown.custom import codes
+from tangdown.custom.diagnostic import Diagnostic, code_level
 
 CODES_YAML = os.path.join(os.path.dirname(__file__), "..", "..", "go", "pkg", "custom", "codes.yaml")
 

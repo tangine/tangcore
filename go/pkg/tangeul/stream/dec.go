@@ -1,11 +1,11 @@
-//ff:type feature=tango type=model
+//ff:type feature=tangdown type=model
 //ff:what dec — the Reader's state: AST under construction, wire widths, Edge Id registry and resolution maps
 package stream
 
 import (
-	"github.com/geul-org/gogeul/pkg/toulmin"
-	"github.com/toulminhq/tangocore/go/pkg/ast"
-	"github.com/toulminhq/tangocore/go/pkg/tangeul/doc"
+	tangine "github.com/geul-org/gogeul/pkg/toulmin"
+	"github.com/tangine/tangcore/go/pkg/ast"
+	"github.com/tangine/tangcore/go/pkg/tangeul/doc"
 )
 
 // dec is the state threaded through the Reader. ast and blocks are the Doc under
@@ -21,18 +21,18 @@ import (
 type dec struct {
 	ast    *ast.Document
 	blocks []doc.Block
-	wire   toulmin.Wire
-	seen   map[toulmin.TID]bool
+	wire   tangine.Wire
+	seen   map[tangine.TID]bool
 
-	texts    map[toulmin.TID]string
-	nodeName map[toulmin.TID]string
-	nodeType map[toulmin.TID]toulmin.NodeType
-	funcRef  map[toulmin.TID]funcInfo
+	texts    map[tangine.TID]string
+	nodeName map[tangine.TID]string
+	nodeType map[tangine.TID]tangine.NodeType
+	funcRef  map[tangine.TID]funcInfo
 
-	caseByTID map[toulmin.TID]int
-	epByTID   map[toulmin.TID]int
-	trByTID   map[toulmin.TID]int
-	defByTID  map[toulmin.TID]int
+	caseByTID map[tangine.TID]int
+	epByTID   map[tangine.TID]int
+	trByTID   map[tangine.TID]int
+	defByTID  map[tangine.TID]int
 
 	curCase        int
 	checkFixups    []nameFixup

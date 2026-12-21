@@ -1,4 +1,4 @@
-//ff:func feature=tango type=parser control=sequence
+//ff:func feature=tangdown type=parser control=sequence
 //ff:what compilePatternKo — compile a KO sentence-form pattern from its notation
 package ko
 

@@ -1,10 +1,10 @@
-#include <toulmin/toulmin.h>
+#include <tangine/tangine.h>
 
-toulmin_status p_is_ok(toulmin_context *ctx, toulmin_spec *const *specs, size_t n_specs,
+tangine_status p_is_ok(tangine_context *ctx, tangine_spec *const *specs, size_t n_specs,
     void *user_data, double *out_verdict, void **out_evidence) {
     (void)ctx; (void)specs; (void)n_specs; (void)user_data; (void)out_evidence;
     *out_verdict = 1;
-    return TOULMIN_OK;
+    return TANGINE_OK;
 }
 
-const toulmin_registry p_more = {NULL, 0};
+const tangine_registry p_more = {NULL, 0};

@@ -1,4 +1,4 @@
-//ff:func feature=tango type=util control=sequence
+//ff:func feature=tangdown type=util control=sequence
 //ff:what TestNodeKey — nodeKey formats "<caseIdx>\x00<name>", scoping node names to their case
 package stream
 

@@ -1,11 +1,11 @@
-//ff:func feature=tango type=util control=sequence
+//ff:func feature=tangdown type=util control=sequence
 //ff:what buildTransferDoc — the §10 account-transfer Doc fixture (programmatic, tiling spans)
 package tangeul
 
 import (
-	"github.com/geul-org/gogeul/pkg/toulmin"
-	"github.com/toulminhq/tangocore/go/pkg/ast"
-	"github.com/toulminhq/tangocore/go/pkg/tangeul/doc"
+	tangine "github.com/geul-org/gogeul/pkg/toulmin"
+	"github.com/tangine/tangcore/go/pkg/ast"
+	"github.com/tangine/tangcore/go/pkg/tangeul/doc"
 )
 
 // buildTransferDoc builds the judgment-only account-transfer Doc of grammar §10
@@ -16,7 +16,7 @@ import (
 // the shared fixture for Load/Save and the toolchain-roundtrip tests.
 func buildTransferDoc() *doc.Doc {
 	a := &ast.Document{Package: "p", Subject: "transfer"}
-	a.Sees = []ast.See{{Alias: "bank", Package: "bank/core"}, {Alias: "log", Package: "tango/log"}}
+	a.Sees = []ast.See{{Alias: "bank", Package: "bank/core"}, {Alias: "log", Package: "tangdown/log"}}
 	a.Cases = []ast.Case{
 		{
 			Name:     "can withdraw",
@@ -45,26 +45,26 @@ func buildTransferDoc() *doc.Doc {
 		src = append(src, '-', '-', '-', '-')
 		blocks = append(blocks, doc.Block{Kind: kind, Span: doc.Span{Off: off, Len: 4}, Ref: ref})
 	}
-	add(doc.SectionBlock, doc.StmtRef{Sec: toulmin.SectionSubject})
-	add(doc.StmtBlock, doc.StmtRef{Sec: toulmin.SectionSubject})
-	add(doc.SectionBlock, doc.StmtRef{Sec: toulmin.SectionSee})
-	add(doc.StmtBlock, doc.StmtRef{Sec: toulmin.SectionSee, Path: []int{0}})
-	add(doc.StmtBlock, doc.StmtRef{Sec: toulmin.SectionSee, Path: []int{1}})
-	add(doc.SectionBlock, doc.StmtRef{Sec: toulmin.SectionCases})
-	add(doc.StmtBlock, doc.StmtRef{Sec: toulmin.SectionCases, Path: []int{0}})
-	add(doc.StmtBlock, doc.StmtRef{Sec: toulmin.SectionCases, Path: []int{0, 0, 0}})
-	add(doc.StmtBlock, doc.StmtRef{Sec: toulmin.SectionCases, Path: []int{0, 0, 1}})
-	add(doc.StmtBlock, doc.StmtRef{Sec: toulmin.SectionCases, Path: []int{0, 1, 0}})
-	add(doc.StmtBlock, doc.StmtRef{Sec: toulmin.SectionCases, Path: []int{0, 1, 1}})
-	add(doc.StmtBlock, doc.StmtRef{Sec: toulmin.SectionCases, Path: []int{0, 2, 0}})
-	add(doc.StmtBlock, doc.StmtRef{Sec: toulmin.SectionCases, Path: []int{1}})
-	add(doc.StmtBlock, doc.StmtRef{Sec: toulmin.SectionCases, Path: []int{1, 0, 0}})
-	add(doc.StmtBlock, doc.StmtRef{Sec: toulmin.SectionCases, Path: []int{1, 1, 0}})
-	add(doc.SectionBlock, doc.StmtRef{Sec: toulmin.SectionProvides})
-	add(doc.StmtBlock, doc.StmtRef{Sec: toulmin.SectionProvides, Path: []int{0}})
-	add(doc.StmtBlock, doc.StmtRef{Sec: toulmin.SectionProvides, Path: []int{0, 0, 0}})
-	add(doc.StmtBlock, doc.StmtRef{Sec: toulmin.SectionProvides, Path: []int{0, 0, 1}})
-	add(doc.StmtBlock, doc.StmtRef{Sec: toulmin.SectionProvides, Path: []int{0, 0, 2}})
+	add(doc.SectionBlock, doc.StmtRef{Sec: tangine.SectionSubject})
+	add(doc.StmtBlock, doc.StmtRef{Sec: tangine.SectionSubject})
+	add(doc.SectionBlock, doc.StmtRef{Sec: tangine.SectionSee})
+	add(doc.StmtBlock, doc.StmtRef{Sec: tangine.SectionSee, Path: []int{0}})
+	add(doc.StmtBlock, doc.StmtRef{Sec: tangine.SectionSee, Path: []int{1}})
+	add(doc.SectionBlock, doc.StmtRef{Sec: tangine.SectionCases})
+	add(doc.StmtBlock, doc.StmtRef{Sec: tangine.SectionCases, Path: []int{0}})
+	add(doc.StmtBlock, doc.StmtRef{Sec: tangine.SectionCases, Path: []int{0, 0, 0}})
+	add(doc.StmtBlock, doc.StmtRef{Sec: tangine.SectionCases, Path: []int{0, 0, 1}})
+	add(doc.StmtBlock, doc.StmtRef{Sec: tangine.SectionCases, Path: []int{0, 1, 0}})
+	add(doc.StmtBlock, doc.StmtRef{Sec: tangine.SectionCases, Path: []int{0, 1, 1}})
+	add(doc.StmtBlock, doc.StmtRef{Sec: tangine.SectionCases, Path: []int{0, 2, 0}})
+	add(doc.StmtBlock, doc.StmtRef{Sec: tangine.SectionCases, Path: []int{1}})
+	add(doc.StmtBlock, doc.StmtRef{Sec: tangine.SectionCases, Path: []int{1, 0, 0}})
+	add(doc.StmtBlock, doc.StmtRef{Sec: tangine.SectionCases, Path: []int{1, 1, 0}})
+	add(doc.SectionBlock, doc.StmtRef{Sec: tangine.SectionProvides})
+	add(doc.StmtBlock, doc.StmtRef{Sec: tangine.SectionProvides, Path: []int{0}})
+	add(doc.StmtBlock, doc.StmtRef{Sec: tangine.SectionProvides, Path: []int{0, 0, 0}})
+	add(doc.StmtBlock, doc.StmtRef{Sec: tangine.SectionProvides, Path: []int{0, 0, 1}})
+	add(doc.StmtBlock, doc.StmtRef{Sec: tangine.SectionProvides, Path: []int{0, 0, 2}})
 
 	return &doc.Doc{AST: a, Source: src, Blocks: blocks}
 }

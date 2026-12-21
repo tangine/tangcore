@@ -4,7 +4,7 @@
 표현한다. 진동 이상 감지는 별도 사안(`can flag anomaly`)으로 분리해 생산
 시작 사안에서 `checking`으로만 참조한다.
 
-검증 포인트: `tango effects factoryline.`start line`` 이 캐스케이드
+검증 포인트: `tangdown effects factoryline.`start line`` 이 캐스케이드
 전체(전원 → 가압 → 승온 → 생산)의 `do`만 문서 순서로 열거하고, `checking`
 으로만 참조되는 `can flag anomaly`의 `AlertOps`는 **포함하지 않아야** 한다
 — `checking`은 Evaluate로 컴파일되어 순수하기 때문이다. 대비되는 두 번째
@@ -12,15 +12,15 @@
 `check` 엔드포인트의 effect summary는 스펙상 항상 공집합이어야 한다(설령
 그 case 자신이 `do`를 갖고 있어도).
 
-## tango:Subject
+## tangdown:Subject
 - this document is `factoryline` of `test`
 
-## tango:See
+## tangdown:See
 - see `plc` from `factory/plc`
 - see `sensor` from `factory/sensor`
-- see `log` from `tango/log`
+- see `log` from `tangdown/log`
 
-## tango:Cases
+## tangdown:Cases
 - in case of `can flag anomaly`
   1. `line id` is required
   2. `vibration abnormal` is a general rule using `sensor`.`isVibrationAbnormal`
@@ -40,7 +40,7 @@
   2. `ready to produce` is a general rule using `plc`.`isReadyToProduce`
   3. don't `ready to produce` when `anomaly detected`
 
-## tango:Provides
+## tangdown:Provides
 - provides `start line`
   1. `line id` is required
   2. do `plc`.`energize` once when `can power on`

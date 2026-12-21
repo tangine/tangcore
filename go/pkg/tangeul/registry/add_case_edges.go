@@ -1,8 +1,8 @@
-//ff:func feature=tango type=validator control=iteration dimension=1
+//ff:func feature=tangdown type=validator control=iteration dimension=1
 //ff:what addCaseEdges — appends one case's checking-target edges under its source key
 package registry
 
-import "github.com/toulminhq/tangocore/go/pkg/ast"
+import "github.com/tangine/tangcore/go/pkg/ast"
 
 // addCaseEdges appends, for every node in c, the "<path>#<case>" key of its
 // checking target (resolved by checkingEdgeTarget) to edges[srcKey]. A node

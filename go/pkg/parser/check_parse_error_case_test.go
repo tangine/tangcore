@@ -1,4 +1,4 @@
-//ff:func feature=tango type=parser control=iteration dimension=1
+//ff:func feature=tangdown type=parser control=iteration dimension=1
 //ff:what checkParseErrorCase — assert ParseSource reports tc.want at tc.line (or succeeds when tc.line is 0)
 package parser
 

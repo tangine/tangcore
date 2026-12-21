@@ -1,4 +1,4 @@
-//ff:func feature=tango type=codegen control=sequence
+//ff:func feature=tangdown type=codegen control=sequence
 //ff:what checkLegacyRunsChecks — reject a provides/internal body carrying the legacy run/check lists
 package gen
 

@@ -1,10 +1,10 @@
-//ff:func feature=tango type=parser control=iteration dimension=2
+//ff:func feature=tangdown type=parser control=iteration dimension=2
 //ff:what chainEdgesKo — desugar a supersede chain into all earlier→later edges (first edge keeps Chain)
 package ko
 
 import (
-	"github.com/toulminhq/tangocore/go/pkg/ast"
-	"github.com/toulminhq/tangocore/go/pkg/codec/scan"
+	"github.com/tangine/tangcore/go/pkg/ast"
+	"github.com/tangine/tangcore/go/pkg/codec/scan"
 )
 
 // chainEdgesKo desugars a supersede chain (left = higher priority; names are

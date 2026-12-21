@@ -1,4 +1,4 @@
-//ff:func feature=tango type=validator control=selection pattern=recursive
+//ff:func feature=tangdown type=validator control=selection pattern=recursive
 //ff:what cycleSearch.step — follows one edge: descend, record a back-edge cycle, or skip a finished name
 package validate
 

@@ -1,5 +1,5 @@
 //ff:func feature=check type=test control=iteration dimension=1
-//ff:what TestCheckDir — checkDir runs the package check in every TANGO package under a directory, nested ones included, and skips the rest
+//ff:what TestCheckDir — checkDir runs the package check in every TANGDOWN package under a directory, nested ones included, and skips the rest
 package check
 
 import (
@@ -9,9 +9,9 @@ import (
 
 // TestCheckDir checks the tree of writeCheckTree: package orders gives its
 // package-rule TGV-030, the nested package refunds its TGV-002, the clean
-// package billing and the directories without TANGO documents nothing; the
+// package billing and the directories without TANGDOWN documents nothing; the
 // clean package's documents get the Funcs check (no error here). A directory
-// without TANGO documents gives nothing at all.
+// without TANGDOWN documents gives nothing at all.
 func TestCheckDir(t *testing.T) {
 	root := writeCheckTree(t)
 	diags := checkDir(root)

@@ -1,13 +1,13 @@
-//ff:func feature=tango type=util control=sequence
+//ff:func feature=tangdown type=util control=sequence
 //ff:what TestEmitSubject — encodes the Subject declaration as a Namespace node with document and package name labels
 package stream
 
 import (
 	"testing"
 
-	"github.com/geul-org/gogeul/pkg/toulmin"
+	tangine "github.com/geul-org/gogeul/pkg/toulmin"
 
-	"github.com/toulminhq/tangocore/go/pkg/tangeul/doc"
+	"github.com/tangine/tangcore/go/pkg/tangeul/doc"
 )
 
 // TestEmitSubject is a single straight-line assertion: emitSubject has no
@@ -17,9 +17,9 @@ import (
 // through any legitimate call and are not exercised.
 func TestEmitSubject(t *testing.T) {
 	ref := doc.StmtRef{Sec: 1}
-	e := &enc{tt: &tidTable{byRef: map[string]toulmin.TID{}}, wire: testWire, next: 100}
+	e := &enc{tt: &tidTable{byRef: map[string]tangine.TID{}}, wire: testWire, next: 100}
 
-	got, err := emitSubject(e, ref, doc.Subject{Package: "bank", Name: "transfer"}, toulmin.Span{})
+	got, err := emitSubject(e, ref, doc.Subject{Package: "bank", Name: "transfer"}, tangine.Span{})
 	if err != nil {
 		t.Fatalf("emitSubject: %v", err)
 	}

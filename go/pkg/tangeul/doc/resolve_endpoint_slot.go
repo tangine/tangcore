@@ -1,11 +1,11 @@
-//ff:func feature=tango type=util control=selection
+//ff:func feature=tangdown type=util control=selection
 //ff:what resolveEndpointSlot — resolve an endpoint body slot (0 Require·1 Run·2 Check·3 Exec)
 package doc
 
 import (
 	"fmt"
 
-	"github.com/toulminhq/tangocore/go/pkg/ast"
+	"github.com/tangine/tangcore/go/pkg/ast"
 )
 
 // resolveEndpointSlot returns the slotIdx-th element of the endpoint body slice

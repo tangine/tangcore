@@ -1,4 +1,4 @@
-//ff:func feature=tango type=parser control=sequence
+//ff:func feature=tangdown type=parser control=sequence
 //ff:what TestTakeBacktick — tests takeBacktick for no-prefix, unterminated, and success branches
 package parser
 

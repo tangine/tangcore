@@ -5,7 +5,7 @@ package check
 import (
 	"testing"
 
-	"github.com/toulminhq/tangocore/go/pkg/diag"
+	"github.com/tangine/tangcore/go/pkg/diag"
 )
 
 // TestSortDiags sorts diagnostics that differ by path, by line and by column,

@@ -1,16 +1,16 @@
-//ff:func feature=tango type=validator control=iteration dimension=1 pattern=error-collection
+//ff:func feature=tangdown type=validator control=iteration dimension=1 pattern=error-collection
 //ff:what nodeShadowErrs — rejects node variables that shadow an identifier the case builder references later
 package validate
 
 import (
-	"github.com/toulminhq/tangocore/go/pkg/ast"
-	"github.com/toulminhq/tangocore/go/pkg/diag"
+	"github.com/tangine/tangcore/go/pkg/ast"
+	"github.com/tangine/tangcore/go/pkg/diag"
 )
 
 // nodeShadowErrs walks c's nodes backwards, accumulating the identifiers
 // referenced after each node's declaration (later registrations, then every
 // execution statement), and rejects a node whose variable would shadow one of
-// them — the later reference would then hit the local *toulmin.Rule variable
+// them — the later reference would then hit the local *tangine.Rule variable
 // instead of the function, Spec, graph or package it meant.
 func nodeShadowErrs(path string, c ast.Case, idx identIndex) []error {
 	later := caseExecRefs(c)

@@ -1,4 +1,4 @@
-//ff:func feature=tango type=util control=sequence
+//ff:func feature=tangdown type=util control=sequence
 //ff:what TestLoad — exercises the production Load wrapper over loadRegistry+loadDocAST
 package registry
 

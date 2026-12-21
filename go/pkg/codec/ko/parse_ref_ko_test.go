@@ -1,4 +1,4 @@
-//ff:func feature=tango type=parser control=sequence
+//ff:func feature=tangdown type=parser control=sequence
 //ff:what TestParseRefKo — local name, qualified alias.name, no-backtick, dangling qualifier
 package ko
 

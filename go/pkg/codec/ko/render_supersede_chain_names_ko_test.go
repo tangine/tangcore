@@ -1,4 +1,4 @@
-//ff:func feature=tango type=parser control=sequence
+//ff:func feature=tangdown type=parser control=sequence
 //ff:what TestRenderSupersedeChainNamesKo — chain names are backtick-quoted and joined by " > "
 package ko
 

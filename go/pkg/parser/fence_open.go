@@ -1,4 +1,4 @@
-//ff:func feature=tango type=parser control=sequence
+//ff:func feature=tangdown type=parser control=sequence
 //ff:what fenceOpen — recognize a CommonMark fenced-code-block opening line
 package parser
 

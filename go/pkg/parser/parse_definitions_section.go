@@ -1,8 +1,8 @@
-//ff:func feature=tango type=parser control=iteration dimension=1
-//ff:what parseDefinitionsSection — parse the tango:Definitions section's terms
+//ff:func feature=tangdown type=parser control=iteration dimension=1
+//ff:what parseDefinitionsSection — parse the tangdown:Definitions section's terms
 package parser
 
-import "github.com/toulminhq/tangocore/go/pkg/ast"
+import "github.com/tangine/tangcore/go/pkg/ast"
 
 // parseDefinitionsSection parses each constant, string-list, file, or struct term Definition. Errors are collected per item (each item is
 // independent), so one run reports every bad item in line order.

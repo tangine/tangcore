@@ -1,8 +1,8 @@
-//ff:type feature=tango type=model
-//ff:what Internal — a tango:Internal entry (event/tick driven work)
+//ff:type feature=tangdown type=model
+//ff:what Internal — a tangdown:Internal entry (event/tick driven work)
 package ast
 
-// Internal is a single tango:Internal entry: an event- or tick-driven
+// Internal is a single tangdown:Internal entry: an event- or tick-driven
 // trigger whose body (Execs, do statements in order) runs without an
 // external request.
 type Internal struct {

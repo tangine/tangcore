@@ -1,4 +1,4 @@
-//ff:func feature=tango type=parser control=iteration dimension=1
+//ff:func feature=tangdown type=parser control=iteration dimension=1
 //ff:what TestPercentNumberKo — a signed or fractional percent after 확신 is out of range; an integer percent or no number is not
 package ko
 

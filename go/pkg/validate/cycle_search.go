@@ -1,4 +1,4 @@
-//ff:type feature=tango type=model
+//ff:type feature=tangdown type=model
 //ff:what cycleSearch — DFS state for detectNameCycles (colors, active stack, found cycles)
 package validate
 

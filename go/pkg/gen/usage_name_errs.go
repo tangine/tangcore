@@ -1,18 +1,18 @@
-//ff:func feature=tango type=validator control=iteration dimension=1 pattern=error-collection
+//ff:func feature=tangdown type=validator control=iteration dimension=1 pattern=error-collection
 //ff:what usageNameErrs — checks a call site's argument and output names against the entry's Usage
 package gen
 
 import (
 	"slices"
 
-	"github.com/toulminhq/tangocore/go/pkg/diag"
+	"github.com/tangine/tangcore/go/pkg/diag"
 )
 
 // usageNameErrs reports each top-level argument name (a do argument or a
 // rule's `{…}` argument) that is not an `in:` name and each output name that is
 // not an `out:` name of e's Usage, in source order: arguments first, then
 // outputs (TGV-036 for an argument, TGV-037 for an output). Names inside an object/array value are the function's own business
-// and are not checked. A Usage whose `in:` is the wildcard "*" (toulmin's
+// and are not checked. A Usage whose `in:` is the wildcard "*" (tangine's
 // "any input name", e.g. response.JSON) takes any argument name, so only its
 // output names are checked. Each points at the argument or output name
 // when the parser located it, else at the statement.

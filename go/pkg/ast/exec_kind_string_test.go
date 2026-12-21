@@ -1,4 +1,4 @@
-//ff:func feature=tango type=model control=sequence
+//ff:func feature=tangdown type=model control=sequence
 //ff:what TestExecKind_String — tests ExecKind.String for all known kinds and unknown default
 package ast
 

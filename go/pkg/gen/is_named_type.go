@@ -1,4 +1,4 @@
-//ff:func feature=tango type=analyzer control=sequence
+//ff:func feature=tangdown type=analyzer control=sequence
 //ff:what isNamedType — reports whether a type expression is name, plain or package-qualified
 package gen
 

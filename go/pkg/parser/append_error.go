@@ -1,4 +1,4 @@
-//ff:func feature=tango type=parser control=selection pattern=error-collection
+//ff:func feature=tangdown type=parser control=selection pattern=error-collection
 //ff:what appendError — add an error to a collection, flattening errorLists and skipping nil
 package parser
 

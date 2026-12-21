@@ -1,4 +1,4 @@
-//ff:func feature=tango type=parser control=sequence
+//ff:func feature=tangdown type=parser control=sequence
 //ff:what TestParseItemLine — tests parseItemLine for unordered, ordered, malformed, and overflow branches
 package parser
 

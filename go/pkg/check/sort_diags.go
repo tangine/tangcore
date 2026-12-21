@@ -5,7 +5,7 @@ package check
 import (
 	"sort"
 
-	"github.com/toulminhq/tangocore/go/pkg/diag"
+	"github.com/tangine/tangcore/go/pkg/diag"
 )
 
 // sortDiags orders l in place by path, then line, then column, keeping the

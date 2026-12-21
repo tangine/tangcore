@@ -1,4 +1,4 @@
-//ff:func feature=tango type=parser control=sequence
+//ff:func feature=tangdown type=parser control=sequence
 //ff:what TestNewItem — unordered, ordered, and struck entries become childless items
 package parser
 

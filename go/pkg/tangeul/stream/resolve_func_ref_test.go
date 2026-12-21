@@ -1,13 +1,13 @@
-//ff:func feature=tango type=util control=iteration dimension=1
+//ff:func feature=tangdown type=util control=iteration dimension=1
 //ff:what TestResolveFuncRef — unknown Func TID errors; zero alias stays local; non-zero alias resolves via nodeName
 package stream
 
 import (
 	"testing"
 
-	"github.com/geul-org/gogeul/pkg/toulmin"
+	tangine "github.com/geul-org/gogeul/pkg/toulmin"
 
-	"github.com/toulminhq/tangocore/go/pkg/ast"
+	"github.com/tangine/tangcore/go/pkg/ast"
 )
 
 // TestResolveFuncRef drives resolveFuncRef directly (white-box) over its three
@@ -19,7 +19,7 @@ func TestResolveFuncRef(t *testing.T) {
 	tests := []struct {
 		name    string
 		setup   func(d *dec)
-		fTID    toulmin.TID
+		fTID    tangine.TID
 		wantErr bool
 		want    ast.Ref
 	}{
@@ -48,7 +48,7 @@ func TestResolveFuncRef(t *testing.T) {
 		},
 	}
 
-	check := func(t *testing.T, setup func(d *dec), fTID toulmin.TID, wantErr bool, want ast.Ref) {
+	check := func(t *testing.T, setup func(d *dec), fTID tangine.TID, wantErr bool, want ast.Ref) {
 		d := newDec(testWire)
 		setup(d)
 		got, err := resolveFuncRef(d, fTID)

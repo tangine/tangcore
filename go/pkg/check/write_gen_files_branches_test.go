@@ -7,7 +7,7 @@ import (
 	"path/filepath"
 	"testing"
 
-	"github.com/toulminhq/tangocore/go/pkg/translatego"
+	"github.com/tangine/tangcore/go/pkg/translatego"
 )
 
 // TestWriteGenFilesBranches writes one file, then fails on an out that is a

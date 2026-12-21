@@ -1,4 +1,4 @@
-//ff:func feature=tango type=util control=iteration dimension=1
+//ff:func feature=tangdown type=util control=iteration dimension=1
 //ff:what TestImportName — a See alias keeps its name unless goIdent makes it a Go keyword or predeclared identifier
 package validate
 

@@ -1,4 +1,4 @@
-//ff:func feature=tango type=codegen control=iteration dimension=1
+//ff:func feature=tangdown type=codegen control=iteration dimension=1
 //ff:what writeStubPackages — write one stub package per recorded host import path under <dir>/stubs
 package gen
 

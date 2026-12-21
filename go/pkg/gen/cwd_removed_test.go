@@ -1,4 +1,4 @@
-//ff:func feature=tango type=util control=sequence
+//ff:func feature=tangdown type=util control=sequence
 //ff:what withRemovedCwd — test helper that removes the working directory so os.Getwd fails
 package gen
 

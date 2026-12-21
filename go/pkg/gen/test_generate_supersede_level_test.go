@@ -1,4 +1,4 @@
-//ff:func feature=tango type=codegen control=iteration dimension=1
+//ff:func feature=tangdown type=codegen control=iteration dimension=1
 //ff:what TestGenerateSupersedeLevel — generates a supersede+level fixture and checks gofmt-clean output with the new API calls
 package gen
 
@@ -7,7 +7,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/toulminhq/tangocore/go/pkg/parser"
+	"github.com/tangine/tangcore/go/pkg/parser"
 )
 
 // TestGenerateSupersedeLevel parses a fixture that exercises a supersede
@@ -27,8 +27,8 @@ func TestGenerateSupersedeLevel(t *testing.T) {
 	}
 	for _, want := range []string{
 		".Supersedes(",
-		".Level(toulmin.Fail)",
-		".Level(toulmin.Review)",
+		".Level(tangine.Fail)",
+		".Level(tangine.Review)",
 	} {
 		if !strings.Contains(src, want) {
 			t.Errorf("generated code missing %q; got:\n%s", want, src)

@@ -1,19 +1,19 @@
-//ff:func feature=tango type=validator control=sequence
+//ff:func feature=tangdown type=validator control=sequence
 //ff:what TestPackageNameDiags — a second package name is TGV-029, a name other than the directory's is TGL-005, no documents nothing
 package registry
 
 import (
 	"testing"
 
-	"github.com/toulminhq/tangocore/go/pkg/ast"
-	"github.com/toulminhq/tangocore/go/pkg/diag"
+	"github.com/tangine/tangcore/go/pkg/ast"
+	"github.com/tangine/tangcore/go/pkg/diag"
 )
 
 func TestPackageNameDiags(t *testing.T) {
-	if out := packageNameDiags(&tangoPackage{Abs: "/x/app"}); out != nil {
+	if out := packageNameDiags(&tangdownPackage{Abs: "/x/app"}); out != nil {
 		t.Fatalf("no documents: %v", out)
 	}
-	p := &tangoPackage{Abs: "/x/app", Docs: []*packageDoc{
+	p := &tangdownPackage{Abs: "/x/app", Docs: []*packageDoc{
 		{Path: "app/a.md", AST: &ast.Document{Package: "app"}},
 		{Path: "app/b.md", AST: &ast.Document{Package: "other"}},
 	}}

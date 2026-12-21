@@ -1,11 +1,11 @@
-//ff:func feature=tango type=engine control=iteration dimension=1
+//ff:func feature=tangdown type=engine control=iteration dimension=1
 //ff:what TestMaterializeDefinition — lists and file definitions yield Backing; other kinds are skipped; load errors propagate
 package materialize
 
 import (
 	"testing"
 
-	"github.com/toulminhq/tangocore/go/pkg/ast"
+	"github.com/tangine/tangcore/go/pkg/ast"
 )
 
 func TestMaterializeDefinition(t *testing.T) {

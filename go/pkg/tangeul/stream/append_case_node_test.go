@@ -1,14 +1,14 @@
-//ff:func feature=tango type=util control=iteration dimension=1
+//ff:func feature=tangdown type=util control=iteration dimension=1
 //ff:what TestAppendCaseNode — rebuilds an in-case node across role/func/with/qual/check branch combinations
 package stream
 
 import (
 	"testing"
 
-	"github.com/geul-org/gogeul/pkg/toulmin"
+	tangine "github.com/geul-org/gogeul/pkg/toulmin"
 
-	"github.com/toulminhq/tangocore/go/pkg/ast"
-	"github.com/toulminhq/tangocore/go/pkg/tangeul/doc"
+	"github.com/tangine/tangcore/go/pkg/ast"
+	"github.com/tangine/tangcore/go/pkg/tangeul/doc"
 )
 
 // TestAppendCaseNode iterates scenarios that together exercise every branch of
@@ -20,7 +20,7 @@ func TestAppendCaseNode(t *testing.T) {
 	newDec := func() *dec {
 		return &dec{
 			ast:   &ast.Document{Cases: []ast.Case{{Name: "c0"}}},
-			texts: map[toulmin.TID]string{10: "term-a", 11: "term-b"},
+			texts: map[tangine.TID]string{10: "term-a", 11: "term-b"},
 		}
 	}
 
@@ -32,7 +32,7 @@ func TestAppendCaseNode(t *testing.T) {
 			name: "unknown role errors",
 			run: func(t *testing.T) {
 				d := newDec()
-				_, err := appendCaseNode(d, toulmin.NodePacket{Role: toulmin.RoleCode(9)}, "n", nil)
+				_, err := appendCaseNode(d, tangine.NodePacket{Role: tangine.RoleCode(9)}, "n", nil)
 				if err == nil {
 					t.Fatalf("want error for unknown role")
 				}
@@ -45,7 +45,7 @@ func TestAppendCaseNode(t *testing.T) {
 			name: "bare node, no optional slots",
 			run: func(t *testing.T) {
 				d := newDec()
-				ref, err := appendCaseNode(d, toulmin.NodePacket{Role: toulmin.RoleGeneral}, "bare", nil)
+				ref, err := appendCaseNode(d, tangine.NodePacket{Role: tangine.RoleGeneral}, "bare", nil)
 				if err != nil {
 					t.Fatalf("appendCaseNode: %v", err)
 				}
@@ -59,7 +59,7 @@ func TestAppendCaseNode(t *testing.T) {
 				if n.Using != nil || n.With != nil || n.Qualified != nil || n.Checking != nil {
 					t.Errorf("expected all optional fields empty, got %+v", n)
 				}
-				wantRef := doc.StmtRef{Sec: toulmin.SectionCases, Path: []int{0, 1, 0}}
+				wantRef := doc.StmtRef{Sec: tangine.SectionCases, Path: []int{0, 1, 0}}
 				if ref.Sec != wantRef.Sec || len(ref.Path) != 3 || ref.Path[2] != 0 {
 					t.Errorf("ref = %+v, want %+v", ref, wantRef)
 				}
@@ -72,13 +72,13 @@ func TestAppendCaseNode(t *testing.T) {
 			name: "func resolves, with, qual and check all present",
 			run: func(t *testing.T) {
 				d := newDec()
-				d.funcRef = map[toulmin.TID]funcInfo{5: {alias: 0, name: "hasBalance"}}
-				qual := toulmin.VFix(500)
-				checkTID := toulmin.TID(3)
-				p := toulmin.NodePacket{
-					Role:  toulmin.RoleCounter,
-					Func:  &toulmin.FuncRef{Alias: 5},
-					With:  []toulmin.TID{10, 11},
+				d.funcRef = map[tangine.TID]funcInfo{5: {alias: 0, name: "hasBalance"}}
+				qual := tangine.VFix(500)
+				checkTID := tangine.TID(3)
+				p := tangine.NodePacket{
+					Role:  tangine.RoleCounter,
+					Func:  &tangine.FuncRef{Alias: 5},
+					With:  []tangine.TID{10, 11},
 					Qual:  &qual,
 					Check: &checkTID,
 				}
@@ -112,7 +112,7 @@ func TestAppendCaseNode(t *testing.T) {
 			name: "func unresolved errors",
 			run: func(t *testing.T) {
 				d := newDec()
-				p := toulmin.NodePacket{Role: toulmin.RoleGeneral, Func: &toulmin.FuncRef{Alias: 99}}
+				p := tangine.NodePacket{Role: tangine.RoleGeneral, Func: &tangine.FuncRef{Alias: 99}}
 				_, err := appendCaseNode(d, p, "n", nil)
 				if err == nil {
 					t.Fatalf("want error for unresolved func ref")
@@ -129,11 +129,11 @@ func TestAppendCaseNode(t *testing.T) {
 	}
 
 	lv := &dec{ast: &ast.Document{Cases: []ast.Case{{Name: "c0"}}}}
-	if _, err := appendCaseNode(lv, toulmin.NodePacket{Level: 3}, "n", nil); err == nil {
+	if _, err := appendCaseNode(lv, tangine.NodePacket{Level: 3}, "n", nil); err == nil {
 		t.Fatal("unknown level: want error")
 	}
-	tx := &dec{ast: &ast.Document{Cases: []ast.Case{{Name: "c0"}}}, texts: map[toulmin.TID]string{}}
-	if _, err := appendCaseNode(tx, toulmin.NodePacket{Role: toulmin.RoleGeneral, With: []toulmin.TID{5}}, "n", nil); err == nil {
+	tx := &dec{ast: &ast.Document{Cases: []ast.Case{{Name: "c0"}}}, texts: map[tangine.TID]string{}}
+	if _, err := appendCaseNode(tx, tangine.NodePacket{Role: tangine.RoleGeneral, With: []tangine.TID{5}}, "n", nil); err == nil {
 		t.Fatal("unknown With Text: want error")
 	}
 }

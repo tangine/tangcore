@@ -1,14 +1,14 @@
-//ff:func feature=tango type=util control=iteration dimension=1
+//ff:func feature=tangdown type=util control=iteration dimension=1
 //ff:what TestEmitRuleNode — role/using/checking/with/qualifier combinations and each fallible field's error
 package stream
 
 import (
 	"testing"
 
-	"github.com/geul-org/gogeul/pkg/toulmin"
+	tangine "github.com/geul-org/gogeul/pkg/toulmin"
 
-	"github.com/toulminhq/tangocore/go/pkg/ast"
-	"github.com/toulminhq/tangocore/go/pkg/tangeul/doc"
+	"github.com/tangine/tangcore/go/pkg/ast"
+	"github.com/tangine/tangcore/go/pkg/tangeul/doc"
 )
 
 // TestEmitRuleNode walks every optional field emitRuleNode may encode (Using,
@@ -20,7 +20,7 @@ import (
 // error-return lines are unreachable through any legitimate call and are not
 // exercised.
 func TestEmitRuleNode(t *testing.T) {
-	span := toulmin.Span{}
+	span := tangine.Span{}
 	qualOK := 0.5
 	qualBad := 2.0
 
@@ -56,10 +56,10 @@ func TestEmitRuleNode(t *testing.T) {
 	check := func(t *testing.T, n ast.Node, wantErr bool) {
 		ref := doc.StmtRef{Sec: 5, Path: []int{0, 1, 0}}
 		tt := &tidTable{
-			byRef:       map[string]toulmin.TID{},
-			aliasByName: map[string]toulmin.TID{"bank": 2},
-			caseByName:  map[string]toulmin.TID{"can check": 9},
-			nodeByCase:  map[string]toulmin.TID{},
+			byRef:       map[string]tangine.TID{},
+			aliasByName: map[string]tangine.TID{"bank": 2},
+			caseByName:  map[string]tangine.TID{"can check": 9},
+			nodeByCase:  map[string]tangine.TID{},
 		}
 		e := &enc{tt: tt, wire: testWire, next: 100}
 		got, err := emitRuleNode(e, ref, n, span)
@@ -81,7 +81,7 @@ func TestEmitRuleNode(t *testing.T) {
 		t.Run(c.name, func(t *testing.T) { check(t, c.n, c.wantErr) })
 	}
 
-	rnRef := doc.StmtRef{Sec: toulmin.SectionCases, Path: []int{0, 1, 0}}
+	rnRef := doc.StmtRef{Sec: tangine.SectionCases, Path: []int{0, 1, 0}}
 	rnTT := nodeTT(rnRef, 1)
 	rnTT.caseByName["c"] = 2
 	bad := []ast.Node{
@@ -89,7 +89,7 @@ func TestEmitRuleNode(t *testing.T) {
 		{Name: "n", Checking: &ast.Ref{Alias: "x", Name: "c"}},
 	}
 	for _, n := range bad {
-		if _, err := emitRuleNode(testEnc(rnTT), rnRef, n, toulmin.Span{}); err == nil {
+		if _, err := emitRuleNode(testEnc(rnTT), rnRef, n, tangine.Span{}); err == nil {
 			t.Fatalf("%+v: want error", n)
 		}
 	}

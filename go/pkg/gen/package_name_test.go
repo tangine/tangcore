@@ -1,4 +1,4 @@
-//ff:func feature=tango type=codegen control=iteration dimension=1
+//ff:func feature=tangdown type=codegen control=iteration dimension=1
 //ff:what TestPackageName — tests packageName for valid chars, sanitized chars, empty input, and leading-digit branches
 package gen
 

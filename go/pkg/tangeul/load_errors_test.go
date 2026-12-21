@@ -1,4 +1,4 @@
-//ff:func feature=tango type=util control=sequence
+//ff:func feature=tangdown type=util control=sequence
 //ff:what TestLoadErrors — Load surfaces os.ReadFile and stream.ReadDoc failures unchanged
 package tangeul
 
@@ -7,7 +7,7 @@ import (
 	"path/filepath"
 	"testing"
 
-	"github.com/toulminhq/tangocore/go/pkg/tangeul/stream"
+	"github.com/tangine/tangcore/go/pkg/tangeul/stream"
 )
 
 // TestLoadErrors exercises the two I/O-adjacent error branches that

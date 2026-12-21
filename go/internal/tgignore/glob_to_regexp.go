@@ -1,4 +1,4 @@
-//ff:func feature=tango type=parser control=iteration dimension=1
+//ff:func feature=tangdown type=parser control=iteration dimension=1
 //ff:what globToRegexp — turns one path component's glob (*, ?, [...], \ escapes) into an anchored regexp
 //ff:why each component is matched on its own, so *, ? and [...] never cross a /
 package tgignore

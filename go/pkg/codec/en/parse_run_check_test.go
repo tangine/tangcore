@@ -1,4 +1,4 @@
-//ff:func feature=tango type=parser control=sequence
+//ff:func feature=tangdown type=parser control=sequence
 //ff:what TestParseRunCheck — classify run/check/other body lines and reject malformed backtick names
 package en
 

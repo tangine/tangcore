@@ -1,4 +1,4 @@
-//ff:func feature=tango type=parser control=iteration dimension=1
+//ff:func feature=tangdown type=parser control=iteration dimension=1
 //ff:what wordCuts — the byte offsets of the blanks that separate an item's words outside names, strings and blocks
 package parser
 

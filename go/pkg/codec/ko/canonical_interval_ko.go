@@ -1,4 +1,4 @@
-//ff:func feature=tango type=parser control=iteration dimension=1
+//ff:func feature=tangdown type=parser control=iteration dimension=1
 //ff:what canonicalIntervalKo — report whether a token is a clock time or an ASCII EN-canonical interval
 package ko
 

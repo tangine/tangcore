@@ -1,9 +1,9 @@
-//ff:func feature=tango type=util control=iteration dimension=1
+//ff:func feature=tangdown type=util control=iteration dimension=1
 //ff:what visibleSteps — hide outputs of sibling and inner scopes while retaining source step numbers
 package registry
 
 import (
-	"github.com/toulminhq/tangocore/go/pkg/ast"
+	"github.com/tangine/tangcore/go/pkg/ast"
 	"slices"
 )
 

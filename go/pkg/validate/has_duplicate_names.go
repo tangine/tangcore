@@ -1,8 +1,8 @@
-//ff:func feature=tango type=validator control=iteration dimension=1
+//ff:func feature=tangdown type=validator control=iteration dimension=1
 //ff:what hasDuplicateNames — check a declaration namespace once for repeated names
 package validate
 
-import "github.com/toulminhq/tangocore/go/internal/check"
+import "github.com/tangine/tangcore/go/internal/check"
 
 // hasDuplicateNames projects declarations to their names for the standard
 // rule. The validator owns the source spans and the reporting policy.

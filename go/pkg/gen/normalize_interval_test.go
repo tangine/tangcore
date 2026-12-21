@@ -1,4 +1,4 @@
-//ff:func feature=tango type=codegen control=iteration dimension=1
+//ff:func feature=tangdown type=codegen control=iteration dimension=1
 //ff:what TestNormalizeInterval — tests normalizeInterval for word-form durations, clock schedules, garbage, and non-positive input
 package gen
 

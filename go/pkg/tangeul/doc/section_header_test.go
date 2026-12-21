@@ -1,11 +1,11 @@
-//ff:func feature=tango type=util control=sequence
+//ff:func feature=tangdown type=util control=sequence
 //ff:what TestSectionHeader — en and ko locales resolve all seven headers; unknown locale and unknown SectionCode are errors
 package doc
 
 import (
 	"testing"
 
-	"github.com/geul-org/gogeul/pkg/toulmin"
+	tangine "github.com/geul-org/gogeul/pkg/toulmin"
 )
 
 // TestSectionHeader verifies sectionHeader resolves the en and ko locale
@@ -14,27 +14,27 @@ import (
 // with an unrecognized SectionCode (after the map lookup fails) are both
 // hard errors.
 func TestSectionHeader(t *testing.T) {
-	got, err := sectionHeader("en", toulmin.SectionCases)
+	got, err := sectionHeader("en", tangine.SectionCases)
 	if err != nil {
 		t.Fatalf("en Cases: unexpected error: %v", err)
 	}
-	if got != "## tango:Cases" {
-		t.Errorf("en Cases = %q, want %q", got, "## tango:Cases")
+	if got != "## tangdown:Cases" {
+		t.Errorf("en Cases = %q, want %q", got, "## tangdown:Cases")
 	}
 
-	got, err = sectionHeader("ko", toulmin.SectionCases)
+	got, err = sectionHeader("ko", tangine.SectionCases)
 	if err != nil {
 		t.Fatalf("ko Cases: unexpected error: %v", err)
 	}
-	if got != "## tango:사안" {
-		t.Errorf("ko Cases = %q, want %q", got, "## tango:사안")
+	if got != "## tangdown:사안" {
+		t.Errorf("ko Cases = %q, want %q", got, "## tangdown:사안")
 	}
 
-	if _, err := sectionHeader("xx", toulmin.SectionCases); err == nil {
+	if _, err := sectionHeader("xx", tangine.SectionCases); err == nil {
 		t.Errorf("unknown locale: expected error")
 	}
 
-	if _, err := sectionHeader("en", toulmin.SectionCode(99)); err == nil {
+	if _, err := sectionHeader("en", tangine.SectionCode(99)); err == nil {
 		t.Errorf("unknown SectionCode: expected error")
 	}
 }

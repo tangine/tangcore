@@ -1,11 +1,11 @@
-//ff:func feature=tango type=engine control=sequence
+//ff:func feature=tangdown type=engine control=sequence
 //ff:what TestListsLoadErrorAndSkip — a loader failure aborts with nil; const/struct definitions are not materialized
 package materialize
 
 import (
 	"testing"
 
-	"github.com/toulminhq/tangocore/go/pkg/ast"
+	"github.com/tangine/tangcore/go/pkg/ast"
 )
 
 func TestListsLoadErrorAndSkip(t *testing.T) {

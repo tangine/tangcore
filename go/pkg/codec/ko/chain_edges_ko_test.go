@@ -1,4 +1,4 @@
-//ff:func feature=tango type=parser control=iteration dimension=1
+//ff:func feature=tangdown type=parser control=iteration dimension=1
 //ff:what TestChainEdgesKo — a chain of three names desugars into its three earlier→later edges, the first keeping the chain, each with its own name spans
 package ko
 
@@ -6,7 +6,7 @@ import (
 	"fmt"
 	"testing"
 
-	"github.com/toulminhq/tangocore/go/pkg/codec/scan"
+	"github.com/tangine/tangcore/go/pkg/codec/scan"
 )
 
 // TestChainEdgesKo desugars `가` > `나나` > `C` (text at column 6 of line 7):

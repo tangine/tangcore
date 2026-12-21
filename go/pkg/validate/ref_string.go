@@ -1,8 +1,8 @@
-//ff:func feature=tango type=util control=sequence
+//ff:func feature=tangdown type=util control=sequence
 //ff:what refString — formats an ast.Ref as "alias.name" or "name"
 package validate
 
-import "github.com/toulminhq/tangocore/go/pkg/ast"
+import "github.com/tangine/tangcore/go/pkg/ast"
 
 // refString formats r as "alias.name" when aliased, or as "name" for a
 // local (unaliased) reference.

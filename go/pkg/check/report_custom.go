@@ -6,12 +6,12 @@ import (
 	"fmt"
 	"os"
 
-	"github.com/toulminhq/tangocore/go/pkg/custom"
-	"github.com/toulminhq/toulmin/go/pkg/toulmin"
+	"github.com/tangine/tangcore/go/pkg/custom"
+	"github.com/tangine/tangine/go/pkg/tangine"
 )
 
-func ReportCustom(ctx toulmin.Context, b toulmin.Backing) error {
-	diagnostics, err := toulmin.Arg[[]custom.Diagnostic](ctx, b, "diagnostics")
+func ReportCustom(ctx tangine.Context, b tangine.Backing) error {
+	diagnostics, err := tangine.Arg[[]custom.Diagnostic](ctx, b, "diagnostics")
 	if err != nil {
 		return err
 	}

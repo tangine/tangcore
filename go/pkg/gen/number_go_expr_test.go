@@ -1,4 +1,4 @@
-//ff:func feature=tango type=codegen control=iteration dimension=1
+//ff:func feature=tangdown type=codegen control=iteration dimension=1
 //ff:what TestNumberGoExpr — integers become int64(n), other numbers float64(f), out-of-range ones are errors
 package gen
 

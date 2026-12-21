@@ -1,4 +1,4 @@
-//ff:func feature=tango type=util control=iteration dimension=1
+//ff:func feature=tangdown type=util control=iteration dimension=1
 //ff:what readHead — validate a TANGEUL HEAD (spec, profile, language) and extract its settings
 package stream
 

@@ -1,3 +1,3 @@
-module github.com/toulminhq/tangocore/go/library/catalog
+module github.com/tangine/tangcore/go/library/catalog
 
 go 1.27.5

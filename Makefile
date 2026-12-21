@@ -1,5 +1,5 @@
-TANGO ?= tango
+TANGDOWN ?= tangdown
 
 .PHONY: generate
 generate:
-	$(TANGO) gen tango -t go -o go/internal
+	$(TANGDOWN) gen tangdown -t go -o go/internal

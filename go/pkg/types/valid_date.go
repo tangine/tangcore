@@ -1,4 +1,4 @@
-//ff:func feature=tango type=util control=sequence
+//ff:func feature=tangdown type=util control=sequence
 //ff:what validDate — reports whether v is a string in YYYY-MM-DD format
 package types
 

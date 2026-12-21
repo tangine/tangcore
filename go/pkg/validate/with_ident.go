@@ -1,4 +1,4 @@
-//ff:func feature=tango type=util control=selection
+//ff:func feature=tangdown type=util control=selection
 //ff:what withIdent — the identifier a `with` term resolves to in generated code
 package validate
 

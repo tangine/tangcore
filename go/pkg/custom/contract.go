@@ -2,10 +2,10 @@
 //ff:what Evaluate a host contract using facts from its Go declaration.
 package custom
 
-import "github.com/toulminhq/toulmin/go/pkg/toulmin"
+import "github.com/tangine/tangine/go/pkg/tangine"
 
-func contract(question func(toulmin.Context, toulmin.Backing) (float64, any), facts map[string]any) bool {
-	ctx := toulmin.NewContext()
+func contract(question func(tangine.Context, tangine.Backing) (float64, any), facts map[string]any) bool {
+	ctx := tangine.NewContext()
 	for k, value := range facts {
 		ctx.Set(k, value)
 	}

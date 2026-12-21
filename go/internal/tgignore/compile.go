@@ -1,4 +1,4 @@
-//ff:func feature=tango type=parser control=iteration dimension=1
+//ff:func feature=tangdown type=parser control=iteration dimension=1
 //ff:what Compile — compiles .tgignore pattern lines into Rules, dropping invalid patterns (which, as in git, match nothing)
 package tgignore
 

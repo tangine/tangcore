@@ -1,4 +1,4 @@
-//ff:func feature=tango type=codegen control=iteration dimension=1
+//ff:func feature=tangdown type=codegen control=iteration dimension=1
 //ff:what TestGroundsArg — tests groundsArg quoting for single, multiple, and empty name lists
 package gen
 

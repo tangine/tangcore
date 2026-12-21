@@ -1,4 +1,4 @@
-//ff:func feature=tango type=parser control=sequence
+//ff:func feature=tangdown type=parser control=sequence
 //ff:what TestStrike — tests strike for wrapped, unwrapped, prefix-only, and too-short overlapping content
 package scan
 

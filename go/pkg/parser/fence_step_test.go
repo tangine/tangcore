@@ -1,4 +1,4 @@
-//ff:func feature=tango type=parser control=sequence
+//ff:func feature=tangdown type=parser control=sequence
 //ff:what TestFenceStep — opening, staying inside, closing, and plain lines outside a fence
 package parser
 

@@ -1,12 +1,12 @@
-//ff:func feature=tango type=util control=iteration dimension=1
+//ff:func feature=tangdown type=util control=iteration dimension=1
 //ff:what TestRoleToAST — every code maps to its surface value; an unknown code fails
 package codebook
 
 import (
 	"testing"
 
-	"github.com/geul-org/gogeul/pkg/toulmin"
-	"github.com/toulminhq/tangocore/go/pkg/ast"
+	tangine "github.com/geul-org/gogeul/pkg/toulmin"
+	"github.com/tangine/tangcore/go/pkg/ast"
 )
 
 func TestRoleToAST(t *testing.T) {
@@ -16,7 +16,7 @@ func TestRoleToAST(t *testing.T) {
 			t.Fatalf("%v: got %v %v", v, got, err)
 		}
 	}
-	if _, err := RoleToAST(toulmin.RoleCode(9)); err == nil {
+	if _, err := RoleToAST(tangine.RoleCode(9)); err == nil {
 		t.Fatal("unknown code: want error")
 	}
 }

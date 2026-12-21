@@ -1,4 +1,4 @@
-//ff:func feature=tango type=validator control=sequence
+//ff:func feature=tangdown type=validator control=sequence
 //ff:what TestEachScope — validate the list key and exclude local bindings and loop outputs from parent reads
 package registry
 
@@ -6,12 +6,12 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/toulminhq/tangocore/go/pkg/ast"
+	"github.com/tangine/tangcore/go/pkg/ast"
 )
 
 func TestEachScope(t *testing.T) {
 	d := &packageDoc{Path: "p/r.md", AST: &ast.Document{}}
-	pkg := &tangoPackage{Dir: "p", Docs: []*packageDoc{d}}
+	pkg := &tangdownPackage{Dir: "p", Docs: []*packageDoc{d}}
 	loops := []ast.Iteration{{Mode: "each", List: "rows", Item: "row", Line: 1}}
 	read := func(k string) []ast.DoArg { return []ast.DoArg{{Name: "value", Kind: ast.CtxArg, Value: k}} }
 	steps := []bodyStep{

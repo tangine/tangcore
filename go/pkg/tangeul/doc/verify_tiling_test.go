@@ -1,4 +1,4 @@
-//ff:func feature=tango type=util control=iteration dimension=1
+//ff:func feature=tangdown type=util control=iteration dimension=1
 //ff:what TestVerifyTiling — VerifyTiling accepts a clean tiling and distinguishes gap/overlap/reversal/trailing
 package doc
 

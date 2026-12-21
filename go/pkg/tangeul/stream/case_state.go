@@ -1,9 +1,9 @@
-//ff:type feature=tango type=model
+//ff:type feature=tangdown type=model
 //ff:what caseState — the Writer's open-case tracker while walking Blocks
 package stream
 
 import (
-	"github.com/geul-org/gogeul/pkg/toulmin"
+	tangine "github.com/geul-org/gogeul/pkg/toulmin"
 )
 
 // caseState tracks the case currently wrapped by a CASE_BEGIN as WriteDoc walks
@@ -12,5 +12,5 @@ import (
 type caseState struct {
 	open bool
 	idx  int
-	tid  toulmin.TID
+	tid  tangine.TID
 }

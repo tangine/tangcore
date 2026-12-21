@@ -1,14 +1,14 @@
-//ff:func feature=tango type=util control=sequence
+//ff:func feature=tangdown type=util control=sequence
 //ff:what TestEmitInternal — a one-element path routes to the trigger decl, path[1]==3 is rejected, path[1]==2/other pick Evaluates/Triggers
 package stream
 
 import (
 	"testing"
 
-	"github.com/geul-org/gogeul/pkg/toulmin"
+	tangine "github.com/geul-org/gogeul/pkg/toulmin"
 
-	"github.com/toulminhq/tangocore/go/pkg/ast"
-	"github.com/toulminhq/tangocore/go/pkg/tangeul/doc"
+	"github.com/tangine/tangcore/go/pkg/ast"
+	"github.com/tangine/tangcore/go/pkg/tangeul/doc"
 )
 
 // TestEmitInternal checks all four emitInternal branches: len(Path)==1 (the
@@ -18,10 +18,10 @@ import (
 // (Path[1]==1, a run) picks PropTriggers — both routed through emitCaseEdge.
 func TestEmitInternal(t *testing.T) {
 	e := testEnc(&tidTable{
-		byRef:      map[string]toulmin.TID{},
-		caseByName: map[string]toulmin.TID{"can check": 9},
+		byRef:      map[string]tangine.TID{},
+		caseByName: map[string]tangine.TID{"can check": 9},
 	})
-	span := toulmin.Span{Off: 0, Len: 1}
+	span := tangine.Span{Off: 0, Len: 1}
 
 	t.Run("decl", func(t *testing.T) {
 		ref := doc.StmtRef{Sec: 7, Path: []int{0}}

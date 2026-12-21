@@ -1,4 +1,4 @@
-//ff:func feature=tango type=parser control=sequence
+//ff:func feature=tangdown type=parser control=sequence
 //ff:what TestBuildItemTree — tests buildItemTree for empty input, flat siblings, nested children, and orphaned lines
 package scan
 

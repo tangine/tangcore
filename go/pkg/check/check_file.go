@@ -2,7 +2,7 @@
 //ff:what checkFile — the single-document check of one .md or .geul file: its parse diagnostics, else validate + lint, and its Funcs errors
 package check
 
-import "github.com/toulminhq/tangocore/go/pkg/diag"
+import "github.com/tangine/tangcore/go/pkg/diag"
 
 // checkFile checks the document file at path as a package of one document
 // (checkDocument) and returns its diagnostics alone.

@@ -1,14 +1,14 @@
-//ff:func feature=tango type=parser control=iteration dimension=1
+//ff:func feature=tangdown type=parser control=iteration dimension=1
 //ff:what TestCollectItemAnchors — flatten a struck-skipping item tree into single-line StmtBlocks
 package en
 
 import (
 	"testing"
 
-	"github.com/geul-org/gogeul/pkg/toulmin"
+	tangine "github.com/geul-org/gogeul/pkg/toulmin"
 
-	"github.com/toulminhq/tangocore/go/pkg/codec/scan"
-	"github.com/toulminhq/tangocore/go/pkg/tangeul/doc"
+	"github.com/tangine/tangcore/go/pkg/codec/scan"
+	"github.com/tangine/tangcore/go/pkg/tangeul/doc"
 )
 
 // TestCollectItemAnchors feeds a Cases section with a live head, a live nested
@@ -28,10 +28,10 @@ func TestCollectItemAnchors(t *testing.T) {
 	}
 
 	refByLine := map[int]doc.StmtRef{
-		1: {Sec: toulmin.SectionCases, Path: []int{0}},
-		2: {Sec: toulmin.SectionCases, Path: []int{0, 1, 0}},
+		1: {Sec: tangine.SectionCases, Path: []int{0}},
+		2: {Sec: tangine.SectionCases, Path: []int{0, 1, 0}},
 	}
-	anchors, err := collectItemAnchors(items, toulmin.SectionCases, refByLine)
+	anchors, err := collectItemAnchors(items, tangine.SectionCases, refByLine)
 	if err != nil {
 		t.Fatalf("collectItemAnchors: %v", err)
 	}
@@ -45,7 +45,7 @@ func TestCollectItemAnchors(t *testing.T) {
 	}
 
 	// A live item with no entry in refByLine is a scanner/parser drift.
-	if _, err := collectItemAnchors(items, toulmin.SectionCases, map[int]doc.StmtRef{}); err == nil {
+	if _, err := collectItemAnchors(items, tangine.SectionCases, map[int]doc.StmtRef{}); err == nil {
 		t.Fatal("collectItemAnchors accepted a live item with no AST ref")
 	}
 }

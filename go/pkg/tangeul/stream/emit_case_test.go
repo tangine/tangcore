@@ -1,14 +1,14 @@
-//ff:func feature=tango type=util control=sequence
+//ff:func feature=tangdown type=util control=sequence
 //ff:what TestEmitCase — a one-element path routes to the case decl, a three-element path routes to a body slot
 package stream
 
 import (
 	"testing"
 
-	"github.com/geul-org/gogeul/pkg/toulmin"
+	tangine "github.com/geul-org/gogeul/pkg/toulmin"
 
-	"github.com/toulminhq/tangocore/go/pkg/ast"
-	"github.com/toulminhq/tangocore/go/pkg/tangeul/doc"
+	"github.com/tangine/tangcore/go/pkg/ast"
+	"github.com/tangine/tangcore/go/pkg/tangeul/doc"
 )
 
 // TestEmitCase checks both emitCase branches: len(Path)==1 dispatches to
@@ -16,7 +16,7 @@ import (
 // (a three-element case-body coordinate) dispatches to emitCaseSlot.
 func TestEmitCase(t *testing.T) {
 	e := testEnc(&tidTable{})
-	span := toulmin.Span{Off: 0, Len: 1}
+	span := tangine.Span{Off: 0, Len: 1}
 
 	t.Run("decl", func(t *testing.T) {
 		ref := doc.StmtRef{Sec: 5, Path: []int{0}}

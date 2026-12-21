@@ -1,14 +1,14 @@
 # Orders
 
-## tango:Subject
+## tangdown:Subject
 - this document is `order` of `shop`
 
-## tango:See
+## tangdown:See
 - see `adm` from `../admin`
 - see `log` from `log`
 - see `bank` from `bank`
 
-## tango:Cases
+## tangdown:Cases
 - in case of `placed`
   1. `pay ok` is a general rule checking `paid`
 - in case of `approval status`
@@ -16,6 +16,6 @@
 - in case of `logged status`
   1. `logged` is a general rule checking `log`.`seen`
 
-## tango:Provides
+## tangdown:Provides
 - provides `order`
   1. do `bank`.`Charge` when `paid`

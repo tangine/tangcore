@@ -1,4 +1,4 @@
-//ff:func feature=tango type=analyzer control=iteration dimension=2
+//ff:func feature=tangdown type=analyzer control=iteration dimension=2
 //ff:what fnKind — classifies a Funcs entry's Fn by the signature of the top-level function it names
 package gen
 

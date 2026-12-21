@@ -1,4 +1,4 @@
-//ff:func feature=tango type=parser control=iteration dimension=1
+//ff:func feature=tangdown type=parser control=iteration dimension=1
 //ff:what TestTranslateGlobClass — negation, a leading ], items and the unterminated class
 package tgignore
 

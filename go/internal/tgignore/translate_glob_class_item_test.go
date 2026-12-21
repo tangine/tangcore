@@ -1,4 +1,4 @@
-//ff:func feature=tango type=parser control=iteration dimension=1
+//ff:func feature=tangdown type=parser control=iteration dimension=1
 //ff:what TestTranslateGlobClassItem — escapes (trailing and not), POSIX classes and plain runes
 package tgignore
 

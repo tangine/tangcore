@@ -1,4 +1,4 @@
-//ff:func feature=tango type=parser control=sequence
+//ff:func feature=tangdown type=parser control=sequence
 //ff:what stripStrike — detect and unwrap a `~~...~~` strikethrough comment item
 package parser
 

@@ -1,4 +1,4 @@
-//ff:func feature=tango type=parser control=sequence
+//ff:func feature=tangdown type=parser control=sequence
 //ff:what TestSkipParticlesKo — consumes leading allomorphs and commas, stops at names/keywords, preserves 이다-ordering
 package ko
 

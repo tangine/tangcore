@@ -1,4 +1,4 @@
-//ff:func feature=tango type=parser control=iteration dimension=1
+//ff:func feature=tangdown type=parser control=iteration dimension=1
 //ff:what normalizeIntervalKo — convert a KO interval token (초/분/시간 or clock) to its canonical form
 package ko
 

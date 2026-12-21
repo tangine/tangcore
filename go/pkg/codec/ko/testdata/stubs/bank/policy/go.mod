@@ -1,3 +1,3 @@
-module github.com/toulminhq/tangocore/go/bank/policy
+module github.com/tangine/tangcore/go/bank/policy
 
 go 1.27.5

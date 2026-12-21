@@ -7,8 +7,8 @@ import (
 	"io/fs"
 	"path/filepath"
 
-	"github.com/toulminhq/tangocore/go/pkg/ast"
-	"github.com/toulminhq/tangocore/go/pkg/tangeul"
+	"github.com/tangine/tangcore/go/pkg/ast"
+	"github.com/tangine/tangcore/go/pkg/tangeul"
 )
 
 // findDocumentBySubject recursively scans dir for ".geul" files, loads each,
@@ -26,7 +26,7 @@ func findDocumentBySubject(dir, subject string) (*ast.Document, error) {
 			return nil
 		}
 		if found != nil {
-			return fmt.Errorf("tango: ambiguous subject %q: both %s and %s match", subject, foundPath, path)
+			return fmt.Errorf("tangdown: ambiguous subject %q: both %s and %s match", subject, foundPath, path)
 		}
 		found, foundPath = d.AST, path
 		return nil
@@ -35,7 +35,7 @@ func findDocumentBySubject(dir, subject string) (*ast.Document, error) {
 		return nil, walkErr
 	}
 	if found == nil {
-		return nil, fmt.Errorf("tango: no document with subject %q found under %s", subject, dir)
+		return nil, fmt.Errorf("tangdown: no document with subject %q found under %s", subject, dir)
 	}
 	return found, nil
 }

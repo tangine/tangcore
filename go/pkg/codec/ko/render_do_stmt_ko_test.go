@@ -1,4 +1,4 @@
-//ff:func feature=tango type=parser control=iteration dimension=1
+//ff:func feature=tangdown type=parser control=iteration dimension=1
 //ff:what TestRenderDoStmtKo — canonical do statements (conditional and unconditional, 한다/쓴다, 한 번만, nested argument block, output block), parse inversion, and errors
 package ko
 
@@ -7,7 +7,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/toulminhq/tangocore/go/pkg/ast"
+	"github.com/tangine/tangcore/go/pkg/ast"
 )
 
 // TestRenderDoStmtKo checks the canonical spacing of the do statement — 한 번만

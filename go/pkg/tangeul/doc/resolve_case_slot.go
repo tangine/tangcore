@@ -1,11 +1,11 @@
-//ff:func feature=tango type=util control=selection
+//ff:func feature=tangdown type=util control=selection
 //ff:what resolveCaseSlot — resolve a case body slot (0 Require·1 Node·2 Attack·3 Exec·4 Supersede)
 package doc
 
 import (
 	"fmt"
 
-	"github.com/toulminhq/tangocore/go/pkg/ast"
+	"github.com/tangine/tangcore/go/pkg/ast"
 )
 
 // resolveCaseSlot returns the slotIdx-th element of the case body slice selected

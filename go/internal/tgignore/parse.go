@@ -1,4 +1,4 @@
-//ff:func feature=tango type=parser control=iteration dimension=1
+//ff:func feature=tangdown type=parser control=iteration dimension=1
 //ff:what Parse — reads a .tgignore file into its pattern lines, without blank lines and comments (none when the file is absent)
 //ff:why as gitignore specifies, leading spaces are kept and only unescaped trailing spaces are removed
 package tgignore

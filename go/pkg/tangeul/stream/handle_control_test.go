@@ -1,11 +1,11 @@
-//ff:func feature=tango type=util control=sequence
+//ff:func feature=tangdown type=util control=sequence
 //ff:what TestHandleControl — decode errors, the pending-heading guard, every switch case, and the unexpected-control default
 package stream
 
 import (
 	"testing"
 
-	"github.com/geul-org/gogeul/pkg/toulmin"
+	tangine "github.com/geul-org/gogeul/pkg/toulmin"
 )
 
 // TestHandleControl walks every branch of handleControl: a DecodeControl
@@ -15,7 +15,7 @@ func TestHandleControl(t *testing.T) {
 	t.Run("decodeError", func(t *testing.T) {
 		d := newDec(testWire)
 		pending := -1
-		good := hcControlRaw(t, toulmin.ControlPacket{Code: toulmin.ControlCaseBegin, Arg: 1})
+		good := hcControlRaw(t, tangine.ControlPacket{Code: tangine.ControlCaseBegin, Arg: 1})
 		bad := good
 		bad.Rec.Payload = bad.Rec.Payload[:len(bad.Rec.Payload)-1]
 		if err := handleControl(d, &pending, bad); err == nil {
@@ -24,8 +24,8 @@ func TestHandleControl(t *testing.T) {
 	})
 	t.Run("pendingSectionGuardTrips", func(t *testing.T) {
 		d := newDec(testWire)
-		pending := int(toulmin.SectionSubject)
-		rp := hcControlRaw(t, toulmin.ControlPacket{Code: toulmin.ControlCaseBegin, Arg: 1})
+		pending := int(tangine.SectionSubject)
+		rp := hcControlRaw(t, tangine.ControlPacket{Code: tangine.ControlCaseBegin, Arg: 1})
 		if err := handleControl(d, &pending, rp); err == nil {
 			t.Fatalf("expected error, got nil")
 		}
@@ -33,19 +33,19 @@ func TestHandleControl(t *testing.T) {
 	t.Run("section", func(t *testing.T) {
 		d := newDec(testWire)
 		pending := -1
-		rp := hcControlRaw(t, toulmin.ControlPacket{Code: toulmin.ControlSection, Arg: uint64(toulmin.SectionSee)})
+		rp := hcControlRaw(t, tangine.ControlPacket{Code: tangine.ControlSection, Arg: uint64(tangine.SectionSee)})
 		if err := handleControl(d, &pending, rp); err != nil {
 			t.Fatalf("handleControl: %v", err)
 		}
-		if pending != int(toulmin.SectionSee) {
-			t.Errorf("pending = %d, want %d", pending, toulmin.SectionSee)
+		if pending != int(tangine.SectionSee) {
+			t.Errorf("pending = %d, want %d", pending, tangine.SectionSee)
 		}
 	})
 	t.Run("proseStandalone", func(t *testing.T) {
 		d := newDec(testWire)
 		pending := -1
-		span := toulmin.Span{Off: 0, Len: 4}
-		rp := hcControlRaw(t, toulmin.ControlPacket{Code: toulmin.ControlProse, Span: &span})
+		span := tangine.Span{Off: 0, Len: 4}
+		rp := hcControlRaw(t, tangine.ControlPacket{Code: tangine.ControlProse, Span: &span})
 		if err := handleControl(d, &pending, rp); err != nil {
 			t.Fatalf("handleControl: %v", err)
 		}
@@ -58,9 +58,9 @@ func TestHandleControl(t *testing.T) {
 	})
 	t.Run("proseSectionHeading", func(t *testing.T) {
 		d := newDec(testWire)
-		pending := int(toulmin.SectionSubject)
-		span := toulmin.Span{Off: 0, Len: 4}
-		rp := hcControlRaw(t, toulmin.ControlPacket{Code: toulmin.ControlProse, Span: &span})
+		pending := int(tangine.SectionSubject)
+		span := tangine.Span{Off: 0, Len: 4}
+		rp := hcControlRaw(t, tangine.ControlPacket{Code: tangine.ControlProse, Span: &span})
 		if err := handleControl(d, &pending, rp); err != nil {
 			t.Fatalf("handleControl: %v", err)
 		}
@@ -75,7 +75,7 @@ func TestHandleControl(t *testing.T) {
 		d := newDec(testWire)
 		d.curCase = 5
 		pending := -1
-		rp := hcControlRaw(t, toulmin.ControlPacket{Code: toulmin.ControlCaseBegin, Arg: 9})
+		rp := hcControlRaw(t, tangine.ControlPacket{Code: tangine.ControlCaseBegin, Arg: 9})
 		if err := handleControl(d, &pending, rp); err != nil {
 			t.Fatalf("handleControl: %v", err)
 		}
@@ -87,7 +87,7 @@ func TestHandleControl(t *testing.T) {
 		d := newDec(testWire)
 		d.curCase = 5
 		pending := -1
-		rp := hcControlRaw(t, toulmin.ControlPacket{Code: toulmin.ControlCaseEnd, Arg: 9})
+		rp := hcControlRaw(t, tangine.ControlPacket{Code: tangine.ControlCaseEnd, Arg: 9})
 		if err := handleControl(d, &pending, rp); err != nil {
 			t.Fatalf("handleControl: %v", err)
 		}
@@ -98,7 +98,7 @@ func TestHandleControl(t *testing.T) {
 	t.Run("repeatedEdgeId", func(t *testing.T) {
 		d := newDec(testWire)
 		pending := -1
-		rp := hcControlRaw(t, toulmin.ControlPacket{ID: 4, Code: toulmin.ControlCaseEnd, Arg: 1})
+		rp := hcControlRaw(t, tangine.ControlPacket{ID: 4, Code: tangine.ControlCaseEnd, Arg: 1})
 		if err := handleControl(d, &pending, rp); err != nil {
 			t.Fatalf("first: %v", err)
 		}

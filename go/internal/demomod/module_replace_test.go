@@ -1,4 +1,4 @@
-//ff:func feature=tango type=util control=iteration dimension=1
+//ff:func feature=tangdown type=util control=iteration dimension=1
 //ff:what TestModuleReplace — absolute and relative directory replaces are kept (re-rooted); version replaces, other modules and absence yield ""
 package demomod
 
@@ -13,15 +13,15 @@ func TestModuleReplace(t *testing.T) {
 	cases := []struct{ gomod, want string }{
 		{"module x\n", ""},
 		{"replace other/mod => ../x\n", ""},
-		{"replace " + toulminModule + " => example.com/fork v1.0.0\n", ""},
-		{"replace " + toulminModule + " => example.com/fork\n", ""},
-		{"replace " + toulminModule + " => /abs/toulmin/go\n", "replace " + toulminModule + " => /abs/toulmin/go\n"},
-		{"replace " + toulminModule + " => ../toulmin/go\n", "replace " + toulminModule + " => " + filepath.Join(root, "../toulmin/go") + "\n"},
-		{"replace " + tangostdModule + " => /abs/tangostd\n", ""},
+		{"replace " + tangineModule + " => example.com/fork v1.0.0\n", ""},
+		{"replace " + tangineModule + " => example.com/fork\n", ""},
+		{"replace " + tangineModule + " => /abs/tangine/go\n", "replace " + tangineModule + " => /abs/tangine/go\n"},
+		{"replace " + tangineModule + " => ../tangine/go\n", "replace " + tangineModule + " => " + filepath.Join(root, "../tangine/go") + "\n"},
+		{"replace " + tangstdModule + " => /abs/tangstd\n", ""},
 	}
 	for _, c := range cases {
-		if got := moduleReplace(c.gomod, toulminModule, root); got != c.want {
-			t.Errorf("moduleReplace(%q, toulmin) = %q, want %q", c.gomod, got, c.want)
+		if got := moduleReplace(c.gomod, tangineModule, root); got != c.want {
+			t.Errorf("moduleReplace(%q, tangine) = %q, want %q", c.gomod, got, c.want)
 		}
 	}
 }

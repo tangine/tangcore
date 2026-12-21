@@ -1,4 +1,4 @@
-//ff:type feature=tango type=model
+//ff:type feature=tangdown type=model
 //ff:what ExecKind — kind of an execution edge (do/undo/run)
 package ast
 

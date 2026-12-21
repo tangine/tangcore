@@ -11,7 +11,7 @@ import (
 var providesBodyItem = regexp.MustCompile(`^\s+\d+\. `)
 
 // judgmentOnlySource returns src (EN or KO surface) with every numbered item of
-// the tango:Provides / tango:업무 section dropped except the requires
+// the tangdown:Provides / tangdown:업무 section dropped except the requires
 // declarations (`is required` / `필수다`). Those dropped items are the provides
 // do statements, which the .geul stream cannot encode yet; what is left — the
 // judgment part and require-only endpoints — round-trips through encode/decode.
@@ -24,7 +24,7 @@ func judgmentOnlySource(src []byte) []byte {
 	for _, line := range lines {
 		if strings.HasPrefix(line, "## ") {
 			head := strings.TrimSpace(line)
-			inProvides = head == "## tango:Provides" || head == "## tango:업무"
+			inProvides = head == "## tangdown:Provides" || head == "## tangdown:업무"
 		}
 		body := strings.TrimRight(line, "\r\n")
 		if inProvides && providesBodyItem.MatchString(body) && !strings.HasSuffix(body, "is required") && !strings.HasSuffix(body, "필수다") {

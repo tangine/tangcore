@@ -13,7 +13,7 @@ import (
 func splitSubjectEndpoint(s string) (string, string, error) {
 	idx := strings.Index(s, ".")
 	if idx < 0 {
-		return "", "", fmt.Errorf("tango: expected <subject>.<endpoint>, got %q", s)
+		return "", "", fmt.Errorf("tangdown: expected <subject>.<endpoint>, got %q", s)
 	}
 	return s[:idx], trimBackticks(s[idx+1:]), nil
 }

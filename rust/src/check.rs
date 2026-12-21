@@ -10,10 +10,10 @@ use crate::paths::path_uses;
 use crate::source::{parse_file, RsFile};
 use crate::walk::{self, show};
 
-/// The target of a run: tangostd or custom code, from the nearest
+/// The target of a run: tangstd or custom code, from the nearest
 /// Cargo.toml at or above PATH that names a package.
 pub fn is_std(path: &Path) -> bool {
-    walk::nearest_crate(path).is_some_and(|(_, name)| name == "tangostd")
+    walk::nearest_crate(path).is_some_and(|(_, name)| name == "tangstd")
 }
 
 /// A module folder read: its shown path, crate and module path, files.

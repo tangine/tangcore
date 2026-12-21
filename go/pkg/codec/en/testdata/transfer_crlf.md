@@ -3,14 +3,14 @@
 출금하고 입금한다. 입금이 실패하면 출금을 환불한다.
 어느 시점에 실패해도 계좌 총합은 보존되거나, 사람의 검토로 올라간다.
 
-## tango:Subject
+## tangdown:Subject
 - this document is `transfer` of `testdata`
 
-## tango:See
+## tangdown:See
 - see `bank` from `bank/core`
-- see `log` from `tango/log`
+- see `log` from `tangdown/log`
 
-## tango:Cases
+## tangdown:Cases
 - in case of `can withdraw`
   1. `from account` is required
   2. `amount` is required
@@ -22,7 +22,7 @@
   1. `to account` is required
   2. `recipient valid` is a general rule using `bank`.`isValidAccount`
 
-## tango:Provides
+## tangdown:Provides
 - provides `transfer`
   1. `from account` is required
   2. `to account` is required

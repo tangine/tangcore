@@ -1,5 +1,5 @@
-//ff:func feature=tango type=codegen control=iteration dimension=1
-//ff:what TestTranslateNoCases — case-less documents conditioned on a sibling's case that checks a TANGO package in .. pass the package check and build and run
+//ff:func feature=tangdown type=codegen control=iteration dimension=1
+//ff:what TestTranslateNoCases — case-less documents conditioned on a sibling's case that checks a TANGDOWN package in .. pass the package check and build and run
 package translatego
 
 import (
@@ -9,8 +9,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/toulminhq/tangocore/go/internal/demomod"
-	"github.com/toulminhq/tangocore/go/pkg/tangeul/registry"
+	"github.com/tangine/tangcore/go/internal/demomod"
+	"github.com/tangine/tangcore/go/pkg/tangeul/registry"
 )
 
 // TestTranslateNoCases lays out noCasesTree in a throwaway module demo: the
@@ -39,7 +39,7 @@ func TestTranslateNoCases(t *testing.T) {
 	}
 	for _, f := range files {
 		base := filepath.Base(f.Path)
-		if (base == "ship.go" || base == "tick.go" || base == "ping.go" || base == "solo.go") && (strings.Contains(f.Source, "func Checking") || strings.Contains(f.Source, "toulmin.NewGraph")) {
+		if (base == "ship.go" || base == "tick.go" || base == "ping.go" || base == "solo.go") && (strings.Contains(f.Source, "func Checking") || strings.Contains(f.Source, "tangine.NewGraph")) {
 			t.Errorf("%s: a case-less document generated a Checking function or a graph:\n%s", base, f.Source)
 		}
 		if err := os.WriteFile(f.Path, []byte(f.Source), 0o644); err != nil {
@@ -49,16 +49,16 @@ func TestTranslateNoCases(t *testing.T) {
 	writeTree(t, root, map[string]string{
 		"ops/host.go": `package ops
 
-import "github.com/toulminhq/toulmin/go/pkg/toulmin"
+import "github.com/tangine/tangine/go/pkg/tangine"
 
 var calls []string
 
-func reserve(ctx toulmin.Context, backing toulmin.Backing) error {
+func reserve(ctx tangine.Context, backing tangine.Backing) error {
 	calls = append(calls, "reserve")
 	return nil
 }
 
-func reject(ctx toulmin.Context, backing toulmin.Backing) error {
+func reject(ctx tangine.Context, backing tangine.Backing) error {
 	calls = append(calls, "reject")
 	return nil
 }
@@ -69,7 +69,7 @@ import (
 	"reflect"
 	"testing"
 
-	"github.com/toulminhq/toulmin/go/pkg/toulmin"
+	"github.com/tangine/tangine/go/pkg/tangine"
 )
 
 func TestShip(t *testing.T) {
@@ -81,7 +81,7 @@ func TestShip(t *testing.T) {
 		{0, []string{"reject"}},
 	} {
 		calls = nil
-		ctx := toulmin.NewContext()
+		ctx := tangine.NewContext()
 		ctx.Set("balance", tt.balance)
 		if err := ShipOrder(ctx, nil); err != nil {
 			t.Fatal(err)
@@ -91,18 +91,18 @@ func TestShip(t *testing.T) {
 		}
 	}
 	calls = nil
-	if err := Ping(toulmin.NewContext(), nil); err != nil || !reflect.DeepEqual(calls, []string{"reject"}) {
+	if err := Ping(tangine.NewContext(), nil); err != nil || !reflect.DeepEqual(calls, []string{"reject"}) {
 		t.Errorf("Ping: err %v, calls %v", err, calls)
 	}
 }
 `,
 		"solo/host.go": `package solo
 
-import "github.com/toulminhq/toulmin/go/pkg/toulmin"
+import "github.com/tangine/tangine/go/pkg/tangine"
 
 var greeted int
 
-func greet(ctx toulmin.Context, backing toulmin.Backing) error {
+func greet(ctx tangine.Context, backing tangine.Backing) error {
 	greeted++
 	return nil
 }
@@ -112,11 +112,11 @@ func greet(ctx toulmin.Context, backing toulmin.Backing) error {
 import (
 	"testing"
 
-	"github.com/toulminhq/toulmin/go/pkg/toulmin"
+	"github.com/tangine/tangine/go/pkg/tangine"
 )
 
 func TestHello(t *testing.T) {
-	ctx := toulmin.NewContext()
+	ctx := tangine.NewContext()
 	if err := Hello(ctx, nil); err == nil {
 		t.Fatal("Hello without name: want the required-input error")
 	}

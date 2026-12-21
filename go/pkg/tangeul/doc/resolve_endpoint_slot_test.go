@@ -1,4 +1,4 @@
-//ff:func feature=tango type=util control=iteration dimension=1
+//ff:func feature=tangdown type=util control=iteration dimension=1
 //ff:what TestResolveEndpointSlot — all four slotKinds resolve valid indices and reject negative/out-of-range/unknown
 package doc
 
@@ -6,7 +6,7 @@ import (
 	"reflect"
 	"testing"
 
-	"github.com/toulminhq/tangocore/go/pkg/ast"
+	"github.com/tangine/tangcore/go/pkg/ast"
 )
 
 // TestResolveEndpointSlot verifies resolveEndpointSlot's four Endpoint slot

@@ -1,5 +1,5 @@
-//ff:func feature=tango type=codegen control=sequence
-//ff:what writeCaseHelper — writes the shared tangoCaseVerdict helper
+//ff:func feature=tangdown type=codegen control=sequence
+//ff:what writeCaseHelper — writes the shared tangdownCaseVerdict helper
 package gen
 
 import "strings"
@@ -9,36 +9,36 @@ func writeCaseHelper(w *strings.Builder, trace bool, configured ...bool) {
 	options := len(configured) > 0 && configured[0]
 	dynamic := len(configured) > 1 && configured[1]
 	if dynamic {
-		w.WriteString("var tangoCaseInputs = make(map[*toulmin.Graph][]toulmin.InSpec)\n\n")
+		w.WriteString("var tangdownCaseInputs = make(map[*tangine.Graph][]tangine.InSpec)\n\n")
 	}
 	if options {
-		w.WriteString("var tangoCaseOptions = make(map[*toulmin.Graph]toulmin.EvalOption)\n\n")
+		w.WriteString("var tangdownCaseOptions = make(map[*tangine.Graph]tangine.EvalOption)\n\n")
 	}
 	// Register graph pointers in init functions: a graph builder can itself
 	// reference a checking wrapper, so a map literal can form an init cycle.
 	if trace {
-		w.WriteString("var tangoTracedCases = make(map[*toulmin.Graph]bool)\n\n")
+		w.WriteString("var tangdownTracedCases = make(map[*tangine.Graph]bool)\n\n")
 	}
 	systems := len(configured) > 2 && configured[2]
 	if systems {
-		w.WriteString(`func tangoTickOption(g *toulmin.Graph, ctx toulmin.Context) (toulmin.EvalOption,error) {
+		w.WriteString(`func tangdownTickOption(g *tangine.Graph, ctx tangine.Context) (tangine.EvalOption,error) {
 `)
 	} else {
-		w.WriteString(`func tangoCaseVerdict(g *toulmin.Graph, ctx toulmin.Context) (float64, any, error) {
+		w.WriteString(`func tangdownCaseVerdict(g *tangine.Graph, ctx tangine.Context) (float64, any, error) {
 `)
 	}
 	if options {
-		w.WriteString("\topt := tangoCaseOptions[g]\n")
+		w.WriteString("\topt := tangdownCaseOptions[g]\n")
 	} else if systems {
-		w.WriteString("var opt toulmin.EvalOption\n")
+		w.WriteString("var opt tangine.EvalOption\n")
 	}
 	if dynamic {
 		failure := "0,nil,"
 		if systems {
 			failure = "opt,"
 		}
-		w.WriteString(`for _, input := range tangoCaseInputs[g] {
- value, err := toulmin.Arg[any](ctx, toulmin.Backing{input}, input.Name)
+		w.WriteString(`for _, input := range tangdownCaseInputs[g] {
+ value, err := tangine.Arg[any](ctx, tangine.Backing{input}, input.Name)
  if err!=nil {return ` + failure + `err}
  var n float64
  switch x:=value.(type) {
@@ -48,19 +48,19 @@ func writeCaseHelper(w *strings.Builder, trace bool, configured ...bool) {
  case int64: n=float64(x)
  case int32: n=float64(x)
  }
- if !(n>0 && n<=1.7976931348623157e308) {return ` + failure + `tangoFmt.Errorf("tango: %s from %v must be a finite positive number",input.Name,input.Path)}
+ if !(n>0 && n<=1.7976931348623157e308) {return ` + failure + `tangdownFmt.Errorf("tangdown: %s from %v must be a finite positive number",input.Name,input.Path)}
  if input.Name=="Alpha" {opt.Alpha=n} else {opt.N=n}
 }
 `)
 	}
 	if trace && (systems || options) {
-		w.WriteString("\topt.Trace = tangoTracedCases[g]\n")
+		w.WriteString("\topt.Trace = tangdownTracedCases[g]\n")
 	}
 	if systems {
 		w.WriteString(`return opt,nil
 }
-func tangoCaseVerdict(g *toulmin.Graph,ctx toulmin.Context)(float64,any,error){
- opt,err:=tangoTickOption(g,ctx)
+func tangdownCaseVerdict(g *tangine.Graph,ctx tangine.Context)(float64,any,error){
+ opt,err:=tangdownTickOption(g,ctx)
  if err!=nil{return 0,nil,err}
 `)
 	}
@@ -68,14 +68,14 @@ func tangoCaseVerdict(g *toulmin.Graph,ctx toulmin.Context)(float64,any,error){
 	if systems || options {
 		w.WriteString(", opt")
 	} else if trace {
-		w.WriteString(", toulmin.EvalOption{Trace: tangoTracedCases[g],}")
+		w.WriteString(", tangine.EvalOption{Trace: tangdownTracedCases[g],}")
 	}
 	w.WriteString(`)
 }
 
 // A host can explicitly collect errors from independent child cases.
 // Without a package-local handler the engine propagates the failure.
-type tangoCaseErrorKey struct{}
+type tangdownCaseErrorKey struct{}
 
 `)
 }

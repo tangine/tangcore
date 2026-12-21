@@ -5,7 +5,7 @@ package custom
 import "go/ast"
 
 // funcsVar is the package-level variable named Funcs: the file it is in
-// (for the toulmin alias and positions), its name and its initializer
+// (for the tangine alias and positions), its name and its initializer
 // (nil when the spec gives it none of its own).
 type funcsVar struct {
 	file  goFile

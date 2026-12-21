@@ -1,4 +1,4 @@
-//ff:type feature=tango type=model
+//ff:type feature=tangdown type=model
 //ff:what caseBodyFinalsKo, bodyFinalsKo — the sentence-final keywords of the 사안 body forms and of the 업무/내부 body forms
 package ko
 

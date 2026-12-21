@@ -1,4 +1,4 @@
-//ff:func feature=tango type=parser control=iteration dimension=1
+//ff:func feature=tangdown type=parser control=iteration dimension=1
 //ff:what TestFenceRun — fence runs after up to three spaces; four spaces, tabs, and short runs are not fences
 package scan
 

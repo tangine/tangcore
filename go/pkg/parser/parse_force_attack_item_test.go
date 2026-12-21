@@ -1,4 +1,4 @@
-//ff:func feature=tango type=parser control=iteration dimension=1
+//ff:func feature=tangdown type=parser control=iteration dimension=1
 //ff:what TestParseForceAttackItem — explicit-force attack edge: success (incl. force 1), not-this-form, and every error branch
 package parser
 

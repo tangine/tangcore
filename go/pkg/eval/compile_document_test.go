@@ -1,4 +1,4 @@
-//ff:func feature=tango type=engine control=sequence
+//ff:func feature=tangdown type=engine control=sequence
 //ff:what TestCompileDocument — materialization and rule-Spec errors abort; derived Backing reach the compiled rule
 package eval
 
@@ -7,8 +7,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/toulminhq/tangocore/go/pkg/ast"
-	"github.com/toulminhq/toulmin/go/pkg/toulmin"
+	"github.com/tangine/tangcore/go/pkg/ast"
+	"github.com/tangine/tangine/go/pkg/tangine"
 )
 
 func TestCompileDocument(t *testing.T) {
@@ -29,7 +29,7 @@ func TestCompileDocument(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if got, n := fns["r"](toulmin.NewContext(), nil); got != 1 || n != 1 {
+	if got, n := fns["r"](tangine.NewContext(), nil); got != 1 || n != 1 {
 		t.Fatalf("derived Spec limit must be visible to the rule, got %v %v", got, n)
 	}
 }

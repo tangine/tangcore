@@ -1,4 +1,4 @@
-//ff:func feature=tango type=parser control=sequence
+//ff:func feature=tangdown type=parser control=sequence
 //ff:what renderDefinition — render a Definitions entry head (const `means <v> [as <ref>]` or struct `means`)
 package en
 
@@ -6,10 +6,10 @@ import (
 	"encoding/json"
 	"strconv"
 
-	"github.com/toulminhq/tangocore/go/pkg/ast"
+	"github.com/tangine/tangcore/go/pkg/ast"
 )
 
-// renderDefinition renders a tango:Definitions entry back to its head form: a
+// renderDefinition renders a tangdown:Definitions entry back to its head form: a
 // constant is "`x` means <value>" plus an optional "as <ref>" spec clause, while
 // a struct is the bare "`x` means" head (its `has` fields render as separate
 // StmtBlocks). It is the inverse of the parser's parseDefinitionItem.

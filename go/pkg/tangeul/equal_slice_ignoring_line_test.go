@@ -1,4 +1,4 @@
-//ff:func feature=tango type=util control=sequence
+//ff:func feature=tangdown type=util control=sequence
 //ff:what TestEqualSliceIgnoringLine — slice length guard, nil/empty equality, per-element mismatch and full match
 package tangeul
 

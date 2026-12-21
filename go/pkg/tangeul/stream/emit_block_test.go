@@ -1,14 +1,14 @@
-//ff:func feature=tango type=util control=iteration dimension=1
+//ff:func feature=tangdown type=util control=iteration dimension=1
 //ff:what TestEmitBlock — ProseBlock/SectionBlock/StmtBlock success and error paths, plus unknown BlockKind
 package stream
 
 import (
 	"testing"
 
-	"github.com/geul-org/gogeul/pkg/toulmin"
+	tangine "github.com/geul-org/gogeul/pkg/toulmin"
 
-	"github.com/toulminhq/tangocore/go/pkg/ast"
-	"github.com/toulminhq/tangocore/go/pkg/tangeul/doc"
+	"github.com/tangine/tangcore/go/pkg/ast"
+	"github.com/tangine/tangcore/go/pkg/tangeul/doc"
 )
 
 // TestEmitBlock exercises every BlockKind branch of emitBlock: a ProseBlock, a
@@ -26,11 +26,11 @@ func TestEmitBlock(t *testing.T) {
 		wantErr bool
 	}{
 		{"prose", doc.Block{Kind: doc.ProseBlock, Span: small}, false},
-		{"section success", doc.Block{Kind: doc.SectionBlock, Span: small, Ref: doc.StmtRef{Sec: toulmin.SectionSubject}}, false},
-		{"section oversized span", doc.Block{Kind: doc.SectionBlock, Span: huge, Ref: doc.StmtRef{Sec: toulmin.SectionSubject}}, true},
-		{"stmt success", doc.Block{Kind: doc.StmtBlock, Span: small, Ref: doc.StmtRef{Sec: toulmin.SectionSubject}}, false},
-		{"stmt resolve error", doc.Block{Kind: doc.StmtBlock, Span: small, Ref: doc.StmtRef{Sec: toulmin.SectionSubject, Path: []int{0}}}, true},
-		{"stmt oversized span", doc.Block{Kind: doc.StmtBlock, Span: huge, Ref: doc.StmtRef{Sec: toulmin.SectionSubject}}, true},
+		{"section success", doc.Block{Kind: doc.SectionBlock, Span: small, Ref: doc.StmtRef{Sec: tangine.SectionSubject}}, false},
+		{"section oversized span", doc.Block{Kind: doc.SectionBlock, Span: huge, Ref: doc.StmtRef{Sec: tangine.SectionSubject}}, true},
+		{"stmt success", doc.Block{Kind: doc.StmtBlock, Span: small, Ref: doc.StmtRef{Sec: tangine.SectionSubject}}, false},
+		{"stmt resolve error", doc.Block{Kind: doc.StmtBlock, Span: small, Ref: doc.StmtRef{Sec: tangine.SectionSubject, Path: []int{0}}}, true},
+		{"stmt oversized span", doc.Block{Kind: doc.StmtBlock, Span: huge, Ref: doc.StmtRef{Sec: tangine.SectionSubject}}, true},
 		{"unknown kind", doc.Block{Kind: doc.BlockKind(99), Span: small}, true},
 	}
 	for _, c := range cases {

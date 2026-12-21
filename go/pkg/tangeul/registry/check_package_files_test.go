@@ -12,7 +12,7 @@ func TestPackageFiles(t *testing.T) {
 	root := t.TempDir()
 	dir := filepath.Join(root, "quest")
 	file := filepath.Join(root, "contract.md")
-	if err := os.WriteFile(file, []byte("## tango:Subject\n- this document is `Contract` of `quest`\n\n## tango:Cases\n- define the case of `Ready`\n"), 0600); err != nil {
+	if err := os.WriteFile(file, []byte("## tangdown:Subject\n- this document is `Contract` of `quest`\n\n## tangdown:Cases\n- define the case of `Ready`\n"), 0600); err != nil {
 		t.Fatal(err)
 	}
 	docs, ds := checkPackage(dir, PackageOptions{Files: map[string][]string{dir: {file}}})

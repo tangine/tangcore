@@ -1,4 +1,4 @@
-//ff:type feature=tango type=model
+//ff:type feature=tangdown type=model
 //ff:what Name — the ten TANGEUL basic type name constants used in "as <Type>" clauses
 package types
 

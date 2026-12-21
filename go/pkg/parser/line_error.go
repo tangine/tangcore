@@ -1,4 +1,4 @@
-//ff:type feature=tango type=parser
+//ff:type feature=tangdown type=parser
 //ff:what lineError — one coded parser diagnostic anchored at a 1-based source line
 package parser
 

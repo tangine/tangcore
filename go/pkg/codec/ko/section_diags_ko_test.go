@@ -1,4 +1,4 @@
-//ff:func feature=tango type=parser control=iteration dimension=1
+//ff:func feature=tangdown type=parser control=iteration dimension=1
 //ff:what TestSectionDiagsKo — unread lines, empty 주제, numbering, and names in one section
 package ko
 
@@ -6,7 +6,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/toulminhq/tangocore/go/pkg/codec/scan"
+	"github.com/tangine/tangcore/go/pkg/codec/scan"
 )
 
 func TestSectionDiagsKo(t *testing.T) {
@@ -24,11 +24,11 @@ func TestSectionDiagsKo(t *testing.T) {
 	if got := diags("주제", "- 이 문서는 `p` 의 `t` 이다\n"); got != "" {
 		t.Errorf("clean subject: got %q", got)
 	}
-	if got := diags("주제", "\n"); !strings.Contains(got, "t.md:1: tango:주제 requires") {
+	if got := diags("주제", "\n"); !strings.Contains(got, "t.md:1: tangdown:주제 requires") {
 		t.Errorf("empty subject: got %q", got)
 	}
 	got := diags("규칙", "- `a` 이다\n  - `b` 이다\n - `c` 이다\n메모\n2. `d` 이다\n- `e  f` 이다\n")
-	for _, want := range []string{"list item indented 1, but its first sibling is indented 2", "unreadable line in tango section", "ordered list item numbered 2", "consecutive spaces in name"} {
+	for _, want := range []string{"list item indented 1, but its first sibling is indented 2", "unreadable line in tangdown section", "ordered list item numbered 2", "consecutive spaces in name"} {
 		if !strings.Contains(got, want) {
 			t.Errorf("missing %q in %q", want, got)
 		}

@@ -1,4 +1,4 @@
-//ff:func feature=tango type=parser control=iteration dimension=1
+//ff:func feature=tangdown type=parser control=iteration dimension=1
 //ff:what TestTrimTrailingParticleKo — strips trailing 와/과/을, keeps a bare value, empty input
 package ko
 

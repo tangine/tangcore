@@ -1,4 +1,4 @@
-//ff:func feature=tango type=parser control=iteration dimension=1
+//ff:func feature=tangdown type=parser control=iteration dimension=1
 //ff:what firstBadNameKo — find the first invalid backtick name in a statement, skipping quoted strings
 package ko
 

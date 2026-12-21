@@ -1,4 +1,4 @@
-//ff:func feature=tango type=util control=sequence
+//ff:func feature=tangdown type=util control=sequence
 //ff:what TestSaveDuplicateRef — a Doc with two statements for one AST element is refused, no file written
 package tangeul
 
@@ -7,10 +7,10 @@ import (
 	"path/filepath"
 	"testing"
 
-	"github.com/geul-org/gogeul/pkg/toulmin"
+	tangine "github.com/geul-org/gogeul/pkg/toulmin"
 
-	"github.com/toulminhq/tangocore/go/pkg/ast"
-	"github.com/toulminhq/tangocore/go/pkg/tangeul/doc"
+	"github.com/tangine/tangcore/go/pkg/ast"
+	"github.com/tangine/tangcore/go/pkg/tangeul/doc"
 )
 
 // TestSaveDuplicateRef: two Subject statement blocks (as a repeated Subject
@@ -18,7 +18,7 @@ import (
 // Save must refuse instead and leave no file.
 func TestSaveDuplicateRef(t *testing.T) {
 	src := []byte("- a\n- b\n")
-	subj := doc.StmtRef{Sec: toulmin.SectionSubject}
+	subj := doc.StmtRef{Sec: tangine.SectionSubject}
 	d := &doc.Doc{
 		AST:    &ast.Document{Package: "p", Subject: "x"},
 		Source: src,

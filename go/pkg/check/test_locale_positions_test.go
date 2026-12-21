@@ -20,21 +20,21 @@ func TestLocalePositions(t *testing.T) {
 	dir := t.TempDir()
 	for name, src := range map[string]string{
 		"go.mod":             "module example.com/fx\n\ngo 1.22\n",
-		"toulmin/toulmin.go": "package toulmin\n\ntype Context interface{}\n\ntype Backing map[string]any\n\ntype FuncEntry struct {\n\tFn    any\n\tUsage string\n}\n\ntype Registry map[string]FuncEntry\n",
-		"calls/calls.go": "package calls\n\nimport \"example.com/fx/toulmin\"\n\nvar Funcs = toulmin.Registry{\n\t\"Respond\": {Fn: Respond, Usage: \"in:\\n  code: int64\\nout:\\n  id: string\\n\"},\n}\n\n" +
-			"func Respond(ctx toulmin.Context, backing toulmin.Backing) error { return nil }\n",
+		"tangine/tangine.go": "package tangine\n\ntype Context interface{}\n\ntype Backing map[string]any\n\ntype FuncEntry struct {\n\tFn    any\n\tUsage string\n}\n\ntype Registry map[string]FuncEntry\n",
+		"calls/calls.go": "package calls\n\nimport \"example.com/fx/tangine\"\n\nvar Funcs = tangine.Registry{\n\t\"Respond\": {Fn: Respond, Usage: \"in:\\n  code: int64\\nout:\\n  id: string\\n\"},\n}\n\n" +
+			"func Respond(ctx tangine.Context, backing tangine.Backing) error { return nil }\n",
 	} {
 		writeCheckFile(t, filepath.Join(dir, name), src)
 	}
-	const koHead = "## tango:주제\n- 이 문서는 `p` 의 `d` 이다\n\n## tango:참조\n- `c` 는 `calls` 에서 참조한다\n\n"
-	const enHead = "## tango:Subject\n- this document is `d` of `p`\n\n## tango:See\n- see `c` from `calls`\n\n"
-	koCase := "## tango:사안\n- `가능` 의 경우에\n  1. `조건` 은 일반 규칙이다\n\n"
-	enCase := "## tango:Cases\n- in case of `가능`\n  1. `조건` is a general rule\n\n"
+	const koHead = "## tangdown:주제\n- 이 문서는 `p` 의 `d` 이다\n\n## tangdown:참조\n- `c` 는 `calls` 에서 참조한다\n\n"
+	const enHead = "## tangdown:Subject\n- this document is `d` of `p`\n\n## tangdown:See\n- see `c` from `calls`\n\n"
+	koCase := "## tangdown:사안\n- `가능` 의 경우에\n  1. `조건` 은 일반 규칙이다\n\n"
+	enCase := "## tangdown:Cases\n- in case of `가능`\n  1. `조건` is a general rule\n\n"
 	koDo := func(stmt string) string {
-		return koHead + koCase + "## tango:업무\n- `처리` 를 한다면\n  1. " + stmt + "\n"
+		return koHead + koCase + "## tangdown:업무\n- `처리` 를 한다면\n  1. " + stmt + "\n"
 	}
 	enDo := func(stmt string) string {
-		return enHead + enCase + "## tango:Provides\n- provides `처리`\n  1. " + stmt + "\n"
+		return enHead + enCase + "## tangdown:Provides\n- provides `처리`\n  1. " + stmt + "\n"
 	}
 	type side struct {
 		src, tok  string
@@ -51,8 +51,8 @@ func TestLocalePositions(t *testing.T) {
 			side{koHead + koCase + "- `가능` 의 경우에\n  1. `조건` 은 일반 규칙이다\n", "`가능`", 11, 0},
 			side{enHead + enCase + "- in case of `가능`\n  1. `조건` is a general rule\n", "`가능`", 11, 0}},
 		{"undeclared alias in a rule", "TGV-010", "d.md",
-			side{koHead + "## tango:규칙\n- `규칙` 은 `없음`.`F` 쓰는 규칙이다\n\n" + koCase, "`없음`.`F`", 8, 0},
-			side{enHead + "## tango:Rules\n- `규칙` uses `없음`.`F`\n\n" + enCase, "`없음`.`F`", 8, 0}},
+			side{koHead + "## tangdown:규칙\n- `규칙` 은 `없음`.`F` 쓰는 규칙이다\n\n" + koCase, "`없음`.`F`", 8, 0},
+			side{enHead + "## tangdown:Rules\n- `규칙` uses `없음`.`F`\n\n" + enCase, "`없음`.`F`", 8, 0}},
 		{"argument name written twice", "TGV-020", "d.md",
 			side{koDo("`가능` 이면 {code: 1, code: 2} 로 `c`.`Respond` 한다"), "code", 13, 1},
 			side{enDo("do `c`.`Respond` with {code: 1, code: 2} when `가능`"), "code", 13, 1}},
@@ -60,14 +60,14 @@ func TestLocalePositions(t *testing.T) {
 			side{koDo("`가능` 이면 `c`.`Respond` 해서 {id: 맥락[\"같은\"], id2: 맥락[\"같은\"]} 에 쓴다"), "맥락[\"같은\"]", 13, 1},
 			side{enDo("do `c`.`Respond` into {id: ctx[\"같은\"], id2: ctx[\"같은\"]} when `가능`"), "ctx[\"같은\"]", 13, 1}},
 		{"See alias that is not a Go identifier", "TGV-011", "d.md",
-			side{"## tango:주제\n- 이 문서는 `p` 의 `d` 이다\n\n## tango:참조\n- `별-칭` 는 `x` 에서 참조한다\n\n" + koCase, "`별-칭`", 5, 0},
-			side{"## tango:Subject\n- this document is `d` of `p`\n\n## tango:See\n- see `별-칭` from `x`\n\n" + enCase, "`별-칭`", 5, 0}},
+			side{"## tangdown:주제\n- 이 문서는 `p` 의 `d` 이다\n\n## tangdown:참조\n- `별-칭` 는 `x` 에서 참조한다\n\n" + koCase, "`별-칭`", 5, 0},
+			side{"## tangdown:Subject\n- this document is `d` of `p`\n\n## tangdown:See\n- see `별-칭` from `x`\n\n" + enCase, "`별-칭`", 5, 0}},
 		{"package name main", "TGV-023", "d.md",
-			side{"## tango:주제\n- 이 문서는 `main` 의 `문서` 이다\n\n" + koCase, "`main`", 2, 0},
-			side{"## tango:Subject\n- this document is `문서` of `main`\n\n" + enCase, "`main`", 2, 0}},
+			side{"## tangdown:주제\n- 이 문서는 `main` 의 `문서` 이다\n\n" + koCase, "`main`", 2, 0},
+			side{"## tangdown:Subject\n- this document is `문서` of `main`\n\n" + enCase, "`main`", 2, 0}},
 		{"reserved Go file name", "TGV-038", "d_test.md",
-			side{"## tango:주제\n- 이 문서는 `p` 의 `문서` 이다\n\n" + koCase, "이 문서는 `p` 의 `문서` 이다", 2, 0},
-			side{"## tango:Subject\n- this document is `문서` of `p`\n\n" + enCase, "this document is `문서` of `p`", 2, 0}},
+			side{"## tangdown:주제\n- 이 문서는 `p` 의 `문서` 이다\n\n" + koCase, "이 문서는 `p` 의 `문서` 이다", 2, 0},
+			side{"## tangdown:Subject\n- this document is `문서` of `p`\n\n" + enCase, "this document is `문서` of `p`", 2, 0}},
 		{"function not in Funcs", "TGV-034", "d.md",
 			side{koDo("`가능` 이면 `c`.`Nope` 한다"), "`c`.`Nope`", 13, 0},
 			side{enDo("do `c`.`Nope` when `가능`"), "`c`.`Nope`", 13, 0}},

@@ -1,8 +1,8 @@
-//ff:func feature=tango type=parser control=iteration dimension=1
-//ff:what ScanSections — split lines into `## tango:` sections, closing scope on any unfenced heading
+//ff:func feature=tangdown type=parser control=iteration dimension=1
+//ff:what ScanSections — split lines into `## tangdown:` sections, closing scope on any unfenced heading
 package scan
 
-// ScanSections walks lines and returns each `## tango:<Name>` section along with
+// ScanSections walks lines and returns each `## tangdown:<Name>` section along with
 // the preamble lines before the first such section. An ATX heading of any level
 // closes a section's scope; lines inside fenced code blocks are neither headers
 // nor section ends. Lines outside sections also arise between and after

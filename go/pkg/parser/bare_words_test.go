@@ -1,4 +1,4 @@
-//ff:func feature=tango type=parser control=sequence
+//ff:func feature=tangdown type=parser control=sequence
 //ff:what TestBareWords — words split at top-level blanks, names and blocks kept whole, trailing commas and empty pieces dropped
 package parser
 

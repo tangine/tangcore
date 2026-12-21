@@ -1,4 +1,4 @@
-//ff:func feature=tango type=parser control=iteration dimension=1
+//ff:func feature=tangdown type=parser control=iteration dimension=1
 //ff:what TestCompileIgnoreRule — invalid patterns are dropped, the others get the right flags
 package tgignore
 

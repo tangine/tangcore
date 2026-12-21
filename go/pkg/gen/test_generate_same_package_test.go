@@ -1,4 +1,4 @@
-//ff:func feature=tango type=codegen control=iteration dimension=1
+//ff:func feature=tangdown type=codegen control=iteration dimension=1
 //ff:what TestGenerateSamePackage — a case of another document of the same package compiles to that document's Checking wrapper and case graph
 package gen
 
@@ -6,17 +6,17 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/toulminhq/tangocore/go/pkg/parser"
+	"github.com/tangine/tangcore/go/pkg/parser"
 )
 
 func TestGenerateSamePackage(t *testing.T) {
 	src := "" +
-		"## tango:Subject\n- this document is `order` of `shop`\n\n" +
-		"## tango:See\n- see `bank` from `bank`\n\n" +
-		"## tango:Cases\n" +
+		"## tangdown:Subject\n- this document is `order` of `shop`\n\n" +
+		"## tangdown:See\n- see `bank` from `bank`\n\n" +
+		"## tangdown:Cases\n" +
 		"- in case of `placed`\n" +
 		"  1. `pay ok` is a general rule checking `paid`\n\n" +
-		"## tango:Provides\n" +
+		"## tangdown:Provides\n" +
 		"- provides `order`\n" +
 		"  1. do `bank`.`Charge` when `paid`\n"
 	doc, err := parser.ParseSource(src, "shop/order.md")
@@ -27,7 +27,7 @@ func TestGenerateSamePackage(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	for _, want := range []string{"package shop", "payOk := g.Rule(CheckingPaid)", "tangoCaseVerdict(paidGraph, ctx)", "func CheckingPlaced("} {
+	for _, want := range []string{"package shop", "payOk := g.Rule(CheckingPaid)", "tangdownCaseVerdict(paidGraph, ctx)", "func CheckingPlaced("} {
 		if !strings.Contains(out, want) {
 			t.Errorf("output missing %q:\n%s", want, out)
 		}

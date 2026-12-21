@@ -5,7 +5,7 @@ package check
 import (
 	"testing"
 
-	"github.com/toulminhq/tangocore/go/pkg/tangeul/doc"
+	"github.com/tangine/tangcore/go/pkg/tangeul/doc"
 )
 
 // TestRegisterSurfaceCodecs pins the default-build registerSurfaceCodecs wiring

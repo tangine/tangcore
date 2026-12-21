@@ -1,11 +1,11 @@
-//ff:func feature=tango type=validator control=iteration dimension=2
+//ff:func feature=tangdown type=validator control=iteration dimension=2
 //ff:what internalReachableCases — the run-cascade closure of every case an Internal trigger runs directly
 package validate
 
-import "github.com/toulminhq/tangocore/go/pkg/ast"
+import "github.com/tangine/tangcore/go/pkg/ast"
 
 // internalReachableCases returns the set of case names reachable from
-// tango:Internal's direct `run` targets, closed over the run-cascade edges
+// tangdown:Internal's direct `run` targets, closed over the run-cascade edges
 // (Internal `check` targets are Evaluate-only and are not included).
 func internalReachableCases(doc *ast.Document) map[string]bool {
 	edges := buildRunEdges(doc)

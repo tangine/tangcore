@@ -1,4 +1,4 @@
-//ff:func feature=tango type=codegen control=iteration dimension=1
+//ff:func feature=tangdown type=codegen control=iteration dimension=1
 //ff:what TestGenerateTransfer — the bank transfer example's endpoint judges each case once at its first reference and guards its once dos
 package gen
 
@@ -7,7 +7,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/toulminhq/tangocore/go/pkg/parser"
+	"github.com/tangine/tangcore/go/pkg/parser"
 )
 
 // TestGenerateTransfer checks the spec's "계좌 이체" example: the transfer
@@ -29,8 +29,8 @@ func TestGenerateTransfer(t *testing.T) {
 	}
 	for _, want := range []string{
 		"package testdata",
-		"func Transfer(ctx toulmin.Context, backing toulmin.Backing) error {",
-		`tango.Required(ctx, "from account")`,
+		"func Transfer(ctx tangine.Context, backing tangine.Backing) error {",
+		`tangdown.Required(ctx, "from account")`,
 		`"once:transfer.transfer#0"`,
 		`"once:transfer.transfer#1"`,
 		"bank.Withdraw(ctx, nil)",
@@ -41,7 +41,7 @@ func TestGenerateTransfer(t *testing.T) {
 		}
 	}
 	for c, n := range map[string]int{"canWithdrawGraph, ctx)": 1, "canDepositGraph, ctx)": 1} {
-		if got := strings.Count(src, "tangoCaseVerdict("+c); got != n+1 {
+		if got := strings.Count(src, "tangdownCaseVerdict("+c); got != n+1 {
 			t.Errorf("%s judged %d times (incl. the Checking rule func), want %d", c, got, n+1)
 		}
 	}

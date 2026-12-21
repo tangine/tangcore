@@ -1,4 +1,4 @@
-//ff:func feature=tango type=codegen control=sequence
+//ff:func feature=tangdown type=codegen control=sequence
 //ff:what TestRenderNodeExecBlock — tests renderNodeExecBlock for do/undo-block and run-attachment branch combinations plus error propagation
 package gen
 
@@ -6,7 +6,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/toulminhq/tangocore/go/pkg/ast"
+	"github.com/tangine/tangcore/go/pkg/ast"
 )
 
 func TestRenderNodeExecBlock(t *testing.T) {
@@ -31,7 +31,7 @@ func TestRenderNodeExecBlock(t *testing.T) {
 			t.Fatalf("unexpected error: %v", err)
 		}
 		out := w.String()
-		if !strings.Contains(out, ".RunOn(func(self toulmin.TraceEntry, t toulmin.Trace) error {") {
+		if !strings.Contains(out, ".RunOn(func(self tangine.TraceEntry, t tangine.Trace) error {") {
 			t.Errorf("expected RunOn block: %q", out)
 		}
 		if strings.Contains(out, ".Run(") {
@@ -66,7 +66,7 @@ func TestRenderNodeExecBlock(t *testing.T) {
 			t.Fatalf("unexpected error: %v", err)
 		}
 		out := w.String()
-		if !strings.Contains(out, ".RunOn(func(self toulmin.TraceEntry, t toulmin.Trace) error {") {
+		if !strings.Contains(out, ".RunOn(func(self tangine.TraceEntry, t tangine.Trace) error {") {
 			t.Errorf("expected RunOn block: %q", out)
 		}
 		if !strings.Contains(out, ".Run(otherCaseGraph)") {

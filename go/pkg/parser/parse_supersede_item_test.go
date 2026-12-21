@@ -1,4 +1,4 @@
-//ff:func feature=tango type=parser control=sequence
+//ff:func feature=tangdown type=parser control=sequence
 //ff:what TestParseSupersedeItem — tests parseSupersedeItem for non-match, missing target, trailing text, success, and don't non-collision
 package parser
 

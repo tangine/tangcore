@@ -1,4 +1,4 @@
-//ff:func feature=tango type=codegen control=sequence
+//ff:func feature=tangdown type=codegen control=sequence
 //ff:what TestWriteRunSequence — tests writeRunSequence for empty/non-empty runs and returnsResults branches
 package gen
 
@@ -31,7 +31,7 @@ func TestWriteRunSequence(t *testing.T) {
 		if !strings.Contains(got, "orderFlowGraph.Run(ctx)") {
 			t.Errorf("expected run call, got %q", got)
 		}
-		if !strings.Contains(got, "return nil, tango.Review(ctx, err, cerr)") {
+		if !strings.Contains(got, "return nil, tangdown.Review(ctx, err, cerr)") {
 			t.Errorf("expected review return with nil, got %q", got)
 		}
 		if !strings.Contains(got, "\t\treturn nil, err\n") {
@@ -49,7 +49,7 @@ func TestWriteRunSequence(t *testing.T) {
 		if !strings.Contains(got, "shippingReadyGraph.Run(ctx)") {
 			t.Errorf("expected second run call, got %q", got)
 		}
-		if !strings.Contains(got, "\t\t\treturn tango.Review(ctx, err, cerr)\n") {
+		if !strings.Contains(got, "\t\t\treturn tangdown.Review(ctx, err, cerr)\n") {
 			t.Errorf("expected review return without nil, got %q", got)
 		}
 		if !strings.Contains(got, "\t\treturn err\n") {

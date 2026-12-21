@@ -1,4 +1,4 @@
-//ff:func feature=tango type=engine control=selection
+//ff:func feature=tangdown type=engine control=selection
 //ff:what Valid — checks that v satisfies the TANGEUL basic type named typeName
 package types
 

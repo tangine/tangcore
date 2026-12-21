@@ -1,4 +1,4 @@
-//ff:func feature=tango type=parser control=selection
+//ff:func feature=tangdown type=parser control=selection
 //ff:what repeatPatKo — wrap a compiled pattern node in ?, * or + (+ as the node followed by its *)
 package ko
 

@@ -1,4 +1,4 @@
-//ff:func feature=tango type=validator control=sequence
+//ff:func feature=tangdown type=validator control=sequence
 //ff:what TestCheckFuncs — no finding for documents without listed-function problems, the joined findings otherwise
 package translatego
 
@@ -7,7 +7,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/toulminhq/tangocore/go/pkg/tangeul/registry"
+	"github.com/tangine/tangcore/go/pkg/tangeul/registry"
 )
 
 func TestCheckFuncs(t *testing.T) {
@@ -23,10 +23,10 @@ func TestCheckFuncs(t *testing.T) {
 	if err := checkFuncs(nil); err != nil {
 		t.Fatalf("no packages: %v", err)
 	}
-	if err := checkFuncs([]tangoPackage{{Dir: "shop", Docs: shop}}); err != nil {
+	if err := checkFuncs([]tangdownPackage{{Dir: "shop", Docs: shop}}); err != nil {
 		t.Fatalf("shop: %v", err)
 	}
-	err := checkFuncs([]tangoPackage{{Dir: "shop", Docs: shop}, {Dir: "pol", Docs: pol}})
+	err := checkFuncs([]tangdownPackage{{Dir: "shop", Docs: shop}, {Dir: "pol", Docs: pol}})
 	if err == nil || !strings.Contains(err.Error(), "p.md:10: rule `c`.`Gate`: package \"fx/calls\" has no Funcs") {
 		t.Fatalf("pol: err = %v", err)
 	}

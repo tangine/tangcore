@@ -1,10 +1,10 @@
-//ff:func feature=tango type=parser control=selection
+//ff:func feature=tangdown type=parser control=selection
 //ff:what withMissKo — the result of a 기준 clause that did not parse: backtrack, or an error once a {…} block was read
 package ko
 
 import (
-	"github.com/toulminhq/tangocore/go/pkg/ast"
-	"github.com/toulminhq/tangocore/go/pkg/diag"
+	"github.com/tangine/tangcore/go/pkg/ast"
+	"github.com/tangine/tangcore/go/pkg/diag"
 )
 
 // withMissKo is parseWithModifierKo's failure result. err (a malformed or

@@ -1,14 +1,14 @@
-//ff:func feature=tango type=util control=iteration dimension=1
+//ff:func feature=tangdown type=util control=iteration dimension=1
 //ff:what TestClassifyCaseTID — issues TIDs for a case decl, a require and a rule node, and skips attacks/execs
 package stream
 
 import (
 	"testing"
 
-	"github.com/geul-org/gogeul/pkg/toulmin"
+	tangine "github.com/geul-org/gogeul/pkg/toulmin"
 
-	"github.com/toulminhq/tangocore/go/pkg/ast"
-	"github.com/toulminhq/tangocore/go/pkg/tangeul/doc"
+	"github.com/tangine/tangcore/go/pkg/ast"
+	"github.com/tangine/tangcore/go/pkg/tangeul/doc"
 )
 
 // TestClassifyCaseTID walks every branch of classifyCaseTID's switch: a
@@ -33,11 +33,11 @@ func TestClassifyCaseTID(t *testing.T) {
 	run := func(t *testing.T, i int) {
 		c := cases[i]
 		tt := &tidTable{
-			byRef:      map[string]toulmin.TID{},
-			caseByName: map[string]toulmin.TID{},
-			nodeByCase: map[string]toulmin.TID{},
+			byRef:      map[string]tangine.TID{},
+			caseByName: map[string]tangine.TID{},
+			nodeByCase: map[string]tangine.TID{},
 		}
-		next := toulmin.TID(1)
+		next := tangine.TID(1)
 
 		classifyCaseTID(tt, &next, c.ref, c.elem)
 
@@ -58,8 +58,8 @@ func TestClassifyCaseTID(t *testing.T) {
 	}
 
 	t.Run("case declaration populates caseByName", func(t *testing.T) {
-		tt := &tidTable{byRef: map[string]toulmin.TID{}, caseByName: map[string]toulmin.TID{}, nodeByCase: map[string]toulmin.TID{}}
-		next := toulmin.TID(1)
+		tt := &tidTable{byRef: map[string]tangine.TID{}, caseByName: map[string]tangine.TID{}, nodeByCase: map[string]tangine.TID{}}
+		next := tangine.TID(1)
 		ref := doc.StmtRef{Sec: 5, Path: []int{0}}
 		classifyCaseTID(tt, &next, ref, ast.Case{Name: "can withdraw"})
 		if tt.caseByName["can withdraw"] != 1 {
@@ -68,8 +68,8 @@ func TestClassifyCaseTID(t *testing.T) {
 	})
 
 	t.Run("rule node populates nodeByCase", func(t *testing.T) {
-		tt := &tidTable{byRef: map[string]toulmin.TID{}, caseByName: map[string]toulmin.TID{}, nodeByCase: map[string]toulmin.TID{}}
-		next := toulmin.TID(1)
+		tt := &tidTable{byRef: map[string]tangine.TID{}, caseByName: map[string]tangine.TID{}, nodeByCase: map[string]tangine.TID{}}
+		next := tangine.TID(1)
 		ref := doc.StmtRef{Sec: 5, Path: []int{0, 1, 0}}
 		classifyCaseTID(tt, &next, ref, ast.Node{Name: "balance sufficient"})
 		if tt.nodeByCase[nodeKey(0, "balance sufficient")] != 1 {

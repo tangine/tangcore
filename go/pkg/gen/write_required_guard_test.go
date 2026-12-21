@@ -1,4 +1,4 @@
-//ff:func feature=tango type=codegen control=sequence
+//ff:func feature=tangdown type=codegen control=sequence
 //ff:what TestWriteRequiredGuard — tests writeRequiredGuard for empty-fields, returnsResults, and single-error-return branches
 package gen
 
@@ -20,7 +20,7 @@ func TestWriteRequiredGuard(t *testing.T) {
 		var w strings.Builder
 		writeRequiredGuard(&w, []string{"amount", "status"}, true)
 		got := w.String()
-		if !strings.Contains(got, `tango.Required(ctx, "amount", "status")`) {
+		if !strings.Contains(got, `tangdown.Required(ctx, "amount", "status")`) {
 			t.Errorf("expected required call, got %q", got)
 		}
 		if !strings.Contains(got, "return nil, err") {
@@ -32,7 +32,7 @@ func TestWriteRequiredGuard(t *testing.T) {
 		var w strings.Builder
 		writeRequiredGuard(&w, []string{"amount"}, false)
 		got := w.String()
-		if !strings.Contains(got, `tango.Required(ctx, "amount")`) {
+		if !strings.Contains(got, `tangdown.Required(ctx, "amount")`) {
 			t.Errorf("expected required call, got %q", got)
 		}
 		if !strings.Contains(got, "\t\treturn err\n") {

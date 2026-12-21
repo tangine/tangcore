@@ -3,12 +3,12 @@
 package custom
 
 // shapes maps a signature key (typeKeys of the parameters, "->", typeKeys
-// of the results) to its function kind, as toulmin.KindOf does. A rule
+// of the results) to its function kind, as tangine.KindOf does. A rule
 // returns (float64, any); the older (bool, any) is deprecated (the engine
 // still takes it) and goes at the next cleanup. A
 // do returns error. The deprecated value form (any, error) is no kind.
 var shapes = map[string]Kind{
-	"toulmin.Context,toulmin.Backing->float64,any": KindRule,
-	"toulmin.Context,toulmin.Backing->bool,any":    KindRule, // deprecated, removed at the next cleanup
-	"toulmin.Context,toulmin.Backing->error":       KindDo,
+	"tangine.Context,tangine.Backing->float64,any": KindRule,
+	"tangine.Context,tangine.Backing->bool,any":    KindRule, // deprecated, removed at the next cleanup
+	"tangine.Context,tangine.Backing->error":       KindDo,
 }

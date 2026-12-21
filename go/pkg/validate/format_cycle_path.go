@@ -1,4 +1,4 @@
-//ff:func feature=tango type=util control=iteration dimension=1
+//ff:func feature=tangdown type=util control=iteration dimension=1
 //ff:what formatCyclePath — renders a cycle as "a" -> "b" -> "a"
 package validate
 

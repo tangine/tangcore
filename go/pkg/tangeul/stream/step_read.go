@@ -1,4 +1,4 @@
-//ff:func feature=tango type=util control=selection
+//ff:func feature=tangdown type=util control=selection
 //ff:what stepRead — consume one control record or one whole statement, returning the next index
 package stream
 

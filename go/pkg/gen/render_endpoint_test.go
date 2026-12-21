@@ -1,4 +1,4 @@
-//ff:func feature=tango type=codegen control=sequence
+//ff:func feature=tangdown type=codegen control=sequence
 //ff:what TestRenderEndpoint — renderEndpoint writes an exported do func running requires and do statements in written order
 package gen
 
@@ -6,14 +6,14 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/toulminhq/tangocore/go/pkg/ast"
+	"github.com/tangine/tangcore/go/pkg/ast"
 )
 
 func TestRenderEndpoint(t *testing.T) {
 	t.Run("empty endpoint is a do func returning nil", func(t *testing.T) {
 		var w strings.Builder
 		renderEndpoint(&w, "s", ast.Endpoint{Name: "empty endpoint"})
-		want := "func EmptyEndpoint(ctx toulmin.Context, backing toulmin.Backing) error {\n\treturn nil\n}\n\n"
+		want := "func EmptyEndpoint(ctx tangine.Context, backing tangine.Backing) error {\n\treturn nil\n}\n\n"
 		if got := w.String(); got != want {
 			t.Errorf("got %q, want %q", got, want)
 		}
@@ -30,14 +30,14 @@ func TestRenderEndpoint(t *testing.T) {
 			},
 		}
 		renderEndpoint(&w, "shop", ep)
-		want := "func Pay(ctx toulmin.Context, backing toulmin.Backing) error {\n" +
-			"\tif err := tango.Required(ctx, \"amount\"); err != nil {\n\t\treturn err\n\t}\n" +
-			"\tcanPayVerdict, _, err := tangoCaseVerdict(canPayGraph, ctx)\n\tif err != nil {\n\t\treturn err\n\t}\n" +
+		want := "func Pay(ctx tangine.Context, backing tangine.Backing) error {\n" +
+			"\tif err := tangdown.Required(ctx, \"amount\"); err != nil {\n\t\treturn err\n\t}\n" +
+			"\tcanPayVerdict, _, err := tangdownCaseVerdict(canPayGraph, ctx)\n\tif err != nil {\n\t\treturn err\n\t}\n" +
 			"\tif canPayVerdict > 0 {\n" +
-			"\t\tif !tango.OnceDone(ctx, \"once:shop.pay#0\") {\n" +
+			"\t\tif !tangdown.OnceDone(ctx, \"once:shop.pay#0\") {\n" +
 			"\t\t\tif err := bank.Charge(ctx, nil); err != nil {\n\t\t\t\treturn err\n\t\t\t}\n" +
-			"\t\t\ttango.OnceMark(ctx, \"once:shop.pay#0\")\n\t\t}\n\t}\n" +
-			"\tif err := tango.Required(ctx, \"card\"); err != nil {\n\t\treturn err\n\t}\n" +
+			"\t\t\ttangdown.OnceMark(ctx, \"once:shop.pay#0\")\n\t\t}\n\t}\n" +
+			"\tif err := tangdown.Required(ctx, \"card\"); err != nil {\n\t\treturn err\n\t}\n" +
 			"\tif canPayVerdict <= 0 {\n" +
 			"\t\tif err := errorpkg.Response(ctx, nil); err != nil {\n\t\t\treturn err\n\t\t}\n\t}\n" +
 			"\treturn nil\n}\n\n"

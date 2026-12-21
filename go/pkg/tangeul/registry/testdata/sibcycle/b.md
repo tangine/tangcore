@@ -1,7 +1,7 @@
-## tango:Subject
+## tangdown:Subject
 - this document is `b` of `sibcycle`
 
-## tango:Cases
+## tangdown:Cases
 - in case of `y`
   1. `to x` is a general rule checking `x`
 - in case of `p`

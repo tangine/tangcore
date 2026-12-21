@@ -1,4 +1,4 @@
-//ff:func feature=tango type=validator control=sequence
+//ff:func feature=tangdown type=validator control=sequence
 //ff:what TestValidateCheckingCycle — mutually "checking" cases form a forbidden cycle
 package validate
 
@@ -6,14 +6,14 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/toulminhq/tangocore/go/pkg/parser"
+	"github.com/tangine/tangcore/go/pkg/parser"
 )
 
 // TestValidateCheckingCycle verifies that case `x` checking `y` while `y`
 // checks `x` back is rejected as a checking cycle.
 func TestValidateCheckingCycle(t *testing.T) {
-	src := "## tango:Subject\n- this document is `t` of `p`\n\n" +
-		"## tango:Cases\n" +
+	src := "## tangdown:Subject\n- this document is `t` of `p`\n\n" +
+		"## tangdown:Cases\n" +
 		"- in case of `x`\n" +
 		"  1. `a` is a general rule checking `y`\n\n" +
 		"- in case of `y`\n" +

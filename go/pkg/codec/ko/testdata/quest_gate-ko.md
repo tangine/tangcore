@@ -1,10 +1,10 @@
-## tango:주제
+## tangdown:주제
 - 이 문서는 `testdata` 의 `퀘스트 판정` 이다
 
-## tango:참조
+## tangdown:참조
 - `게이트` 는 `reins/gate` 에서 참조한다
 
-## tango:사안
+## tangdown:사안
 - `주문 접수` 의 경우에
   1. `유효 주문` 은 `게이트`.`isValidOrder` 쓰는 일반 규칙이다
   2. `컵 없음` 은 실패를 보고하는 `게이트`.`noCup` 쓰는 반박 규칙이다

@@ -1,14 +1,14 @@
-//ff:func feature=tango type=util control=sequence
+//ff:func feature=tangdown type=util control=sequence
 //ff:what TestEmitCaseDecl — a case declaration encodes its Case node plus name label
 package stream
 
 import (
 	"testing"
 
-	"github.com/geul-org/gogeul/pkg/toulmin"
+	tangine "github.com/geul-org/gogeul/pkg/toulmin"
 
-	"github.com/toulminhq/tangocore/go/pkg/ast"
-	"github.com/toulminhq/tangocore/go/pkg/tangeul/doc"
+	"github.com/tangine/tangcore/go/pkg/ast"
+	"github.com/tangine/tangcore/go/pkg/tangeul/doc"
 )
 
 // TestEmitCaseDecl checks the success path of emitCaseDecl: the Case node and
@@ -17,9 +17,9 @@ import (
 // flags, no gate), so their `if err != nil` guards are defensive and not
 // reachable through any legitimate caller in this codebase.
 func TestEmitCaseDecl(t *testing.T) {
-	e := testEnc(&tidTable{byRef: map[string]toulmin.TID{}})
+	e := testEnc(&tidTable{byRef: map[string]tangine.TID{}})
 	ref := doc.StmtRef{Sec: 5, Path: []int{0}}
-	span := toulmin.Span{Off: 0, Len: 1}
+	span := tangine.Span{Off: 0, Len: 1}
 
 	got, err := emitCaseDecl(e, ref, ast.Case{Name: "can withdraw"}, span)
 	if err != nil {

@@ -1,39 +1,39 @@
-//ff:func feature=tango type=util control=selection
+//ff:func feature=tangdown type=util control=selection
 //ff:what FieldTypeToAST — map a FieldTypeCode back to its ast.Field.Type string
 package codebook
 
 import (
 	"fmt"
 
-	"github.com/geul-org/gogeul/pkg/toulmin"
+	tangine "github.com/geul-org/gogeul/pkg/toulmin"
 )
 
 // FieldTypeToAST maps a FieldTypeCode back to its canonical ast.Field.Type
 // string, the inverse of FieldTypeFromAST. An unrecognized code is a hard error
 // — never a silent fallback.
-func FieldTypeToAST(c toulmin.FieldTypeCode) (string, error) {
+func FieldTypeToAST(c tangine.FieldTypeCode) (string, error) {
 	switch c {
-	case toulmin.FieldText:
+	case tangine.FieldText:
 		return "Text", nil
-	case toulmin.FieldInteger:
+	case tangine.FieldInteger:
 		return "Integer", nil
-	case toulmin.FieldNumber:
+	case tangine.FieldNumber:
 		return "Number", nil
-	case toulmin.FieldBoolean:
+	case tangine.FieldBoolean:
 		return "Boolean", nil
-	case toulmin.FieldEmail:
+	case tangine.FieldEmail:
 		return "Email", nil
-	case toulmin.FieldDate:
+	case tangine.FieldDate:
 		return "Date", nil
-	case toulmin.FieldTime:
+	case tangine.FieldTime:
 		return "Time", nil
-	case toulmin.FieldURL:
+	case tangine.FieldURL:
 		return "URL", nil
-	case toulmin.FieldCurrency:
+	case tangine.FieldCurrency:
 		return "Currency", nil
-	case toulmin.FieldQuantity:
+	case tangine.FieldQuantity:
 		return "Quantity", nil
 	default:
-		return "", fmt.Errorf("tangeul/codebook: unknown toulmin.FieldTypeCode 0x%04X", uint16(c))
+		return "", fmt.Errorf("tangeul/codebook: unknown tangine.FieldTypeCode 0x%04X", uint16(c))
 	}
 }

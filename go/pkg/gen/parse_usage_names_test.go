@@ -1,4 +1,4 @@
-//ff:func feature=tango type=parser control=iteration dimension=1
+//ff:func feature=tangdown type=parser control=iteration dimension=1
 //ff:what TestParseUsageNames — the block-style subset (incl. the in: wildcard "*") and each shape outside it
 package gen
 

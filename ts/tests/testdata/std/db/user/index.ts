@@ -1,4 +1,4 @@
-// user reaches pg through store; fs is allowed in tangostd (TSV-011 is for custom code only).
+// user reaches pg through store; fs is allowed in tangstd (TSV-011 is for custom code only).
 import type { Store } from "../store/index.js";
 import { readFileSync } from "node:fs";
 import { sameDir } from "./same.js";

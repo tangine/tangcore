@@ -1,4 +1,4 @@
-//ff:func feature=tango type=parser control=sequence
+//ff:func feature=tangdown type=parser control=sequence
 //ff:what TestRenderRunCheck — renderRunCheck maps slotKind 1/2 to run/check and rejects others
 package en
 

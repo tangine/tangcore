@@ -1,4 +1,4 @@
-//ff:func feature=tango type=parser control=iteration dimension=1
+//ff:func feature=tangdown type=parser control=iteration dimension=1
 //ff:what TestNormalizeIntervalKo — 초/분/시간 unit conversion, clock passthrough, empty rejection
 package ko
 

@@ -1,11 +1,11 @@
-//ff:func feature=tango type=validator control=sequence pattern=error-collection
+//ff:func feature=tangdown type=validator control=sequence pattern=error-collection
 //ff:what referenceErrs — every dangling-reference violation the .geul stream cannot encode
 package validate
 
 import (
-	"github.com/toulminhq/tangocore/go/internal/check"
-	"github.com/toulminhq/tangocore/go/pkg/ast"
-	"github.com/toulminhq/toulmin/go/pkg/toulmin"
+	"github.com/tangine/tangcore/go/internal/check"
+	"github.com/tangine/tangcore/go/pkg/ast"
+	"github.com/tangine/tangine/go/pkg/tangine"
 )
 
 // referenceErrs runs the reference checks whose violations the .geul stream
@@ -14,7 +14,7 @@ import (
 // Internal case targets, and the checking / using / do / undo / do
 // condition / Definitions Spec reference package aliases.
 func referenceErrs(doc *ast.Document, pkgCases map[string]bool) []error {
-	ctx := toulmin.NewContext()
+	ctx := tangine.NewContext()
 	actions := map[string]any{}
 	ctx.Set("actions", actions)
 	var out []error

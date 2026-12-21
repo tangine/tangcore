@@ -1,4 +1,4 @@
-//ff:func feature=tango type=util control=sequence pattern=recursive
+//ff:func feature=tangdown type=util control=sequence pattern=recursive
 //ff:what matchDoubleStar — whether "**" swallowing zero or more components (one or more at the end) lets the rest of the pattern match
 //ff:why per git, a/** is everything inside a, not a itself; the original (denormal) also matched a itself, so a/**/ disagreed with git
 package tgignore

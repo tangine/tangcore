@@ -1,9 +1,9 @@
-//ff:type feature=tango type=model
+//ff:type feature=tangdown type=model
 //ff:what StmtRef — an AST element coordinate (section code + variable-length index path)
 package doc
 
 import (
-	"github.com/geul-org/gogeul/pkg/toulmin"
+	tangine "github.com/geul-org/gogeul/pkg/toulmin"
 )
 
 // StmtRef is the AST coordinate of a statement, linking a packet/Block to an AST
@@ -25,6 +25,6 @@ import (
 //	Internal    [i]               internal trigger declaration itself
 //	Internal    [i, sk, si]       internal body: sk 1 Run 2 Check (0 unused)
 type StmtRef struct {
-	Sec  toulmin.SectionCode
+	Sec  tangine.SectionCode
 	Path []int
 }

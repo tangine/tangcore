@@ -1,4 +1,4 @@
-//ff:func feature=tango type=engine control=iteration dimension=1
+//ff:func feature=tangdown type=engine control=iteration dimension=1
 //ff:what TestValid — table-driven check of Valid dispatching to each TANGEUL basic type validator
 package types
 

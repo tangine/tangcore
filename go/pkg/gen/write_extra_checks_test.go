@@ -1,4 +1,4 @@
-//ff:func feature=tango type=codegen control=sequence
+//ff:func feature=tangdown type=codegen control=sequence
 //ff:what TestWriteExtraChecks — tests writeExtraChecks for no-results, empty-checks, and populated-checks branches
 package gen
 
@@ -21,7 +21,7 @@ func TestWriteExtraChecks(t *testing.T) {
 		var w strings.Builder
 		writeExtraChecks(&w, nil, true)
 		got := w.String()
-		if !strings.Contains(got, "var out []toulmin.EvalResult") {
+		if !strings.Contains(got, "var out []tangine.EvalResult") {
 			t.Errorf("expected out var declaration, got %q", got)
 		}
 		if !strings.Contains(got, "return out, nil") {

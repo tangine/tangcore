@@ -1,19 +1,19 @@
-//ff:func feature=tango type=util control=iteration dimension=1
+//ff:func feature=tangdown type=util control=iteration dimension=1
 //ff:what TestCheckingTarget — the key of a checked case in the same or an aliased package, "" when unresolvable
 package registry
 
 import (
 	"testing"
 
-	"github.com/toulminhq/tangocore/go/pkg/ast"
+	"github.com/tangine/tangcore/go/pkg/ast"
 )
 
 func TestCheckingTarget(t *testing.T) {
-	lib := &tangoPackage{Dir: "lib", Abs: "/x/lib"}
+	lib := &tangdownPackage{Dir: "lib", Abs: "/x/lib"}
 	lib.Docs = []*packageDoc{{Path: "lib/l.md", AST: &ast.Document{Cases: []ast.Case{{Name: "far"}}}}}
 	d := &packageDoc{Path: "app/a.md", AST: &ast.Document{Cases: []ast.Case{{Name: "near"}}},
-		Tango: map[string]*tangoPackage{"lib": lib}}
-	p := &tangoPackage{Dir: "app", Abs: "/x/app", Docs: []*packageDoc{d}}
+		Tangdown: map[string]*tangdownPackage{"lib": lib}}
+	p := &tangdownPackage{Dir: "app", Abs: "/x/app", Docs: []*packageDoc{d}}
 	cases := []struct {
 		node ast.Node
 		want string

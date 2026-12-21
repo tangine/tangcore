@@ -1,11 +1,11 @@
-//ff:func feature=tango type=validator control=iteration dimension=2
+//ff:func feature=tangdown type=validator control=iteration dimension=2
 //ff:what checkDoArgs — syntax-level checks of do arguments/output (duplicate names, misplaced arguments)
 package validate
 
 import (
 	"fmt"
 
-	"github.com/toulminhq/tangocore/go/pkg/ast"
+	"github.com/tangine/tangcore/go/pkg/ast"
 )
 
 // checkDoArgs runs the syntax-level checks of every execution statement's (case

@@ -1,4 +1,4 @@
-//ff:func feature=tango type=parser control=sequence
+//ff:func feature=tangdown type=parser control=sequence
 //ff:what quotedLiteralKo — split a `"…"` literal into its value and the text after the closing quote
 package ko
 

@@ -1,4 +1,4 @@
-//ff:func feature=tango type=parser control=iteration dimension=1
+//ff:func feature=tangdown type=parser control=iteration dimension=1
 //ff:what TestOpensClauseKo — commas, names, blocks, lists, keywords and particles open a clause; other tokens do not
 package ko
 

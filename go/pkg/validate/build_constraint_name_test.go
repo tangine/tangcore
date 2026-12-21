@@ -1,4 +1,4 @@
-//ff:func feature=tango type=validator control=iteration dimension=1
+//ff:func feature=tangdown type=validator control=iteration dimension=1
 //ff:what TestBuildConstraintName — _GOOS, _GOARCH and _GOOS_GOARCH suffixes are build constraints; other names are not
 package validate
 

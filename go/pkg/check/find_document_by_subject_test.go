@@ -33,7 +33,7 @@ func TestFindDocumentBySubjectSkip(t *testing.T) {
 		if err := os.WriteFile(filepath.Join(dir, "note.txt"), []byte("hello"), 0o644); err != nil {
 			t.Fatalf("WriteFile: %v", err)
 		}
-		if err := os.WriteFile(filepath.Join(dir, "policy.md"), []byte("## tango:Subject\n- x\n"), 0o644); err != nil {
+		if err := os.WriteFile(filepath.Join(dir, "policy.md"), []byte("## tangdown:Subject\n- x\n"), 0o644); err != nil {
 			t.Fatalf("WriteFile: %v", err)
 		}
 		doc, err := findDocumentBySubject(dir, "whatever")

@@ -1,23 +1,23 @@
-//ff:func feature=tango type=codegen control=iteration dimension=2
+//ff:func feature=tangdown type=codegen control=iteration dimension=2
 //ff:what renderSystem — run synchronous ticks with a bounded stop policy
 package gen
 
 import (
 	"fmt"
-	"github.com/toulminhq/tangocore/go/pkg/ast"
+	"github.com/tangine/tangcore/go/pkg/ast"
 	"strings"
 )
 
 func renderSystem(w *strings.Builder, subject string, s ast.System) {
-	fmt.Fprintf(w, "func tangoSystem_%s_%s(ctx toulmin.Context) error {\n", goIdent(subject), goIdent(s.Name))
+	fmt.Fprintf(w, "func tangdownSystem_%s_%s(ctx tangine.Context) error {\n", goIdent(subject), goIdent(s.Name))
 	for i, list := range [][]string{s.Cases, s.Stops} {
-		fmt.Fprintf(w, "group%d:=[]*toulmin.Graph{", i)
+		fmt.Fprintf(w, "group%d:=[]*tangine.Graph{", i)
 		for _, name := range list {
 			fmt.Fprintf(w, "%sGraph,", goIdent(name))
 		}
 		fmt.Fprintln(w, "}")
 	}
-	fmt.Fprintln(w, "graphs:=map[string]*toulmin.Graph{")
+	fmt.Fprintln(w, "graphs:=map[string]*tangine.Graph{")
 	for _, list := range [][]string{s.Cases, s.Stops} {
 		for _, name := range list {
 			fmt.Fprintf(w, "%q:%sGraph,\n", name, goIdent(name))
@@ -25,21 +25,21 @@ func renderSystem(w *strings.Builder, subject string, s ast.System) {
 	}
 	fmt.Fprintln(w, "}")
 	fmt.Fprintf(w, "for range %d {\n", s.MaxTicks)
-	w.WriteString(`if err:=toulmin.GoContext(ctx).Err();err!=nil{return err}
+	w.WriteString(`if err:=tangine.GoContext(ctx).Err();err!=nil{return err}
  `)
 	renderTickPhase(w, subject, s.Name+"/observe", s.Observations)
-	fmt.Fprintln(w, "options:=make(map[string]toulmin.EvalOption,len(graphs))")
+	fmt.Fprintln(w, "options:=make(map[string]tangine.EvalOption,len(graphs))")
 	if len(s.Actions) == 0 {
 		w.WriteString(`for name,g:=range graphs{
- opt,err:=tangoTickOption(g,ctx)
+ opt,err:=tangdownTickOption(g,ctx)
  if err!=nil{return err}
  options[name]=opt
  }
- stops,err:=toulmin.Tick(ctx,group0,group1,options)
+ stops,err:=tangine.Tick(ctx,group0,group1,options)
  `)
 	} else {
 		renderTickOptions(w, s.Cases)
-		fmt.Fprintln(w, "stops,err:=toulmin.TickWithAction(ctx,group0,group1,options,func(ctx toulmin.Context)error{")
+		fmt.Fprintln(w, "stops,err:=tangine.TickWithAction(ctx,group0,group1,options,func(ctx tangine.Context)error{")
 		renderTickPhase(w, subject, s.Name+"/act", s.Actions)
 		renderTickOptions(w, s.Stops)
 		fmt.Fprintln(w, "return nil })")
@@ -79,6 +79,6 @@ func renderTickPhase(w *strings.Builder, subject, owner string, steps []ast.Exec
 // Resolve dynamic stop options only after the action has produced its outputs.
 func renderTickOptions(w *strings.Builder, names []string) {
 	for _, name := range names {
-		fmt.Fprintf(w, "{ opt,err:=tangoTickOption(graphs[%q],ctx);if err!=nil{return err};options[%q]=opt }\n", name, name)
+		fmt.Fprintf(w, "{ opt,err:=tangdownTickOption(graphs[%q],ctx);if err!=nil{return err};options[%q]=opt }\n", name, name)
 	}
 }

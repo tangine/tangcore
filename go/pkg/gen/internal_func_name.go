@@ -1,4 +1,4 @@
-//ff:func feature=tango type=codegen control=sequence
+//ff:func feature=tangdown type=codegen control=sequence
 //ff:what internalFuncName — builds a unique unexported name for an on-event handler (on<Doc><Event><idx>)
 package gen
 

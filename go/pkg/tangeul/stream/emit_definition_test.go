@@ -1,22 +1,22 @@
-//ff:func feature=tango type=util control=sequence
+//ff:func feature=tangdown type=util control=sequence
 //ff:what TestEmitDefinition — a two-element path routes to a struct field, any other path to the term decl
 package stream
 
 import (
 	"testing"
 
-	"github.com/geul-org/gogeul/pkg/toulmin"
+	tangine "github.com/geul-org/gogeul/pkg/toulmin"
 
-	"github.com/toulminhq/tangocore/go/pkg/ast"
-	"github.com/toulminhq/tangocore/go/pkg/tangeul/doc"
+	"github.com/tangine/tangcore/go/pkg/ast"
+	"github.com/tangine/tangcore/go/pkg/tangeul/doc"
 )
 
 // TestEmitDefinition checks both emitDefinition branches: len(Path)==2 (a
 // struct `has` field) dispatches to emitStructField, and any other Path length
 // (the term declaration itself, Path==[i]) dispatches to emitTermDecl.
 func TestEmitDefinition(t *testing.T) {
-	e := testEnc(&tidTable{byRef: map[string]toulmin.TID{}})
-	span := toulmin.Span{Off: 0, Len: 1}
+	e := testEnc(&tidTable{byRef: map[string]tangine.TID{}})
+	span := tangine.Span{Off: 0, Len: 1}
 
 	t.Run("struct field", func(t *testing.T) {
 		ref := doc.StmtRef{Sec: 3, Path: []int{1, 0}}

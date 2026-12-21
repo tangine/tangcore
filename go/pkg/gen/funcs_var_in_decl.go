@@ -1,4 +1,4 @@
-//ff:func feature=tango type=analyzer control=iteration dimension=2
+//ff:func feature=tangdown type=analyzer control=iteration dimension=2
 //ff:what funcsVarInDecl — finds a Funcs variable in one top-level declaration
 package gen
 

@@ -2,7 +2,7 @@
 //ff:what locateDiags — fills the column of every line-only diagnostic from the source of its own document
 package check
 
-import "github.com/toulminhq/tangocore/go/pkg/diag"
+import "github.com/tangine/tangcore/go/pkg/diag"
 
 // locateDiags returns l with each diagnostic located in the source of the
 // document it names (diagSource, read once per path): a diagnostic with a

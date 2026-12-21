@@ -1,4 +1,4 @@
-//ff:func feature=tango type=parser control=iteration dimension=1
+//ff:func feature=tangdown type=parser control=iteration dimension=1
 //ff:what TestParsePatSeqKo — elements and groups (with an optional ?/*/+ suffix word) up to ')' or '|'; an unclosed group panics
 package ko
 

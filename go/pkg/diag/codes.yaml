@@ -4,7 +4,7 @@
 # Parse
 - code: TGP-001
   name: CodeSectionHeader
-  summary: "malformed `## tango:` header"
+  summary: "malformed `## tangdown:` header"
 - code: TGP-002
   name: CodeUnknownSection
   summary: "unknown section name (or the other locale's)"
@@ -111,7 +111,7 @@
   summary: "referenced case that does not exist"
 - code: TGV-010
   name: CodeUndeclaredAlias
-  summary: "package alias not declared in tango:See"
+  summary: "package alias not declared in tangdown:See"
 - code: TGV-011
   name: CodeAliasIdent
   summary: "See alias that cannot be a Go import name"
@@ -120,7 +120,7 @@
   summary: "every interval that is not a positive duration"
 - code: TGV-013
   name: CodeUndefinedTerm
-  summary: "with term not defined in tango:Definitions"
+  summary: "with term not defined in tangdown:Definitions"
 - code: TGV-014
   name: CodeTermNotSpec
   summary: "with term whose definition cannot produce a Spec"
@@ -165,7 +165,7 @@
   summary: "invalid terminal claim or checking, attack or supersede cycle"
 - code: TGV-028
   name: CodeRefKind
-  summary: "a TANGO-package alias calls a function, or a Go-package alias judges a case"
+  summary: "a TANGDOWN-package alias calls a function, or a Go-package alias judges a case"
 - code: TGV-029
   name: CodePackageMismatch
   summary: "documents of one directory declare different package names"
@@ -177,7 +177,7 @@
   summary: "a document name declared twice in one package"
 - code: TGV-032
   name: CodePackageLoad
-  summary: "a referenced TANGO package directory or its documents cannot be read"
+  summary: "a referenced TANGDOWN package directory or its documents cannot be read"
 - code: TGV-033
   name: CodeFuncsMissing
   summary: "a Go package called through a See alias declares no Funcs registry"
@@ -198,7 +198,7 @@
   summary: "the Go file generated from a document would get a reserved name"
 - code: TGV-039
   name: CodeIgnoredPackage
-  summary: "a See names a TANGO package that .tgignore leaves out of the directory walk"
+  summary: "a See names a TANGDOWN package that .tgignore leaves out of the directory walk"
 - code: TGV-040
   name: CodeFuncsLoad
   summary: "the Go package a See alias calls through cannot be located or parsed, or its Funcs cannot be read"
@@ -209,7 +209,7 @@
 # Lint
 - code: TGL-001
   name: CodeUnguardedInternalDo
-  summary: "do in a tango:Internal body without once"
+  summary: "do in a tangdown:Internal body without once"
 - code: TGL-002
   name: CodeGateNeverPasses
   summary: "certainty gate that never passes in (50%, 100%]"

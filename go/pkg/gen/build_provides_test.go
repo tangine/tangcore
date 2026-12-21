@@ -1,4 +1,4 @@
-//ff:func feature=tango type=codegen control=sequence
+//ff:func feature=tangdown type=codegen control=sequence
 //ff:what TestBuildProvides — tests buildProvides for empty and non-empty Provides lists and the legacy run/check and do-backing errors
 package gen
 
@@ -6,7 +6,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/toulminhq/tangocore/go/pkg/ast"
+	"github.com/tangine/tangcore/go/pkg/ast"
 )
 
 func TestBuildProvides(t *testing.T) {
@@ -30,7 +30,7 @@ func TestBuildProvides(t *testing.T) {
 			t.Fatal(err)
 		}
 		out := w.String()
-		if !strings.Contains(out, "func EndpointOne(ctx toulmin.Context, backing toulmin.Backing) error {") ||
+		if !strings.Contains(out, "func EndpointOne(ctx tangine.Context, backing tangine.Backing) error {") ||
 			!strings.Contains(out, `"once:s.endpoint one#0"`) {
 			t.Errorf("expected endpoint rendered, got:\n%s", out)
 		}

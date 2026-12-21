@@ -1,4 +1,4 @@
-//ff:func feature=tango type=parser control=sequence
+//ff:func feature=tangdown type=parser control=sequence
 //ff:what TestSubjectAnchorsKo — struck item skipped, valid item sets Subject and anchors, parse error propagated
 package ko
 
@@ -6,10 +6,10 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/geul-org/gogeul/pkg/toulmin"
+	tangine "github.com/geul-org/gogeul/pkg/toulmin"
 
-	"github.com/toulminhq/tangocore/go/pkg/ast"
-	"github.com/toulminhq/tangocore/go/pkg/codec/scan"
+	"github.com/tangine/tangcore/go/pkg/ast"
+	"github.com/tangine/tangcore/go/pkg/codec/scan"
 )
 
 func TestSubjectAnchorsKo(t *testing.T) {
@@ -35,7 +35,7 @@ func TestSubjectAnchorsKo(t *testing.T) {
 		if a.Subject != "아메리카노" {
 			t.Fatalf("subject = %q", a.Subject)
 		}
-		if len(anchors) != 1 || anchors[0].Ref.Sec != toulmin.SectionSubject || anchors[0].Ref.Path != nil {
+		if len(anchors) != 1 || anchors[0].Ref.Sec != tangine.SectionSubject || anchors[0].Ref.Path != nil {
 			t.Fatalf("anchors = %+v", anchors)
 		}
 	})
@@ -51,7 +51,7 @@ func TestSubjectAnchorsKo(t *testing.T) {
 		a := &ast.Document{}
 		items := []scan.Item{{Text: "이 문서는 x 이다", No: 1}, {Text: "이 문서는 `p` 의 `y` 이다", No: 2}}
 		_, err := subjectAnchorsKo(a, items, "t.md")
-		if err == nil || !strings.Contains(err.Error(), "t.md:2: tango:주제 takes exactly one item") {
+		if err == nil || !strings.Contains(err.Error(), "t.md:2: tangdown:주제 takes exactly one item") {
 			t.Fatalf("got %v, want the second item rejected even after a failed first", err)
 		}
 		if a.Subject != "" {

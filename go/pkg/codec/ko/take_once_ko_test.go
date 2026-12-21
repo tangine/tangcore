@@ -1,4 +1,4 @@
-//ff:func feature=tango type=parser control=iteration dimension=1
+//ff:func feature=tangdown type=parser control=iteration dimension=1
 //ff:what TestTakeOnceKo — spaced and attached 한 번만, word boundary, and absence
 package ko
 

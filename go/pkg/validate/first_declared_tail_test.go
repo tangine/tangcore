@@ -1,4 +1,4 @@
-//ff:func feature=tango type=util control=sequence
+//ff:func feature=tangdown type=util control=sequence
 //ff:what TestFirstDeclaredTail — tail for a known line, nothing for line 0
 package validate
 

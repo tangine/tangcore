@@ -1,4 +1,4 @@
-//ff:func feature=tango type=parser control=sequence
+//ff:func feature=tangdown type=parser control=sequence
 //ff:what splitEveryKo — split the text after 매 into the raw interval and the remainder
 package ko
 

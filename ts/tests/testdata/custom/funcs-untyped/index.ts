@@ -1,6 +1,6 @@
-import type { Context, Specs } from "toulmin";
+import type { Context, Specs } from "tangine";
 
-// Funcs is an object literal but not declared as a toulmin Registry.
+// Funcs is an object literal but not declared as a tangine Registry.
 export const Funcs = {
   IsLeft: { fn: IsLeft, kind: 1 },
 };

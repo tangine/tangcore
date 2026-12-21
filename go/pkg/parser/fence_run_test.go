@@ -1,4 +1,4 @@
-//ff:func feature=tango type=parser control=iteration dimension=1
+//ff:func feature=tangdown type=parser control=iteration dimension=1
 //ff:what TestFenceRun — fence runs of backticks or tildes with the rest of the line; non-runs rejected
 package parser
 

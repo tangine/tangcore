@@ -1,11 +1,11 @@
-//ff:func feature=tango type=util control=iteration dimension=1
+//ff:func feature=tangdown type=util control=iteration dimension=1
 //ff:what TestLocate — Locate fills the statement span of line-only diagnostics and leaves the rest
 package diag
 
 import "testing"
 
 func TestLocate(t *testing.T) {
-	src := []byte("## tango:Cases\r\n- in case of `x`\n  12. `a` is a general rule  \n\n   plain\n")
+	src := []byte("## tangdown:Cases\r\n- in case of `x`\n  12. `a` is a general rule  \n\n   plain\n")
 	l := List{
 		{Code: "a", Pos: Pos{Line: 2}},
 		{Code: "b", Pos: Pos{Line: 3}},

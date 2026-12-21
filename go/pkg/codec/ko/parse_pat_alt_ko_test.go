@@ -1,4 +1,4 @@
-//ff:func feature=tango type=parser control=iteration dimension=1
+//ff:func feature=tangdown type=parser control=iteration dimension=1
 //ff:what TestParsePatAltKo — '|'-separated sequences compile into one alternatives node, stopping at ')' or the end
 package ko
 

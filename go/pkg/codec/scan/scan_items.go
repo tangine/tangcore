@@ -1,4 +1,4 @@
-//ff:func feature=tango type=parser control=iteration dimension=1
+//ff:func feature=tangdown type=parser control=iteration dimension=1
 //ff:what ScanItems — split section lines into a nested list-item tree plus interstitial prose
 package scan
 

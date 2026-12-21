@@ -1,4 +1,4 @@
-//ff:func feature=tango type=parser control=iteration dimension=1
+//ff:func feature=tangdown type=parser control=iteration dimension=1
 //ff:what TestParseGroundModifierKo — '`a` 그리고 `b` 를 근거로 하는' yields names and the tail; anything else is unmatched
 package ko
 

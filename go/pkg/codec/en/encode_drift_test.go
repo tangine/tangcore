@@ -1,4 +1,4 @@
-//ff:func feature=tango type=parser control=sequence
+//ff:func feature=tangdown type=parser control=sequence
 //ff:what TestEncodeDrift — a nested line under a require is rejected (by the parser, ahead of the collectAnchors drift guard)
 package en
 
@@ -13,9 +13,9 @@ import (
 // ("takes no nested items"), so the drift guard is never the user-facing error.
 // Either way Encode must fail without returning a Doc.
 func TestEncodeDrift(t *testing.T) {
-	src := []byte("## tango:Subject\n" +
+	src := []byte("## tangdown:Subject\n" +
 		"- this document is `x` of `p`\n" +
-		"## tango:Cases\n" +
+		"## tangdown:Cases\n" +
 		"- in case of `c`\n" +
 		"  1. `q` is required\n" +
 		"    - orphaned nested line under a require\n")

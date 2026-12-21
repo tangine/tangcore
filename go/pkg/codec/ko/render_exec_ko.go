@@ -1,11 +1,11 @@
-//ff:func feature=tango type=parser control=selection
+//ff:func feature=tangdown type=parser control=selection
 //ff:what renderExecKo — render an execution edge (do 한다/쓴다, undo 되돌린다, run 진행한다)
 package ko
 
 import (
 	"fmt"
 
-	"github.com/toulminhq/tangocore/go/pkg/ast"
+	"github.com/tangine/tangcore/go/pkg/ast"
 )
 
 // renderExecKo renders an execution edge back to its KO surface form by kind:

@@ -1,11 +1,11 @@
-//ff:func feature=tango type=util control=iteration dimension=1
+//ff:func feature=tangdown type=util control=iteration dimension=1
 //ff:what TestAppendNode — a valid Node appends its words to body; an unencodable Node records an error and leaves body untouched
 package stream
 
 import (
 	"testing"
 
-	"github.com/geul-org/gogeul/pkg/toulmin"
+	tangine "github.com/geul-org/gogeul/pkg/toulmin"
 
 	"github.com/geul-org/gogeul/pkg/core"
 )
@@ -16,11 +16,11 @@ import (
 func TestAppendNode(t *testing.T) {
 	cases := []struct {
 		name    string
-		p       toulmin.NodePacket
+		p       tangine.NodePacket
 		wantErr bool
 	}{
-		{"valid node", toulmin.NodePacket{Type: toulmin.NodeRule, Span: toulmin.Span{}}, false},
-		{"F_FUNC set without Func errors", toulmin.NodePacket{Flags: toulmin.NodeFlagFunc}, true},
+		{"valid node", tangine.NodePacket{Type: tangine.NodeRule, Span: tangine.Span{}}, false},
+		{"F_FUNC set without Func errors", tangine.NodePacket{Flags: tangine.NodeFlagFunc}, true},
 	}
 
 	run := func(t *testing.T, i int) {
@@ -40,7 +40,7 @@ func TestAppendNode(t *testing.T) {
 		if e.err != nil {
 			t.Fatalf("appendNode: %v", e.err)
 		}
-		want, err := toulmin.EncodeNode(c.p, testWire)
+		want, err := tangine.EncodeNode(c.p, testWire)
 		if err != nil {
 			t.Fatalf("EncodeNode reference: %v", err)
 		}

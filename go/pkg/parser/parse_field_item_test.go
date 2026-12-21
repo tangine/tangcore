@@ -1,4 +1,4 @@
-//ff:func feature=tango type=parser control=sequence
+//ff:func feature=tangdown type=parser control=sequence
 //ff:what TestParseFieldItem — tests parseFieldItem for has/name/as/type/trailing branches
 package parser
 

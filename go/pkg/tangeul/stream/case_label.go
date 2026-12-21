@@ -1,4 +1,4 @@
-//ff:func feature=tango type=util control=sequence
+//ff:func feature=tangdown type=util control=sequence
 //ff:what caseLabel — the name of case caseIdx for error messages, or its index when unknown
 package stream
 

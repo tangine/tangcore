@@ -1,4 +1,4 @@
-//ff:func feature=tango type=parser control=iteration dimension=1
+//ff:func feature=tangdown type=parser control=iteration dimension=1
 //ff:what TestMatchPatternKo — pattern notation: kinds, particle pairs, optional/repeat, groups, captures
 package ko
 

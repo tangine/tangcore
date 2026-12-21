@@ -1,10 +1,10 @@
-//ff:func feature=tango type=analyzer control=selection
+//ff:func feature=tangdown type=analyzer control=selection
 //ff:what signatureKind — classifies a function signature as a rule, a do, or invalid
 package gen
 
 import goast "go/ast"
 
-// signatureKind mirrors toulmin.KindOf on the source signature: parameters
+// signatureKind mirrors tangine.KindOf on the source signature: parameters
 // (Context, Backing); results (float64, any) make a rule, a single error makes
 // a do, anything else is invalid. Context and Backing match by type name with
 // any package qualifier. The old rule results (bool, any) are still accepted

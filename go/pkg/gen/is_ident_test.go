@@ -1,4 +1,4 @@
-//ff:func feature=tango type=analyzer control=sequence
+//ff:func feature=tangdown type=analyzer control=sequence
 //ff:what TestIsIdent — matching identifier, other identifier, non-identifier expression
 package gen
 

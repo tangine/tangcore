@@ -1,4 +1,4 @@
-//ff:func feature=tango type=util control=iteration dimension=1
+//ff:func feature=tangdown type=util control=iteration dimension=1
 //ff:what TestSourceMarker — numbered, dash, and non-marker lines, and an offset past the source
 package doc
 

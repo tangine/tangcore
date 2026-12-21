@@ -1,13 +1,13 @@
-//ff:func feature=tango type=util control=iteration dimension=1
+//ff:func feature=tangdown type=util control=iteration dimension=1
 //ff:what TestEmitRequire — encodes a required field with and without an `as Type` label
 package stream
 
 import (
 	"testing"
 
-	"github.com/geul-org/gogeul/pkg/toulmin"
+	tangine "github.com/geul-org/gogeul/pkg/toulmin"
 
-	"github.com/toulminhq/tangocore/go/pkg/ast"
+	"github.com/tangine/tangcore/go/pkg/ast"
 )
 
 // TestEmitRequire covers the r.Type != "" branch (an extra `as Type` label) in
@@ -16,7 +16,7 @@ import (
 // error-return lines are unreachable through any legitimate call and are not
 // exercised.
 func TestEmitRequire(t *testing.T) {
-	span := toulmin.Span{}
+	span := tangine.Span{}
 	cases := []struct {
 		name string
 		r    ast.Require
@@ -27,7 +27,7 @@ func TestEmitRequire(t *testing.T) {
 
 	for _, c := range cases {
 		t.Run(c.name, func(t *testing.T) {
-			e := &enc{tt: &tidTable{byRef: map[string]toulmin.TID{}}, wire: testWire, next: 100}
+			e := &enc{tt: &tidTable{byRef: map[string]tangine.TID{}}, wire: testWire, next: 100}
 			got, err := emitRequire(e, c.r, 5, 4, span)
 			if err != nil {
 				t.Fatalf("emitRequire(%+v): %v", c.r, err)

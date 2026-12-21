@@ -1,4 +1,4 @@
-//ff:func feature=tango type=util control=sequence
+//ff:func feature=tangdown type=util control=sequence
 //ff:what goFileName — the name of the Go file generated from a document file (mirror of translatego's goFilePath)
 package validate
 

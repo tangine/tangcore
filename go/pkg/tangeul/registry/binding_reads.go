@@ -1,8 +1,8 @@
-//ff:func feature=tango type=util control=iteration dimension=1
+//ff:func feature=tangdown type=util control=iteration dimension=1
 //ff:what bindingReads — hide the local item and include the enclosing collection
 package registry
 
-import "github.com/toulminhq/tangocore/go/pkg/ast"
+import "github.com/tangine/tangcore/go/pkg/ast"
 
 func bindingReads(reads []ctxRead, loop ast.Iteration) []ctxRead {
 	out := []ctxRead{{Key: loop.List, Via: loop.Mode + " collection"}}

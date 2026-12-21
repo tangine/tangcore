@@ -1,14 +1,14 @@
-//ff:func feature=tango type=util control=iteration dimension=1
+//ff:func feature=tangdown type=util control=iteration dimension=1
 //ff:what TestEmitRule — encodes a Rules host rule node, and propagates attribute and rule-argument errors
 package stream
 
 import (
 	"testing"
 
-	"github.com/geul-org/gogeul/pkg/toulmin"
+	tangine "github.com/geul-org/gogeul/pkg/toulmin"
 
-	"github.com/toulminhq/tangocore/go/pkg/ast"
-	"github.com/toulminhq/tangocore/go/pkg/tangeul/doc"
+	"github.com/tangine/tangcore/go/pkg/ast"
+	"github.com/tangine/tangcore/go/pkg/tangeul/doc"
 )
 
 // TestEmitRule covers the attribute and rule-argument error paths alongside
@@ -17,7 +17,7 @@ import (
 // through any legitimate call and are not exercised.
 func TestEmitRule(t *testing.T) {
 	ref := doc.StmtRef{Sec: 4, Path: []int{0}}
-	span := toulmin.Span{}
+	span := tangine.Span{}
 
 	cases := []struct {
 		name    string
@@ -30,7 +30,7 @@ func TestEmitRule(t *testing.T) {
 	}
 
 	check := func(t *testing.T, rule ast.InlineRule, wantErr bool) {
-		e := &enc{tt: &tidTable{byRef: map[string]toulmin.TID{}}, wire: testWire, next: 100}
+		e := &enc{tt: &tidTable{byRef: map[string]tangine.TID{}}, wire: testWire, next: 100}
 		got, err := emitRule(e, ref, rule, span)
 		if wantErr && err == nil {
 			t.Fatalf("emitRule(%+v): expected error, got nil", rule)
@@ -50,9 +50,9 @@ func TestEmitRule(t *testing.T) {
 		t.Run(c.name, func(t *testing.T) { check(t, c.rule, c.wantErr) })
 	}
 
-	ruleRef := doc.StmtRef{Sec: toulmin.SectionRules, Path: []int{0}}
+	ruleRef := doc.StmtRef{Sec: tangine.SectionRules, Path: []int{0}}
 	host := ast.InlineRule{Name: "h", Using: &ast.Ref{Name: "f"}, Grounds: []string{"g"}}
-	if ws, err := emitRule(testEnc(nodeTT(ruleRef, 1)), ruleRef, host, toulmin.Span{}); err != nil || len(ws) == 0 {
+	if ws, err := emitRule(testEnc(nodeTT(ruleRef, 1)), ruleRef, host, tangine.Span{}); err != nil || len(ws) == 0 {
 		t.Fatalf("host rule: %v", err)
 	}
 }

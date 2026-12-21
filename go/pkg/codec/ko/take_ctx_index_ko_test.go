@@ -1,4 +1,4 @@
-//ff:func feature=tango type=parser control=iteration dimension=1
+//ff:func feature=tangdown type=parser control=iteration dimension=1
 //ff:what TestTakeCtxIndexKo — one well-formed ["key"] index, and the missing-bracket/quote failures
 package ko
 

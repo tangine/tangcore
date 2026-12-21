@@ -1,4 +1,4 @@
-//ff:func feature=tango type=parser control=sequence
+//ff:func feature=tangdown type=parser control=sequence
 //ff:what TestParseDefinitionsSectionRetry — a several-word unknown item is retried cut by cut and still reported
 package parser
 

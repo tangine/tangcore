@@ -1,4 +1,4 @@
-//ff:func feature=tango type=parser control=sequence
+//ff:func feature=tangdown type=parser control=sequence
 //ff:what TestSectionEnd — tests sectionEnd for an immediate heading, no heading before EOF, and start already at len
 package scan
 

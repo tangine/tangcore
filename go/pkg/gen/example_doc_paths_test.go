@@ -1,4 +1,4 @@
-//ff:func feature=tango type=codegen control=iteration dimension=1
+//ff:func feature=tangdown type=codegen control=iteration dimension=1
 //ff:what exampleDocPaths — the valid example documents whose gen output must build
 package gen
 
@@ -10,7 +10,7 @@ import (
 
 // exampleDocPaths lists test/*.md (skipping the intentionally invalid bad-*
 // files and README.md) plus the parser/testdata fixtures that are valid
-// standalone documents (two of them without a tango:Cases section).
+// standalone documents (two of them without a tangdown:Cases section).
 func exampleDocPaths(t *testing.T, repoRoot string) []string {
 	t.Helper()
 	matches, err := filepath.Glob(filepath.Join(repoRoot, "test", "*.md"))

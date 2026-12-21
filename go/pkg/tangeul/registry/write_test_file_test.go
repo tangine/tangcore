@@ -1,4 +1,4 @@
-//ff:func feature=tango type=util control=sequence
+//ff:func feature=tangdown type=util control=sequence
 //ff:what writeTestFile — test helper that writes a file, creating its directory
 package registry
 

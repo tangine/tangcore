@@ -3,7 +3,7 @@
 package custom
 
 import (
-	"github.com/toulminhq/tangocore/go/internal/check"
+	"github.com/tangine/tangcore/go/internal/check"
 )
 
 // entry records the readable Funcs entry name (key at at): its kind

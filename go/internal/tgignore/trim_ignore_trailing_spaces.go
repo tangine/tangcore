@@ -1,4 +1,4 @@
-//ff:func feature=tango type=util control=iteration dimension=1
+//ff:func feature=tangdown type=util control=iteration dimension=1
 //ff:what trimIgnoreTrailingSpaces — removes a pattern line's trailing spaces, keeping a backslash-escaped one
 package tgignore
 

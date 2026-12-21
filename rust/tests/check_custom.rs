@@ -1,4 +1,4 @@
-//! `tango check custom` end to end: a violation example for every code
+//! `tangdown check custom` end to end: a violation example for every code
 //! emitted, clean examples without diagnostics, the output form, the
 //! order and the exit status (as go/pkg/custom and the Go CLI tests do).
 
@@ -24,9 +24,9 @@ fn tree(name: &str, files: &BTreeMap<String, String>) -> PathBuf {
     dir
 }
 
-/// Runs tango with args; exit status, stdout, stderr.
-fn tango(args: &[&str]) -> (i32, String, String) {
-    let out = Command::new(env!("CARGO_BIN_EXE_tango"))
+/// Runs tangdown with args; exit status, stdout, stderr.
+fn tangdown(args: &[&str]) -> (i32, String, String) {
+    let out = Command::new(env!("CARGO_BIN_EXE_tangdown"))
         .args(args)
         .output()
         .unwrap();
@@ -41,7 +41,7 @@ fn tango(args: &[&str]) -> (i32, String, String) {
 /// taken off the file paths.
 fn check(dir: &Path) -> (i32, Vec<String>) {
     let d = dir.to_str().unwrap();
-    let (code, out, _) = tango(&["check", "custom", d]);
+    let (code, out, _) = tangdown(&["check", "custom", d]);
     let lines = out
         .lines()
         .map(|l| l.replace(&format!("{d}/"), ""))
@@ -55,7 +55,7 @@ use std::error::Error;
 use std::rc::Rc;
 use std::sync::LazyLock;
 
-use toulmin::{Context, Func, FuncEntry, Registry, Spec};
+use tangine::{Context, Func, FuncEntry, Registry, Spec};
 ";
 
 const RULE: &str = "(_ctx: &dyn Context, _specs: &[Rc<dyn Spec>]) -> Result<(f64, Option<Rc<dyn Any>>), Box<dyn Error>> {
@@ -122,11 +122,11 @@ fn pay_crate(name: &str, changes: &[(&str, &str)]) -> PathBuf {
     tree(name, &files)
 }
 
-/// The pay crate turned into tangostd (std target).
+/// The pay crate turned into tangstd (std target).
 fn std_crate(name: &str, changes: &[(&str, &str)]) -> PathBuf {
     let mut all = vec![(
         "Cargo.toml",
-        "[package]\nname = \"tangostd\"\nversion = \"0.10.0\"\n\n[dependencies]\nureq = \"3\"\ntoulmin = { path = \"../toulmin\" }\n\n[dev-dependencies]\nrusqlite = \"0.37\"\n",
+        "[package]\nname = \"tangstd\"\nversion = \"0.10.0\"\n\n[dependencies]\nureq = \"3\"\ntangine = { path = \"../tangine\" }\n\n[dev-dependencies]\nrusqlite = \"0.37\"\n",
     )];
     all.extend_from_slice(changes);
     pay_crate(name, &all)
@@ -146,7 +146,7 @@ fn codes(lines: &[String]) -> Vec<String> {
 #[test]
 fn clean_custom_crate_gives_nothing() {
     let dir = pay_crate("clean-custom", &[]);
-    let (code, out, err) = tango(&["check", "custom", dir.to_str().unwrap()]);
+    let (code, out, err) = tangdown(&["check", "custom", dir.to_str().unwrap()]);
     assert_eq!(
         (code, out.as_str(), err.as_str()),
         (0, "check 0, lint 0\n", "")
@@ -369,7 +369,7 @@ fn tsv_010_unregistered() {
     let dir = pay_crate("tsv010", &[("src/pay/mod.rs", &body)]);
     let (code, lines) = check(&dir);
     assert_eq!(code, 1);
-    assert_eq!(lines[0], "src/pay/rules.rs:13:8: TSV-010 [check]: public do function set_limit is not in FUNCS of pay::pay; TANGO calls only the functions registered there");
+    assert_eq!(lines[0], "src/pay/rules.rs:13:8: TSV-010 [check]: public do function set_limit is not in FUNCS of pay::pay; TANGDOWN calls only the functions registered there");
     // A module folder without FUNCS registers nothing.
     let no_funcs = pay_crate(
         "tsv010-none",
@@ -402,7 +402,7 @@ fn tsv_011_io_in_custom_code() {
             "src/pay/io.rs:12:22: TSV-011 [check]: pay::pay uses sqlx, ",
         ]
     );
-    // tangostd may do I/O: TSV-011 is for custom code only.
+    // tangstd may do I/O: TSV-011 is for custom code only.
     let std = std_crate("tsv011-std", &[("src/pay/io.rs", io)]);
     assert!(!codes(&check(&std).1).contains(&"TSV-011".to_string()));
 }
@@ -414,7 +414,7 @@ fn tsv_012_db_import_in_std() {
     let dir = std_crate(
         "tsv012",
         &[
-            ("Cargo.toml", "[package]\nname = \"tangostd\"\n\n[dependencies]\nsqlx = \"0.8\"\nstore = { package = \"tokio-postgres\", version = \"0.7\" }\n"),
+            ("Cargo.toml", "[package]\nname = \"tangstd\"\n\n[dependencies]\nsqlx = \"0.8\"\nstore = { package = \"tokio-postgres\", version = \"0.7\" }\n"),
             ("src/lib.rs", "pub mod pay;\npub mod db;\npub mod user;\n"),
             ("src/db/mod.rs", db),
             ("src/user/mod.rs", user),
@@ -422,7 +422,7 @@ fn tsv_012_db_import_in_std() {
     );
     let (code, lines) = check(&dir);
     assert_eq!(code, 1);
-    let route = "; tangostd does not access a database: the database belongs to yongol models called by TANGO documents";
+    let route = "; tangstd does not access a database: the database belongs to yongol models called by TANGDOWN documents";
     let got: Vec<String> = lines
         .iter()
         .filter(|l| l.contains("TSV-012"))
@@ -431,10 +431,10 @@ fn tsv_012_db_import_in_std() {
     assert_eq!(
         got,
         [
-            "Cargo.toml:5:1: TSV-012 [check]: tangostd imports \"sqlx\" (a Cargo.toml dependency), which accesses a database (tangostd → sqlx)",
-            "Cargo.toml:6:22: TSV-012 [check]: tangostd imports \"tokio-postgres\" (a Cargo.toml dependency), which accesses a database (tangostd → tokio-postgres)",
-            "src/db/mod.rs:1:5: TSV-012 [check]: tangostd::db imports \"sqlx\", which accesses a database (tangostd::db → sqlx)",
-            "src/user/mod.rs:2:5: TSV-012 [check]: tangostd::user imports \"tangostd::db\", which accesses a database (tangostd::user → tangostd::db → sqlx)",
+            "Cargo.toml:5:1: TSV-012 [check]: tangstd imports \"sqlx\" (a Cargo.toml dependency), which accesses a database (tangstd → sqlx)",
+            "Cargo.toml:6:22: TSV-012 [check]: tangstd imports \"tokio-postgres\" (a Cargo.toml dependency), which accesses a database (tangstd → tokio-postgres)",
+            "src/db/mod.rs:1:5: TSV-012 [check]: tangstd::db imports \"sqlx\", which accesses a database (tangstd::db → sqlx)",
+            "src/user/mod.rs:2:5: TSV-012 [check]: tangstd::user imports \"tangstd::db\", which accesses a database (tangstd::user → tangstd::db → sqlx)",
         ]
     );
     // Custom code gets TSV-011 for a database crate, never TSV-012.
@@ -463,7 +463,7 @@ fn tsv_013_db_contract_in_std() {
             "src/pay/interface.yaml:6:13:",
         ]
     );
-    assert!(lines[0].ends_with("TSV-013 [check]: interface.yaml declares a SQL port (ports[].query), making an injected store a database; tangostd does not access a database: the database belongs to yongol models called by TANGO documents"));
+    assert!(lines[0].ends_with("TSV-013 [check]: interface.yaml declares a SQL port (ports[].query), making an injected store a database; tangstd does not access a database: the database belongs to yongol models called by TANGDOWN documents"));
     // Custom code is not read for database contracts.
     let custom = pay_crate("tsv013-custom", &[("src/pay/interface.yaml", yaml)]);
     assert_eq!(check(&custom).0, 0);
@@ -483,7 +483,7 @@ fn output_is_sorted_with_counts_and_exit_1() {
         ],
     );
     let d = dir.to_str().unwrap();
-    let (code, out, err) = tango(&["check", "custom", d]);
+    let (code, out, err) = tangdown(&["check", "custom", d]);
     assert_eq!(code, 1);
     assert_eq!(err, format!("{d}: 4 check diagnostics\n"));
     let lines: Vec<String> = out
@@ -510,7 +510,7 @@ fn output_is_sorted_with_counts_and_exit_1() {
 fn std_is_decided_by_the_nearest_cargo_toml() {
     let io = "pub fn read() {\n    let _ = std::fs::read(\"x\");\n}\n";
     let dir = std_crate("std-nearest", &[("src/pay/io.rs", io)]);
-    // A module folder of tangostd given directly is still std.
+    // A module folder of tangstd given directly is still std.
     let (code, _) = check(&dir.join("src/pay"));
     assert_eq!(code, 0);
     let custom = pay_crate("custom-nearest", &[("src/pay/io.rs", io)]);
@@ -519,23 +519,23 @@ fn std_is_decided_by_the_nearest_cargo_toml() {
 
 #[test]
 fn usage_errors_exit_2() {
-    let (code, out, err) = tango(&["check", "custom", "a", "b"]);
+    let (code, out, err) = tangdown(&["check", "custom", "a", "b"]);
     assert_eq!((code, out.as_str()), (2, ""));
     assert!(
         err.starts_with("Error: accepts at most 1 arg(s), received 2\nUsage:"),
         "{err}"
     );
-    let (code, _, err) = tango(&["check", "md", "x.md"]);
+    let (code, _, err) = tangdown(&["check", "md", "x.md"]);
     assert_eq!(code, 2);
     assert!(
-        err.starts_with("Error: unknown command \"md\" for \"tango check\""),
+        err.starts_with("Error: unknown command \"md\" for \"tangdown check\""),
         "{err}"
     );
 }
 
 #[test]
 fn missing_path_exits_1() {
-    let (code, out, err) = tango(&["check", "custom", "/no/such/dir"]);
+    let (code, out, err) = tangdown(&["check", "custom", "/no/such/dir"]);
     assert_eq!((code, out.as_str()), (1, ""));
     assert!(err.starts_with("/no/such/dir: "), "{err}");
 }
@@ -543,7 +543,7 @@ fn missing_path_exits_1() {
 #[test]
 fn default_path_is_the_current_folder() {
     let dir = pay_crate("default-path", &[]);
-    let out = Command::new(env!("CARGO_BIN_EXE_tango"))
+    let out = Command::new(env!("CARGO_BIN_EXE_tangdown"))
         .args(["check", "custom"])
         .current_dir(&dir)
         .output()
@@ -551,7 +551,7 @@ fn default_path_is_the_current_folder() {
     assert_eq!(out.status.code(), Some(0));
     assert_eq!(String::from_utf8(out.stdout).unwrap(), "check 0, lint 0\n");
     let bad = pay_crate("default-path-bad", &[("src/pay/io.rs", "use std::fs;\n")]);
-    let out = Command::new(env!("CARGO_BIN_EXE_tango"))
+    let out = Command::new(env!("CARGO_BIN_EXE_tangdown"))
         .args(["check", "custom"])
         .current_dir(&bad)
         .output()
@@ -566,13 +566,13 @@ fn default_path_is_the_current_folder() {
 }
 
 #[test]
-fn tangostd_rust_is_clean() {
-    let std = Path::new(env!("CARGO_MANIFEST_DIR")).join("../../tangostd/rust");
+fn tangstd_rust_is_clean() {
+    let std = Path::new(env!("CARGO_MANIFEST_DIR")).join("../../tangstd/rust");
     if !std.join("Cargo.toml").is_file() {
         eprintln!("skipped: {} not found", std.display());
         return;
     }
-    let (code, out, err) = tango(&["check", "custom", std.to_str().unwrap()]);
+    let (code, out, err) = tangdown(&["check", "custom", std.to_str().unwrap()]);
     assert_eq!(
         (code, out.as_str(), err.as_str()),
         (0, "check 0, lint 0\n", "")

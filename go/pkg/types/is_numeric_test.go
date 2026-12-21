@@ -1,4 +1,4 @@
-//ff:func feature=tango type=util control=iteration dimension=1
+//ff:func feature=tangdown type=util control=iteration dimension=1
 //ff:what TestIsNumeric — table-driven check of isNumeric across all numeric and non-numeric kinds
 package types
 

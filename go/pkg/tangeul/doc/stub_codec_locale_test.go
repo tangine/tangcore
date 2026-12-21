@@ -1,4 +1,4 @@
-//ff:func feature=tango type=util control=sequence
+//ff:func feature=tangdown type=util control=sequence
 //ff:what stubCodec.Locale — return the stub's configured locale tag
 package doc
 

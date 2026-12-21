@@ -1,11 +1,11 @@
-//ff:func feature=tango type=parser control=selection
+//ff:func feature=tangdown type=parser control=selection
 //ff:what renderNode — render a case node registration (`` `X` is a/an <role> rule [using|checking ...] [qualified F] [, level ...]``)
 package en
 
 import (
 	"strconv"
 
-	"github.com/toulminhq/tangocore/go/pkg/ast"
+	"github.com/tangine/tangcore/go/pkg/ast"
 )
 
 // renderNode renders a case node back to "`<name>` is <a|an> <role> rule" plus its

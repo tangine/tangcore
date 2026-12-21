@@ -1,11 +1,11 @@
-//ff:func feature=tango type=parser control=sequence
+//ff:func feature=tangdown type=parser control=sequence
 //ff:what TestParseCheckingQualified — checking/qualified node clauses, not used by the spec's three examples
 package parser
 
 import (
 	"testing"
 
-	"github.com/toulminhq/tangocore/go/pkg/ast"
+	"github.com/tangine/tangcore/go/pkg/ast"
 )
 
 // TestParseCheckingQualified exercises "checking `case`" verdict composition
@@ -13,8 +13,8 @@ import (
 // three worked examples.
 func TestParseCheckingQualified(t *testing.T) {
 	src := "" +
-		"## tango:Subject\n- this document is `t` of `p`\n\n" +
-		"## tango:Cases\n" +
+		"## tangdown:Subject\n- this document is `t` of `p`\n\n" +
+		"## tangdown:Cases\n" +
 		"- in case of `inner`\n" +
 		"  1. `a` is a general rule\n\n" +
 		"- in case of `outer`\n" +

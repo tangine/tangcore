@@ -1,8 +1,8 @@
-//ff:func feature=tango type=validator control=iteration dimension=1
-//ff:what defNameSet — the set of all tango:Definitions term names
+//ff:func feature=tangdown type=validator control=iteration dimension=1
+//ff:what defNameSet — the set of all tangdown:Definitions term names
 package validate
 
-import "github.com/toulminhq/tangocore/go/pkg/ast"
+import "github.com/tangine/tangcore/go/pkg/ast"
 
 // defNameSet returns the set of every Definitions term name declared in doc.
 func defNameSet(doc *ast.Document) map[string]bool {

@@ -1,4 +1,4 @@
-//ff:func feature=tango type=parser control=sequence
+//ff:func feature=tangdown type=parser control=sequence
 //ff:what TestParseWithModifierKo — 기준절 확정, pkg.fn/판정 후퇴, 그리고-연쇄, 밀착 쉼표
 package ko
 

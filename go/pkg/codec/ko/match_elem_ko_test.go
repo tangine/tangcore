@@ -1,4 +1,4 @@
-//ff:func feature=tango type=parser control=iteration dimension=1
+//ff:func feature=tangdown type=parser control=iteration dimension=1
 //ff:what TestMatchElemKo — a kind element spans one token of its kind (any for A, a bounded name chain for N); a keyword slot spans its first matching alternative
 package ko
 

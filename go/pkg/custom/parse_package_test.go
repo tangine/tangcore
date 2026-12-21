@@ -9,11 +9,11 @@ import (
 )
 
 func TestParsePackage(t *testing.T) {
-	const tm = "import \"github.com/toulminhq/toulmin/go/pkg/toulmin\"\n\n"
+	const tm = "import \"github.com/tangine/tangine/go/pkg/tangine\"\n\n"
 	dir := writeTree(t, map[string]string{
-		"a.go": "package stripe\n\n" + tm + "var Funcs = toulmin.Registry{\"Charge\": {Fn: Charge}}\n\nfunc Amount() int { return 1 }\n",
+		"a.go": "package stripe\n\n" + tm + "var Funcs = tangine.Registry{\"Charge\": {Fn: Charge}}\n\nfunc Amount() int { return 1 }\n",
 		"b.go": "package stripe\n\nimport 5\n",
-		"c.go": "package other\n\n" + tm + "func Charge(ctx toulmin.Context, s toulmin.Backing) error { ctx.Set(\"k\", 1); return nil }\n\nfunc Refund(ctx toulmin.Context, s toulmin.Backing) error { ctx.Set(\"k\", 1); return nil }\n",
+		"c.go": "package other\n\n" + tm + "func Charge(ctx tangine.Context, s tangine.Backing) error { ctx.Set(\"k\", 1); return nil }\n\nfunc Refund(ctx tangine.Context, s tangine.Backing) error { ctx.Set(\"k\", 1); return nil }\n",
 	})
 	paths := []string{filepath.Join(dir, "a.go"), filepath.Join(dir, "b.go"), filepath.Join(dir, "c.go")}
 	pkg, diags := parsePackage(target{layout: true}, dir, "pay/stripe", paths)

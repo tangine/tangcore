@@ -1,8 +1,8 @@
-//ff:func feature=tango type=util control=iteration dimension=1
+//ff:func feature=tangdown type=util control=iteration dimension=1
 //ff:what caseNames — every case name of doc in declaration order
 package validate
 
-import "github.com/toulminhq/tangocore/go/pkg/ast"
+import "github.com/tangine/tangcore/go/pkg/ast"
 
 // caseNames returns every case name of doc in declaration order (the
 // deterministic DFS root order of the case-level cycle checks).

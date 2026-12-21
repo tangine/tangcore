@@ -1,4 +1,4 @@
-//ff:func feature=tango type=validator control=sequence
+//ff:func feature=tangdown type=validator control=sequence
 //ff:what isRedeclaration — two identifier entries come from the same name of the same kind (a TGV-030 repeat, not a TGV-025 collision)
 package validate
 

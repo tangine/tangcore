@@ -1,4 +1,4 @@
-//ff:func feature=tango type=analyzer control=sequence
+//ff:func feature=tangdown type=analyzer control=sequence
 //ff:what TestFieldTypes — nil list, unnamed fields count once, a, b T counts twice
 package gen
 

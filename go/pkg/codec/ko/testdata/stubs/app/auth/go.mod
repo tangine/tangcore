@@ -1,3 +1,3 @@
-module github.com/toulminhq/tangocore/go/app/auth
+module github.com/tangine/tangcore/go/app/auth
 
 go 1.27.5

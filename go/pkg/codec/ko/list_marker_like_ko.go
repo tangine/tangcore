@@ -1,4 +1,4 @@
-//ff:func feature=tango type=parser control=selection
+//ff:func feature=tangdown type=parser control=selection
 //ff:what listMarkerLikeKo — report whether a rejected line still looks like a list item
 package ko
 

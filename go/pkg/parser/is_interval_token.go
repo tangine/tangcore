@@ -1,4 +1,4 @@
-//ff:func feature=tango type=parser control=iteration dimension=1
+//ff:func feature=tangdown type=parser control=iteration dimension=1
 //ff:what isIntervalToken — report whether an every interval has the shape of a clock time or an ASCII duration token
 package parser
 

@@ -1,4 +1,4 @@
-//ff:func feature=tango type=parser control=sequence
+//ff:func feature=tangdown type=parser control=sequence
 //ff:what TestTrimStart — tests trimStart for leading spaces, tabs, no leading whitespace, all-whitespace, and empty input
 package scan
 

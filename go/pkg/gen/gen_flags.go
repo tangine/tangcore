@@ -1,4 +1,4 @@
-//ff:type feature=tango type=codegen
+//ff:type feature=tangdown type=codegen
 //ff:what genFlags — which optional imports/shared helpers the generated file needs
 package gen
 
@@ -7,7 +7,7 @@ package gen
 // generated file never contains an unused function or import.
 type genFlags struct {
 	Systems          bool
-	NeedsTango       bool
+	NeedsTangdown       bool
 	NeedsTime        bool
 	NeedsCaseHelper  bool
 	NeedsCaseTrace   bool

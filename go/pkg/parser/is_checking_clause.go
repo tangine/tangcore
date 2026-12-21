@@ -1,4 +1,4 @@
-//ff:func feature=tango type=parser control=sequence
+//ff:func feature=tangdown type=parser control=sequence
 //ff:what isCheckingClause — report whether text opens with a "checking `case`" clause
 package parser
 

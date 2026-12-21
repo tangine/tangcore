@@ -1,4 +1,4 @@
-//ff:type feature=tango type=engine
+//ff:type feature=tangdown type=engine
 //ff:what evalFunc — a compiled rule closure evaluating to (verdict, evidence)
 package eval
 

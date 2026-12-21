@@ -1,4 +1,4 @@
-//ff:func feature=tango type=model control=sequence
+//ff:func feature=tangdown type=model control=sequence
 //ff:what TestRole_String — tests Role.String for all known roles and unknown default
 package ast
 

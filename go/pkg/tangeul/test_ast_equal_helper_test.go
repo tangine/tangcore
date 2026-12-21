@@ -1,11 +1,11 @@
-//ff:func feature=tango type=util control=sequence
+//ff:func feature=tangdown type=util control=sequence
 //ff:what TestEqualIgnoringLine — EqualIgnoringLine reports equal, unequal, and both-nil Documents
 package tangeul
 
 import (
 	"testing"
 
-	"github.com/toulminhq/tangocore/go/pkg/ast"
+	"github.com/tangine/tangcore/go/pkg/ast"
 )
 
 // TestEqualIgnoringLine exercises the exported entry point directly (it has no

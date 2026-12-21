@@ -1,4 +1,4 @@
-//ff:func feature=tango type=util control=iteration dimension=1
+//ff:func feature=tangdown type=util control=iteration dimension=1
 //ff:what TestRomanizeRune — tests romanizeRune for Hangul-romanized and non-Hangul-passthrough branches
 package validate
 

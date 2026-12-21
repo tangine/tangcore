@@ -1,4 +1,4 @@
-//ff:func feature=tango type=parser control=sequence
+//ff:func feature=tangdown type=parser control=sequence
 //ff:what renderCtxRef — render a ctx reference as ctx["key"] or ctx["key"]["sub"]
 package en
 

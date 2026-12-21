@@ -1,11 +1,11 @@
-//ff:func feature=tango type=util control=sequence
+//ff:func feature=tangdown type=util control=sequence
 //ff:what buildSupersedeDoc — a Doc fixture exercising a supersede edge and level fail/review nodes
 package stream
 
 import (
-	"github.com/geul-org/gogeul/pkg/toulmin"
-	"github.com/toulminhq/tangocore/go/pkg/ast"
-	"github.com/toulminhq/tangocore/go/pkg/tangeul/doc"
+	tangine "github.com/geul-org/gogeul/pkg/toulmin"
+	"github.com/tangine/tangcore/go/pkg/ast"
+	"github.com/tangine/tangcore/go/pkg/tangeul/doc"
 )
 
 // buildSupersedeDoc builds a small Doc that exercises the Phase 012 additions: a
@@ -33,16 +33,16 @@ func buildSupersedeDoc() *doc.Doc {
 		src = append(src, '-', '-', '-', '-')
 		blocks = append(blocks, doc.Block{Kind: kind, Span: doc.Span{Off: off, Len: 4}, Ref: ref})
 	}
-	add(doc.SectionBlock, doc.StmtRef{Sec: toulmin.SectionSubject})
-	add(doc.StmtBlock, doc.StmtRef{Sec: toulmin.SectionSubject})
-	add(doc.SectionBlock, doc.StmtRef{Sec: toulmin.SectionSee})
-	add(doc.StmtBlock, doc.StmtRef{Sec: toulmin.SectionSee, Path: []int{0}})
-	add(doc.SectionBlock, doc.StmtRef{Sec: toulmin.SectionCases})
-	add(doc.StmtBlock, doc.StmtRef{Sec: toulmin.SectionCases, Path: []int{0}})
-	add(doc.StmtBlock, doc.StmtRef{Sec: toulmin.SectionCases, Path: []int{0, 1, 0}})
-	add(doc.StmtBlock, doc.StmtRef{Sec: toulmin.SectionCases, Path: []int{0, 1, 1}})
-	add(doc.StmtBlock, doc.StmtRef{Sec: toulmin.SectionCases, Path: []int{0, 1, 2}})
-	add(doc.StmtBlock, doc.StmtRef{Sec: toulmin.SectionCases, Path: []int{0, 4, 0}})
+	add(doc.SectionBlock, doc.StmtRef{Sec: tangine.SectionSubject})
+	add(doc.StmtBlock, doc.StmtRef{Sec: tangine.SectionSubject})
+	add(doc.SectionBlock, doc.StmtRef{Sec: tangine.SectionSee})
+	add(doc.StmtBlock, doc.StmtRef{Sec: tangine.SectionSee, Path: []int{0}})
+	add(doc.SectionBlock, doc.StmtRef{Sec: tangine.SectionCases})
+	add(doc.StmtBlock, doc.StmtRef{Sec: tangine.SectionCases, Path: []int{0}})
+	add(doc.StmtBlock, doc.StmtRef{Sec: tangine.SectionCases, Path: []int{0, 1, 0}})
+	add(doc.StmtBlock, doc.StmtRef{Sec: tangine.SectionCases, Path: []int{0, 1, 1}})
+	add(doc.StmtBlock, doc.StmtRef{Sec: tangine.SectionCases, Path: []int{0, 1, 2}})
+	add(doc.StmtBlock, doc.StmtRef{Sec: tangine.SectionCases, Path: []int{0, 4, 0}})
 
 	return &doc.Doc{AST: a, Source: src, Blocks: blocks}
 }

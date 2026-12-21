@@ -1,4 +1,4 @@
-//ff:func feature=tango type=parser control=sequence
+//ff:func feature=tangdown type=parser control=sequence
 //ff:what renderLiteralKo — render a literal value, double-quoting it when the bare form would re-parse differently
 package ko
 

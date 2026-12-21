@@ -1,4 +1,4 @@
-//ff:func feature=tango type=util control=iteration dimension=1
+//ff:func feature=tangdown type=util control=iteration dimension=1
 //ff:what TestGoFilePath — a document's Go file is its path with the extension replaced by .go
 package translatego
 

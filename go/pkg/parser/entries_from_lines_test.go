@@ -1,4 +1,4 @@
-//ff:func feature=tango type=parser control=sequence
+//ff:func feature=tangdown type=parser control=sequence
 //ff:what TestEntriesFromLines — tests entriesFromLines for blank-line skip, item append, indent tracking, and unreadable-line errors
 package parser
 

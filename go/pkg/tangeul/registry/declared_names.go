@@ -1,8 +1,8 @@
-//ff:func feature=tango type=util control=iteration dimension=1
+//ff:func feature=tangdown type=util control=iteration dimension=1
 //ff:what declaredNames — every case, definition, rule and endpoint name a document declares, in document order
 package registry
 
-import "github.com/toulminhq/tangocore/go/pkg/ast"
+import "github.com/tangine/tangcore/go/pkg/ast"
 
 // declaredNames lists the definition, rule, case and endpoint names d
 // declares, in the order of their sections.

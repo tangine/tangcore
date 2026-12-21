@@ -6,14 +6,14 @@ package custom
 // collects them in a []Diagnostic and keeps going instead of stopping at
 // the first error.
 //
-// The shape is the one of yongol pkg/diagnostic (yongol depends on tango,
-// so tango cannot import it): Code is the rule ID TS<P|V|L>-<three digits>
+// The shape is the one of yongol pkg/diagnostic (yongol depends on tangdown,
+// so tangdown cannot import it): Code is the rule ID TS<P|V|L>-<three digits>
 // (see checkCode), its constants generated from codes.yaml; Message says
 // what is wrong and does not repeat Code; Level check is an error, lint is
 // advice. Phase, Advice and Basis are filled when known: Phase follows the
 // kind letter, Advice and Basis stay empty in the rules of this package.
 //
-// It is not tango pkg/diag (TANGO document diagnostics, TG codes, error
+// It is not tangdown pkg/diag (TANGDOWN document diagnostics, TG codes, error
 // and warning severities): the two sets of codes and their tooling stay
 // apart.
 type Diagnostic struct {

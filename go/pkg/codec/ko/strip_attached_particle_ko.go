@@ -1,4 +1,4 @@
-//ff:func feature=tango type=parser control=sequence
+//ff:func feature=tangdown type=parser control=sequence
 //ff:what stripAttachedParticleKo — drop a particle written flush against a literal when it is unambiguous
 package ko
 

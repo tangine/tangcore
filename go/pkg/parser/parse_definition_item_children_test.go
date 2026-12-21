@@ -1,4 +1,4 @@
-//ff:func feature=tango type=parser control=sequence
+//ff:func feature=tangdown type=parser control=sequence
 //ff:what TestParseDefinitionItemChildren — file and string-list definitions reject child fields; their own errors pass through
 package parser
 

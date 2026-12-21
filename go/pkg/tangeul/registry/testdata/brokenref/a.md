@@ -1,9 +1,9 @@
-## tango:Subject
+## tangdown:Subject
 - this document is `a` of `brokenref`
 
-## tango:See
+## tangdown:See
 - see `b` from `../broken`
 
-## tango:Cases
+## tangdown:Cases
 - in case of `x`
   1. `r` is a general rule

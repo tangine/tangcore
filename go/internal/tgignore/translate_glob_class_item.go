@@ -1,4 +1,4 @@
-//ff:func feature=tango type=parser control=selection
+//ff:func feature=tangdown type=parser control=selection
 //ff:what translateGlobClassItem — turns one item of a [...] set (an escape, a [:class:], a plain rune) into a regexp set item
 package tgignore
 

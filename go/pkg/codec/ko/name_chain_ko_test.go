@@ -1,4 +1,4 @@
-//ff:func feature=tango type=parser control=iteration dimension=1
+//ff:func feature=tangdown type=parser control=iteration dimension=1
 //ff:what TestNameChainKo — one backtick name or a dot-joined chain; an unclosed first name fails, an unclosed later one ends the chain
 package ko
 

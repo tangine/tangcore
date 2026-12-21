@@ -1,11 +1,11 @@
-//ff:func feature=tango type=parser control=iteration dimension=1
+//ff:func feature=tangdown type=parser control=iteration dimension=1
 //ff:what trailOrMiss — settle a statement error as text left over (TGP-015), a broken form (TGP-014) or no form (TGP-013)
 package parser
 
 import (
 	"strings"
 
-	"github.com/toulminhq/tangocore/go/pkg/diag"
+	"github.com/tangine/tangcore/go/pkg/diag"
 )
 
 // trailOrMiss settles the code of err, the error parsing it gave, when that is

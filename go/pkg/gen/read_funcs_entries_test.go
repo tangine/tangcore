@@ -1,4 +1,4 @@
-//ff:func feature=tango type=analyzer control=iteration dimension=1
+//ff:func feature=tangdown type=analyzer control=iteration dimension=1
 //ff:what TestReadFuncsEntries — readable map literal vs. non-literal, positional and non-string keys
 package gen
 

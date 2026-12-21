@@ -1,4 +1,4 @@
-//ff:func feature=tango type=codegen control=sequence
+//ff:func feature=tangdown type=codegen control=sequence
 //ff:what Only cases with explicit reporting levels retain a trace in mixed packages
 package gen
 
@@ -6,7 +6,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/toulminhq/tangocore/go/pkg/ast"
+	"github.com/tangine/tangcore/go/pkg/ast"
 )
 
 func TestCaseHasLevel(t *testing.T) {
@@ -26,7 +26,7 @@ func TestCaseHasLevel(t *testing.T) {
 		}
 	}
 	got := w.String()
-	if !strings.Contains(got, "Trace: tangoTracedCases[g]") || !strings.Contains(got, "tangoTracedCases[reportedGraph] = true") || strings.Contains(got, "tangoTracedCases[plainGraph]") {
+	if !strings.Contains(got, "Trace: tangdownTracedCases[g]") || !strings.Contains(got, "tangdownTracedCases[reportedGraph] = true") || strings.Contains(got, "tangdownTracedCases[plainGraph]") {
 		t.Fatal(got)
 	}
 }

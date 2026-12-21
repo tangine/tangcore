@@ -1,16 +1,16 @@
-## tango:주제
+## tangdown:주제
 - 이 문서는 `testdata` 의 `공격세기` 이다
 
-## tango:참조
+## tangdown:참조
 - `심사` 는 `app/loan` 에서 참조한다
 
-## tango:규칙
+## tangdown:규칙
 - `신용 충분` 은 `심사`.`creditOK` 쓰는 규칙이다
 - `신용 부족` 은 `심사`.`creditLow` 쓰는 규칙이다
 - `연체 있음` 은 `심사`.`hasArrears` 쓰는 규칙이다
 - `내부 직원` 은 `심사`.`isStaff` 쓰는 규칙이다
 
-## tango:사안
+## tangdown:사안
 - `승인 가능` 의 경우에
   1. `신용 충분` 은 일반 규칙이다
   2. `신용 부족` 은 가중치 0.80 의 반박 규칙이다

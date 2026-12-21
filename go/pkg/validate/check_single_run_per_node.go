@@ -1,11 +1,11 @@
-//ff:func feature=tango type=validator control=iteration dimension=2 pattern=error-collection
+//ff:func feature=tangdown type=validator control=iteration dimension=2 pattern=error-collection
 //ff:what checkSingleRunPerNode — rejects a node carrying more than one run edge
 package validate
 
 import (
-	"github.com/toulminhq/tangocore/go/internal/check"
-	"github.com/toulminhq/tangocore/go/pkg/ast"
-	"github.com/toulminhq/tangocore/go/pkg/diag"
+	"github.com/tangine/tangcore/go/internal/check"
+	"github.com/tangine/tangcore/go/pkg/ast"
+	"github.com/tangine/tangcore/go/pkg/diag"
 )
 
 // checkSingleRunPerNode rejects a second `run <case> when <node>` on the same

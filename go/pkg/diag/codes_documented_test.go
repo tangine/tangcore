@@ -1,4 +1,4 @@
-//ff:func feature=tango type=util control=iteration dimension=1
+//ff:func feature=tangdown type=util control=iteration dimension=1
 //ff:what TestCodesDocumented — compare the catalog with the documented codes and live Go constants
 package diag
 

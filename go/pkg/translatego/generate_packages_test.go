@@ -1,4 +1,4 @@
-//ff:func feature=tango type=codegen control=iteration dimension=1
+//ff:func feature=tangdown type=codegen control=iteration dimension=1
 //ff:what TestGeneratePackages — packages generate in order, an empty one generates nothing, the first failure stops
 package translatego
 
@@ -6,7 +6,7 @@ import (
 	"path/filepath"
 	"testing"
 
-	"github.com/toulminhq/tangocore/go/pkg/tangeul/registry"
+	"github.com/tangine/tangcore/go/pkg/tangeul/registry"
 )
 
 func TestGeneratePackages(t *testing.T) {
@@ -16,7 +16,7 @@ func TestGeneratePackages(t *testing.T) {
 	shop, bank := filepath.Join(root, "shop"), filepath.Join(root, "bank")
 	shopDocs, _ := registry.CheckPackage(shop)
 	bankDocs, _ := registry.CheckPackage(bank)
-	pkgs := []tangoPackage{{Dir: "empty"}, {Dir: bank, Docs: bankDocs}, {Dir: shop, Docs: shopDocs}}
+	pkgs := []tangdownPackage{{Dir: "empty"}, {Dir: bank, Docs: bankDocs}, {Dir: shop, Docs: shopDocs}}
 	if files, err := generatePackages(pkgs, Options{}); err == nil || files != nil {
 		t.Fatalf("no go.mod: files %v, err %v", files, err)
 	}
@@ -26,7 +26,7 @@ func TestGeneratePackages(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	want := []string{"bank/account.go", "bank/tango_helpers.go", "shop/order.go", "shop/payment.go", "shop/tango_helpers.go"}
+	want := []string{"bank/account.go", "bank/tangdown_helpers.go", "shop/order.go", "shop/payment.go", "shop/tangdown_helpers.go"}
 	if len(files) != len(want) {
 		t.Fatalf("files = %v", files)
 	}

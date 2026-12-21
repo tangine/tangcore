@@ -1,13 +1,13 @@
-//ff:func feature=tango type=util control=iteration dimension=1
+//ff:func feature=tangdown type=util control=iteration dimension=1
 //ff:what TestApplyExecFixups — a zero-fixup pass is a no-op; a non-empty pass fills each Exec.Case field by name
 package stream
 
 import (
 	"testing"
 
-	"github.com/geul-org/gogeul/pkg/toulmin"
+	tangine "github.com/geul-org/gogeul/pkg/toulmin"
 
-	"github.com/toulminhq/tangocore/go/pkg/ast"
+	"github.com/tangine/tangcore/go/pkg/ast"
 )
 
 // TestApplyExecFixups exercises applyExecFixups' loop with both its
@@ -41,7 +41,7 @@ func TestApplyExecFixups(t *testing.T) {
 				Name:  "c0",
 				Execs: []ast.Exec{{Node: "n0"}, {Node: "n1"}},
 			}}},
-			nodeName:       map[toulmin.TID]string{4: "can withdraw", 9: "can deposit"},
+			nodeName:       map[tangine.TID]string{4: "can withdraw", 9: "can deposit"},
 			execCaseFixups: c.fixups,
 		}
 

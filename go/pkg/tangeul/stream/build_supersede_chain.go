@@ -1,4 +1,4 @@
-//ff:func feature=tango type=util control=iteration dimension=1
+//ff:func feature=tangdown type=util control=iteration dimension=1
 //ff:what buildSupersedeChain — rebuild a supersede priority chain from its statement's pair-edge run
 package stream
 
@@ -6,8 +6,8 @@ import (
 	"errors"
 	"fmt"
 
-	"github.com/geul-org/gogeul/pkg/toulmin"
-	"github.com/toulminhq/tangocore/go/pkg/tangeul/doc"
+	tangine "github.com/geul-org/gogeul/pkg/toulmin"
+	"github.com/tangine/tangcore/go/pkg/tangeul/doc"
 )
 
 // buildSupersedeChain decodes a statement holding several relation edges: the
@@ -17,7 +17,7 @@ import (
 // to the open case (the head carrying Chain, as the parsers produce) and
 // returns the head's StmtRef. Names are resolved by Edge Id, so the chain may
 // precede its nodes.
-func buildSupersedeChain(d *dec, rel []toulmin.EdgePacket) (doc.StmtRef, error) {
+func buildSupersedeChain(d *dec, rel []tangine.EdgePacket) (doc.StmtRef, error) {
 	n := chainSize(len(rel))
 	if n == 0 {
 		return doc.StmtRef{}, fmt.Errorf("tangeul/stream: edge statement must have exactly one relation edge, got %d", len(rel))
@@ -32,8 +32,8 @@ func buildSupersedeChain(d *dec, rel []toulmin.EdgePacket) (doc.StmtRef, error) 
 	ci := d.curCase
 	si := len(d.ast.Cases[ci].Supersedes)
 	for _, e := range rel {
-		supersedeAt(d, ci, toulmin.TID(e.Src), toulmin.TID(e.DstTID))
+		supersedeAt(d, ci, tangine.TID(e.Src), tangine.TID(e.DstTID))
 	}
 	deferChain(d, ci, si, tids)
-	return doc.StmtRef{Sec: toulmin.SectionCases, Path: []int{ci, 4, si}}, nil
+	return doc.StmtRef{Sec: tangine.SectionCases, Path: []int{ci, 4, si}}, nil
 }

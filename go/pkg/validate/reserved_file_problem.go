@@ -1,11 +1,11 @@
-//ff:func feature=tango type=validator control=selection
+//ff:func feature=tangdown type=validator control=selection
 //ff:what reservedFileProblem — why a generated Go file name is reserved (helper file, ignored by go, test file, build constraint), or ""
 package validate
 
 import (
 	"strings"
 
-	"github.com/toulminhq/tangocore/go/internal/check"
+	"github.com/tangine/tangcore/go/internal/check"
 )
 
 // reservedFileProblem returns why the go tool or generation gives the Go file
@@ -17,7 +17,7 @@ func reservedFileProblem(file string) string {
 	name := strings.TrimSuffix(file, ".go")
 	switch {
 	case violates(check.CheckingReservedhelper, map[string]any{"file": file, "helper": HelperGoFile}):
-		return "is the helper file generated into every TANGO package"
+		return "is the helper file generated into every TANGDOWN package"
 	case violates(check.CheckingHiddenoutput, map[string]any{"file": file}):
 		return "starts with _ or ., so the go tool ignores it"
 	case violates(check.CheckingTestoutput, map[string]any{"stem": name}):

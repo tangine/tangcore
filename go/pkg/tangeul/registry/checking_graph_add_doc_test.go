@@ -1,4 +1,4 @@
-//ff:func feature=tango type=util control=sequence
+//ff:func feature=tangdown type=util control=sequence
 //ff:what TestCheckingGraphAddDoc — every case becomes a vertex, only resolvable checking nodes become edges
 package registry
 
@@ -6,7 +6,7 @@ import (
 	"reflect"
 	"testing"
 
-	"github.com/toulminhq/tangocore/go/pkg/ast"
+	"github.com/tangine/tangcore/go/pkg/ast"
 )
 
 func TestCheckingGraphAddDoc(t *testing.T) {
@@ -17,7 +17,7 @@ func TestCheckingGraphAddDoc(t *testing.T) {
 		}},
 		{Name: "two", Line: 7},
 	}}}
-	p := &tangoPackage{Dir: "app", Abs: "/x/app", Docs: []*packageDoc{d}}
+	p := &tangdownPackage{Dir: "app", Abs: "/x/app", Docs: []*packageDoc{d}}
 	g := &checkingGraph{Edges: make(map[string][]string), Vertices: make(map[string]caseVertex)}
 	g.addDoc(p, d, true)
 	want := map[string][]string{"/x/app/a.md#one": {"/x/app/a.md#two"}}

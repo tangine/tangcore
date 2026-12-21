@@ -1,11 +1,11 @@
-//ff:func feature=tango type=codegen control=iteration dimension=1
+//ff:func feature=tangdown type=codegen control=iteration dimension=1
 //ff:what orderBodySteps — merges a body's is-required declarations and do statements into written order
 package gen
 
 import (
 	"sort"
 
-	"github.com/toulminhq/tangocore/go/pkg/ast"
+	"github.com/tangine/tangcore/go/pkg/ast"
 )
 
 // orderBodySteps merges a body's is-required declarations and do statements

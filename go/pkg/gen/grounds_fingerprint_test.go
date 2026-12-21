@@ -1,11 +1,11 @@
-//ff:func feature=tango type=codegen control=iteration dimension=2
+//ff:func feature=tangdown type=codegen control=iteration dimension=2
 //ff:what groundsFingerprint — joins every node's Grounds into one stable string for determinism comparison
 package gen
 
 import (
 	"strings"
 
-	"github.com/toulminhq/tangocore/go/pkg/ast"
+	"github.com/tangine/tangcore/go/pkg/ast"
 )
 
 // groundsFingerprint renders every node's Grounds slice, in document order,

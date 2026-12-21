@@ -1,10 +1,10 @@
-//ff:func feature=tango type=validator control=selection
+//ff:func feature=tangdown type=validator control=selection
 //ff:what definitionFieldsInvalid — whether a definition populates fields that its Kind does not allow
 package validate
 
 import (
-	"github.com/toulminhq/tangocore/go/internal/check"
-	"github.com/toulminhq/tangocore/go/pkg/ast"
+	"github.com/tangine/tangcore/go/internal/check"
+	"github.com/tangine/tangcore/go/pkg/ast"
 )
 
 // definitionFieldsInvalid reports whether d carries fields foreign to its Kind:

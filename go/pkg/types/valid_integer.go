@@ -1,4 +1,4 @@
-//ff:func feature=tango type=util control=selection
+//ff:func feature=tangdown type=util control=selection
 //ff:what validInteger — reports whether v is a Go signed or unsigned integer
 package types
 

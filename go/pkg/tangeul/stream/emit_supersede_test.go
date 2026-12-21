@@ -1,14 +1,14 @@
-//ff:func feature=tango type=util control=iteration dimension=1
+//ff:func feature=tangdown type=util control=iteration dimension=1
 //ff:what TestEmitSupersede — undeclared superseder, undeclared superseded, and a successful exclusion edge
 package stream
 
 import (
 	"testing"
 
-	"github.com/geul-org/gogeul/pkg/toulmin"
+	tangine "github.com/geul-org/gogeul/pkg/toulmin"
 
-	"github.com/toulminhq/tangocore/go/pkg/ast"
-	"github.com/toulminhq/tangocore/go/pkg/tangeul/doc"
+	"github.com/tangine/tangcore/go/pkg/ast"
+	"github.com/tangine/tangcore/go/pkg/tangeul/doc"
 )
 
 // TestEmitSupersede drives emitSupersede's two undeclared-node hard errors
@@ -16,14 +16,14 @@ import (
 // nodeByCase, plus a chain head that emits its whole pair expansion.
 func TestEmitSupersede(t *testing.T) {
 	e := testEnc(&tidTable{
-		nodeByCase: map[string]toulmin.TID{
+		nodeByCase: map[string]tangine.TID{
 			nodeKey(0, "a"): 7,
 			nodeKey(0, "b"): 8,
 			nodeKey(0, "c"): 9,
 		},
 	})
 	ref := doc.StmtRef{Sec: 5, Path: []int{0, 4, 0}}
-	span := toulmin.Span{Off: 1, Len: 2}
+	span := tangine.Span{Off: 1, Len: 2}
 
 	cases := []struct {
 		name    string

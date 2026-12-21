@@ -1,11 +1,11 @@
-//ff:func feature=tango type=engine control=sequence
+//ff:func feature=tangdown type=engine control=sequence
 //ff:what defWrap — wrap a cause error with document path, line, and definition name
 package materialize
 
 import (
 	"fmt"
 
-	"github.com/toulminhq/tangocore/go/pkg/ast"
+	"github.com/tangine/tangcore/go/pkg/ast"
 )
 
 // defWrap builds "<path>:<line>: definition "<name>": <cause>" keeping cause unwrappable.

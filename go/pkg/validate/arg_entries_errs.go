@@ -1,11 +1,11 @@
-//ff:func feature=tango type=validator control=iteration dimension=1 pattern=recursive
+//ff:func feature=tangdown type=validator control=iteration dimension=1 pattern=recursive
 //ff:what argEntriesErrs — the violations of the entries of one argument object/array (names, duplicate keys, values)
 package validate
 
 import (
 	"fmt"
 
-	"github.com/toulminhq/tangocore/go/pkg/ast"
+	"github.com/tangine/tangcore/go/pkg/ast"
 )
 
 // argEntriesErrs checks the entries items of a container of kind (the argument

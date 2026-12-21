@@ -1,8 +1,8 @@
-//ff:func feature=tango type=parser control=iteration dimension=1
+//ff:func feature=tangdown type=parser control=iteration dimension=1
 //ff:what sectionOrderIndex — look up a section name's required document order
 package parser
 
-// sectionNames lists the seven recognized tango: sections in required order.
+// sectionNames lists the seven recognized tangdown: sections in required order.
 var sectionNames = []string{
 	"Subject", "See", "Definitions", "Rules", "Cases", "Systems", "Provides", "Internal",
 }

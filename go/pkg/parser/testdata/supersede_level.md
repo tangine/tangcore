@@ -1,10 +1,10 @@
-## tango:Subject
+## tangdown:Subject
 - this document is `reins` of `testdata`
 
-## tango:See
+## tangdown:See
 - see `policy` from `bank/policy`
 
-## tango:Cases
+## tangdown:Cases
 - in case of `can pass`
   1. `has license` is a general rule using `policy`.`HasLicense`
   2. `overdrawn` is a counter rule using `policy`.`IsOverdrawn`, level fail

@@ -1,4 +1,4 @@
-//ff:func feature=tango type=parser control=sequence
+//ff:func feature=tangdown type=parser control=sequence
 //ff:what TestParseTypeRef — tests parseTypeRef for backtick-qualified, backtick-bare, backtick-error, plain, and empty branches
 package parser
 

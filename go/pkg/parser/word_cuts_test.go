@@ -1,4 +1,4 @@
-//ff:func feature=tango type=parser control=iteration dimension=1
+//ff:func feature=tangdown type=parser control=iteration dimension=1
 //ff:what TestWordCuts — word boundaries are blanks outside names, quotes and brackets
 package parser
 

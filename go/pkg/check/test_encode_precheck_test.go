@@ -8,7 +8,7 @@ import (
 	"testing"
 )
 
-// TestEncodePrecheck drives `tango encode` through Execute: an -o (or default
+// TestEncodePrecheck drives `tangdown encode` through Execute: an -o (or default
 // output) path that is a directory fails with a "is a directory" message instead
 // of the store's opaque rename error, and a locale-detection failure is located
 // with the real input file name and line.
@@ -26,7 +26,7 @@ func TestEncodePrecheck(t *testing.T) {
 		t.Fatal(err)
 	}
 	bad := filepath.Join(dir, "bad.md")
-	if err := os.WriteFile(bad, []byte("intro\n\n### tango:Subject\n"), 0o644); err != nil {
+	if err := os.WriteFile(bad, []byte("intro\n\n### tangdown:Subject\n"), 0o644); err != nil {
 		t.Fatal(err)
 	}
 	tests := []struct {
@@ -36,7 +36,7 @@ func TestEncodePrecheck(t *testing.T) {
 	}{
 		{"-o is a directory", []string{"encode", md, "-o", dir}, "output path " + dir + " is a directory"},
 		{"default output is a directory", []string{"encode", md}, "is a directory"},
-		{"malformed header located", []string{"encode", bad, "-o", filepath.Join(dir, "x.geul")}, bad + ":3: malformed tango section header"},
+		{"malformed header located", []string{"encode", bad, "-o", filepath.Join(dir, "x.geul")}, bad + ":3: malformed tangdown section header"},
 		{"missing input", []string{"encode", filepath.Join(dir, "none.md")}, "no such file"},
 	}
 	for _, tt := range tests {

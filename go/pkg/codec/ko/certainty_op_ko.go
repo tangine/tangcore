@@ -1,4 +1,4 @@
-//ff:func feature=tango type=parser control=selection
+//ff:func feature=tangdown type=parser control=selection
 //ff:what certaintyOpKo — map a KO certainty threshold token to its canonical English Op
 package ko
 

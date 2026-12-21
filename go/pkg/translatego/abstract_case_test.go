@@ -1,4 +1,4 @@
-//ff:func feature=tango type=test control=iteration dimension=1
+//ff:func feature=tangdown type=test control=iteration dimension=1
 //ff:what TestAbstractCase — declaration, binding, references and code generation in a mixed-language package
 package translatego
 
@@ -6,18 +6,18 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/toulminhq/tangocore/go/pkg/codec/en"
-	"github.com/toulminhq/tangocore/go/pkg/codec/ko"
-	"github.com/toulminhq/tangocore/go/pkg/diag"
-	"github.com/toulminhq/tangocore/go/pkg/gen"
-	"github.com/toulminhq/tangocore/go/pkg/tangeul/doc"
-	"github.com/toulminhq/tangocore/go/pkg/tangeul/registry"
+	"github.com/tangine/tangcore/go/pkg/codec/en"
+	"github.com/tangine/tangcore/go/pkg/codec/ko"
+	"github.com/tangine/tangcore/go/pkg/diag"
+	"github.com/tangine/tangcore/go/pkg/gen"
+	"github.com/tangine/tangcore/go/pkg/tangeul/doc"
+	"github.com/tangine/tangcore/go/pkg/tangeul/registry"
 )
 
 func TestAbstractCase(t *testing.T) {
-	const contract = "## tango:주제\n- 이 문서는 `quest` 의 `contract` 이다\n\n## tango:사안\n- `Ready` 의 경우를 정하라\n"
-	const consumer = "## tango:Subject\n- this document is `worker` of `quest`\n\n## tango:Cases\n- in case of `Ready`\n  1. `usable` is a general rule\n"
-	const framework = "## tango:Subject\n- this document is `dispatch` of `quest`\n\n## tango:Cases\n- in case of `Start`\n  1. `ok` is a general rule checking `Ready`\n"
+	const contract = "## tangdown:주제\n- 이 문서는 `quest` 의 `contract` 이다\n\n## tangdown:사안\n- `Ready` 의 경우를 정하라\n"
+	const consumer = "## tangdown:Subject\n- this document is `worker` of `quest`\n\n## tangdown:Cases\n- in case of `Ready`\n  1. `usable` is a general rule\n"
+	const framework = "## tangdown:Subject\n- this document is `dispatch` of `quest`\n\n## tangdown:Cases\n- in case of `Start`\n  1. `ok` is a general rule checking `Ready`\n"
 	dir := t.TempDir()
 	writeTree(t, dir, map[string]string{"a.md": contract, "b.md": consumer, "c.md": framework})
 	docs, diags := registry.CheckPackage(dir)

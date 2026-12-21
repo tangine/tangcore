@@ -1,4 +1,4 @@
-//ff:func feature=tango type=util control=sequence
+//ff:func feature=tangdown type=util control=sequence
 //ff:what TestMultiErrorError — tests multiError.Error for empty, single, and multiple error branches
 package validate
 

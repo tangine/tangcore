@@ -9,7 +9,7 @@ export interface Writer {
 }
 
 const rootUsage = `Usage:
-  tango [command]
+  tangdown [command]
 
 Available Commands:
   gen         Generate TypeScript from a TANGEUL document
@@ -17,18 +17,18 @@ Available Commands:
 `;
 
 const checkUsage = `Usage:
-  tango check [command]
+  tangdown check [command]
 
 Available Commands:
   custom      Check TypeScript host functions (rule, do) against the function contract
 `;
 
 const customUsage = `Usage:
-  tango check custom [PATH]
+  tangdown check custom [PATH]
 `;
 
 const customHelp = `Check the TypeScript host functions (rule and do) under PATH against the
-toulmin function contract: TypeScript syntax, the export const Funcs: Registry
+tangine function contract: TypeScript syntax, the export const Funcs: Registry
 registration (every exported rule or do function registered, every entry an
 exported rule or do function of the folder, usage valid) and the target's own
 rule. Only the TypeScript compiler API parser is used: nothing is built,
@@ -39,7 +39,7 @@ recursively (hidden folders and node_modules are skipped). Every folder with
 non-test .ts files is a package.
 
 The target is decided by the nearest package.json at or above PATH, with no
-flag: the package named tangostd may not access a database (TSV-012 imports,
+flag: the package named tangstd may not access a database (TSV-012 imports,
 TSV-013 interface.yaml contracts); any other code is custom and may not do
 I/O (TSV-011).
 
@@ -98,8 +98,8 @@ function dispatch(args: string[], out: Writer, err: Writer): number {
   const [cmd, sub, ...rest] = words;
   const usage = cmd === undefined ? rootUsage : cmd !== "check" ? rootUsage : sub === undefined ? checkUsage : sub === "custom" ? customUsage : checkUsage;
   if (flag !== undefined) throw new UsageError(`unknown flag: ${flag}`, usage);
-  if (cmd !== undefined && cmd !== "check") throw new UsageError(`unknown command ${JSON.stringify(cmd)} for "tango"`, rootUsage);
-  if (sub !== undefined && sub !== "custom") throw new UsageError(`unknown command ${JSON.stringify(sub)} for "tango check"`, checkUsage);
+  if (cmd !== undefined && cmd !== "check") throw new UsageError(`unknown command ${JSON.stringify(cmd)} for "tangdown"`, rootUsage);
+  if (sub !== undefined && sub !== "custom") throw new UsageError(`unknown command ${JSON.stringify(sub)} for "tangdown check"`, checkUsage);
   if (sub === undefined) {
     out.write(usage);
     return 0;
@@ -113,7 +113,7 @@ function dispatch(args: string[], out: Writer, err: Writer): number {
 }
 
 /**
- * run runs tango on args (without the program name), writing command
+ * run runs tangdown on args (without the program name), writing command
  * output to out and errors to err, and returns the exit status: 0 on
  * success (lint only included), 1 for a check diagnostic or a PATH that
  * cannot be read, 2 for a usage mistake, 3 for an internal error (a bug).
@@ -126,7 +126,7 @@ export function run(args: string[], out: Writer, err: Writer): number {
       err.write(`Error: ${e.message}\n${e.usage}`);
       return 2;
     }
-    err.write(`tango: internal error (please report this bug): ${e instanceof Error ? (e.stack ?? e.message) : String(e)}\n`);
+    err.write(`tangdown: internal error (please report this bug): ${e instanceof Error ? (e.stack ?? e.message) : String(e)}\n`);
     return 3;
   }
 }

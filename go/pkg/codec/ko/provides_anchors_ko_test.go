@@ -1,4 +1,4 @@
-//ff:func feature=tango type=parser control=sequence
+//ff:func feature=tangdown type=parser control=sequence
 //ff:what TestProvidesAnchorsKo — numbered-body check, struck item skipped, valid endpoint with body delegation, head parse error, body error propagated
 package ko
 
@@ -6,10 +6,10 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/geul-org/gogeul/pkg/toulmin"
+	tangine "github.com/geul-org/gogeul/pkg/toulmin"
 
-	"github.com/toulminhq/tangocore/go/pkg/ast"
-	"github.com/toulminhq/tangocore/go/pkg/codec/scan"
+	"github.com/tangine/tangcore/go/pkg/ast"
+	"github.com/tangine/tangcore/go/pkg/codec/scan"
 )
 
 func TestProvidesAnchorsKo(t *testing.T) {
@@ -40,7 +40,7 @@ func TestProvidesAnchorsKo(t *testing.T) {
 		if len(anchors) != 3 {
 			t.Fatalf("anchors = %+v", anchors)
 		}
-		if anchors[0].Ref.Sec != toulmin.SectionProvides || len(anchors[0].Ref.Path) != 1 || anchors[0].Ref.Path[0] != 0 {
+		if anchors[0].Ref.Sec != tangine.SectionProvides || len(anchors[0].Ref.Path) != 1 || anchors[0].Ref.Path[0] != 0 {
 			t.Fatalf("anchors[0].Ref = %+v", anchors[0].Ref)
 		}
 		if len(anchors[1].Ref.Path) != 3 || anchors[1].Ref.Path[1] != 0 {

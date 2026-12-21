@@ -1,4 +1,4 @@
-//ff:func feature=tango type=parser control=selection pattern=recursive
+//ff:func feature=tangdown type=parser control=selection pattern=recursive
 //ff:what matchPatKo — backtracking match of a pattern node at toks[i], continuing with k
 package ko
 

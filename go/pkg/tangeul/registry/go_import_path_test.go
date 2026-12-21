@@ -1,4 +1,4 @@
-//ff:func feature=tango type=util control=sequence
+//ff:func feature=tangdown type=util control=sequence
 //ff:what TestGoImportPath — module root, a nested directory, and the go.mod failures
 package registry
 

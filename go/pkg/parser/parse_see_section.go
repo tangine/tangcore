@@ -1,8 +1,8 @@
-//ff:func feature=tango type=parser control=iteration dimension=1
-//ff:what parseSeeSection — parse the tango:See section's package references
+//ff:func feature=tangdown type=parser control=iteration dimension=1
+//ff:what parseSeeSection — parse the tangdown:See section's package references
 package parser
 
-import "github.com/toulminhq/tangocore/go/pkg/ast"
+import "github.com/tangine/tangcore/go/pkg/ast"
 
 // parseSeeSection parses each "see `alias` from `package`" entry. Errors are collected per item (each item is
 // independent), so one run reports every bad item in line order.

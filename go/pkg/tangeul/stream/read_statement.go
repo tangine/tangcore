@@ -1,4 +1,4 @@
-//ff:func feature=tango type=util control=sequence
+//ff:func feature=tangdown type=util control=sequence
 //ff:what readStatement — collect and interpret one statement, appending its Block; return next index
 package stream
 

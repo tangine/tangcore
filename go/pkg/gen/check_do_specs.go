@@ -1,11 +1,11 @@
-//ff:func feature=tango type=codegen control=iteration dimension=2
+//ff:func feature=tangdown type=codegen control=iteration dimension=2
 //ff:what checkDoSpecs — gen-time number check: every number in a do statement's arguments (nested ones too) must have a Go value (int64 / finite float64)
 package gen
 
 import (
 	"fmt"
 
-	"github.com/toulminhq/tangocore/go/pkg/ast"
+	"github.com/tangine/tangcore/go/pkg/ast"
 )
 
 // checkDoSpecs returns an error for the first do argument in execs whose value

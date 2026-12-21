@@ -1,4 +1,4 @@
-//ff:func feature=tango type=util control=sequence pattern=error-collection
+//ff:func feature=tangdown type=util control=sequence pattern=error-collection
 //ff:what newMultiError — wrap collected violations into one diag.List error, or nil if none
 package validate
 

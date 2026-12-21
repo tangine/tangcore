@@ -1,4 +1,4 @@
-import { FuncKind, type Context, type Registry, type Specs } from "toulmin";
+import { FuncKind, type Context, type Registry, type Specs } from "tangine";
 
 const more: Registry = {};
 const usageName = "in";

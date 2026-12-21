@@ -1,8 +1,8 @@
-//ff:func feature=tango type=parser control=sequence
+//ff:func feature=tangdown type=parser control=sequence
 //ff:what renderDoTail — render a do edge's ' with {…}' and ' into {…}' clauses
 package en
 
-import "github.com/toulminhq/tangocore/go/pkg/ast"
+import "github.com/tangine/tangcore/go/pkg/ast"
 
 // renderDoTail renders the clauses between a do edge's once and its condition:
 // renderDoWith's " with {…}" then renderDoInto's " into {name: ctx[…], …}". It

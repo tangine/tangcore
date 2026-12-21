@@ -1,11 +1,11 @@
-//ff:func feature=tango type=util control=iteration dimension=1
+//ff:func feature=tangdown type=util control=iteration dimension=1
 //ff:what equalStructIgnoringLine — field-wise struct equality that skips every source-position field (Line, Col, EndLine, EndCol, ast.Span)
 package tangeul
 
 import (
 	"reflect"
 
-	"github.com/toulminhq/tangocore/go/pkg/ast"
+	"github.com/tangine/tangcore/go/pkg/ast"
 )
 
 // equalStructIgnoringLine compares two structs of identical type field by field,

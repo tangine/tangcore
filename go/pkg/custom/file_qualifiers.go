@@ -1,5 +1,5 @@
 //ff:func feature=custom type=util control=iteration dimension=1
-//ff:what fileQualifiers — 파일 import에서 toulmin 패키지의 이름(별칭 또는 경로 끝)을 찾는다
+//ff:what fileQualifiers — 파일 import에서 tangine 패키지의 이름(별칭 또는 경로 끝)을 찾는다
 package custom
 
 import (
@@ -8,7 +8,7 @@ import (
 	"strconv"
 )
 
-// fileQualifiers finds the name f gives the toulmin package: the alias
+// fileQualifiers finds the name f gives the tangine package: the alias
 // when written, otherwise the last element of the path (its package
 // name).
 func fileQualifiers(f *ast.File) qualifiers {

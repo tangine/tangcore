@@ -1,4 +1,4 @@
-//ff:func feature=tango type=codegen control=sequence
+//ff:func feature=tangdown type=codegen control=sequence
 //ff:what renderInternalEvery — writes an unexported ticker-driven runner executing its do statements once per tick
 package gen
 
@@ -6,7 +6,7 @@ import (
 	"fmt"
 	"strings"
 
-	"github.com/toulminhq/tangocore/go/pkg/ast"
+	"github.com/tangine/tangcore/go/pkg/ast"
 )
 
 // renderInternalEvery writes an unexported ticker-driven runner for an
@@ -24,15 +24,15 @@ func renderInternalEvery(w *strings.Builder, subject string, in ast.Internal, id
 		return fmt.Errorf("gen: internal line %d: %w", in.Line, err)
 	}
 	fnName := tickFuncName(subject, in, idx)
-	fmt.Fprintf(w, "func %s(ctx toulmin.Context) {\n", fnName)
-	fmt.Fprintln(w, "\ttick := func(ctx toulmin.Context, backing toulmin.Backing) error {")
+	fmt.Fprintf(w, "func %s(ctx tangine.Context) {\n", fnName)
+	fmt.Fprintln(w, "\ttick := func(ctx tangine.Context, backing tangine.Backing) error {")
 	writeDoBody(w, subject, fnName, orderBodySteps(nil, in.Execs))
 	fmt.Fprintln(w, "\t}")
 	fmt.Fprintf(w, "\tticker := time.NewTicker(time.Duration(%d)) // interval: %q\n", int64(d), in.Interval)
 	fmt.Fprintln(w, "\tdefer ticker.Stop()")
 	fmt.Fprintln(w, "\tfor range ticker.C {")
 	if in.Until != "" {
-		fmt.Fprintf(w, "\t\tif v, _, err := tangoCaseVerdict(%sGraph, ctx); err == nil && v > 0 {\n", goIdent(in.Until))
+		fmt.Fprintf(w, "\t\tif v, _, err := tangdownCaseVerdict(%sGraph, ctx); err == nil && v > 0 {\n", goIdent(in.Until))
 		fmt.Fprintln(w, "\t\t\treturn")
 		fmt.Fprintln(w, "\t\t}")
 	}

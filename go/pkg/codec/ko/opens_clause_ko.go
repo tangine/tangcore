@@ -1,4 +1,4 @@
-//ff:func feature=tango type=parser control=selection
+//ff:func feature=tangdown type=parser control=selection
 //ff:what opensClauseKo — report whether the tokens left after a statement start a clause or an element (a comma, a name, a block, a list, a keyword or a particle)
 package ko
 

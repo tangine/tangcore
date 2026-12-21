@@ -1,4 +1,4 @@
-//ff:func feature=tango type=util control=iteration dimension=1
+//ff:func feature=tangdown type=util control=iteration dimension=1
 //ff:what TestGoIdent — tests goIdent for multi-word, empty-after-sanitize, all-empty, and leading-digit branches
 package validate
 

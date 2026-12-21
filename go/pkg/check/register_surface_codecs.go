@@ -3,14 +3,14 @@
 package check
 
 import (
-	"github.com/toulminhq/tangocore/go/pkg/codec/en"
-	"github.com/toulminhq/tangocore/go/pkg/codec/ko"
-	"github.com/toulminhq/tangocore/go/pkg/tangeul/doc"
+	"github.com/tangine/tangcore/go/pkg/codec/en"
+	"github.com/tangine/tangcore/go/pkg/codec/ko"
+	"github.com/tangine/tangcore/go/pkg/tangeul/doc"
 )
 
 // registerSurfaceCodecs registers the production surface codecs — EN
-// (plans/tango-en) and KO (plans/tango-ko) — so `tango encode` on an English or
-// Korean .md and `tango decode --locale en|ko` both find a codec.
+// (plans/tangdown-en) and KO (plans/tangdown-ko) — so `tangdown encode` on an English or
+// Korean .md and `tangdown decode --locale en|ko` both find a codec.
 func registerSurfaceCodecs() {
 	doc.RegisterCodec(en.ENCodec{})
 	doc.RegisterCodec(ko.KoCodec{})

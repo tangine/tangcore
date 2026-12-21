@@ -1,4 +1,4 @@
-//ff:func feature=tango type=parser control=iteration dimension=1
+//ff:func feature=tangdown type=parser control=iteration dimension=1
 //ff:what TestLeafItem — tests leafItem for unordered, ordered, and strikethrough markers, span/no/indent passthrough and the text column
 package scan
 

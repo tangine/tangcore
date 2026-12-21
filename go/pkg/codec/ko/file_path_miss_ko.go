@@ -1,4 +1,4 @@
-//ff:func feature=tango type=parser control=sequence
+//ff:func feature=tangdown type=parser control=sequence
 //ff:what filePathMissKo — report whether a file definition is whole but for its path (not one quoted string)
 package ko
 

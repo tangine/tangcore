@@ -1,4 +1,4 @@
-//ff:type feature=tango type=model
+//ff:type feature=tangdown type=model
 //ff:what ignoreRule — one compiled .tgignore pattern (negated, directory-only, one matcher per path component)
 package tgignore
 

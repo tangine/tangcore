@@ -1,4 +1,4 @@
-//ff:func feature=tango type=util control=iteration dimension=1
+//ff:func feature=tangdown type=util control=iteration dimension=1
 //ff:what moduleLine — extracts the module path from a go.mod file's "module" directive
 package registry
 

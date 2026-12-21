@@ -1,4 +1,4 @@
-//ff:func feature=tango type=parser control=iteration dimension=1
+//ff:func feature=tangdown type=parser control=iteration dimension=1
 //ff:what translateGlobClass — turns a glob [...] set into a regexp set ([!...] and [^...] negate, a leading ] is literal)
 //ff:why an unterminated [ is an error so the whole pattern matches nothing, as in git (wildmatch)
 package tgignore

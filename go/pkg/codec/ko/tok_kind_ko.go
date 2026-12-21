@@ -1,4 +1,4 @@
-//ff:type feature=tango type=model
+//ff:type feature=tangdown type=model
 //ff:what tokKindKo — kind of a KO delimiter-unit token (word, name chain, block, list, ctx ref, string, number, percent, comma)
 package ko
 

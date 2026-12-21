@@ -129,7 +129,7 @@ fn value(s: &str, k: bool, depth: usize) -> Res<String> {
         || s.starts_with("judgments")
         || s.starts_with("판정")
     {
-        format!("toulmin::CtxRef{{path:{}}}", path(s, k, false)?)
+        format!("tangine::CtxRef{{path:{}}}", path(s, k, false)?)
     } else if s.starts_with('{') && depth < 3 {
         let pairs = block(s, true)?
             .into_iter()
@@ -171,10 +171,10 @@ pub(super) fn arguments(s: &str, k: bool, outs: bool) -> Res<Vec<String>> {
             if !seen.insert(p.clone()) {
                 return Err(format!("duplicate output path {v}"));
             }
-            result.push(format!("toulmin::OutSpec{{name:{n:?}.into(),path:{p}}}"))
+            result.push(format!("tangine::OutSpec{{name:{n:?}.into(),path:{p}}}"))
         } else {
             result.push(format!(
-                "toulmin::InSpec{{name:{n:?}.into(),value:{},..Default::default()}}",
+                "tangine::InSpec{{name:{n:?}.into(),value:{},..Default::default()}}",
                 value(v, k, 1)?
             ))
         }

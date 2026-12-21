@@ -1,9 +1,9 @@
-//ff:type feature=tango type=model
+//ff:type feature=tangdown type=model
 //ff:what nameFixup — a deferred case-name reference (AST coordinate + the case TID that resolves it)
 package stream
 
 import (
-	"github.com/geul-org/gogeul/pkg/toulmin"
+	tangine "github.com/geul-org/gogeul/pkg/toulmin"
 )
 
 // nameFixup records a forward case-name reference to patch once every case name
@@ -14,5 +14,5 @@ import (
 type nameFixup struct {
 	caseIdx int
 	slotIdx int
-	tid     toulmin.TID
+	tid     tangine.TID
 }

@@ -1,4 +1,4 @@
-//ff:func feature=tango type=parser control=sequence
+//ff:func feature=tangdown type=parser control=sequence
 //ff:what TestVerifyName — a matching slot passes, an out-of-range or mismatched name fails
 package en
 

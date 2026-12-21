@@ -1,7 +1,7 @@
 # 도서관 대출 갱신 심사
 
 회원의 연체 이력과 대기 예약 상태를 종합해 대출 갱신 가능 여부를 판정한다.
-원자 판정(비교 하나)은 `tango:Rules`가 `expression` rule 함수로 선언하고,
+원자 판정(비교 하나)은 `tangdown:Rules`가 `expression` rule 함수로 선언하고,
 그 조합(그리고·또는·아니면)은 사안이 맡는다 — "그리고"는 일반 규칙과 그것을
 무효로 하는 예외 규칙으로 표현한다. "또는"은 각 대안이 기본 거부를 무효로 하는 구조다.
 다른 사안의 판정은 `checking`으로 합성한다. 결론은 evaluate가 낸다.
@@ -15,18 +15,18 @@
   `ProcessSummary` 하나뿐이고, `can renew loan`을 조건으로 쓰는 업무 `renew`의
   `stampRenewal`/`RenewalResult`는 거기 포함되지 않는다.
 
-## tango:Subject
+## tangdown:Subject
 - this document is `library` of `test`
 
-## tango:See
+## tangdown:See
 - see `catalog` from `library/catalog`
-- see `log` from `tango/log`
-- see `expression` from `tangostd/expression`
+- see `log` from `tangdown/log`
+- see `expression` from `tangstd/expression`
 
-## tango:Definitions
+## tangdown:Definitions
 - `long term membership years` means 3 as `catalog`.`Threshold`
 
-## tango:Rules
+## tangdown:Rules
 - `eligible` uses `expression`.`IsTrue` with {value: true}
 - `default denial` uses `expression`.`IsTrue` with {value: true}
 - `no overdue` uses `expression`.`IsAtMost` with {value: ctx["overdue count"], target: 0}
@@ -34,7 +34,7 @@
 - `few overdue` uses `expression`.`IsLessThan` with {value: ctx["overdue count"], target: 2}
 - `has pending hold from others` uses `expression`.`NotEquals` with {value: ctx["hold conflict"], target: "none"}
 
-## tango:Cases
+## tangdown:Cases
 - in case of `is clean gold member`
   1. `no overdue` is a general rule
   2. `not gold member` is an except rule
@@ -77,7 +77,7 @@
   8. don't `default denial` when `renewal allowed`
   9. don't `default denial` when `fee waived`
 
-## tango:Provides
+## tangdown:Provides
 - provides `renew`
   1. `member id` is required
   2. `book id` is required

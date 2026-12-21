@@ -1,4 +1,4 @@
-//ff:func feature=tango type=parser control=iteration dimension=1
+//ff:func feature=tangdown type=parser control=iteration dimension=1
 //ff:what TestParseCollectErrors — B9: item errors from every section are reported together in line order, never at line 0, and a leading BOM is ignored
 package parser
 
@@ -12,10 +12,10 @@ import (
 // a removed rule form points at its own line,
 // and a UTF-8 BOM before the first header is ignored.
 func TestParseCollectErrors(t *testing.T) {
-	src := "## tango:Subject\n- this document is `t` of `p`\n\n" +
-		"## tango:Rules\n- `r1` when\n- `r2` when\n  - either\n- `r3` when any of `xs` as `x` satisfies\n* stray\n\n" +
-		"## tango:Cases\n- in case of `c`\n  1. `a` is a general rule\n  2. bogus statement\n  3. `` is required\n\n" +
-		"## tango:Provides\n- provides `p`\n"
+	src := "## tangdown:Subject\n- this document is `t` of `p`\n\n" +
+		"## tangdown:Rules\n- `r1` when\n- `r2` when\n  - either\n- `r3` when any of `xs` as `x` satisfies\n* stray\n\n" +
+		"## tangdown:Cases\n- in case of `c`\n  1. `a` is a general rule\n  2. bogus statement\n  3. `` is required\n\n" +
+		"## tangdown:Provides\n- provides `p`\n"
 	_, err := ParseSource(src, "t.md")
 	if err == nil {
 		t.Fatal("expected collected errors, got nil")
@@ -33,8 +33,8 @@ func TestParseCollectErrors(t *testing.T) {
 		}
 	}
 	for _, tc := range []parseErrorCase{
-		{"bom before subject", "\uFEFF## tango:Subject\n- this document is `t` of `p`\n\n## tango:Cases\n- in case of `c`\n", 0, ""},
-		{"bom keeps line numbers", "\uFEFF## tango:Subject\n- this document is `t` of `p`\n\n## tango:Cases\n- in case of `c`\n  1. bogus\n", 6, "unrecognized case statement"},
+		{"bom before subject", "\uFEFF## tangdown:Subject\n- this document is `t` of `p`\n\n## tangdown:Cases\n- in case of `c`\n", 0, ""},
+		{"bom keeps line numbers", "\uFEFF## tangdown:Subject\n- this document is `t` of `p`\n\n## tangdown:Cases\n- in case of `c`\n  1. bogus\n", 6, "unrecognized case statement"},
 	} {
 		t.Run(tc.name, func(t *testing.T) { checkParseErrorCase(t, tc) })
 	}

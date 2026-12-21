@@ -1,9 +1,9 @@
-//ff:type feature=tango type=model
+//ff:type feature=tangdown type=model
 //ff:what funcInfo — a decoded Func node's package alias TID and its function name
 package stream
 
 import (
-	"github.com/geul-org/gogeul/pkg/toulmin"
+	tangine "github.com/geul-org/gogeul/pkg/toulmin"
 )
 
 // funcInfo is what the reader records for each materialized Func node (§2.1):
@@ -11,6 +11,6 @@ import (
 // function name recovered from its label. A referring node/edge whose FuncRef
 // Alias points at the Func node resolves back to an ast.Ref through this.
 type funcInfo struct {
-	alias toulmin.TID
+	alias tangine.TID
 	name  string
 }

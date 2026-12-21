@@ -1,8 +1,8 @@
 // Import lists and the fixed message endings of the target rules.
 
 /**
- * dbPackages are the SQL database access packages tangostd may not import
- * (TSV-012), each with its sub-paths: the list of tangostd/ts
+ * dbPackages are the SQL database access packages tangstd may not import
+ * (TSV-012), each with its sub-paths: the list of tangstd/ts
  * tests/no-db.test.ts, the TypeScript counterparts of database/sql, pgx and
  * lib/pq.
  */
@@ -47,15 +47,15 @@ export function isIOImport(spec: string): boolean {
 
 /** ioRoute is the way out every TSV-011 message ends with. */
 export const ioRoute =
-  "a custom function only computes on the values it receives: read and write the database through a model, call an external API through a yongl import client, and use files, sessions, caches and the like through tangostd functions, all called from TANGO";
+  "a custom function only computes on the values it receives: read and write the database through a model, call an external API through a yongl import client, and use files, sessions, caches and the like through tangstd functions, all called from TANGDOWN";
 
 /** dbRoute is the way out every TSV-012 and TSV-013 message ends with. */
-export const dbRoute = "tangostd does not access a database: the database belongs to yongol models called by TANGO documents";
+export const dbRoute = "tangstd does not access a database: the database belongs to yongol models called by TANGDOWN documents";
 
 /**
  * dbContractSigns are the independent signs that an interface.yaml makes a
  * package's injected store a SQL database (TSV-013), each with the reason
- * the message names: the checks of tangostd/ts tests/no-db.test.ts and of
+ * the message names: the checks of tangstd/ts tests/no-db.test.ts and of
  * the Go checker.
  */
 export const dbContractSigns: { re: RegExp; reason: string }[] = [

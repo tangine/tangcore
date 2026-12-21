@@ -1,4 +1,4 @@
-//ff:func feature=tango type=parser control=iteration dimension=1
+//ff:func feature=tangdown type=parser control=iteration dimension=1
 //ff:what TestRenderStmtXrenderKo — EN-authored fixtures render to KO and re-encode to the same AST (cross-locale mode 2)
 package ko
 
@@ -7,12 +7,12 @@ import (
 	"path/filepath"
 	"testing"
 
-	"github.com/toulminhq/tangocore/go/pkg/codec/en"
-	"github.com/toulminhq/tangocore/go/pkg/tangeul"
-	"github.com/toulminhq/tangocore/go/pkg/tangeul/doc"
+	"github.com/tangine/tangcore/go/pkg/codec/en"
+	"github.com/tangine/tangcore/go/pkg/tangeul"
+	"github.com/tangine/tangcore/go/pkg/tangeul/doc"
 )
 
-// TestRenderStmtXrenderKo pins cross-locale mode-2 decoding (README §9 / plans/tango-ko
+// TestRenderStmtXrenderKo pins cross-locale mode-2 decoding (README §9 / plans/tangdown-ko
 // §7): an EN-authored document is encoded by the EN codec (d1), rendered as a KO
 // audit view with doc.Render + KoCodec, then re-encoded by the KO codec (d2). The KO
 // rendering must be re-absorbed to the same graph as the EN source, so d2's AST

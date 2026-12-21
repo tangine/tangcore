@@ -1,4 +1,4 @@
-//ff:func feature=tango type=parser control=selection
+//ff:func feature=tangdown type=parser control=selection
 //ff:what renderRunCheck — render a Provides/Internal body run/check line (`run `C`` / `check `C``)
 package en
 

@@ -1,4 +1,4 @@
-//ff:type feature=tango type=model
+//ff:type feature=tangdown type=model
 //ff:what textAt — where an item's text sits in the source (line, byte column, length), so a suffix of it can be turned into a span
 package parser
 

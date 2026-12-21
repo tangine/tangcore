@@ -1,14 +1,14 @@
-//ff:func feature=tango type=parser control=sequence
+//ff:func feature=tangdown type=parser control=sequence
 //ff:what parseInternalHeadKo — parse an internal trigger head (발생 시 event / 매 ~마다 tick)
 package ko
 
 import (
-	"github.com/toulminhq/tangocore/go/pkg/ast"
-	"github.com/toulminhq/tangocore/go/pkg/codec/scan"
-	"github.com/toulminhq/tangocore/go/pkg/diag"
+	"github.com/tangine/tangcore/go/pkg/ast"
+	"github.com/tangine/tangcore/go/pkg/codec/scan"
+	"github.com/tangine/tangcore/go/pkg/diag"
 )
 
-// parseInternalHeadKo parses the tango:내부 trigger head: "<이벤트> 발생 시" (OnEvent;
+// parseInternalHeadKo parses the tangdown:내부 trigger head: "<이벤트> 발생 시" (OnEvent;
 // the event expression is stored verbatim like EN `on <event>` — eventTextKo) or "매 <interval>마다[, `C` 까지]" (EveryTick,
 // parseEveryClauseKo normalizes the interval and reads the until case). It returns
 // an ast.Internal with no body — the caller walks the run/check children.

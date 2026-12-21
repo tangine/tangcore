@@ -1,4 +1,4 @@
-//ff:func feature=tango type=codegen control=sequence dimension=1
+//ff:func feature=tangdown type=codegen control=sequence dimension=1
 //ff:what TestQuoteGraphName — tests quoteGraphName formats the judgment key
 package gen
 

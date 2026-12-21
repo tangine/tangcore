@@ -1,4 +1,4 @@
-//ff:func feature=tango type=parser control=iteration dimension=1
+//ff:func feature=tangdown type=parser control=iteration dimension=1
 //ff:what TestHasWordKo — only a bare word counts; the same text in a name or a string does not
 package ko
 

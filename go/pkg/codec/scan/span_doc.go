@@ -1,8 +1,8 @@
-//ff:func feature=tango type=parser control=sequence
+//ff:func feature=tangdown type=parser control=sequence
 //ff:what Doc — convert a scanner Span into the equivalent doc.Span
 package scan
 
-import "github.com/toulminhq/tangocore/go/pkg/tangeul/doc"
+import "github.com/tangine/tangcore/go/pkg/tangeul/doc"
 
 // Doc converts a scanner Span into the equivalent doc.Span, letting a consuming
 // codec hand scanner byte ranges straight to the tiling layer without copying.

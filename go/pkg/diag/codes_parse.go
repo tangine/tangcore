@@ -1,4 +1,4 @@
-//ff:type feature=tango type=model
+//ff:type feature=tangdown type=model
 //ff:what parse codes — TGP-NNN, the diagnostic codes of the EN and KO parsers (DIAGNOSTICS.ko.md §파싱)
 package diag
 
@@ -6,7 +6,7 @@ package diag
 // Korean parser (pkg/codec/ko) report the same code for the same problem.
 // DIAGNOSTICS.ko.md lists what each code covers.
 const (
-	CodeSectionHeader     = "TGP-001" // malformed `## tango:` header
+	CodeSectionHeader     = "TGP-001" // malformed `## tangdown:` header
 	CodeUnknownSection    = "TGP-002" // unknown section name (or the other locale's)
 	CodeDuplicateSection  = "TGP-003" // section written twice
 	CodeSectionOrder      = "TGP-004" // section out of order

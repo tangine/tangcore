@@ -8,7 +8,7 @@ import (
 )
 
 // panics reports every panic call in the body of d (TSV-015): a panic in
-// a custom function stops the process that TANGO runs in, where an error
+// a custom function stops the process that TANGDOWN runs in, where an error
 // would fail only the one call. A rule or do function whose whole body is
 // a lone panic is a stub, reported by funcDecl (TSV-014), and is skipped
 // here so one fault gives one code.

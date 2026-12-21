@@ -1,4 +1,4 @@
-//ff:func feature=tango type=parser control=sequence
+//ff:func feature=tangdown type=parser control=sequence
 //ff:what renderType — render an "as Type" token (bare built-in or `alias`.`Name` ref)
 package en
 

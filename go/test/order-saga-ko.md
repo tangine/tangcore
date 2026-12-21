@@ -8,16 +8,16 @@
 공유한다: 배송 예약이 실패하면 이미 발화한 결제·재고 차감이 발화 역순(LIFO)으로
 보상된다.
 
-## tango:주제
+## tangdown:주제
 - 이 문서는 `test` 의 `order` 이다
 
-## tango:참조
+## tangdown:참조
 - `inventory` 는 `shop/inventory` 에서 참조한다
 - `payment` 는 `shop/payment` 에서 참조한다
 - `shipping` 는 `shop/shipping` 에서 참조한다
-- `log` 는 `tango/log` 에서 참조한다
+- `log` 는 `tangdown/log` 에서 참조한다
 
-## tango:사안
+## tangdown:사안
 - `can reserve inventory` 의 경우에
   1. `sku` 는 필수다
   2. `quantity` 는 필수다
@@ -36,7 +36,7 @@
   1. `shipping address` 는 필수다
   2. `address deliverable` 는 `shipping`.`isDeliverable` 쓰는 일반 규칙이다
 
-## tango:업무
+## tangdown:업무
 - `place order` 를 한다면
   1. `sku` 는 필수다
   2. `quantity` 는 필수다

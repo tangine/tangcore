@@ -1,11 +1,11 @@
-//ff:func feature=tango type=parser control=sequence
+//ff:func feature=tangdown type=parser control=sequence
 //ff:what TestParseNodeModifiersKoGrounds — parseNodeModifiersKo 근거 modifier before 가중치, and an out-of-range 가중치
 package ko
 
 import (
 	"testing"
 
-	"github.com/toulminhq/tangocore/go/pkg/ast"
+	"github.com/tangine/tangcore/go/pkg/ast"
 )
 
 func TestParseNodeModifiersKoGrounds(t *testing.T) {

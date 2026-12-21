@@ -1,4 +1,4 @@
-//ff:func feature=tango type=parser control=selection
+//ff:func feature=tangdown type=parser control=selection
 //ff:what caseFormKo — select a 사안 body item's statement form by its sentence-final keyword
 package ko
 

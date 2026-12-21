@@ -1,4 +1,4 @@
-//ff:type feature=tango type=model
+//ff:type feature=tangdown type=model
 //ff:what docResolver — a Resolver that resolves bare predicates to sibling doc rules first
 package eval
 

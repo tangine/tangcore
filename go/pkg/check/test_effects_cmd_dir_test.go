@@ -9,7 +9,7 @@ import (
 )
 
 // TestEffectsCmdDirForm saves the transfer fixture into a directory, then runs
-// "tango effects transfer.`transfer` --dir <d>" and checks it locates the
+// "tangdown effects transfer.`transfer` --dir <d>" and checks it locates the
 // .geul by its Subject and reproduces the same effect summary as the direct
 // file form.
 func TestEffectsCmdDirForm(t *testing.T) {

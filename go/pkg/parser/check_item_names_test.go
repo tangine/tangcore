@@ -1,4 +1,4 @@
-//ff:func feature=tango type=parser control=sequence
+//ff:func feature=tangdown type=parser control=sequence
 //ff:what TestCheckItemNames — struck items are skipped, bad names reported at the item line, good names pass
 package parser
 

@@ -1,4 +1,4 @@
-//ff:func feature=tango type=parser control=iteration dimension=1
+//ff:func feature=tangdown type=parser control=iteration dimension=1
 //ff:what internalAnchorsKo — parse 내부 triggers (head + body) and anchor them
 package ko
 
@@ -7,11 +7,11 @@ import (
 	"fmt"
 	"strings"
 
-	"github.com/geul-org/gogeul/pkg/toulmin"
+	tangine "github.com/geul-org/gogeul/pkg/toulmin"
 
-	"github.com/toulminhq/tangocore/go/pkg/ast"
-	"github.com/toulminhq/tangocore/go/pkg/codec/scan"
-	"github.com/toulminhq/tangocore/go/pkg/tangeul/doc"
+	"github.com/tangine/tangcore/go/pkg/ast"
+	"github.com/tangine/tangcore/go/pkg/codec/scan"
+	"github.com/tangine/tangcore/go/pkg/tangeul/doc"
 )
 
 // internalAnchorsKo parses each non-struck 내부 item into an ast.Internal: the
@@ -44,7 +44,7 @@ func internalAnchorsKo(a *ast.Document, items []scan.Item, path string) ([]doc.B
 		ii := len(a.Internals)
 		body, err := internalBodyAnchorsKo(&in, ii, it.Children, path)
 		errs = append(errs, err)
-		anchors = append(anchors, doc.Block{Kind: doc.StmtBlock, Span: it.Span.Doc(), Ref: doc.StmtRef{Sec: toulmin.SectionInternal, Path: []int{ii}}})
+		anchors = append(anchors, doc.Block{Kind: doc.StmtBlock, Span: it.Span.Doc(), Ref: doc.StmtRef{Sec: tangine.SectionInternal, Path: []int{ii}}})
 		anchors = append(anchors, body...)
 		a.Internals = append(a.Internals, in)
 	}

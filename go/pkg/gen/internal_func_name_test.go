@@ -1,4 +1,4 @@
-//ff:func feature=tango type=codegen control=iteration dimension=1
+//ff:func feature=tangdown type=codegen control=iteration dimension=1
 //ff:what TestInternalFuncName — tests internalFuncName for underscore-fallback and document-name-plus-seed suffix branches
 package gen
 

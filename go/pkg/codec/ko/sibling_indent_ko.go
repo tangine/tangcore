@@ -1,8 +1,8 @@
-//ff:func feature=tango type=parser control=iteration dimension=1
+//ff:func feature=tangdown type=parser control=iteration dimension=1
 //ff:what siblingIndentKo — indent of the first sibling of the list group a dropped line fell into
 package ko
 
-import "github.com/toulminhq/tangocore/go/pkg/codec/scan"
+import "github.com/tangine/tangcore/go/pkg/codec/scan"
 
 // siblingIndentKo returns the indent of the first item of the list group that
 // a line at (no, indent) was dropped from: walking back over the flattened

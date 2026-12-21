@@ -1,10 +1,10 @@
 
 struct Item<'a> {
-    local: toulmin::MapContext,
+    local: tangine::MapContext,
     parent: &'a dyn Context,
 }
 impl Context for Item<'_> {
-    fn judgment_context(&self) -> Option<&toulmin::MapContext> { Some(&self.local) }
+    fn judgment_context(&self) -> Option<&tangine::MapContext> { Some(&self.local) }
     fn get(&self, key: &str) -> Option<Rc<dyn Any>> {
         self.local.get(key).or_else(|| self.parent.get(key))
     }
@@ -15,7 +15,7 @@ fn each(ctx: &dyn Context, list: &str, item: &str,
         body: impl Fn(&dyn Context, usize) -> Result<(), Failure>) -> Result<(), Failure> {
     let raw = ctx.get(list).ok_or_else(|| format!("each: missing {list}"))?;
     let visit = |i: usize, value: Rc<dyn Any>| -> Result<(), Failure> {
-        let child = Item { local: toulmin::MapContext::new(), parent: ctx };
+        let child = Item { local: tangine::MapContext::new(), parent: ctx };
         child.set(item, value);
         body(&child, i).map_err(|e| format!("each {list}[{i}]: {e}").into())
     };

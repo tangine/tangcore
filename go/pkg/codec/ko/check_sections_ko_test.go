@@ -1,4 +1,4 @@
-//ff:func feature=tango type=parser control=iteration dimension=1
+//ff:func feature=tangdown type=parser control=iteration dimension=1
 //ff:what TestCheckSectionsKo — unknown, duplicate (with first line), out-of-order, and valid KO section headers
 package ko
 
@@ -6,7 +6,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/toulminhq/tangocore/go/pkg/codec/scan"
+	"github.com/tangine/tangcore/go/pkg/codec/scan"
 )
 
 func TestCheckSectionsKo(t *testing.T) {
@@ -18,9 +18,9 @@ func TestCheckSectionsKo(t *testing.T) {
 	}{
 		{"valid", []scan.Section{sec("주제", 1), sec("정의", 4), sec("사안", 9)}, ""},
 		{"empty", nil, ""},
-		{"unknown", []scan.Section{sec("주제", 1), sec("모름", 5)}, `t.md:5: unknown tango section: "모름"`},
-		{"duplicate", []scan.Section{sec("주제", 1), sec("사안", 3), sec("사안", 8)}, "t.md:8: duplicate tango:사안 section (first declared at line 3)"},
-		{"out of order", []scan.Section{sec("사안", 2), sec("주제", 6)}, "t.md:6: tango:주제 appears out of order"},
+		{"unknown", []scan.Section{sec("주제", 1), sec("모름", 5)}, `t.md:5: unknown tangdown section: "모름"`},
+		{"duplicate", []scan.Section{sec("주제", 1), sec("사안", 3), sec("사안", 8)}, "t.md:8: duplicate tangdown:사안 section (first declared at line 3)"},
+		{"out of order", []scan.Section{sec("사안", 2), sec("주제", 6)}, "t.md:6: tangdown:주제 appears out of order"},
 	}
 	for _, c := range cases {
 		err := checkSectionsKo(c.secs, "t.md")

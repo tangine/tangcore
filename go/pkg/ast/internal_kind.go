@@ -1,5 +1,5 @@
-//ff:type feature=tango type=model
-//ff:what InternalKind — kind of a tango:Internal trigger (event or tick)
+//ff:type feature=tangdown type=model
+//ff:what InternalKind — kind of a tangdown:Internal trigger (event or tick)
 package ast
 
 // InternalKind classifies an Internal trigger.

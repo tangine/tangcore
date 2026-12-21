@@ -1,11 +1,11 @@
-//ff:func feature=tango type=validator control=iteration dimension=1
+//ff:func feature=tangdown type=validator control=iteration dimension=1
 //ff:what TestInlineRuleFuncErrs — skips rules without a host function and unaliased rules; checks aliased using entries (listed, kind, `{…}` names)
 package gen
 
 import (
 	"testing"
 
-	"github.com/toulminhq/tangocore/go/pkg/ast"
+	"github.com/tangine/tangcore/go/pkg/ast"
 )
 
 func TestInlineRuleFuncErrs(t *testing.T) {
@@ -19,7 +19,7 @@ func TestInlineRuleFuncErrs(t *testing.T) {
 	}}
 	errs := inlineRuleFuncErrs(doc, map[string]*funcsTable{})
 	want := []string{
-		p + ":4: rule `c`.`Respond`: \"Respond\" in Funcs of package \"example.com/funcsmod/calls\" is a do function; a tango:Rules entry needs a rule function",
+		p + ":4: rule `c`.`Respond`: \"Respond\" in Funcs of package \"example.com/funcsmod/calls\" is a do function; a tangdown:Rules entry needs a rule function",
 		p + ":5: rule `c`.`Allow`: argument \"bogus\" is not an in: name in the Usage of \"Allow\" (allowed: user-id)",
 	}
 	if len(errs) != len(want) {

@@ -1,4 +1,4 @@
-//ff:func feature=tango type=parser control=sequence
+//ff:func feature=tangdown type=parser control=sequence
 //ff:what TestParseEndpointItem_Run — tests parseEndpointItem for the run/check rejection, unrecognized statement, and do/unless success branches
 package parser
 

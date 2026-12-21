@@ -1,4 +1,4 @@
-//ff:func feature=tango type=engine control=iteration dimension=1
+//ff:func feature=tangdown type=engine control=iteration dimension=1
 //ff:what appendUnseenTerms — append the terms of one group not yet seen, marking them seen
 package eval
 

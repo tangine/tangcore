@@ -1,4 +1,4 @@
-//ff:func feature=tango type=parser control=sequence
+//ff:func feature=tangdown type=parser control=sequence
 //ff:what parseQualifiedKo — parse the weight value of a '가중치' clause ([0, 1], at most 4 decimals)
 package ko
 

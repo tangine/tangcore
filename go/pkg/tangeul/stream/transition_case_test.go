@@ -1,13 +1,13 @@
-//ff:func feature=tango type=util control=sequence
+//ff:func feature=tangdown type=util control=sequence
 //ff:what TestTransitionCase — every open/enter combination of transitionCase's CASE_END/CASE_BEGIN emission
 package stream
 
 import (
 	"testing"
 
-	"github.com/geul-org/gogeul/pkg/toulmin"
+	tangine "github.com/geul-org/gogeul/pkg/toulmin"
 
-	"github.com/toulminhq/tangocore/go/pkg/tangeul/doc"
+	"github.com/tangine/tangcore/go/pkg/tangeul/doc"
 )
 
 // TestTransitionCase drives every combination of the function's two ifs: no
@@ -19,19 +19,19 @@ import (
 func TestTransitionCase(t *testing.T) {
 	// run invokes transitionCase against the fixture tidTable and decodes the
 	// controls it emits.
-	run := func(t *testing.T, st *caseState, b doc.Block) []toulmin.ControlPacket {
+	run := func(t *testing.T, st *caseState, b doc.Block) []tangine.ControlPacket {
 		t.Helper()
 		return controlsOf(t, transitionCase(testEnc(transitionCaseTT()), st, b))
 	}
-	ctl := func(code toulmin.ControlCode, arg uint64) toulmin.ControlPacket {
-		return toulmin.ControlPacket{Code: code, Arg: arg}
+	ctl := func(code tangine.ControlCode, arg uint64) tangine.ControlPacket {
+		return tangine.ControlPacket{Code: code, Arg: arg}
 	}
-	same := func(got []toulmin.ControlPacket, want ...toulmin.ControlPacket) bool {
+	same := func(got []tangine.ControlPacket, want ...tangine.ControlPacket) bool {
 		if len(got) != len(want) {
 			return false
 		}
 		for i := range got {
-			if got[i].Code != want[i].Code || got[i].Arg != want[i].Arg || got[i].ID != toulmin.TID(300+i) {
+			if got[i].Code != want[i].Code || got[i].Arg != want[i].Arg || got[i].ID != tangine.TID(300+i) {
 				return false
 			}
 		}
@@ -51,8 +51,8 @@ func TestTransitionCase(t *testing.T) {
 
 	t.Run("case open, block outside a case: CASE_END only", func(t *testing.T) {
 		st := &caseState{open: true, idx: 0, tid: 100}
-		out := run(t, st, doc.Block{Kind: doc.SectionBlock, Ref: doc.StmtRef{Sec: toulmin.SectionProvides}})
-		if !same(out, ctl(toulmin.ControlCaseEnd, 100)) {
+		out := run(t, st, doc.Block{Kind: doc.SectionBlock, Ref: doc.StmtRef{Sec: tangine.SectionProvides}})
+		if !same(out, ctl(tangine.ControlCaseEnd, 100)) {
 			t.Errorf("out = %+v, want CASE-END 100", out)
 		}
 		if st.open {
@@ -65,8 +65,8 @@ func TestTransitionCase(t *testing.T) {
 		// covering the third operand of the inCase expression independent of
 		// Kind/Sec mismatches used by the other subtests.
 		st := &caseState{open: true, idx: 0, tid: 100}
-		out := run(t, st, doc.Block{Kind: doc.StmtBlock, Ref: doc.StmtRef{Sec: toulmin.SectionCases, Path: nil}})
-		if !same(out, ctl(toulmin.ControlCaseEnd, 100)) {
+		out := run(t, st, doc.Block{Kind: doc.StmtBlock, Ref: doc.StmtRef{Sec: tangine.SectionCases, Path: nil}})
+		if !same(out, ctl(tangine.ControlCaseEnd, 100)) {
 			t.Errorf("out = %+v, want CASE-END 100", out)
 		}
 		if st.open {
@@ -76,8 +76,8 @@ func TestTransitionCase(t *testing.T) {
 
 	t.Run("no case open, block enters a case: CASE_BEGIN only", func(t *testing.T) {
 		st := &caseState{}
-		out := run(t, st, doc.Block{Kind: doc.StmtBlock, Ref: doc.StmtRef{Sec: toulmin.SectionCases, Path: []int{0}}})
-		if !same(out, ctl(toulmin.ControlCaseBegin, 100)) {
+		out := run(t, st, doc.Block{Kind: doc.StmtBlock, Ref: doc.StmtRef{Sec: tangine.SectionCases, Path: []int{0}}})
+		if !same(out, ctl(tangine.ControlCaseBegin, 100)) {
 			t.Errorf("out = %+v, want CASE-BEGIN 100", out)
 		}
 		if !st.open || st.idx != 0 || st.tid != 100 {
@@ -87,7 +87,7 @@ func TestTransitionCase(t *testing.T) {
 
 	t.Run("case open, block is the same case: no-op, stays open", func(t *testing.T) {
 		st := &caseState{open: true, idx: 0, tid: 100}
-		out := run(t, st, doc.Block{Kind: doc.StmtBlock, Ref: doc.StmtRef{Sec: toulmin.SectionCases, Path: []int{0}}})
+		out := run(t, st, doc.Block{Kind: doc.StmtBlock, Ref: doc.StmtRef{Sec: tangine.SectionCases, Path: []int{0}}})
 		if len(out) != 0 {
 			t.Errorf("out = %v, want empty", out)
 		}
@@ -98,8 +98,8 @@ func TestTransitionCase(t *testing.T) {
 
 	t.Run("case open, block enters a different case: CASE_END then CASE_BEGIN", func(t *testing.T) {
 		st := &caseState{open: true, idx: 0, tid: 100}
-		out := run(t, st, doc.Block{Kind: doc.StmtBlock, Ref: doc.StmtRef{Sec: toulmin.SectionCases, Path: []int{1}}})
-		if !same(out, ctl(toulmin.ControlCaseEnd, 100), ctl(toulmin.ControlCaseBegin, 200)) {
+		out := run(t, st, doc.Block{Kind: doc.StmtBlock, Ref: doc.StmtRef{Sec: tangine.SectionCases, Path: []int{1}}})
+		if !same(out, ctl(tangine.ControlCaseEnd, 100), ctl(tangine.ControlCaseBegin, 200)) {
 			t.Errorf("out = %+v, want CASE-END 100 then CASE-BEGIN 200", out)
 		}
 		if !st.open || st.idx != 1 || st.tid != 200 {

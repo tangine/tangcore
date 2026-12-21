@@ -1,8 +1,8 @@
-//ff:func feature=tango type=validator control=iteration dimension=1
+//ff:func feature=tangdown type=validator control=iteration dimension=1
 //ff:what caseSupersedeEdges — the node->node supersede graph induced by one case's supersede edges
 package validate
 
-import "github.com/toulminhq/tangocore/go/pkg/ast"
+import "github.com/tangine/tangcore/go/pkg/ast"
 
 // caseSupersedeEdges returns, for every superseder node in c, the list of
 // node names it supersedes via "`x` supersedes `y`" edges.

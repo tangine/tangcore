@@ -2,7 +2,7 @@
 //ff:what effectTargetData — resolved document and endpoint for the effects closure
 package check
 
-import "github.com/toulminhq/tangocore/go/pkg/ast"
+import "github.com/tangine/tangcore/go/pkg/ast"
 
 type effectTargetData struct {
 	document *ast.Document

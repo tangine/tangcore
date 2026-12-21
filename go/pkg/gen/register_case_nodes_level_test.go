@@ -1,4 +1,4 @@
-//ff:func feature=tango type=codegen control=sequence
+//ff:func feature=tangdown type=codegen control=sequence
 //ff:what TestRegisterCaseNodes_Level — tests registerCaseNodes Level emission for fail, review, and unset
 package gen
 
@@ -6,7 +6,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/toulminhq/tangocore/go/pkg/ast"
+	"github.com/tangine/tangcore/go/pkg/ast"
 )
 
 func TestRegisterCaseNodes_Level(t *testing.T) {
@@ -15,8 +15,8 @@ func TestRegisterCaseNodes_Level(t *testing.T) {
 		gc := &genContext{Defs: map[string]defInfo{}}
 		c := ast.Case{Nodes: []ast.Node{{Name: "nodeF", Role: ast.CounterRule, Level: ast.LevelFail}}}
 		registerCaseNodes(&w, gc, c)
-		if !strings.Contains(w.String(), ".Level(toulmin.Fail)") {
-			t.Errorf("expected .Level(toulmin.Fail), got %q", w.String())
+		if !strings.Contains(w.String(), ".Level(tangine.Fail)") {
+			t.Errorf("expected .Level(tangine.Fail), got %q", w.String())
 		}
 	})
 
@@ -25,8 +25,8 @@ func TestRegisterCaseNodes_Level(t *testing.T) {
 		gc := &genContext{Defs: map[string]defInfo{}}
 		c := ast.Case{Nodes: []ast.Node{{Name: "nodeR", Role: ast.ExceptRule, Level: ast.LevelReview}}}
 		registerCaseNodes(&w, gc, c)
-		if !strings.Contains(w.String(), ".Level(toulmin.Review)") {
-			t.Errorf("expected .Level(toulmin.Review), got %q", w.String())
+		if !strings.Contains(w.String(), ".Level(tangine.Review)") {
+			t.Errorf("expected .Level(tangine.Review), got %q", w.String())
 		}
 	})
 

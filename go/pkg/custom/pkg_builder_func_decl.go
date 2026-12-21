@@ -6,7 +6,7 @@ import (
 	"fmt"
 	"go/ast"
 
-	"github.com/toulminhq/tangocore/go/internal/check"
+	"github.com/tangine/tangcore/go/internal/check"
 )
 
 // funcDecl handles one function declaration. Methods are not package

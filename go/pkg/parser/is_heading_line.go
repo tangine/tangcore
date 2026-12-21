@@ -1,4 +1,4 @@
-//ff:func feature=tango type=parser control=sequence
+//ff:func feature=tangdown type=parser control=sequence
 //ff:what isHeadingLine — report whether a line is a markdown ATX heading
 package parser
 

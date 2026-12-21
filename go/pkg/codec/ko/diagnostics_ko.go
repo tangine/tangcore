@@ -1,9 +1,9 @@
-//ff:func feature=tango type=parser control=iteration dimension=1
+//ff:func feature=tangdown type=parser control=iteration dimension=1
 //ff:what diagnosticsKo — turn Encode's collected KO parse error into a diag.List located in the source
 package ko
 
 import (
-	"github.com/toulminhq/tangocore/go/pkg/diag"
+	"github.com/tangine/tangcore/go/pkg/diag"
 )
 
 // diagnosticsKo converts err — a *posErrorKo or an errors.Join of them, as the

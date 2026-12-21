@@ -1,4 +1,4 @@
-//ff:func feature=tango type=parser control=iteration dimension=1
+//ff:func feature=tangdown type=parser control=iteration dimension=1
 //ff:what TestRoundtripStreamKo — mode-1 byte identity through a full .geul serialization (Save then Load); 업무 do fixtures fail Save
 package ko
 
@@ -9,12 +9,12 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/toulminhq/tangocore/go/pkg/tangeul"
-	"github.com/toulminhq/tangocore/go/pkg/tangeul/doc"
+	"github.com/tangine/tangcore/go/pkg/tangeul"
+	"github.com/tangine/tangcore/go/pkg/tangeul/doc"
 )
 
 // TestRoundtripStreamKo pins mode-1 byte identity across a full .geul
-// serialization for the KO codec (plans/tango-ko §7 / TANGEUL §9): each KO fixture
+// serialization for the KO codec (plans/tangdown-ko §7 / TANGEUL §9): each KO fixture
 // is encoded, the Doc is saved to a .geul file, loaded back, and RenderVerbatim
 // of the loaded Doc must equal the original source byte-for-byte. americano-ko is
 // excluded because it does a `한다` on the undeclared alias `기록`, which the

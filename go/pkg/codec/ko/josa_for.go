@@ -1,4 +1,4 @@
-//ff:func feature=tango type=parser control=sequence
+//ff:func feature=tangdown type=parser control=sequence
 //ff:what josaFor — pick a 받침-driven Korean particle allomorph from a name's last character
 package ko
 

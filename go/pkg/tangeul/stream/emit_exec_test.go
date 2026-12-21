@@ -1,14 +1,14 @@
-//ff:func feature=tango type=util control=iteration dimension=1
+//ff:func feature=tangdown type=util control=iteration dimension=1
 //ff:what TestEmitExecStmt — undeclared trigger/kind/certainty/func/case errors and do/undo/run success paths
 package stream
 
 import (
 	"testing"
 
-	"github.com/geul-org/gogeul/pkg/toulmin"
+	tangine "github.com/geul-org/gogeul/pkg/toulmin"
 
-	"github.com/toulminhq/tangocore/go/pkg/ast"
-	"github.com/toulminhq/tangocore/go/pkg/tangeul/doc"
+	"github.com/tangine/tangcore/go/pkg/ast"
+	"github.com/tangine/tangcore/go/pkg/tangeul/doc"
 )
 
 // TestEmitExecStmt drives every emitExecStmt branch: an undeclared `when`
@@ -20,14 +20,14 @@ import (
 // final `if err := appendEdge(...)` guard is not exercised: PropDo/PropUndo
 // always carry a non-nil DstFunc here and PropRun always carries a resolved
 // DstTID, with Gate kept in sync with EdgeFlagGate by execFlags, so
-// toulmin.EncodeEdge cannot fail for any shape this function builds.
+// tangine.EncodeEdge cannot fail for any shape this function builds.
 func TestEmitExecStmt(t *testing.T) {
 	e := testEnc(&tidTable{
-		nodeByCase:  map[string]toulmin.TID{nodeKey(0, "trig"): 5},
-		caseByName:  map[string]toulmin.TID{"declared-case": 9},
-		aliasByName: map[string]toulmin.TID{},
+		nodeByCase:  map[string]tangine.TID{nodeKey(0, "trig"): 5},
+		caseByName:  map[string]tangine.TID{"declared-case": 9},
+		aliasByName: map[string]tangine.TID{},
 	})
-	span := toulmin.Span{Off: 0, Len: 1}
+	span := tangine.Span{Off: 0, Len: 1}
 	ref := doc.StmtRef{Sec: 5, Path: []int{0, 3, 0}}
 
 	cases := []struct {

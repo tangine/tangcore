@@ -1,4 +1,4 @@
-//ff:func feature=tango type=codegen control=sequence
+//ff:func feature=tangdown type=codegen control=sequence
 //ff:what TestCheckLegacyRunsChecks — no legacy lists pass; runs or checks are refused naming the owner and line
 package gen
 

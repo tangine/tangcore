@@ -1,8 +1,8 @@
-//ff:func feature=tango type=util control=sequence
+//ff:func feature=tangdown type=util control=sequence
 //ff:what aliasCheckNode — test helper building a case whose single node alias-checks a target
 package registry
 
-import "github.com/toulminhq/tangocore/go/pkg/ast"
+import "github.com/tangine/tangcore/go/pkg/ast"
 
 // aliasCheckNode builds a case named caseName whose single node checks
 // alias.target (a cross-document checking reference).

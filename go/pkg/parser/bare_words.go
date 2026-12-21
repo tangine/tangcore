@@ -1,4 +1,4 @@
-//ff:func feature=tango type=parser control=iteration dimension=1
+//ff:func feature=tangdown type=parser control=iteration dimension=1
 //ff:what bareWords — an item's words outside names, strings and blocks, a trailing comma dropped
 package parser
 

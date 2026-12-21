@@ -1,4 +1,4 @@
-//ff:func feature=tango type=util control=sequence
+//ff:func feature=tangdown type=util control=sequence
 //ff:what ignoredBy — compiles pattern lines and judges one relative path
 package tgignore
 

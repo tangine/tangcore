@@ -1,4 +1,4 @@
-//ff:func feature=tango type=parser control=sequence
+//ff:func feature=tangdown type=parser control=sequence
 //ff:what TestVerifyCover — tests VerifyCover accepts a full tiling and rejects gaps and short cover
 package scan
 

@@ -1,4 +1,4 @@
-//ff:func feature=tango type=parser control=sequence
+//ff:func feature=tangdown type=parser control=sequence
 //ff:what takeArticle — consume a leading "a" or "an" article keyword
 package parser
 

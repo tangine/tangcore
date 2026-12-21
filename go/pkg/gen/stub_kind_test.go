@@ -1,4 +1,4 @@
-//ff:func feature=tango type=codegen control=selection
+//ff:func feature=tangdown type=codegen control=selection
 //ff:what stubKind — classify a host symbol use in generated code (rule ref, do, holds, result, spec constructor)
 package gen
 

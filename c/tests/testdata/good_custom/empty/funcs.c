@@ -1,3 +1,3 @@
-#include <toulmin/toulmin.h>
+#include <tangine/tangine.h>
 
-const toulmin_registry empty_funcs = {NULL, 0};
+const tangine_registry empty_funcs = {NULL, 0};

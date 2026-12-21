@@ -1,11 +1,11 @@
-//ff:func feature=tango type=util control=sequence
+//ff:func feature=tangdown type=util control=sequence
 //ff:what RegisterCodec — register a Codec by locale; duplicate locale registration panics
 package doc
 
 import "fmt"
 
 // codecRegistry maps a locale tag to its registered Codec. The CLI assembly point
-// (tangocli) registers the EN/KO codecs explicitly; there is no init().
+// (tangdowncli) registers the EN/KO codecs explicitly; there is no init().
 var codecRegistry = map[string]Codec{}
 
 // RegisterCodec registers c under its Locale(). Registering a locale twice is an

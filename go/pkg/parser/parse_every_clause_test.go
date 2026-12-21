@@ -1,4 +1,4 @@
-//ff:func feature=tango type=parser control=sequence
+//ff:func feature=tangdown type=parser control=sequence
 //ff:what TestParseEveryClause — tests parseEveryClause for no-until and until-clause branches
 package parser
 

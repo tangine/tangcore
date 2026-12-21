@@ -1,8 +1,8 @@
-//ff:func feature=tango type=validator control=selection
+//ff:func feature=tangdown type=validator control=selection
 //ff:what execWord — the surface keyword of an ExecKind (do/undo/run) for messages
 package validate
 
-import "github.com/toulminhq/tangocore/go/pkg/ast"
+import "github.com/tangine/tangcore/go/pkg/ast"
 
 // execWord returns the English surface keyword of kind for diagnostics: "do",
 // "undo", or "run" ("exec" for an unknown kind).

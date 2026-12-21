@@ -1,4 +1,4 @@
-//ff:func feature=tango type=parser control=iteration dimension=1
+//ff:func feature=tangdown type=parser control=iteration dimension=1
 //ff:what TestParsePatElemKo — a kind letter or a keyword slot, with an optional :capture and a ?/*/+ suffix
 package ko
 

@@ -1,4 +1,4 @@
-//ff:func feature=tango type=parser control=sequence
+//ff:func feature=tangdown type=parser control=sequence
 //ff:what skipQuotedKo — index of the quote closing the one at s[i], or len(s) when unclosed
 package ko
 

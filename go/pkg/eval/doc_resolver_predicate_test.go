@@ -1,16 +1,16 @@
-//ff:func feature=tango type=engine control=sequence
+//ff:func feature=tangdown type=engine control=sequence
 //ff:what TestDocResolverPredicate — tests sibling-rule-first predicate resolution vs the host
 package eval
 
 import (
 	"testing"
 
-	"github.com/toulminhq/toulmin/go/pkg/toulmin"
+	"github.com/tangine/tangine/go/pkg/tangine"
 )
 
 func TestDocResolverPredicate(t *testing.T) {
-	host := fakeResolver{predicates: map[string]func(toulmin.Context, toulmin.Backing) (float64, any){
-		"nlp\x00spam": func(toulmin.Context, toulmin.Backing) (float64, any) { return 1, "host" },
+	host := fakeResolver{predicates: map[string]func(tangine.Context, tangine.Backing) (float64, any){
+		"nlp\x00spam": func(tangine.Context, tangine.Backing) (float64, any) { return 1, "host" },
 	}}
 	d := docResolver{
 		host:    host,

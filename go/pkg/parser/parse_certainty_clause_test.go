@@ -1,4 +1,4 @@
-//ff:func feature=tango type=parser control=sequence
+//ff:func feature=tangdown type=parser control=sequence
 //ff:what TestParseCertaintyClause — tests parseCertaintyClause for missing-if, unrecognized-operator, missing-digits, atoi-overflow, missing-percent-sign, missing-certain, trailing-text, and success branches
 package parser
 

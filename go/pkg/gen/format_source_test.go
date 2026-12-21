@@ -1,4 +1,4 @@
-//ff:func feature=tango type=codegen control=sequence
+//ff:func feature=tangdown type=codegen control=sequence
 //ff:what TestFormatSource — tests formatSource for valid-source success and invalid-source error branches
 package gen
 

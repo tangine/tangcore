@@ -1,10 +1,10 @@
 //ff:func feature=custom type=parser control=sequence
-//ff:what ParseDir — Go host 함수 코드(specs 폴더의 internal/, 패키지 폴더 하나 또는 그 아래 트리)를 패키지 모델과 진단으로 바꾼다. tangostd 모듈이면 DB 규칙, 아니면 I/O 규칙
+//ff:what ParseDir — Go host 함수 코드(specs 폴더의 internal/, 패키지 폴더 하나 또는 그 아래 트리)를 패키지 모델과 진단으로 바꾼다. tangstd 모듈이면 DB 규칙, 아니면 I/O 규칙
 package custom
 
 import (
-	"github.com/toulminhq/tangocore/go/internal/check"
-	"github.com/toulminhq/toulmin/go/pkg/toulmin"
+	"github.com/tangine/tangcore/go/internal/check"
+	"github.com/tangine/tangine/go/pkg/tangine"
 )
 
 // ParseDir parses and checks the Go code of the host functions (rule and
@@ -37,7 +37,7 @@ func ParseDir(path string) ([]Package, []Diagnostic) {
 		return nil, nil
 	}
 	pkgs, diags := readPackageDir(t, root, "")
-	ctx := toulmin.NewContext()
+	ctx := tangine.NewContext()
 	ctx.Set("standard", t.std)
 	if score, _ := check.CheckingStandardlibrary(ctx, nil); score > 0 {
 		diags = append(diags, dbImportDiags(pkgs)...)

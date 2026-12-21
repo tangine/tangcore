@@ -1,11 +1,11 @@
-//ff:func feature=tango type=validator control=iteration dimension=1
+//ff:func feature=tangdown type=validator control=iteration dimension=1
 //ff:what TestCheckEndpointExecs — legacy run/check, undo/run statements, unless with a gate, and unconditional unless/gate are rejected in provides and internal bodies; plain, gated and unconditional do pass
 package validate
 
 import (
 	"testing"
 
-	"github.com/toulminhq/tangocore/go/pkg/ast"
+	"github.com/tangine/tangcore/go/pkg/ast"
 )
 
 func TestCheckEndpointExecs(t *testing.T) {

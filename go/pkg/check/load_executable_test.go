@@ -9,13 +9,13 @@ import (
 )
 
 // TestLoadExecutable covers loadExecutable's single branch: a .md path is
-// rejected up front with a message pointing at `tango encode`, while a non-.md
+// rejected up front with a message pointing at `tangdown encode`, while a non-.md
 // path is handed to tangeul.Load, whose own outcome (success or error) is
 // returned unchanged.
 func TestLoadExecutable(t *testing.T) {
 	t.Run("md extension is rejected", func(t *testing.T) {
 		_, err := loadExecutable("subject.md")
-		if err == nil || !strings.Contains(err.Error(), "text surface is not executable; run 'tango encode subject.md' first") {
+		if err == nil || !strings.Contains(err.Error(), "text surface is not executable; run 'tangdown encode subject.md' first") {
 			t.Fatalf("err = %v, want text-surface guidance", err)
 		}
 	})

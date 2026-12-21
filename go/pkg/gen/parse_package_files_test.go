@@ -1,4 +1,4 @@
-//ff:func feature=tango type=analyzer control=sequence
+//ff:func feature=tangdown type=analyzer control=sequence
 //ff:what TestParsePackageFiles — unknown package, a file that does not parse, non-test files of a package
 package gen
 

@@ -1,6 +1,6 @@
 import { basename, dirname, extname, resolve } from "node:path";
 import ts from "typescript";
-import { parseUsage } from "toulmin";
+import { parseUsage } from "tangine";
 import { CodeDuplicate, CodeFuncsEntry, CodeFuncsLiteral, CodeFuncsUsage, CodeIO, CodeUnregistered } from "./codes.js";
 import { newDiagnostic, type Diagnostic, type Pos } from "./diagnostic.js";
 import { ioRoute, isIOImport } from "./names.js";
@@ -80,7 +80,7 @@ class PkgBuilder {
     if (!f) return true;
     const v = f.funcsVar!;
     const lit = v.initializer;
-    if (typeKey(f, v.type) !== "toulmin.Registry" || !lit || !ts.isObjectLiteralExpression(lit)) {
+    if (typeKey(f, v.type) !== "tangine.Registry" || !lit || !ts.isObjectLiteralExpression(lit)) {
       this.add(nodePos(f.path, f.sf, v.name), CodeFuncsLiteral,
         `Funcs in ${this.path} is not initialized with a Registry object literal (export const Funcs: Registry = {...}), so its entries cannot be read`);
       return false;
@@ -170,7 +170,7 @@ class PkgBuilder {
       for (const fn of f.funcs.values()) {
         if (!fn.kind || !fn.exported || this.registered.has(fn.name) || seen.has(fn.name)) continue;
         seen.add(fn.name);
-        this.add(fn.pos, CodeUnregistered, `exported ${fn.kind} function ${fn.name} is not in Funcs of ${this.path}; TANGO calls only the functions registered there`);
+        this.add(fn.pos, CodeUnregistered, `exported ${fn.kind} function ${fn.name} is not in Funcs of ${this.path}; TANGDOWN calls only the functions registered there`);
       }
     }
   }
@@ -236,7 +236,7 @@ function readEntry(f: SourceFile, v: ts.Expression): RawEntry | string {
   return { fn, kind: kind!, usage };
 }
 
-/** usageError checks usage with toulmin's parseUsage: the error, "a rule has no out:" for a rule with out:, or "" when valid. */
+/** usageError checks usage with tangine's parseUsage: the error, "a rule has no out:" for a rule with out:, or "" when valid. */
 function usageError(usage: string, kind: Kind): string {
   try {
     const u = parseUsage(usage);

@@ -1,11 +1,11 @@
-//ff:func feature=tango type=analyzer control=sequence
+//ff:func feature=tangdown type=analyzer control=sequence
 //ff:what TestClosureUnknownCaseNested — a legacy case run edge to an absent case is not followed, so it is no error
 package effects
 
 import (
 	"testing"
 
-	"github.com/toulminhq/tangocore/go/pkg/ast"
+	"github.com/tangine/tangcore/go/pkg/ast"
 )
 
 // TestClosureUnknownCaseNested checks that a legacy run edge inside a case

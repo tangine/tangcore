@@ -1,4 +1,4 @@
-//ff:func feature=tango type=parser control=sequence
+//ff:func feature=tangdown type=parser control=sequence
 //ff:what TestScanItems — tests ScanItems for nesting, ordered index, strikethrough, and interstitial prose
 package scan
 

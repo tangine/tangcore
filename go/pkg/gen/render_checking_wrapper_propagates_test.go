@@ -1,4 +1,4 @@
-//ff:func feature=tango type=codegen control=iteration dimension=1
+//ff:func feature=tangdown type=codegen control=iteration dimension=1
 //ff:what TestRenderCheckingWrapperPropagates — a failing checked case surfaces as the caller's Evaluate error; an explicit force compiles
 package gen
 
@@ -8,8 +8,8 @@ import (
 	"path/filepath"
 	"testing"
 
-	"github.com/toulminhq/tangocore/go/internal/demomod"
-	"github.com/toulminhq/tangocore/go/pkg/parser"
+	"github.com/tangine/tangcore/go/internal/demomod"
+	"github.com/tangine/tangcore/go/pkg/parser"
 )
 
 // TestRenderCheckingWrapperPropagates generates a document whose checked case
@@ -20,10 +20,10 @@ import (
 // `Attacks(x, 0.5)` compiles against the engine.
 func TestRenderCheckingWrapperPropagates(t *testing.T) {
 	src := "" +
-		"## tango:Subject\n- this document is `demo` of `demo`\n\n" +
-		"## tango:See\n- see `expression` from `tangostd/expression`\n\n" +
-		"## tango:Rules\n- `explode` uses `explode`\n- `ok` uses `expression`.`IsAtLeast` with {value: ctx[\"score\"], target: 5}\n\n" +
-		"## tango:Cases\n" +
+		"## tangdown:Subject\n- this document is `demo` of `demo`\n\n" +
+		"## tangdown:See\n- see `expression` from `tangstd/expression`\n\n" +
+		"## tangdown:Rules\n- `explode` uses `explode`\n- `ok` uses `expression`.`IsAtLeast` with {value: ctx[\"score\"], target: 5}\n\n" +
+		"## tangdown:Cases\n" +
 		"- in case of `can inner`\n" +
 		"  1. `explode` is a general rule\n" +
 		"  2. `ok` is a counter rule\n" +
@@ -41,11 +41,11 @@ func TestRenderCheckingWrapperPropagates(t *testing.T) {
 	dir := t.TempDir()
 	files := map[string]string{
 		"demo.go": out,
-		"stub.go": "package demo\n\nimport \"github.com/toulminhq/toulmin/go/pkg/toulmin\"\n\n" +
-			"func explode(ctx toulmin.Context, backing toulmin.Backing) (float64, any) { panic(\"boom\") }\n",
-		"demo_test.go": "package demo\n\nimport (\n\t\"strings\"\n\t\"testing\"\n\n\t\"github.com/toulminhq/toulmin/go/pkg/toulmin\"\n)\n\n" +
+		"stub.go": "package demo\n\nimport \"github.com/tangine/tangine/go/pkg/tangine\"\n\n" +
+			"func explode(ctx tangine.Context, backing tangine.Backing) (float64, any) { panic(\"boom\") }\n",
+		"demo_test.go": "package demo\n\nimport (\n\t\"strings\"\n\t\"testing\"\n\n\t\"github.com/tangine/tangine/go/pkg/tangine\"\n)\n\n" +
 			"func TestPropagates(t *testing.T) {\n" +
-			"\t_, _, err := canReviewGraph.Evaluate(toulmin.NewContext())\n" +
+			"\t_, _, err := canReviewGraph.Evaluate(tangine.NewContext())\n" +
 			"\tif err == nil || !strings.Contains(err.Error(), \"boom\") {\n" +
 			"\t\tt.Fatalf(\"err = %v, want the inner failure\", err)\n\t}\n}\n",
 	}

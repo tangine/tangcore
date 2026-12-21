@@ -1,4 +1,4 @@
-//ff:func feature=tango type=parser control=iteration dimension=1
+//ff:func feature=tangdown type=parser control=iteration dimension=1
 //ff:what TestIsNumberMarkerLike — digits followed by "." or ")" are number markers; other shapes are not
 package parser
 

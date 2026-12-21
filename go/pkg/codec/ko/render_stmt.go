@@ -1,13 +1,13 @@
-//ff:func feature=tango type=parser control=selection
+//ff:func feature=tangdown type=parser control=selection
 //ff:what RenderStmt — regenerate one AST element as its Korean canonical statement text (doc.Codec)
 package ko
 
 import (
-	"github.com/geul-org/gogeul/pkg/toulmin"
+	tangine "github.com/geul-org/gogeul/pkg/toulmin"
 	"strconv"
 
-	"github.com/toulminhq/tangocore/go/pkg/ast"
-	"github.com/toulminhq/tangocore/go/pkg/tangeul/doc"
+	"github.com/tangine/tangcore/go/pkg/ast"
+	"github.com/tangine/tangcore/go/pkg/tangeul/doc"
 )
 
 // Compile-time assertion that KoCodec fully satisfies the doc.Codec contract
@@ -28,7 +28,7 @@ func (KoCodec) RenderStmt(d *doc.Doc, ref doc.StmtRef) (string, error) {
 	if err != nil {
 		return "", err
 	}
-	if ref.Sec == toulmin.SectionSubject {
+	if ref.Sec == tangine.SectionSubject {
 		return renderSubjectKo(doc.Subject{Package: d.AST.Package, Name: d.AST.Subject}), nil
 	}
 	switch v := el.(type) {

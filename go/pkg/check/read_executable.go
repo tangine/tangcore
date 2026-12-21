@@ -3,12 +3,12 @@
 package check
 
 import (
-	"github.com/toulminhq/toulmin/go/pkg/toulmin"
+	"github.com/tangine/tangine/go/pkg/tangine"
 )
 
-func ReadExecutable(ctx toulmin.Context, b toulmin.Backing) error {
+func ReadExecutable(ctx tangine.Context, b tangine.Backing) error {
 	registerCodecs()
-	path, err := toulmin.Arg[string](ctx, b, "path")
+	path, err := tangine.Arg[string](ctx, b, "path")
 	if err != nil {
 		return err
 	}

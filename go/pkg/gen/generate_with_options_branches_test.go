@@ -1,4 +1,4 @@
-//ff:func feature=tango type=codegen control=sequence
+//ff:func feature=tangdown type=codegen control=sequence
 //ff:what TestGenerateWithOptionsBranches — rule, case, provides legacy run/check and internal-interval errors abort; a case pulls in the case helper
 package gen
 
@@ -6,7 +6,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/toulminhq/tangocore/go/pkg/ast"
+	"github.com/tangine/tangcore/go/pkg/ast"
 )
 
 func TestGenerateWithOptionsBranches(t *testing.T) {
@@ -39,7 +39,7 @@ func TestGenerateWithOptionsBranches(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if !strings.Contains(out, "func newGateGraph() *toulmin.Graph") {
+	if !strings.Contains(out, "func newGateGraph() *tangine.Graph") {
 		t.Fatalf("case graph builder missing:\n%s", out)
 	}
 	var helper strings.Builder

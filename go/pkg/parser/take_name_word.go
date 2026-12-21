@@ -1,4 +1,4 @@
-//ff:func feature=tango type=parser control=iteration dimension=1
+//ff:func feature=tangdown type=parser control=iteration dimension=1
 //ff:what takeNameWord — consume a leading unquoted do argument name (letters, digits, '_', '-'; not starting with a digit or '-', not ending with '-')
 package parser
 

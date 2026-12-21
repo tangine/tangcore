@@ -1,11 +1,11 @@
-//ff:func feature=tango type=engine control=sequence
+//ff:func feature=tangdown type=engine control=sequence
 //ff:what TestWrapClosures — tests wrapping compiled closures as fresh-scope rule funcs
 package eval
 
 import (
 	"testing"
 
-	"github.com/toulminhq/tangocore/go/pkg/ast"
+	"github.com/tangine/tangcore/go/pkg/ast"
 )
 
 func TestWrapClosures(t *testing.T) {

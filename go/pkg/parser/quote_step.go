@@ -1,4 +1,4 @@
-//ff:func feature=tango type=parser control=selection
+//ff:func feature=tangdown type=parser control=selection
 //ff:what quoteStep — advance the double-quoted-string state by one byte
 package parser
 

@@ -1,4 +1,4 @@
-//ff:func feature=tango type=parser control=iteration dimension=1
+//ff:func feature=tangdown type=parser control=iteration dimension=1
 //ff:what TestMatchPatKo — sequence, alternatives, optional, greedy repetition (an empty repeat stops), and captured or bare elements
 package ko
 

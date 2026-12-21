@@ -1,6 +1,6 @@
-//! Native TANGEUL code generation and `tango check custom [PATH]` for Rust: checks the Rust host functions
-//! (rule and do) under PATH against the toulmin function contract, as Go's
-//! Native TANGEUL code generation and `tango check custom` checks Go host functions. Only syn reads the
+//! Native TANGEUL code generation and `tangdown check custom [PATH]` for Rust: checks the Rust host functions
+//! (rule and do) under PATH against the tangine function contract, as Go's
+//! Native TANGEUL code generation and `tangdown check custom` checks Go host functions. Only syn reads the
 //! sources: nothing is built or run.
 
 mod check;
@@ -22,19 +22,19 @@ use std::process::ExitCode;
 use std::sync::Mutex;
 
 const USAGE: &str = "Usage:
-  tango gen PATH [-t rust] [-o OUT]
-  tango check custom [PATH]
+  tangdown gen PATH [-t rust] [-o OUT]
+  tangdown check custom [PATH]
 
-Generate a Rust module from a .tango.md file or package directory.
+Generate a Rust module from a .tangdown.md file or package directory.
 The target defaults to rust and the output defaults to stdout.
 
 Check the Rust host functions (rule and do) under PATH (\".\" when omitted)
-against the toulmin function contract: Rust syntax (syn), the
+against the tangine function contract: Rust syntax (syn), the
 pub static FUNCS: LazyLock<Registry> registration of each module folder
 (every public rule or do function registered, every entry a rule or do
 function of the folder, usage valid) and the target's own rule. The target
 is decided by the nearest Cargo.toml at or above PATH, with no flag: the
-package tangostd may not access a database (TSV-012, TSV-013); any other
+package tangstd may not access a database (TSV-012, TSV-013); any other
 code is custom and may not do I/O (TSV-011).
 
 Every diagnostic is one line on stdout, sorted by file, line, column and
@@ -80,8 +80,8 @@ fn parse_args(args: &[String]) -> Result<Command, String> {
             [p] => Ok(Command::CheckCustom(p.to_string())),
             _ => Err(format!("accepts at most 1 arg(s), received {}", rest.len())),
         },
-        ["check", other, ..] => Err(format!("unknown command \"{other}\" for \"tango check\"")),
-        [other, ..] => Err(format!("unknown command \"{other}\" for \"tango\"")),
+        ["check", other, ..] => Err(format!("unknown command \"{other}\" for \"tangdown check\"")),
+        [other, ..] => Err(format!("unknown command \"{other}\" for \"tangdown\"")),
     }
 }
 
@@ -113,7 +113,7 @@ fn run_check_custom(path: &str, out: &mut dyn Write, err: &mut dyn Write) -> i32
     0
 }
 
-/// Runs tango on args and returns the exit status.
+/// Runs tangdown on args and returns the exit status.
 fn execute(args: &[String], out: &mut dyn Write, err: &mut dyn Write) -> i32 {
     match parse_args(args) {
         Ok(Command::Help) => {
@@ -138,8 +138,8 @@ fn execute(args: &[String], out: &mut dyn Write, err: &mut dyn Write) -> i32 {
 /// The message and stack of the last panic, kept by the panic hook.
 static PANIC: Mutex<Option<String>> = Mutex::new(None);
 
-/// Runs f; a panic in it is a tango bug, reported on err as
-/// "tango: internal error" with its stack, giving 3.
+/// Runs f; a panic in it is a tangdown bug, reported on err as
+/// "tangdown: internal error" with its stack, giving 3.
 fn guard(f: impl FnOnce() -> i32, err: &mut dyn Write) -> i32 {
     panic::set_hook(Box::new(|info| {
         let msg = match info.payload().downcast_ref::<&str>() {
@@ -167,7 +167,7 @@ fn guard(f: impl FnOnce() -> i32, err: &mut dyn Write) -> i32 {
                 .unwrap_or_else(|| payload_text(&payload));
             let _ = writeln!(
                 err,
-                "tango: internal error (please report this bug): {text}"
+                "tangdown: internal error (please report this bug): {text}"
             );
             3
         }
@@ -217,7 +217,7 @@ mod tests {
             ),
             (
                 vec!["check", "md"],
-                "Error: unknown command \"md\" for \"tango check\"\n",
+                "Error: unknown command \"md\" for \"tangdown check\"\n",
             ),
             (vec!["gen"], "Error: missing input path\n"),
             (
@@ -266,7 +266,7 @@ mod tests {
         let err = String::from_utf8(err).unwrap();
         assert_eq!(code, 3);
         assert!(
-            err.starts_with("tango: internal error (please report this bug): boom\n"),
+            err.starts_with("tangdown: internal error (please report this bug): boom\n"),
             "{err}"
         );
         let mut err = Vec::new();

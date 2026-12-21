@@ -1,16 +1,16 @@
-//ff:func feature=tango type=util control=sequence
+//ff:func feature=tangdown type=util control=sequence
 //ff:what emitRuleNode — encode an in-case rule node (role, using, checking, with, qualifier, label); rule arguments are rejected
 package stream
 
 import (
 	"fmt"
 
-	"github.com/geul-org/gogeul/pkg/toulmin"
+	tangine "github.com/geul-org/gogeul/pkg/toulmin"
 
 	"github.com/geul-org/gogeul/pkg/core"
-	"github.com/toulminhq/tangocore/go/pkg/ast"
-	"github.com/toulminhq/tangocore/go/pkg/tangeul/codebook"
-	"github.com/toulminhq/tangocore/go/pkg/tangeul/doc"
+	"github.com/tangine/tangcore/go/pkg/ast"
+	"github.com/tangine/tangcore/go/pkg/tangeul/codebook"
+	"github.com/tangine/tangcore/go/pkg/tangeul/doc"
 )
 
 // emitRuleNode encodes a case rule node: its role, its crisp reporting level, an
@@ -20,7 +20,7 @@ import (
 // one: the GEUL TOULMIN NODE F_CHECK field is a REF to a case record of the same
 // document, so there is no slot for another document's case. A node carrying
 // {…} rule arguments (Args) is an error too: the stream has no slot for them.
-func emitRuleNode(e *enc, ref doc.StmtRef, n ast.Node, span toulmin.Span) ([]core.Word, error) {
+func emitRuleNode(e *enc, ref doc.StmtRef, n ast.Node, span tangine.Span) ([]core.Word, error) {
 	if len(n.Args) > 0 {
 		return nil, fmt.Errorf("tangeul/stream: node %q: rule arguments cannot be encoded: GEUL TOULMIN has no slot for rule arguments", n.Name)
 	}
@@ -33,7 +33,7 @@ func emitRuleNode(e *enc, ref doc.StmtRef, n ast.Node, span toulmin.Span) ([]cor
 	if err != nil {
 		return nil, err
 	}
-	p := toulmin.NodePacket{TID: toulmin.TID(self), Type: toulmin.NodeRule, Role: role, Level: level, Span: span}
+	p := tangine.NodePacket{TID: tangine.TID(self), Type: tangine.NodeRule, Role: role, Level: level, Span: span}
 	var pre, body []core.Word
 	if err := attachRuleAttrs(e, &pre, &body, n.Using, n.With, n.Grounds, span, &p); err != nil {
 		return nil, err
@@ -49,16 +49,16 @@ func emitRuleNode(e *enc, ref doc.StmtRef, n ast.Node, span toulmin.Span) ([]cor
 		if !ok {
 			return nil, fmt.Errorf("tangeul/stream: node %q: `checking` references undeclared case %q", n.Name, n.Checking.Name)
 		}
-		p.Flags |= toulmin.NodeFlagCheck
-		ct := toulmin.TID(dst)
+		p.Flags |= tangine.NodeFlagCheck
+		ct := tangine.TID(dst)
 		p.Check = &ct
 	}
 	if n.Qualified != nil {
-		v, err := toulmin.VFixFromFloat(*n.Qualified)
+		v, err := tangine.VFixFromFloat(*n.Qualified)
 		if err != nil {
 			return nil, err
 		}
-		p.Flags |= toulmin.NodeFlagQual
+		p.Flags |= tangine.NodeFlagQual
 		p.Qual = &v
 	}
 	appendNode(e, &body, p)

@@ -1,17 +1,17 @@
-//ff:func feature=tango type=parser control=sequence
+//ff:func feature=tangdown type=parser control=sequence
 //ff:what Encode — absorb English TANGEUL markdown into a fully tiled doc.Doc
 package en
 
 import (
 	"errors"
 
-	"github.com/toulminhq/tangocore/go/pkg/codec/scan"
-	"github.com/toulminhq/tangocore/go/pkg/parser"
-	"github.com/toulminhq/tangocore/go/pkg/tangeul/doc"
+	"github.com/tangine/tangcore/go/pkg/codec/scan"
+	"github.com/tangine/tangcore/go/pkg/parser"
+	"github.com/tangine/tangcore/go/pkg/tangeul/doc"
 )
 
 // Encode reuses parser.ParseSource for the AST, then rescans src with the shared
-// scanner to build a stream-order Block tiling: a SectionBlock per `## tango:`
+// scanner to build a stream-order Block tiling: a SectionBlock per `## tangdown:`
 // heading and a StmtBlock per statement (linked to its AST element by source line,
 // buildRefIndex), with every remaining byte captured as verbatim ProseBlocks. src
 // becomes Doc.Source in full and Doc.Locale is stamped "en". A scanner/parser drift

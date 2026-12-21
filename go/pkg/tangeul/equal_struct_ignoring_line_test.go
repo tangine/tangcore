@@ -1,4 +1,4 @@
-//ff:func feature=tango type=util control=sequence
+//ff:func feature=tangdown type=util control=sequence
 //ff:what TestEqualStructIgnoringLine — struct field loop: zero fields, Line skip, per-field mismatch and full match
 package tangeul
 
@@ -6,7 +6,7 @@ import (
 	"reflect"
 	"testing"
 
-	"github.com/toulminhq/tangocore/go/pkg/ast"
+	"github.com/tangine/tangcore/go/pkg/ast"
 )
 
 // TestEqualStructIgnoringLine drives every branch of equalStructIgnoringLine

@@ -1,4 +1,4 @@
-//ff:func feature=tango type=parser control=sequence
+//ff:func feature=tangdown type=parser control=sequence
 //ff:what TestRenderGroundsKo — names join with 그리고 and end in a 받침-selected 을/를 근거로 하는
 package ko
 

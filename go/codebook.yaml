@@ -1,8 +1,8 @@
 required:
   feature:
-    tango: "TANGEUL markdown policy language: parser, codecs, validator, evaluator, codegen, effects, .geul stream"
+    tangdown: "TANGEUL markdown policy language: parser, codecs, validator, evaluator, codegen, effects, .geul stream"
     cli: "cobra command entrypoint"
-    custom: "Go host functions (rule, do) against the function contract: tango check custom (pkg/custom, moved from yongol)"
+    custom: "Go host functions (rule, do) against the function contract: tangdown check custom (pkg/custom, moved from yongol)"
   type:
     command: "cobra command entrypoint"
     model: "domain struct (AST nodes, documents, stream records)"

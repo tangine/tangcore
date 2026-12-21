@@ -1,4 +1,4 @@
-//ff:func feature=tango type=parser control=sequence
+//ff:func feature=tangdown type=parser control=sequence
 //ff:what TestIndexCaseRefs — case slots index by line; a supersede keeps an occupied line unless it heads a chain
 package en
 
@@ -6,9 +6,9 @@ import (
 	"reflect"
 	"testing"
 
-	"github.com/geul-org/gogeul/pkg/toulmin"
-	"github.com/toulminhq/tangocore/go/pkg/ast"
-	"github.com/toulminhq/tangocore/go/pkg/tangeul/doc"
+	tangine "github.com/geul-org/gogeul/pkg/toulmin"
+	"github.com/tangine/tangcore/go/pkg/ast"
+	"github.com/tangine/tangcore/go/pkg/tangeul/doc"
 )
 
 func TestIndexCaseRefs(t *testing.T) {
@@ -24,11 +24,11 @@ func TestIndexCaseRefs(t *testing.T) {
 			{Superseder: "A", Superseded: "B", Line: 13, Chain: []string{"A", "B", "C"}},
 		},
 	}
-	idx := map[int]doc.StmtRef{99: {Sec: toulmin.SectionSee}}
+	idx := map[int]doc.StmtRef{99: {Sec: tangine.SectionSee}}
 	indexCaseRefs(idx, 2, c)
-	ref := func(path ...int) doc.StmtRef { return doc.StmtRef{Sec: toulmin.SectionCases, Path: path} }
+	ref := func(path ...int) doc.StmtRef { return doc.StmtRef{Sec: tangine.SectionCases, Path: path} }
 	want := map[int]doc.StmtRef{
-		99: {Sec: toulmin.SectionSee},
+		99: {Sec: tangine.SectionSee},
 		10: ref(2),
 		11: ref(2, 0, 0),
 		12: ref(2, 1, 0),

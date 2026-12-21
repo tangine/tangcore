@@ -1,11 +1,11 @@
-//ff:func feature=tango type=util control=sequence
+//ff:func feature=tangdown type=util control=sequence
 //ff:what TestTermSpecRef — no sameAs edge yields nil, a resolvable one yields the Ref, an unregistered Func TID errors
 package stream
 
 import (
 	"testing"
 
-	"github.com/geul-org/gogeul/pkg/toulmin"
+	tangine "github.com/geul-org/gogeul/pkg/toulmin"
 )
 
 // TestTermSpecRef covers termSpecRef's three outcomes: no sameAs edge in rel
@@ -15,7 +15,7 @@ import (
 func TestTermSpecRef(t *testing.T) {
 	t.Run("no sameAs edge", func(t *testing.T) {
 		d := newDec(testWire)
-		rel := []toulmin.EdgePacket{{Prop: toulmin.PropMeans, DstTID: 5}}
+		rel := []tangine.EdgePacket{{Prop: tangine.PropMeans, DstTID: 5}}
 		ref, err := termSpecRef(d, rel)
 		if err != nil {
 			t.Fatalf("termSpecRef: %v", err)
@@ -29,7 +29,7 @@ func TestTermSpecRef(t *testing.T) {
 		d := newDec(testWire)
 		d.funcRef[9] = funcInfo{alias: 2, name: "Temperature"}
 		d.nodeName[2] = "sensor"
-		rel := []toulmin.EdgePacket{{Prop: toulmin.PropSameAs, DstTID: 9}}
+		rel := []tangine.EdgePacket{{Prop: tangine.PropSameAs, DstTID: 9}}
 		ref, err := termSpecRef(d, rel)
 		if err != nil {
 			t.Fatalf("termSpecRef: %v", err)
@@ -44,7 +44,7 @@ func TestTermSpecRef(t *testing.T) {
 
 	t.Run("sameAs edge to unregistered Func node errors", func(t *testing.T) {
 		d := newDec(testWire)
-		rel := []toulmin.EdgePacket{{Prop: toulmin.PropSameAs, DstTID: 42}}
+		rel := []tangine.EdgePacket{{Prop: tangine.PropSameAs, DstTID: 42}}
 		ref, err := termSpecRef(d, rel)
 		if err == nil {
 			t.Fatalf("expected error, got nil")

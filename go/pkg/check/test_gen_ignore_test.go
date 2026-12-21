@@ -1,5 +1,5 @@
 //ff:func feature=check type=test control=sequence
-//ff:what TestGenIgnore — tango gen <dir> generates no package .tgignore leaves out, and refuses when a kept package sees one
+//ff:what TestGenIgnore — tangdown gen <dir> generates no package .tgignore leaves out, and refuses when a kept package sees one
 package check
 
 import (
@@ -17,7 +17,7 @@ import (
 func TestGenIgnore(t *testing.T) {
 	genGoEnv(t)
 	root := writeGenTree(t, true)
-	writeCheckFile(t, filepath.Join(root, "drafts", "d.md"), "# 초안\n\n## tango:주제\n- 이 문서는 `drafts` 의 `d` 이다\n\n## tango:사안\n- `x` 의 경우에\n  1. `a` 는 일반 규칙이다\n  2. `a` 는 일반 규칙이다\n")
+	writeCheckFile(t, filepath.Join(root, "drafts", "d.md"), "# 초안\n\n## tangdown:주제\n- 이 문서는 `drafts` 의 `d` 이다\n\n## tangdown:사안\n- `x` 의 경우에\n  1. `a` 는 일반 규칙이다\n  2. `a` 는 일반 규칙이다\n")
 	writeCheckFile(t, filepath.Join(root, ".tgignore"), "drafts\n")
 	out := t.TempDir()
 	var stdout, stderr bytes.Buffer

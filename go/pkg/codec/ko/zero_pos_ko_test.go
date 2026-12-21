@@ -1,4 +1,4 @@
-//ff:func feature=tango type=parser control=sequence
+//ff:func feature=tangdown type=parser control=sequence
 //ff:what zeroPosKo — test helper: zeroes the column and span fields of an AST value in place (Line is kept)
 package ko
 

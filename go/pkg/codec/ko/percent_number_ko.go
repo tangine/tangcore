@@ -1,4 +1,4 @@
-//ff:func feature=tango type=parser control=selection
+//ff:func feature=tangdown type=parser control=selection
 //ff:what percentNumberKo — report whether the token after 확신 is a number that is no unsigned integer percent
 package ko
 

@@ -1,4 +1,4 @@
-//ff:func feature=tango type=util control=sequence
+//ff:func feature=tangdown type=util control=sequence
 //ff:what ignoredDir — whether a directory met in the walk of root is ignored (root itself never is)
 package tgignore
 

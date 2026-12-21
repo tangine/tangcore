@@ -1,13 +1,13 @@
-//ff:func feature=tango type=util control=iteration dimension=1
+//ff:func feature=tangdown type=util control=iteration dimension=1
 //ff:what TestApplyCheckFixups — a zero-fixup pass is a no-op; a non-empty pass fills each Checking field by name
 package stream
 
 import (
 	"testing"
 
-	"github.com/geul-org/gogeul/pkg/toulmin"
+	tangine "github.com/geul-org/gogeul/pkg/toulmin"
 
-	"github.com/toulminhq/tangocore/go/pkg/ast"
+	"github.com/tangine/tangcore/go/pkg/ast"
 )
 
 // TestApplyCheckFixups exercises applyCheckFixups' loop with both its
@@ -42,7 +42,7 @@ func TestApplyCheckFixups(t *testing.T) {
 				Name:  "c0",
 				Nodes: []ast.Node{{Name: "n0"}, {Name: "n1"}},
 			}}},
-			nodeName:    map[toulmin.TID]string{4: "can check", 9: "can deposit"},
+			nodeName:    map[tangine.TID]string{4: "can check", 9: "can deposit"},
 			checkFixups: c.checkFixups,
 		}
 

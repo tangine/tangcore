@@ -1,11 +1,11 @@
-//ff:func feature=tango type=util control=iteration dimension=1
+//ff:func feature=tangdown type=util control=iteration dimension=1
 //ff:what TestSpanOfRaw — spanOfRaw returns NODE/LINK spans and rejects malformed and span-less records
 package stream
 
 import (
 	"testing"
 
-	"github.com/geul-org/gogeul/pkg/toulmin"
+	tangine "github.com/geul-org/gogeul/pkg/toulmin"
 
 	"github.com/geul-org/gogeul/pkg/core"
 )
@@ -38,8 +38,8 @@ func TestSpanOfRaw(t *testing.T) {
 		}
 	}
 	bad := []rawPacket{
-		{Class: classNode, Rec: core.Record{Kind: core.KindEdge, Codec: toulmin.CodecCaseDeclare}},
-		{Class: classLink, Rec: core.Record{Kind: core.KindEdge, Codec: toulmin.CodecAttacks}},
+		{Class: classNode, Rec: core.Record{Kind: core.KindEdge, Codec: tangine.CodecCaseDeclare}},
+		{Class: classLink, Rec: core.Record{Kind: core.KindEdge, Codec: tangine.CodecAttacks}},
 		{Class: classPayload},
 	}
 	for i, rp := range bad {

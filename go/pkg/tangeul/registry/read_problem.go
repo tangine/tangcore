@@ -1,4 +1,4 @@
-//ff:func feature=tango type=rule control=sequence
+//ff:func feature=tangdown type=rule control=sequence
 //ff:what readProblem — why a context key read at a body step may find nothing there (TGV-041), or "" when it is there
 package registry
 

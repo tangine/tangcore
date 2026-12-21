@@ -1,4 +1,4 @@
-//ff:func feature=tango type=codegen control=iteration dimension=1
+//ff:func feature=tangdown type=codegen control=iteration dimension=1
 //ff:what TestHelperImports — each helper flag gates exactly the imports its helper code uses
 package gen
 
@@ -8,13 +8,13 @@ import (
 )
 
 func TestHelperImports(t *testing.T) {
-	const tm = "github.com/toulminhq/toulmin/go/pkg/toulmin"
+	const tm = "github.com/tangine/tangine/go/pkg/tangine"
 	cases := []struct {
 		f    genFlags
 		want []string
 	}{
 		{genFlags{}, nil},
-		{genFlags{NeedsTango: true, NeedsTime: true}, nil},
+		{genFlags{NeedsTangdown: true, NeedsTime: true}, nil},
 		{genFlags{NeedsCaseHelper: true}, []string{tm}},
 	}
 	for _, c := range cases {

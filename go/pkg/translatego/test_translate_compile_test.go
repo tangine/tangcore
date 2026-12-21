@@ -1,5 +1,5 @@
-//ff:func feature=tango type=codegen control=iteration dimension=1
-//ff:what TestTranslateCompile — a mixed English/Korean package using its sibling's cases and another TANGO package's case translates to Go that builds and runs
+//ff:func feature=tangdown type=codegen control=iteration dimension=1
+//ff:what TestTranslateCompile — a mixed English/Korean package using its sibling's cases and another TANGDOWN package's case translates to Go that builds and runs
 package translatego
 
 import (
@@ -8,7 +8,7 @@ import (
 	"path/filepath"
 	"testing"
 
-	"github.com/toulminhq/tangocore/go/internal/demomod"
+	"github.com/tangine/tangcore/go/internal/demomod"
 )
 
 // TestTranslateCompile lays out the shopTree packages in a throwaway module
@@ -42,26 +42,26 @@ func TestTranslateCompile(t *testing.T) {
 	writeTree(t, root, map[string]string{
 		"shop/host.go": `package shop
 
-import "github.com/toulminhq/toulmin/go/pkg/toulmin"
+import "github.com/tangine/tangine/go/pkg/tangine"
 
 var calls []string
 
-func reserve(ctx toulmin.Context, backing toulmin.Backing) error {
+func reserve(ctx tangine.Context, backing tangine.Backing) error {
 	calls = append(calls, "reserve")
 	return nil
 }
 
-func charge(ctx toulmin.Context, backing toulmin.Backing) error {
+func charge(ctx tangine.Context, backing tangine.Backing) error {
 	calls = append(calls, "charge")
 	return nil
 }
 
-func audit(ctx toulmin.Context, backing toulmin.Backing) error {
+func audit(ctx tangine.Context, backing tangine.Backing) error {
 	calls = append(calls, "audit")
 	return nil
 }
 
-func refund(ctx toulmin.Context, backing toulmin.Backing) error {
+func refund(ctx tangine.Context, backing tangine.Backing) error {
 	calls = append(calls, "refund")
 	return nil
 }
@@ -72,7 +72,7 @@ import (
 	"reflect"
 	"testing"
 
-	"github.com/toulminhq/toulmin/go/pkg/toulmin"
+	"github.com/tangine/tangine/go/pkg/tangine"
 )
 
 func TestShop(t *testing.T) {
@@ -86,7 +86,7 @@ func TestShop(t *testing.T) {
 		{0, 500, nil},
 	} {
 		calls = nil
-		ctx := toulmin.NewContext()
+		ctx := tangine.NewContext()
 		ctx.Set("balance", tt.balance)
 		ctx.Set("amount", tt.amount)
 		if err := PlaceOrder(ctx, nil); err != nil {

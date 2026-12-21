@@ -1,4 +1,4 @@
-//ff:func feature=tango type=util control=iteration dimension=1
+//ff:func feature=tangdown type=util control=iteration dimension=1
 //ff:what moduleReplace — the checkout's replace directive for a module, re-rooted for a throwaway module
 package demomod
 

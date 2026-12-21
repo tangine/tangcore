@@ -1,17 +1,17 @@
-//ff:func feature=tango type=engine control=iteration dimension=1
+//ff:func feature=tangdown type=engine control=iteration dimension=1
 //ff:what Lists — eagerly materialize every string-list and file-backed Definition exactly once
 
 // Package materialize resolves syntax-directed Definition values before evaluation or generation.
 package materialize
 
 import (
-	"github.com/toulminhq/toulmin/go/pkg/toulmin"
-	"github.com/toulminhq/tangocore/go/pkg/ast"
+	"github.com/tangine/tangine/go/pkg/tangine"
+	"github.com/tangine/tangcore/go/pkg/ast"
 )
 
 // Lists eagerly materializes every syntax-directed list Definition exactly once.
-func Lists(doc *ast.Document, registry DefinitionLoaderRegistry) (map[string]toulmin.StringListSpec, error) {
-	out := make(map[string]toulmin.StringListSpec)
+func Lists(doc *ast.Document, registry DefinitionLoaderRegistry) (map[string]tangine.StringListSpec, error) {
+	out := make(map[string]tangine.StringListSpec)
 	for _, def := range doc.Defs {
 		spec, ok, err := materializeDefinition(doc, def, registry)
 		if err != nil {

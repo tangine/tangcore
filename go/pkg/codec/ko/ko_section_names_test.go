@@ -1,4 +1,4 @@
-//ff:func feature=tango type=parser control=sequence
+//ff:func feature=tangdown type=parser control=sequence
 //ff:what TestKoSectionNames — all seven Korean headings map to canonical English names; unknown reports false
 package ko
 

@@ -1,8 +1,8 @@
-//ff:func feature=tango type=parser control=sequence
+//ff:func feature=tangdown type=parser control=sequence
 //ff:what checkOrderedSibling — verify one sibling's ordered-list number matches the running counter
 package parser
 
-import "github.com/toulminhq/tangocore/go/pkg/diag"
+import "github.com/tangine/tangcore/go/pkg/diag"
 
 // checkOrderedSibling checks a single sibling item's ordered-list number (if
 // any) against the running expect counter, returning the counter to use for

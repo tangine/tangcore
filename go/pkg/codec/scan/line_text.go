@@ -1,4 +1,4 @@
-//ff:func feature=tango type=parser control=sequence
+//ff:func feature=tangdown type=parser control=sequence
 //ff:what lineText — the newline-excluded text of one source line, without a leading BOM on line 1
 package scan
 

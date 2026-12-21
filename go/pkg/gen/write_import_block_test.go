@@ -1,4 +1,4 @@
-//ff:func feature=tango type=codegen control=sequence
+//ff:func feature=tangdown type=codegen control=sequence
 //ff:what TestWriteImportBlock — tests writeImportBlock for aliased and unaliased import branches
 package gen
 
@@ -22,15 +22,15 @@ func TestWriteImportBlock(t *testing.T) {
 		var w strings.Builder
 		specs := []importSpec{
 			{Path: "fmt"},
-			{Alias: "toulmin", Path: "github.com/toulminhq/toulmin/go/pkg/toulmin"},
+			{Alias: "tangine", Path: "github.com/tangine/tangine/go/pkg/tangine"},
 		}
 		writeImportBlock(&w, specs)
 		got := w.String()
 		if !strings.Contains(got, "\t\"fmt\"\n") {
 			t.Errorf("expected unaliased fmt import, got %q", got)
 		}
-		if !strings.Contains(got, "\ttoulmin \"github.com/toulminhq/toulmin/go/pkg/toulmin\"\n") {
-			t.Errorf("expected aliased toulmin import, got %q", got)
+		if !strings.Contains(got, "\ttangine \"github.com/tangine/tangine/go/pkg/tangine\"\n") {
+			t.Errorf("expected aliased tangine import, got %q", got)
 		}
 		if !strings.HasPrefix(got, "import (\n") || !strings.HasSuffix(got, ")\n") {
 			t.Errorf("expected import block wrapper, got %q", got)

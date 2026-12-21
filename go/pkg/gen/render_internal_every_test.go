@@ -1,4 +1,4 @@
-//ff:func feature=tango type=codegen control=sequence
+//ff:func feature=tangdown type=codegen control=sequence
 //ff:what TestRenderInternalEvery — tests renderInternalEvery for valid/unsupported interval, with/without until, and the per-tick do func
 package gen
 
@@ -6,7 +6,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/toulminhq/tangocore/go/pkg/ast"
+	"github.com/tangine/tangcore/go/pkg/ast"
 )
 
 func TestRenderInternalEvery(t *testing.T) {
@@ -20,10 +20,10 @@ func TestRenderInternalEvery(t *testing.T) {
 		}
 		out := w.String()
 		for _, want := range []string{
-			"func tickNewsCaseA0(ctx toulmin.Context) {\n",
-			"\ttick := func(ctx toulmin.Context, backing toulmin.Backing) error {\n",
-			"caseAVerdict, _, err := tangoCaseVerdict(caseAGraph, ctx)",
-			`tango.OnceDone(ctx, "once:news.tickNewsCaseA0#0")`,
+			"func tickNewsCaseA0(ctx tangine.Context) {\n",
+			"\ttick := func(ctx tangine.Context, backing tangine.Backing) error {\n",
+			"caseAVerdict, _, err := tangdownCaseVerdict(caseAGraph, ctx)",
+			`tangdown.OnceDone(ctx, "once:news.tickNewsCaseA0#0")`,
 			"mailer.Send(ctx, nil)",
 			`interval: "30s"`,
 			"\t\t_ = tick(ctx, nil) // a do error ends this tick only\n",
@@ -56,7 +56,7 @@ func TestRenderInternalEvery(t *testing.T) {
 			t.Fatal(err)
 		}
 		out := w.String()
-		if !strings.Contains(out, "if v, _, err := tangoCaseVerdict(doneCaseGraph, ctx); err == nil && v > 0 {\n\t\t\treturn\n") {
+		if !strings.Contains(out, "if v, _, err := tangdownCaseVerdict(doneCaseGraph, ctx); err == nil && v > 0 {\n\t\t\treturn\n") {
 			t.Errorf("expected until guard: %q", out)
 		}
 	})

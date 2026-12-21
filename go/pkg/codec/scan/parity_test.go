@@ -1,4 +1,4 @@
-//ff:func feature=tango type=parser control=iteration dimension=1
+//ff:func feature=tangdown type=parser control=iteration dimension=1
 //ff:what TestScanItemsParity — tests scanner item counts match the parser corpus statement counts
 package scan
 

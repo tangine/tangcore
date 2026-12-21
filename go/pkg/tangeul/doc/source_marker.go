@@ -1,4 +1,4 @@
-//ff:func feature=tango type=util control=iteration dimension=1
+//ff:func feature=tangdown type=util control=iteration dimension=1
 //ff:what sourceMarker — the authored list marker of a body item ("N. " when numbered, else "- ")
 package doc
 

@@ -1,4 +1,4 @@
-//ff:func feature=tango type=parser control=iteration dimension=1
+//ff:func feature=tangdown type=parser control=iteration dimension=1
 //ff:what TestScanLines — tests ScanLines for CRLF/LF mix, no-newline EOF, empty input, and tiling
 package scan
 

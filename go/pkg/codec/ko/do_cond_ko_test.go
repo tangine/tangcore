@@ -1,11 +1,11 @@
-//ff:func feature=tango type=parser control=iteration dimension=1
+//ff:func feature=tangdown type=parser control=iteration dimension=1
 //ff:what TestDoCondKo — doCondKo renders "" for an unconditional do (a gate/unless without a name is an error), the name with a 받침-selected 면/이면, 이/가 아니면 for unless (a gate with unless is an error), or the 확신 gate (propagating its error)
 package ko
 
 import (
 	"testing"
 
-	"github.com/toulminhq/tangocore/go/pkg/ast"
+	"github.com/tangine/tangcore/go/pkg/ast"
 )
 
 // TestDoCondKo checks the doCondKo branches: an empty Node renders "" and

@@ -1,4 +1,4 @@
-//ff:func feature=tango type=parser control=sequence
+//ff:func feature=tangdown type=parser control=sequence
 //ff:what TestRejectChildren — no error without children; an error at the first child's line otherwise
 package parser
 

@@ -1,4 +1,4 @@
-//ff:func feature=tango type=util control=sequence
+//ff:func feature=tangdown type=util control=sequence
 //ff:what LookupCodec — return the registered Codec for a locale, if any
 package doc
 

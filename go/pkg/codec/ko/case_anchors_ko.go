@@ -1,4 +1,4 @@
-//ff:func feature=tango type=parser control=iteration dimension=1
+//ff:func feature=tangdown type=parser control=iteration dimension=1
 //ff:what caseAnchorsKo — parse 사안 cases (head + body) and anchor them
 package ko
 
@@ -6,11 +6,11 @@ import (
 	"errors"
 	"strings"
 
-	"github.com/geul-org/gogeul/pkg/toulmin"
+	tangine "github.com/geul-org/gogeul/pkg/toulmin"
 
-	"github.com/toulminhq/tangocore/go/pkg/ast"
-	"github.com/toulminhq/tangocore/go/pkg/codec/scan"
-	"github.com/toulminhq/tangocore/go/pkg/tangeul/doc"
+	"github.com/tangine/tangcore/go/pkg/ast"
+	"github.com/tangine/tangcore/go/pkg/codec/scan"
+	"github.com/tangine/tangcore/go/pkg/tangeul/doc"
 )
 
 // caseAnchorsKo parses each non-struck 사안 item into an ast.Case: the head anchors
@@ -38,7 +38,7 @@ func caseAnchorsKo(a *ast.Document, items []scan.Item, path string) ([]doc.Block
 			errs = append(errs, noChildrenKo(it, path))
 			i := len(a.AbstractCases)
 			a.AbstractCases = append(a.AbstractCases, c)
-			anchors = append(anchors, doc.Block{Kind: doc.StmtBlock, Span: it.Span.Doc(), Ref: doc.StmtRef{Sec: toulmin.SectionCases, Path: []int{i, 0}}})
+			anchors = append(anchors, doc.Block{Kind: doc.StmtBlock, Span: it.Span.Doc(), Ref: doc.StmtRef{Sec: tangine.SectionCases, Path: []int{i, 0}}})
 			continue
 		}
 
@@ -49,7 +49,7 @@ func caseAnchorsKo(a *ast.Document, items []scan.Item, path string) ([]doc.Block
 			errs = append(errs, err)
 			continue
 		}
-		anchors = append(anchors, doc.Block{Kind: doc.StmtBlock, Span: it.Span.Doc(), Ref: doc.StmtRef{Sec: toulmin.SectionCases, Path: []int{ci}}})
+		anchors = append(anchors, doc.Block{Kind: doc.StmtBlock, Span: it.Span.Doc(), Ref: doc.StmtRef{Sec: tangine.SectionCases, Path: []int{ci}}})
 		anchors = append(anchors, body...)
 		a.Cases = append(a.Cases, c)
 	}

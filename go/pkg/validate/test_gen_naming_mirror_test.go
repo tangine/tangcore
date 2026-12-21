@@ -1,4 +1,4 @@
-//ff:func feature=tango type=validator control=iteration dimension=2
+//ff:func feature=tangdown type=validator control=iteration dimension=2
 //ff:what TestGenNamingMirror — validate's mirrored naming functions agree with gen's exported originals
 package validate
 
@@ -7,8 +7,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/toulminhq/tangocore/go/pkg/ast"
-	"github.com/toulminhq/tangocore/go/pkg/gen"
+	"github.com/tangine/tangcore/go/pkg/ast"
+	"github.com/tangine/tangcore/go/pkg/gen"
 )
 
 // TestGenNamingMirror pins the naming functions validate mirrors (see

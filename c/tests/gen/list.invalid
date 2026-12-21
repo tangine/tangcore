@@ -1,11 +1,11 @@
-## tango:Subject
+## tangdown:Subject
 - this document is `List` of `demo`
-## tango:See
-- see `expression` from `tangostd/expression`
-## tango:Definitions
+## tangdown:See
+- see `expression` from `tangstd/expression`
+## tangdown:Definitions
 - `list` means ["red",123,"red"]
-## tango:Rules
+## tangdown:Rules
 - `ok` uses `expression`.`IsIn` with `list` and {value: "red"}
-## tango:Cases
+## tangdown:Cases
 - in case of `valid`
   1. `ok` is a general rule

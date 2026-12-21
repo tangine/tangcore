@@ -1,8 +1,8 @@
-//ff:func feature=tango type=validator control=iteration dimension=1 pattern=error-collection
+//ff:func feature=tangdown type=validator control=iteration dimension=1 pattern=error-collection
 //ff:what reportIdentCollisions — reports every entry whose Go identifier is already taken in the same scope
 package validate
 
-import "github.com/toulminhq/tangocore/go/pkg/diag"
+import "github.com/tangine/tangcore/go/pkg/diag"
 
 // reportIdentCollisions walks entries in order (reserved identifiers first)
 // and reports each entry whose Ident an earlier entry with a different owner

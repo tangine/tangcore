@@ -1,4 +1,4 @@
-//ff:func feature=tango type=codegen control=sequence
+//ff:func feature=tangdown type=codegen control=sequence
 //ff:what romanizeRune — maps one rune toward ASCII: Hangul syllable to RR, everything else passes through
 package gen
 

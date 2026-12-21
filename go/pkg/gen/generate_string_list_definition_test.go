@@ -1,4 +1,4 @@
-//ff:func feature=tango type=codegen control=sequence
+//ff:func feature=tangdown type=codegen control=sequence
 //ff:what TestGenerateStringListDefinition — an inline string-list definition is emitted as NewStringListSpec
 package gen
 
@@ -6,7 +6,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/toulminhq/tangocore/go/pkg/ast"
+	"github.com/tangine/tangcore/go/pkg/ast"
 )
 
 func TestGenerateStringListDefinition(t *testing.T) {
@@ -15,7 +15,7 @@ func TestGenerateStringListDefinition(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if !strings.Contains(got, `toulmin.NewStringListSpec("domains", []string{"a,b", "c"})`) {
+	if !strings.Contains(got, `tangine.NewStringListSpec("domains", []string{"a,b", "c"})`) {
 		t.Fatalf("generated list missing:\n%s", got)
 	}
 }

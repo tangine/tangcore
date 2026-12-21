@@ -1,11 +1,11 @@
-//ff:func feature=tango type=util control=iteration dimension=1
+//ff:func feature=tangdown type=util control=iteration dimension=1
 //ff:what ReadDoc — parse one GEUL DOC into a Doc: HEAD settings, SOURCE, then statement records
 package stream
 
 import (
 	"github.com/geul-org/gogeul/pkg/core"
-	"github.com/geul-org/gogeul/pkg/toulmin"
-	"github.com/toulminhq/tangocore/go/pkg/tangeul/doc"
+	tangine "github.com/geul-org/gogeul/pkg/toulmin"
+	"github.com/tangine/tangcore/go/pkg/tangeul/doc"
 )
 
 // ReadDoc parses b, which must be exactly one GEUL t002 document, into a Doc —
@@ -35,7 +35,7 @@ func ReadDoc(b []byte) (*doc.Doc, error) {
 	if err != nil {
 		return nil, err
 	}
-	d := newDec(toulmin.Wire{Span: spanWidth})
+	d := newDec(tangine.Wire{Span: spanWidth})
 	if err := claimID(d, src.TID); err != nil {
 		return nil, err
 	}

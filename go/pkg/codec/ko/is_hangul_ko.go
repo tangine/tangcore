@@ -1,4 +1,4 @@
-//ff:func feature=tango type=parser control=sequence
+//ff:func feature=tangdown type=parser control=sequence
 //ff:what isHangulKo — report whether a rune is a Hangul syllable or jamo
 package ko
 

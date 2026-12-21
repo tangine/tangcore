@@ -1,11 +1,11 @@
-//ff:func feature=tango type=util control=sequence
+//ff:func feature=tangdown type=util control=sequence
 //ff:what TestHandleControlCaseBegin — CASE-BEGIN of an already-declared case reopens it
 package stream
 
 import (
 	"testing"
 
-	"github.com/geul-org/gogeul/pkg/toulmin"
+	tangine "github.com/geul-org/gogeul/pkg/toulmin"
 )
 
 // TestHandleControlCaseBegin: a CASE-BEGIN naming a case node already read
@@ -14,7 +14,7 @@ func TestHandleControlCaseBegin(t *testing.T) {
 	d := newDec(testWire)
 	d.caseByTID[9] = 2
 	pending := -1
-	rp := hcControlRaw(t, toulmin.ControlPacket{Code: toulmin.ControlCaseBegin, Arg: 9})
+	rp := hcControlRaw(t, tangine.ControlPacket{Code: tangine.ControlCaseBegin, Arg: 9})
 	if err := handleControl(d, &pending, rp); err != nil {
 		t.Fatalf("handleControl: %v", err)
 	}

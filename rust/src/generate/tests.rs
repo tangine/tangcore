@@ -4,15 +4,15 @@ fn build(src: &str) -> Res<String> {
     compile(vec![syntax::parse(src)?])
 }
 
-const SUBJECT: &str = "## tango:Subject\n- this document is `Sample` of `p`\n";
-const KO: &str = r#"## tango:주제
+const SUBJECT: &str = "## tangdown:Subject\n- this document is `Sample` of `p`\n";
+const KO: &str = r#"## tangdown:주제
 - 이 문서는 `sample` 의 `검사` 이다
-## tango:참조
-- `식` 은 `tangostd/expression` 에서 참조한다
-## tango:규칙
+## tangdown:참조
+- `식` 은 `tangstd/expression` 에서 참조한다
+## tangdown:규칙
 - `양수` 는 {value: 맥락["x"], target: 0} 을 기준으로 하는 `식`.`IsGreaterThan` 쓰는 규칙이다
 - `금지` 는 {value: 맥락["x"], target: 9} 을 기준으로 하는 `식`.`Equals` 쓰는 규칙이다
-## tango:사안
+## tangdown:사안
 - `정상` 의 경우에
   1. `양수` 는 일반 규칙이다
 - `위험` 의 경우에
@@ -21,7 +21,7 @@ const KO: &str = r#"## tango:주제
   1. `통과` 는 맥락["xs"] 의 모든 `x` 이 `정상` 판정 쓰는 일반 규칙이다
   2. `금지여부` 는 맥락["xs"] 의 `x` 중 하나라도 `위험` 판정 쓰는 예외 규칙이다
   3. `금지여부` 면 `통과` 무효다
-## tango:업무
+## tangdown:업무
 - `검증` 을 한다면
   1. `xs` 는 필수다
   2. 맥락["xs"] 의 각 `x` 에 대하여
@@ -36,7 +36,7 @@ fn nested_each_and_quantifiers() {
     assert!(generated.contains(".all(\"xs\",\"x\")?"));
     assert!(generated.contains(".any(\"xs\",\"x\")?"));
     assert_eq!(generated.matches("each(ctx,").count(), 2);
-    assert!(generated.contains("tangostd::expression::FUNCS"));
+    assert!(generated.contains("tangstd::expression::FUNCS"));
     let collision = KO.replace("금지여부", "금지");
     assert!(build(&collision).unwrap_err().contains("conflicts"));
 }
@@ -44,11 +44,11 @@ fn nested_each_and_quantifiers() {
 #[test]
 fn rules_composition_and_ordered_effects() {
     let graph=build(&format!(r#"{SUBJECT}
-## tango:See
-- see `e` from `tangostd/expression`
-## tango:Rules
+## tangdown:See
+- see `e` from `tangstd/expression`
+## tangdown:Rules
 - `yes` uses `e`.`IsTrue` with {{value: ctx["user"]["ok"]}}
-## tango:Cases
+## tangdown:Cases
 - in case of `good`
   1. `yes` is a general rule qualified 0.8
   2. `no` is a counter rule
@@ -57,7 +57,7 @@ fn rules_composition_and_ordered_effects() {
   1. `pass` is a general rule checking `good` for all `x` in ctx["xs"]
   2. `warning` is an except rule checking `good` for any `y` in ctx["ys"]
   3. don't `pass` when `warning`
-## tango:Provides
+## tangdown:Provides
 - provides `run`
   1. `xs` is required
   2. do `record` once with {{a: [{{b: ctx["x"]}}, 2]}} into {{v: ctx["out"]}} when `gate` if at least 75% certain
@@ -66,13 +66,13 @@ fn rules_composition_and_ordered_effects() {
     assert!(graph.contains("once:Sample.run#0"));
     assert!(graph.contains("verdict0 >= 0.5"));
     assert_eq!(graph.matches("evaluate(\"gate\",ctx,hosts)").count(), 1);
-    assert!(graph.contains("toulmin::OutSpec"));
+    assert!(graph.contains("tangine::OutSpec"));
 }
 
 #[test]
 fn internal_ticks() {
-    for (src,period) in [(format!("{SUBJECT}## tango:Internal\n- on start\n  1. do `save`\n- every 30seconds\n  1. do `push` once"),30),
- (format!("{KO}## tango:내부\n- 시작 발생 시\n  1. `저장` 한다\n- 매 1초마다, `정상` 까지\n  1. 한 번만 `저장` 한다"),1)]{
+    for (src,period) in [(format!("{SUBJECT}## tangdown:Internal\n- on start\n  1. do `save`\n- every 30seconds\n  1. do `push` once"),30),
+ (format!("{KO}## tangdown:내부\n- 시작 발생 시\n  1. `저장` 한다\n- 매 1초마다, `정상` 까지\n  1. 한 번만 `저장` 한다"),1)]{
  let body=build(&src).unwrap();
  assert!(body.contains(&format!("from_nanos({period}000000000)")));
  assert!(body.contains("pub fn internal("));
@@ -82,16 +82,16 @@ fn internal_ticks() {
 #[test]
 fn invalid_statements_are_diagnostic() {
     for tail in [
-        "## tango:Cases\n- in case of `a`\n  1. for each `x` in ctx[\"xs\"]",
-        "## tango:Cases\n- in case of `a`\n  1. `x` is a general rule checking `a`",
-        "## tango:Cases\n- in case of `a`\n  1. `x` is a general rule checking `missing`",
-        "## tango:Internal\n- on event\n  1. for each `x` in ctx[\"xs\"]\n    1. do `save`",
-        "## tango:Internal\n- every 0s\n  1. do `save`",
-        "## tango:Provides\n- provides `a`\n  1. for each `x` in ctx[\"xs\"]",
-        "## tango:Provides\n- provides `a`\n  1. do `save` with {a: 1, a: 2}",
-        "## tango:Provides\n- provides `a`\n  2. do `save`",
-        "## tango:Provides\n- provides `a`\n  1. do `save` into {a: ctx[\"x\"], b: ctx[\"x\"]}",
-        "## tango:업무",
+        "## tangdown:Cases\n- in case of `a`\n  1. for each `x` in ctx[\"xs\"]",
+        "## tangdown:Cases\n- in case of `a`\n  1. `x` is a general rule checking `a`",
+        "## tangdown:Cases\n- in case of `a`\n  1. `x` is a general rule checking `missing`",
+        "## tangdown:Internal\n- on event\n  1. for each `x` in ctx[\"xs\"]\n    1. do `save`",
+        "## tangdown:Internal\n- every 0s\n  1. do `save`",
+        "## tangdown:Provides\n- provides `a`\n  1. for each `x` in ctx[\"xs\"]",
+        "## tangdown:Provides\n- provides `a`\n  1. do `save` with {a: 1, a: 2}",
+        "## tangdown:Provides\n- provides `a`\n  2. do `save`",
+        "## tangdown:Provides\n- provides `a`\n  1. do `save` into {a: ctx[\"x\"], b: ctx[\"x\"]}",
+        "## tangdown:업무",
     ] {
         assert!(build(&format!("{SUBJECT}{tail}")).is_err(), "{tail}")
     }
@@ -99,9 +99,9 @@ fn invalid_statements_are_diagnostic() {
 
 #[test]
 fn package_cross_document_resolution() {
-    let a=syntax::parse(&format!("{SUBJECT}## tango:Cases\n- in case of `outer`\n  1. `y` is a general rule checking `inner`")).unwrap();
+    let a=syntax::parse(&format!("{SUBJECT}## tangdown:Cases\n- in case of `outer`\n  1. `y` is a general rule checking `inner`")).unwrap();
     let b = syntax::parse(&format!(
-        "{}## tango:Cases\n- in case of `inner`\n  1. `x` is a general rule",
+        "{}## tangdown:Cases\n- in case of `inner`\n  1. `x` is a general rule",
         SUBJECT.replace("Sample", "Other")
     ))
     .unwrap();
@@ -111,13 +111,13 @@ fn package_cross_document_resolution() {
 #[test]
 fn nested_once_uses_root_and_inner_to_outer_indexes() {
     let generated = build(
-        r#"## tango:Subject
+        r#"## tangdown:Subject
 - this document is `Test` of `sample`
-## tango:Cases
+## tangdown:Cases
 - in case of `ready`
   1. `info` is required
   2. `ok` is a general rule
-## tango:Provides
+## tangdown:Provides
 - provides `twice`
   1. for each `x` in ctx["xs"]
     1. do `record` once with {value: ctx["x"]} when `ready`
@@ -136,12 +136,12 @@ fn nested_once_uses_root_and_inner_to_outer_indexes() {
 
 #[test]
 fn judgment_arguments_are_scoped_read_only_and_reuse_case_evaluation() {
-    let en = r#"## tango:Subject
+    let en = r#"## tangdown:Subject
 - this document is `Scores` of `sample`
-## tango:Cases
+## tangdown:Cases
 - in case of `score`
   1. `ok` is a general rule
-## tango:Provides
+## tangdown:Provides
 - provides `review`
   1. do `inspect` with {decision: judgments["score"], value: judgments["score"]["verdict"], rows: judgments["score"]["results"]} when `score`
   2. do `inspect` with {decision: judgments["score"], value: judgments["score"]["verdict"], rows: judgments["score"]["results"]} when `score`
@@ -149,12 +149,12 @@ fn judgment_arguments_are_scoped_read_only_and_reuse_case_evaluation() {
   1. for each `x` in ctx["xs"]
     1. do `inspect` with {decision: judgments["score"], value: judgments["score"]["verdict"], rows: judgments["score"]["results"]} when `score`
 "#;
-    let ko = r#"## tango:주제
+    let ko = r#"## tangdown:주제
 - 이 문서는 `sample` 의 `점수` 이다
-## tango:사안
+## tangdown:사안
 - `score` 의 경우에
   1. `ok` 는 일반 규칙이다
-## tango:업무
+## tangdown:업무
 - `검토` 를 한다면
   1. `score` 면 {decision: 판정["score"], value: 판정["score"]["verdict"], rows: 판정["score"]["results"]} 로 `inspect` 한다
 "#;
@@ -179,7 +179,7 @@ fn judgment_arguments_are_scoped_read_only_and_reuse_case_evaluation() {
         "ctx[\"judgments\"][\"score\"]",
     ] {
         let src = format!(
-            "{SUBJECT}## tango:Provides\n- provides `rewrite`\n  1. do `act` into {{x: {bad}}}"
+            "{SUBJECT}## tangdown:Provides\n- provides `rewrite`\n  1. do `act` into {{x: {bad}}}"
         );
         assert!(build(&src).unwrap_err().contains("read-only"), "{src}");
     }
@@ -212,9 +212,9 @@ fn long_judgment_paths_match_short_paths() {
 
 #[test]
 fn case_properties() {
-    let en = r#"## tango:Subject
+    let en = r#"## tangdown:Subject
 - this document is `Motion` of `demo`
-## tango:Cases
+## tangdown:Cases
 - in case of `advance`
   - Cycles are allowed.
   - Alpha is 1.5.
@@ -226,9 +226,9 @@ fn case_properties() {
   5. don't `obstacle` when `noise`
   6. don't `noise` when `obstacle`
 "#;
-    let ko = r#"## tango:주제
+    let ko = r#"## tangdown:주제
 - 이 문서는 `demo` 의 `Motion` 이다
-## tango:사안
+## tangdown:사안
 - `advance` 의 경우에
   - 지수는 2이다.
   - 순환 가능하다.

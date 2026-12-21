@@ -1,13 +1,13 @@
-//ff:func feature=tango type=parser control=sequence
+//ff:func feature=tangdown type=parser control=sequence
 //ff:what TestBodySlices — dispatch a body lookup to endpointBody for Provides, internalBody otherwise
 package en
 
 import (
 	"testing"
 
-	"github.com/geul-org/gogeul/pkg/toulmin"
+	tangine "github.com/geul-org/gogeul/pkg/toulmin"
 
-	"github.com/toulminhq/tangocore/go/pkg/ast"
+	"github.com/tangine/tangcore/go/pkg/ast"
 )
 
 // TestBodySlices checks that SectionProvides dispatches to endpointBody (matching
@@ -19,12 +19,12 @@ func TestBodySlices(t *testing.T) {
 		Internals: []ast.Internal{{Line: 5, Runs: []string{"b"}}},
 	}
 
-	runs, _, idx, ok := bodySlices(a, toulmin.SectionProvides, 2)
+	runs, _, idx, ok := bodySlices(a, tangine.SectionProvides, 2)
 	if !ok || idx != 0 || len(runs) != 1 || runs[0] != "a" {
 		t.Errorf("Provides dispatch: (%v, %d, %v), want (true, 0, [a])", ok, idx, runs)
 	}
 
-	runs, _, idx, ok = bodySlices(a, toulmin.SectionInternal, 5)
+	runs, _, idx, ok = bodySlices(a, tangine.SectionInternal, 5)
 	if !ok || idx != 0 || len(runs) != 1 || runs[0] != "b" {
 		t.Errorf("Internal dispatch: (%v, %d, %v), want (true, 0, [b])", ok, idx, runs)
 	}

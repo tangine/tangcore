@@ -1,4 +1,4 @@
-//ff:func feature=tango type=parser control=sequence
+//ff:func feature=tangdown type=parser control=sequence
 //ff:what TestParseRunCheckName — tests parseRunCheckName for missing-backtick, trailing-text, and success branches
 package parser
 

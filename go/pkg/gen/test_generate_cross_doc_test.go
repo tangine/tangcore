@@ -1,4 +1,4 @@
-//ff:func feature=tango type=codegen control=sequence
+//ff:func feature=tangdown type=codegen control=sequence
 //ff:what TestGenerateCrossDoc — two packages where one alias-checks the other's case (keyword alias renamed, import path from GenerateOptions.Imports) actually go build together
 package gen
 
@@ -9,8 +9,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/toulminhq/tangocore/go/internal/demomod"
-	"github.com/toulminhq/tangocore/go/pkg/parser"
+	"github.com/tangine/tangcore/go/internal/demomod"
+	"github.com/tangine/tangcore/go/pkg/parser"
 )
 
 // TestGenerateCrossDoc is the strongest verification of cross-package
@@ -19,7 +19,7 @@ import (
 // into its own Go package directory inside a throwaway module, and the two
 // packages must compile together — proving gen emits an exported
 // `gate.CheckingCanPass` wrapper in the gate package and a matching
-// cross-package call plus the import the caller resolved (registry.TangoImports
+// cross-package call plus the import the caller resolved (registry.TangdownImports
 // in the CLI; given directly here, since gen's tests cannot import registry)
 // in the turn package.
 func TestGenerateCrossDoc(t *testing.T) {
@@ -45,13 +45,13 @@ func TestGenerateCrossDoc(t *testing.T) {
 	// only from turn, exercising the "every case is externally addressable"
 	// wrapper expansion.
 	gateSrc := "" +
-		"## tango:Subject\n- this document is `gate` of `gate`\n\n" +
-		"## tango:See\n- see `expression` from `tangostd/expression`\n\n" +
-		"## tango:Rules\n- `qualifies` uses `expression`.`IsAtLeast` with {value: ctx[\"score\"], target: 5}\n\n" +
-		"## tango:Cases\n" +
+		"## tangdown:Subject\n- this document is `gate` of `gate`\n\n" +
+		"## tangdown:See\n- see `expression` from `tangstd/expression`\n\n" +
+		"## tangdown:Rules\n- `qualifies` uses `expression`.`IsAtLeast` with {value: ctx[\"score\"], target: 5}\n\n" +
+		"## tangdown:Cases\n" +
 		"- in case of `can pass`\n" +
 		"  1. `qualifies` is a general rule\n\n" +
-		"## tango:Provides\n" +
+		"## tangdown:Provides\n" +
 		"- provides `release`\n" +
 		"  1. `score` is required\n"
 
@@ -59,9 +59,9 @@ func TestGenerateCrossDoc(t *testing.T) {
 	// package directory. The alias is `error`, a Go predeclared identifier, so
 	// gen imports it as errorpkg and every selector through it uses that.
 	turnSrc := "" +
-		"## tango:Subject\n- this document is `turn` of `turn`\n\n" +
-		"## tango:See\n- see `error` from `../gate`\n\n" +
-		"## tango:Cases\n" +
+		"## tangdown:Subject\n- this document is `turn` of `turn`\n\n" +
+		"## tangdown:See\n- see `error` from `../gate`\n\n" +
+		"## tangdown:Cases\n" +
 		"- in case of `submit`\n" +
 		"  1. `gate ok` is a general rule checking `error`.`can pass`\n"
 
@@ -87,7 +87,7 @@ func TestGenerateCrossDoc(t *testing.T) {
 	}
 
 	// gate exports the wrapper the cross-package call needs.
-	if !strings.Contains(gateOut, "func CheckingCanPass(ctx toulmin.Context, backing toulmin.Backing) (float64, any)") {
+	if !strings.Contains(gateOut, "func CheckingCanPass(ctx tangine.Context, backing tangine.Backing) (float64, any)") {
 		t.Errorf("gate output missing exported CheckingCanPass wrapper:\n%s", gateOut)
 	}
 	// turn calls it cross-package and imports the resolved gate package path.

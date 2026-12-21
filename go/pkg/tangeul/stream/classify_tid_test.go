@@ -1,14 +1,14 @@
-//ff:func feature=tango type=util control=iteration dimension=1
+//ff:func feature=tangdown type=util control=iteration dimension=1
 //ff:what TestClassifyTID — issues TIDs per section, resolves See/Cases name maps, and rejects an unknown section
 package stream
 
 import (
 	"testing"
 
-	"github.com/geul-org/gogeul/pkg/toulmin"
+	tangine "github.com/geul-org/gogeul/pkg/toulmin"
 
-	"github.com/toulminhq/tangocore/go/pkg/ast"
-	"github.com/toulminhq/tangocore/go/pkg/tangeul/doc"
+	"github.com/tangine/tangcore/go/pkg/ast"
+	"github.com/tangine/tangcore/go/pkg/tangeul/doc"
 )
 
 // TestClassifyTID walks every ref.Sec case classifyTID routes: Subject,
@@ -19,10 +19,10 @@ import (
 func TestClassifyTID(t *testing.T) {
 	newTT := func() *tidTable {
 		return &tidTable{
-			byRef:       map[string]toulmin.TID{},
-			aliasByName: map[string]toulmin.TID{},
-			caseByName:  map[string]toulmin.TID{},
-			nodeByCase:  map[string]toulmin.TID{},
+			byRef:       map[string]tangine.TID{},
+			aliasByName: map[string]tangine.TID{},
+			caseByName:  map[string]tangine.TID{},
+			nodeByCase:  map[string]tangine.TID{},
 		}
 	}
 
@@ -33,23 +33,23 @@ func TestClassifyTID(t *testing.T) {
 		wantErr    bool
 		wantAssign bool
 	}{
-		{"subject", doc.StmtRef{Sec: toulmin.SectionSubject}, "sys", false, true},
-		{"definitions", doc.StmtRef{Sec: toulmin.SectionDefinitions, Path: []int{0}}, ast.Definition{Name: "n"}, false, true},
-		{"rules", doc.StmtRef{Sec: toulmin.SectionRules, Path: []int{0}}, ast.InlineRule{Name: "r"}, false, true},
-		{"see", doc.StmtRef{Sec: toulmin.SectionSee, Path: []int{0}}, ast.See{Alias: "bank"}, false, true},
-		{"cases decl", doc.StmtRef{Sec: toulmin.SectionCases, Path: []int{0}}, ast.Case{Name: "c"}, false, true},
-		{"provides, one-element path", doc.StmtRef{Sec: toulmin.SectionProvides, Path: []int{0}}, ast.Endpoint{Name: "e"}, false, true},
-		{"provides, Path[1]==0", doc.StmtRef{Sec: toulmin.SectionProvides, Path: []int{0, 0, 0}}, ast.Require{Field: "f"}, false, true},
-		{"provides, Path[1]!=0", doc.StmtRef{Sec: toulmin.SectionProvides, Path: []int{0, 1, 0}}, "run target", false, false},
-		{"internal, one-element path", doc.StmtRef{Sec: toulmin.SectionInternal, Path: []int{0}}, ast.Internal{Kind: ast.OnEvent}, false, true},
-		{"internal, multi-element path", doc.StmtRef{Sec: toulmin.SectionInternal, Path: []int{0, 1, 0}}, "run target", false, false},
-		{"unknown section", doc.StmtRef{Sec: toulmin.SectionCode(99)}, nil, true, false},
+		{"subject", doc.StmtRef{Sec: tangine.SectionSubject}, "sys", false, true},
+		{"definitions", doc.StmtRef{Sec: tangine.SectionDefinitions, Path: []int{0}}, ast.Definition{Name: "n"}, false, true},
+		{"rules", doc.StmtRef{Sec: tangine.SectionRules, Path: []int{0}}, ast.InlineRule{Name: "r"}, false, true},
+		{"see", doc.StmtRef{Sec: tangine.SectionSee, Path: []int{0}}, ast.See{Alias: "bank"}, false, true},
+		{"cases decl", doc.StmtRef{Sec: tangine.SectionCases, Path: []int{0}}, ast.Case{Name: "c"}, false, true},
+		{"provides, one-element path", doc.StmtRef{Sec: tangine.SectionProvides, Path: []int{0}}, ast.Endpoint{Name: "e"}, false, true},
+		{"provides, Path[1]==0", doc.StmtRef{Sec: tangine.SectionProvides, Path: []int{0, 0, 0}}, ast.Require{Field: "f"}, false, true},
+		{"provides, Path[1]!=0", doc.StmtRef{Sec: tangine.SectionProvides, Path: []int{0, 1, 0}}, "run target", false, false},
+		{"internal, one-element path", doc.StmtRef{Sec: tangine.SectionInternal, Path: []int{0}}, ast.Internal{Kind: ast.OnEvent}, false, true},
+		{"internal, multi-element path", doc.StmtRef{Sec: tangine.SectionInternal, Path: []int{0, 1, 0}}, "run target", false, false},
+		{"unknown section", doc.StmtRef{Sec: tangine.SectionCode(99)}, nil, true, false},
 	}
 
 	run := func(t *testing.T, i int) {
 		c := cases[i]
 		tt := newTT()
-		next := toulmin.TID(1)
+		next := tangine.TID(1)
 
 		err := classifyTID(tt, &next, c.ref, c.elem)
 		if c.wantErr {
@@ -80,8 +80,8 @@ func TestClassifyTID(t *testing.T) {
 
 	t.Run("see populates aliasByName", func(t *testing.T) {
 		tt := newTT()
-		next := toulmin.TID(1)
-		ref := doc.StmtRef{Sec: toulmin.SectionSee, Path: []int{0}}
+		next := tangine.TID(1)
+		ref := doc.StmtRef{Sec: tangine.SectionSee, Path: []int{0}}
 		if err := classifyTID(tt, &next, ref, ast.See{Alias: "bank"}); err != nil {
 			t.Fatalf("classifyTID: %v", err)
 		}

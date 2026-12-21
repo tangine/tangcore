@@ -1,4 +1,4 @@
-//ff:func feature=tango type=parser control=iteration dimension=1
+//ff:func feature=tangdown type=parser control=iteration dimension=1
 //ff:what trimObjectParticleKo — strip an attached 을/를 from the end of a name word
 package ko
 

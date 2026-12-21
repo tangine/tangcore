@@ -1,4 +1,4 @@
-//ff:func feature=tango type=parser control=iteration dimension=1
+//ff:func feature=tangdown type=parser control=iteration dimension=1
 //ff:what sectionEnd — find the index of the next unfenced heading line or EOF from start
 package scan
 

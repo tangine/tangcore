@@ -1,5 +1,5 @@
 #define _POSIX_C_SOURCE 200809L
-#include "tango.h"
+#include "tangdown.h"
 
 #include <ctype.h>
 #include <stdlib.h>
@@ -7,8 +7,8 @@
 
 /* The top-level declarations of a lexed .c file: function definitions
    (name, linkage, rule/do shape from the signature) and object
-   definitions (name, linkage, whether it is a toulmin_registry or a
-   toulmin_func_entry array, its initializer tokens). Prototypes, typedefs
+   definitions (name, linkage, whether it is a tangine_registry or a
+   tangine_func_entry array, its initializer tokens). Prototypes, typedefs
    and extern declarations define nothing and are skipped. */
 
 static bool is_punct(const token *t, char c) { return t->kind == T_PUNCT && t->len == 1 && t->s[0] == c; }
@@ -82,9 +82,9 @@ static char *type_string(const cfile *f, size_t from, size_t to, bool strip_name
     return s;
 }
 
-static const char *const rule_params[] = {"toulmin_context*", "toulmin_spec*const*", "size_t", "void*", "double*", "void**"};
-static const char *const bool_params[] = {"toulmin_context*", "toulmin_spec*const*", "size_t", "void*", "bool*", "void**"};
-static const char *const bool_params2[] = {"toulmin_context*", "toulmin_spec*const*", "size_t", "void*", "_Bool*", "void**"};
+static const char *const rule_params[] = {"tangine_context*", "tangine_spec*const*", "size_t", "void*", "double*", "void**"};
+static const char *const bool_params[] = {"tangine_context*", "tangine_spec*const*", "size_t", "void*", "bool*", "void**"};
+static const char *const bool_params2[] = {"tangine_context*", "tangine_spec*const*", "size_t", "void*", "_Bool*", "void**"};
 
 static bool params_are(char **ps, size_t n, const char *const *want, size_t nwant) {
     if (n != nwant) return false;
@@ -94,8 +94,8 @@ static bool params_are(char **ps, size_t n, const char *const *want, size_t nwan
 }
 
 /* shape_of gives the kind of a function from its signature: the
-   toulmin_verdict_func and toulmin_do_func types of toulmin.h, or the old
-   bool rule (toulmin_rule_func), which a toulmin_func_entry cannot hold. */
+   tangine_verdict_func and tangine_do_func types of tangine.h, or the old
+   bool rule (tangine_rule_func), which a tangine_func_entry cannot hold. */
 static int shape_of(const cfile *f, size_t ret_from, size_t ret_to, size_t open, size_t close) {
     char  *ret = type_string(f, ret_from, ret_to, false);
     char **ps = xcalloc(close - open + 1, sizeof *ps);
@@ -115,10 +115,10 @@ static int shape_of(const cfile *f, size_t ret_from, size_t ret_to, size_t open,
         n = 0;
     }
     int shape = SHAPE_NONE;
-    if (strcmp(ret, "toulmin_status") == 0 && params_are(ps, n, rule_params, 6)) shape = SHAPE_RULE;
-    else if (strcmp(ret, "toulmin_status") == 0 && (params_are(ps, n, bool_params, 6) || params_are(ps, n, bool_params2, 6)))
+    if (strcmp(ret, "tangine_status") == 0 && params_are(ps, n, rule_params, 6)) shape = SHAPE_RULE;
+    else if (strcmp(ret, "tangine_status") == 0 && (params_are(ps, n, bool_params, 6) || params_are(ps, n, bool_params2, 6)))
         shape = SHAPE_BOOL_RULE;
-    else if (strcmp(ret, "toulmin_error*") == 0 && params_are(ps, n, rule_params, 4)) shape = SHAPE_DO;
+    else if (strcmp(ret, "tangine_error*") == 0 && params_are(ps, n, rule_params, 4)) shape = SHAPE_DO;
     for (size_t i = 0; i < n; i++) free(ps[i]);
     free(ps);
     free(ret);
@@ -230,8 +230,8 @@ static void add_decl(cfile *f, size_t s, size_t e, cdecls *out) {
             spec_end = found ? name : eq;
             is_static = has_word(f, s, spec_end, "static");
             for (size_t i = s; i < spec_end; i = next_item(f, i)) {
-                if (tok_is(&f->toks[i], "toulmin_registry")) spec_registry = true;
-                if (tok_is(&f->toks[i], "toulmin_func_entry")) spec_entry = true;
+                if (tok_is(&f->toks[i], "tangine_registry")) spec_registry = true;
+                if (tok_is(&f->toks[i], "tangine_func_entry")) spec_entry = true;
             }
             /* a '*' in the specifier part belongs to the first declarator */
             first = false;

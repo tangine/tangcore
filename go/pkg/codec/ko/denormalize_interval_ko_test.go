@@ -1,4 +1,4 @@
-//ff:func feature=tango type=parser control=iteration dimension=1
+//ff:func feature=tangdown type=parser control=iteration dimension=1
 //ff:what TestDenormalizeIntervalKo — denormalizeIntervalKo inverts s/m/h units and passes clock times through
 package ko
 

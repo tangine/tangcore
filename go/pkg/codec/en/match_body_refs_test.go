@@ -1,4 +1,4 @@
-//ff:func feature=tango type=parser control=sequence
+//ff:func feature=tangdown type=parser control=sequence
 //ff:what TestMatchBodyRefs — assign interleaved run/check slots and reject a name mismatch
 package en
 
@@ -6,11 +6,11 @@ import (
 	"reflect"
 	"testing"
 
-	"github.com/geul-org/gogeul/pkg/toulmin"
+	tangine "github.com/geul-org/gogeul/pkg/toulmin"
 
-	"github.com/toulminhq/tangocore/go/pkg/ast"
-	"github.com/toulminhq/tangocore/go/pkg/codec/scan"
-	"github.com/toulminhq/tangocore/go/pkg/tangeul/doc"
+	"github.com/tangine/tangcore/go/pkg/ast"
+	"github.com/tangine/tangcore/go/pkg/codec/scan"
+	"github.com/tangine/tangcore/go/pkg/tangeul/doc"
 )
 
 // TestMatchBodyRefs feeds a Provides body whose run/check lines interleave and
@@ -20,11 +20,11 @@ import (
 // (a recognized but non-body section, and an unrecognized section, are both passed
 // over without being dispatched to matchSectionBodies).
 func TestMatchBodyRefs(t *testing.T) {
-	src := []byte("## tango:Subject\n" +
+	src := []byte("## tangdown:Subject\n" +
 		"- this document is `x` of `p`\n" +
-		"## tango:Bogus\n" +
+		"## tangdown:Bogus\n" +
 		"- unrecognized section\n" +
-		"## tango:Provides\n" +
+		"## tangdown:Provides\n" +
 		"- provides `ep`\n" +
 		"  - run `a`\n" +
 		"  - check `b`\n" +
@@ -42,9 +42,9 @@ func TestMatchBodyRefs(t *testing.T) {
 		t.Fatalf("matchBodyRefs: %v", err)
 	}
 	want := map[int]doc.StmtRef{
-		7: {Sec: toulmin.SectionProvides, Path: []int{0, 1, 0}},
-		8: {Sec: toulmin.SectionProvides, Path: []int{0, 2, 0}},
-		9: {Sec: toulmin.SectionProvides, Path: []int{0, 1, 1}},
+		7: {Sec: tangine.SectionProvides, Path: []int{0, 1, 0}},
+		8: {Sec: tangine.SectionProvides, Path: []int{0, 2, 0}},
+		9: {Sec: tangine.SectionProvides, Path: []int{0, 1, 1}},
 	}
 	if !reflect.DeepEqual(got, want) {
 		t.Fatalf("matchBodyRefs slots\n got %v\nwant %v", got, want)

@@ -1,11 +1,11 @@
-//ff:func feature=tango type=parser control=sequence
+//ff:func feature=tangdown type=parser control=sequence
 //ff:what TestRenderAttackKo — renderAttackKo emits the 무효다 (omitted force) and 세기로 공격한다 (explicit force) forms
 package ko
 
 import (
 	"testing"
 
-	"github.com/toulminhq/tangocore/go/pkg/ast"
+	"github.com/tangine/tangcore/go/pkg/ast"
 )
 
 // TestRenderAttackKo checks both defeat edge forms: the attacker leads with a

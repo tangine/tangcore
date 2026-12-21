@@ -1,4 +1,4 @@
-//ff:func feature=tango type=parser control=iteration dimension=1
+//ff:func feature=tangdown type=parser control=iteration dimension=1
 //ff:what TestJosaFor — josaFor covers 받침/무받침 Hangul, the ㄹ 로/으로 특칙, digit 낭독, and ASCII
 package ko
 

@@ -1,4 +1,4 @@
-//ff:func feature=tango type=parser control=sequence
+//ff:func feature=tangdown type=parser control=sequence
 //ff:what TestParseEndpointItem — tests parseEndpointItem for header parsing errors and the no-children/require branches and the numbered-body check
 package parser
 

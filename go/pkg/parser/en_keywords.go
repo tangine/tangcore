@@ -1,4 +1,4 @@
-//ff:type feature=tango type=model
+//ff:type feature=tangdown type=model
 //ff:what enKeywords — the EN keywords (TANGEUL.en.md §Parsing grammar) that open a statement's clause
 package parser
 

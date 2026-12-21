@@ -6,15 +6,15 @@ import (
 	"fmt"
 	"os"
 
-	"github.com/toulminhq/toulmin/go/pkg/toulmin"
+	"github.com/tangine/tangine/go/pkg/tangine"
 )
 
-func ReportWarnings(ctx toulmin.Context, b toulmin.Backing) error {
-	lines, err := toulmin.Arg[[]string](ctx, b, "lines")
+func ReportWarnings(ctx tangine.Context, b tangine.Backing) error {
+	lines, err := tangine.Arg[[]string](ctx, b, "lines")
 	if err != nil {
 		return err
 	}
-	message, err := toulmin.OptArg[string](ctx, b, "message")
+	message, err := tangine.OptArg[string](ctx, b, "message")
 	if err != nil {
 		return err
 	}

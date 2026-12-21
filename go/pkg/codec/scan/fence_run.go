@@ -1,4 +1,4 @@
-//ff:func feature=tango type=parser control=iteration dimension=1
+//ff:func feature=tangdown type=parser control=iteration dimension=1
 //ff:what fenceRun — the fence character run (3+ '`' or '~') opening a line after at most three spaces, and the text after it
 package scan
 

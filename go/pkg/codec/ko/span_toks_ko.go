@@ -1,4 +1,4 @@
-//ff:func feature=tango type=parser control=iteration dimension=1
+//ff:func feature=tangdown type=parser control=iteration dimension=1
 //ff:what spanToksKo — assign byte spans to the tokens read from one unit [off, end)
 package ko
 

@@ -1,4 +1,4 @@
-//ff:func feature=tango type=util control=sequence
+//ff:func feature=tangdown type=util control=sequence
 //ff:what TestModuleLine — the module directive is found among other lines; none is reported
 package registry
 

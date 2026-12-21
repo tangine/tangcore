@@ -3,19 +3,19 @@
 package check
 
 import (
-	"github.com/toulminhq/toulmin/go/pkg/toulmin"
+	"github.com/tangine/tangine/go/pkg/tangine"
 )
 
-func GeneratePackages(ctx toulmin.Context, b toulmin.Backing) error {
-	path, err := toulmin.Arg[string](ctx, b, "path")
+func GeneratePackages(ctx tangine.Context, b tangine.Backing) error {
+	path, err := tangine.Arg[string](ctx, b, "path")
 	if err != nil {
 		return err
 	}
-	directory, err := toulmin.Arg[bool](ctx, b, "directory")
+	directory, err := tangine.Arg[bool](ctx, b, "directory")
 	if err != nil {
 		return err
 	}
-	out, err := toulmin.OptArg[string](ctx, b, "out")
+	out, err := tangine.OptArg[string](ctx, b, "out")
 	if err != nil {
 		return err
 	}

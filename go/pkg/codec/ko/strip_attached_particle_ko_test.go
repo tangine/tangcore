@@ -1,4 +1,4 @@
-//ff:func feature=tango type=parser control=iteration dimension=1
+//ff:func feature=tangdown type=parser control=iteration dimension=1
 //ff:what TestStripAttachedParticleKo — attached particles stripped after non-Hangul, or after Hangul with a matching batchim when allowed
 package ko
 

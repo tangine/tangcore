@@ -1,4 +1,4 @@
-//ff:func feature=tango type=util control=iteration dimension=1
+//ff:func feature=tangdown type=util control=iteration dimension=1
 //ff:what TestValidInteger — table-driven check of validInteger across integer and non-integer kinds
 package types
 

@@ -1,4 +1,4 @@
-//ff:func feature=tango type=parser control=sequence
+//ff:func feature=tangdown type=parser control=sequence
 //ff:what takeQuotedKo — consume a leading double-quoted ctx key literal
 package ko
 

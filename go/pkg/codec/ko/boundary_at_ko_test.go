@@ -1,4 +1,4 @@
-//ff:func feature=tango type=parser control=iteration dimension=1
+//ff:func feature=tangdown type=parser control=iteration dimension=1
 //ff:what TestBoundaryAtKo — each block/particle boundary message and the well-formed case
 package ko
 

@@ -1,4 +1,4 @@
-//ff:func feature=tango type=codegen control=sequence
+//ff:func feature=tangdown type=codegen control=sequence
 //ff:what numberGoExpr — the Go expression of a JSON number argument: int64(n) for an integer, float64(f) otherwise
 package gen
 

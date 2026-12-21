@@ -1,4 +1,4 @@
-//ff:func feature=tango type=parser control=iteration dimension=1
+//ff:func feature=tangdown type=parser control=iteration dimension=1
 //ff:what VerifyCover — assert a line table's spans tile [0, total) with no gaps or overlaps
 package scan
 

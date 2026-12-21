@@ -24,7 +24,7 @@ func newTarget(path string) (root string, t target, ok bool) {
 	}
 	module, modDir := findModule(abs)
 	t.module = module
-	for _, base := range []string{tangostdModule, "github.com/toulminhq/tangomodel/go", "github.com/toulminhq/tangoauth/go", "github.com/toulminhq/tangoweb/go", "github.com/toulminhq/tangobiz/go", "github.com/toulminhq/tangoinfra/go", "github.com/toulminhq/tangoast/go"} {
+	for _, base := range []string{tangstdModule, "github.com/tangine/tangmodel/go", "github.com/tangine/tangauth/go", "github.com/tangine/tangweb/go", "github.com/tangine/tangbiz/go", "github.com/tangine/tanginfra/go", "github.com/tangine/tangast/go"} {
 		if module == base || strings.HasPrefix(module, base+"/") {
 			// A specs/internal tree always contains custom host functions.
 			t.std = !layout
@@ -35,7 +35,7 @@ func newTarget(path string) (root string, t target, ok bool) {
 		t.modRel = filepath.ToSlash(rel)
 	}
 	// Only the engine host package has a standard library contract.
-	if !layout && module == "github.com/toulminhq/tangocore/go" && t.modRel == "pkg/check" {
+	if !layout && module == "github.com/tangine/tangcore/go" && t.modRel == "pkg/check" {
 		t.std = true
 	}
 	return root, t, true

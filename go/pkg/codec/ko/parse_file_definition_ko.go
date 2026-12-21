@@ -1,4 +1,4 @@
-//ff:func feature=tango type=parser control=sequence
+//ff:func feature=tangdown type=parser control=sequence
 //ff:what parseFileDefinitionKo — parse a file-backed 정의 ('`타입` 을 "경로" 파일에서 읽는다')
 package ko
 
@@ -6,9 +6,9 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/toulminhq/tangocore/go/pkg/diag"
+	"github.com/tangine/tangcore/go/pkg/diag"
 
-	"github.com/toulminhq/tangocore/go/pkg/ast"
+	"github.com/tangine/tangcore/go/pkg/ast"
 )
 
 func parseFileDefinitionKo(name, rest, path string, line int) (ast.Definition, bool, error) {

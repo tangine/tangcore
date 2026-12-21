@@ -1,4 +1,4 @@
-//ff:func feature=tango type=parser control=sequence
+//ff:func feature=tangdown type=parser control=sequence
 //ff:what TestCompileIgnoreSegments — ** becomes a nil segment, globs compile, a bad glob fails
 package tgignore
 

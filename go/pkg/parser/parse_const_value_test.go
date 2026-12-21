@@ -1,4 +1,4 @@
-//ff:func feature=tango type=parser control=sequence
+//ff:func feature=tangdown type=parser control=sequence
 //ff:what TestParseConstValue — tests parseConstValue for no-ref, bad-ref, trailing-text, and success branches
 package parser
 

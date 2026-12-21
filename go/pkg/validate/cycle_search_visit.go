@@ -1,4 +1,4 @@
-//ff:func feature=tango type=validator control=iteration dimension=1 pattern=recursive
+//ff:func feature=tangdown type=validator control=iteration dimension=1 pattern=recursive
 //ff:what cycleSearch.visit — DFS-visits one name, following its edges in declaration order
 package validate
 

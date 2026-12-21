@@ -1,13 +1,13 @@
-//ff:func feature=tango type=validator control=iteration dimension=2
+//ff:func feature=tangdown type=validator control=iteration dimension=2
 //ff:what TestImportNames — importNames covers every import name gen binds, across feature-rich documents and a keyword-named See alias
 package validate
 
 import (
 	"testing"
 
-	"github.com/toulminhq/tangocore/go/pkg/ast"
-	"github.com/toulminhq/tangocore/go/pkg/gen"
-	"github.com/toulminhq/tangocore/go/pkg/parser"
+	"github.com/tangine/tangcore/go/pkg/ast"
+	"github.com/tangine/tangcore/go/pkg/gen"
+	"github.com/tangine/tangcore/go/pkg/parser"
 )
 
 // TestImportNames checks that validate's importNames is a superset of
@@ -23,8 +23,8 @@ func TestImportNames(t *testing.T) {
 		}
 		docs = append(docs, doc)
 	}
-	renamed, err := parser.ParseSource("## tango:Subject\n- this document is `t` of `p`\n\n## tango:See\n- see `error` from `x/errors`\n- see `type` from `x/type`\n\n"+
-		"## tango:Cases\n- in case of `c`\n  1. `a` is a general rule using `error`.`isA`\n  2. `b` is a counter rule checking `type`.`isB`\n", "r.md")
+	renamed, err := parser.ParseSource("## tangdown:Subject\n- this document is `t` of `p`\n\n## tangdown:See\n- see `error` from `x/errors`\n- see `type` from `x/type`\n\n"+
+		"## tangdown:Cases\n- in case of `c`\n  1. `a` is a general rule using `error`.`isA`\n  2. `b` is a counter rule checking `type`.`isB`\n", "r.md")
 	if err != nil {
 		t.Fatalf("r.md: %v", err)
 	}
@@ -41,6 +41,6 @@ func TestImportNames(t *testing.T) {
 		}
 	}
 	if got := gen.ImportNames(renamed); len(got) != 3 || got[0] != "errorpkg" || got[2] != "typepkg" {
-		t.Errorf("gen.ImportNames(r.md) = %v, want [errorpkg toulmin typepkg]", got)
+		t.Errorf("gen.ImportNames(r.md) = %v, want [errorpkg tangine typepkg]", got)
 	}
 }

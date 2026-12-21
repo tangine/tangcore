@@ -1,4 +1,4 @@
-//ff:func feature=tango type=util control=sequence
+//ff:func feature=tangdown type=util control=sequence
 //ff:what TestBuildExecEdge — buildExecEdge covers its case guard, gate, do/undo FuncRef and run fixup paths
 package stream
 
@@ -6,10 +6,10 @@ import (
 	"reflect"
 	"testing"
 
-	"github.com/geul-org/gogeul/pkg/toulmin"
+	tangine "github.com/geul-org/gogeul/pkg/toulmin"
 
-	"github.com/toulminhq/tangocore/go/pkg/ast"
-	"github.com/toulminhq/tangocore/go/pkg/tangeul/doc"
+	"github.com/tangine/tangcore/go/pkg/ast"
+	"github.com/tangine/tangcore/go/pkg/tangeul/doc"
 )
 
 // TestBuildExecEdge exercises every branch of buildExecEdge: the outside-case
@@ -28,32 +28,32 @@ func TestBuildExecEdge(t *testing.T) {
 
 	t.Run("outside any case", func(t *testing.T) {
 		// newDec starts with curCase == -1.
-		if _, err := buildExecEdge(newDec(testWire), toulmin.EdgePacket{Prop: toulmin.PropDo}); err == nil {
+		if _, err := buildExecEdge(newDec(testWire), tangine.EdgePacket{Prop: tangine.PropDo}); err == nil {
 			t.Fatalf("want error, got nil")
 		}
 	})
 
 	t.Run("not an execution prop", func(t *testing.T) {
-		if _, err := buildExecEdge(inCase(), toulmin.EdgePacket{Prop: toulmin.PropAttacks}); err == nil {
+		if _, err := buildExecEdge(inCase(), tangine.EdgePacket{Prop: tangine.PropAttacks}); err == nil {
 			t.Fatalf("want error, got nil")
 		}
 	})
 
 	t.Run("invalid gate op", func(t *testing.T) {
-		e := toulmin.EdgePacket{Prop: toulmin.PropDo, Gate: &toulmin.Gate{Op: toulmin.GateOp(99), Percent: 50}}
+		e := tangine.EdgePacket{Prop: tangine.PropDo, Gate: &tangine.Gate{Op: tangine.GateOp(99), Percent: 50}}
 		if _, err := buildExecEdge(inCase(), e); err == nil {
 			t.Fatalf("want error, got nil")
 		}
 	})
 
 	t.Run("do missing FuncRef dst", func(t *testing.T) {
-		if _, err := buildExecEdge(inCase(), toulmin.EdgePacket{Prop: toulmin.PropDo}); err == nil {
+		if _, err := buildExecEdge(inCase(), tangine.EdgePacket{Prop: tangine.PropDo}); err == nil {
 			t.Fatalf("want error, got nil")
 		}
 	})
 
 	t.Run("do unresolvable FuncRef", func(t *testing.T) {
-		e := toulmin.EdgePacket{Prop: toulmin.PropDo, DstFunc: &toulmin.FuncRef{Alias: 999}}
+		e := tangine.EdgePacket{Prop: tangine.PropDo, DstFunc: &tangine.FuncRef{Alias: 999}}
 		if _, err := buildExecEdge(inCase(), e); err == nil {
 			t.Fatalf("want error, got nil")
 		}
@@ -63,12 +63,12 @@ func TestBuildExecEdge(t *testing.T) {
 		d := inCase()
 		d.nodeName[7] = "brewing complete"
 		d.funcRef[5] = funcInfo{alias: 0, name: "serve"}
-		e := toulmin.EdgePacket{
-			Prop:    toulmin.PropDo,
+		e := tangine.EdgePacket{
+			Prop:    tangine.PropDo,
 			Src:     7,
-			Flags:   toulmin.EdgeFlagOnce,
-			Gate:    &toulmin.Gate{Op: toulmin.GateAtLeast, Percent: 75},
-			DstFunc: &toulmin.FuncRef{Alias: 5},
+			Flags:   tangine.EdgeFlagOnce,
+			Gate:    &tangine.Gate{Op: tangine.GateAtLeast, Percent: 75},
+			DstFunc: &tangine.FuncRef{Alias: 5},
 		}
 		ref, err := buildExecEdge(d, e)
 		if err != nil {
@@ -88,7 +88,7 @@ func TestBuildExecEdge(t *testing.T) {
 		if !reflect.DeepEqual(x, want) {
 			t.Errorf("Exec = %+v, want %+v", x, want)
 		}
-		wantRef := doc.StmtRef{Sec: toulmin.SectionCases, Path: []int{0, 3, 0}}
+		wantRef := doc.StmtRef{Sec: tangine.SectionCases, Path: []int{0, 3, 0}}
 		if !reflect.DeepEqual(ref, wantRef) {
 			t.Errorf("StmtRef = %+v, want %+v", ref, wantRef)
 		}
@@ -97,7 +97,7 @@ func TestBuildExecEdge(t *testing.T) {
 	t.Run("run success defers fixup", func(t *testing.T) {
 		d := inCase()
 		d.nodeName[7] = "brewing complete"
-		ref, err := buildExecEdge(d, toulmin.EdgePacket{Prop: toulmin.PropRun, Src: 7, DstTID: 42})
+		ref, err := buildExecEdge(d, tangine.EdgePacket{Prop: tangine.PropRun, Src: 7, DstTID: 42})
 		if err != nil {
 			t.Fatalf("buildExecEdge: %v", err)
 		}
@@ -108,7 +108,7 @@ func TestBuildExecEdge(t *testing.T) {
 		if !reflect.DeepEqual(d.execCaseFixups, wantFixup) {
 			t.Errorf("execCaseFixups = %+v, want %+v", d.execCaseFixups, wantFixup)
 		}
-		wantRef := doc.StmtRef{Sec: toulmin.SectionCases, Path: []int{0, 3, 0}}
+		wantRef := doc.StmtRef{Sec: tangine.SectionCases, Path: []int{0, 3, 0}}
 		if !reflect.DeepEqual(ref, wantRef) {
 			t.Errorf("StmtRef = %+v, want %+v", ref, wantRef)
 		}

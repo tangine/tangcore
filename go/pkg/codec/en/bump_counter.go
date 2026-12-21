@@ -1,4 +1,4 @@
-//ff:func feature=tango type=parser control=sequence
+//ff:func feature=tangdown type=parser control=sequence
 //ff:what bumpCounter — advance the run or check counter for the just-assigned slot kind
 package en
 

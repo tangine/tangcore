@@ -3,16 +3,16 @@
 package check
 
 import (
-	"github.com/toulminhq/toulmin/go/pkg/toulmin"
+	"github.com/tangine/tangine/go/pkg/tangine"
 	"os"
 )
 
-func WriteSurface(ctx toulmin.Context, b toulmin.Backing) error {
-	text, err := toulmin.Arg[[]byte](ctx, b, "text")
+func WriteSurface(ctx tangine.Context, b tangine.Backing) error {
+	text, err := tangine.Arg[[]byte](ctx, b, "text")
 	if err != nil {
 		return err
 	}
-	out, err := toulmin.OptArg[string](ctx, b, "out")
+	out, err := tangine.OptArg[string](ctx, b, "out")
 	if err != nil {
 		return err
 	}

@@ -1,4 +1,4 @@
-//ff:func feature=tango type=codegen control=sequence
+//ff:func feature=tangdown type=codegen control=sequence
 //ff:what TestWriteTickRunSequence — tests writeTickRunSequence for empty and populated runs branches
 package gen
 
@@ -26,7 +26,7 @@ func TestWriteTickRunSequence(t *testing.T) {
 		if !strings.Contains(got, "paymentDoneGraph.Run(ctx)") {
 			t.Errorf("expected paymentDone run call, got %q", got)
 		}
-		if !strings.Contains(got, "tango.Compensate(ctx)") {
+		if !strings.Contains(got, "tangdown.Compensate(ctx)") {
 			t.Errorf("expected compensate call, got %q", got)
 		}
 		if !strings.Contains(got, "\t\t\tcontinue\n") {

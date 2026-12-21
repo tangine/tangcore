@@ -1,4 +1,4 @@
-//ff:func feature=tango type=util control=iteration dimension=1
+//ff:func feature=tangdown type=util control=iteration dimension=1
 //ff:what renderStmtBlock — shift a (possibly multi-line) statement to its section indent with a list marker
 package doc
 

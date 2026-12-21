@@ -1,4 +1,4 @@
-//ff:func feature=tango type=validator control=iteration dimension=1
+//ff:func feature=tangdown type=validator control=iteration dimension=1
 //ff:what TestDiagnosePackage — the package check over the testdata packages: codes, documents and lines of every diagnostic
 package registry
 
@@ -14,7 +14,7 @@ func TestDiagnosePackage(t *testing.T) {
 		want []string // "code path:line"
 	}{
 		// Two documents (EN and KO) of one package use each other's cases, a
-		// plain relative See names a TANGO package, a local `log` directory
+		// plain relative See names a TANGDOWN package, a local `log` directory
 		// shadows the Go standard library, and a README is not a document.
 		{"shop", nil},
 		{"admin", nil},

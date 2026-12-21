@@ -1,8 +1,8 @@
-//ff:func feature=tango type=codegen control=iteration dimension=1
-//ff:what packageName — converts the tango:Subject value into a valid Go package name
+//ff:func feature=tangdown type=codegen control=iteration dimension=1
+//ff:what packageName — converts the tangdown:Subject value into a valid Go package name
 package gen
 
-// packageName converts the tango:Subject value into a valid Go package
+// packageName converts the tangdown:Subject value into a valid Go package
 // name: any character outside [A-Za-z0-9_] becomes '_', and a leading
 // digit is prefixed with '_' so the result is always a legal identifier.
 func packageName(subject string) string {

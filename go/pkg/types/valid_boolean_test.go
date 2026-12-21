@@ -1,4 +1,4 @@
-//ff:func feature=tango type=util control=iteration dimension=1
+//ff:func feature=tangdown type=util control=iteration dimension=1
 //ff:what TestValidBoolean — table-driven check of validBoolean across bool and non-bool kinds
 package types
 

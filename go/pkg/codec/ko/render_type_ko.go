@@ -1,4 +1,4 @@
-//ff:func feature=tango type=parser control=sequence
+//ff:func feature=tangdown type=parser control=sequence
 //ff:what renderTypeKo — render a '타입' clause token (bare built-in or `alias`.`Name` ref)
 package ko
 

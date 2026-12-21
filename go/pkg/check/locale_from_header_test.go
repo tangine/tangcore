@@ -9,11 +9,11 @@ import (
 
 func TestLocaleFromHeader(t *testing.T) {
 	cases := []struct{ line, want, wantErr string }{
-		{"  ## tango: Subject ", "en", ""},
-		{"## tango:업무", "ko", ""},
-		{"## tango:Bogus", "", "unknown section keyword"},
-		{"## tango:  ", "", "malformed tango section header"},
-		{"## TANGO:Subject", "", "malformed tango section header"},
+		{"  ## tangdown: Subject ", "en", ""},
+		{"## tangdown:업무", "ko", ""},
+		{"## tangdown:Bogus", "", "unknown section keyword"},
+		{"## tangdown:  ", "", "malformed tangdown section header"},
+		{"## TANGDOWN:Subject", "", "malformed tangdown section header"},
 		{"## Overview", "", ""},
 		{"text", "", ""},
 	}

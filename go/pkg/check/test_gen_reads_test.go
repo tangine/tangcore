@@ -1,5 +1,5 @@
 //ff:func feature=check type=test control=sequence
-//ff:what TestGenReadsJSONList — `tango gen` materializes a `reads `JSON list` from` definition via the CLI's built-in loader
+//ff:what TestGenReadsJSONList — `tangdown gen` materializes a `reads `JSON list` from` definition via the CLI's built-in loader
 package check
 
 import (
@@ -11,15 +11,15 @@ import (
 )
 
 // TestGenReadsJSONList encodes a document whose Definitions read a JSON
-// string-list file and runs `tango gen` on it: the CLI's default loader
+// string-list file and runs `tangdown gen` on it: the CLI's default loader
 // registry must resolve `JSON list` (relative to the document) and embed the
 // file's values, where gen used to fail with "loader registry is required".
 func TestGenReadsJSONList(t *testing.T) {
 	dir := t.TempDir()
-	src := "## tango:Subject\n- this document is `reads` of `p`\n\n" +
-		"## tango:Definitions\n- `blacklist domains` reads `JSON list` from \"./blacklist.json\"\n\n" +
-		"## tango:Rules\n- `black` uses `isBlack` with `blacklist domains`\n\n" +
-		"## tango:Cases\n- in case of `screen`\n  1. `black` is a general rule\n"
+	src := "## tangdown:Subject\n- this document is `reads` of `p`\n\n" +
+		"## tangdown:Definitions\n- `blacklist domains` reads `JSON list` from \"./blacklist.json\"\n\n" +
+		"## tangdown:Rules\n- `black` uses `isBlack` with `blacklist domains`\n\n" +
+		"## tangdown:Cases\n- in case of `screen`\n  1. `black` is a general rule\n"
 	md := filepath.Join(dir, "reads.md")
 	if err := os.WriteFile(md, []byte(src), 0o644); err != nil {
 		t.Fatal(err)

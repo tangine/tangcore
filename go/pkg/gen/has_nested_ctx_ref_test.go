@@ -1,4 +1,4 @@
-//ff:func feature=tango type=codegen control=iteration dimension=1
+//ff:func feature=tangdown type=codegen control=iteration dimension=1
 //ff:what TestHasNestedCtxRef — a top-level ctx ref and literal-only values do not count; a ctx ref at any nested depth does
 
 //go:build ignore
@@ -8,7 +8,7 @@ package gen
 import (
 	"testing"
 
-	"github.com/toulminhq/tangocore/go/pkg/ast"
+	"github.com/tangine/tangcore/go/pkg/ast"
 )
 
 func TestHasNestedCtxRef(t *testing.T) {

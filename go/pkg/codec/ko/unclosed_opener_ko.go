@@ -1,4 +1,4 @@
-//ff:func feature=tango type=parser control=iteration dimension=1
+//ff:func feature=tangdown type=parser control=iteration dimension=1
 //ff:what unclosedOpenerKo — the delimiter that tokenizeKo finds never closed in a statement, and its offset
 package ko
 

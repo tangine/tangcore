@@ -1,4 +1,4 @@
-//ff:func feature=tango type=util control=sequence
+//ff:func feature=tangdown type=util control=sequence
 //ff:what TestRulesIgnored_NoPatterns — no rules ignore nothing
 package tgignore
 

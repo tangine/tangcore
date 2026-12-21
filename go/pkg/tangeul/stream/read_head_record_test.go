@@ -1,4 +1,4 @@
-//ff:func feature=tango type=util control=iteration dimension=1
+//ff:func feature=tangdown type=util control=iteration dimension=1
 //ff:what TestReadHeadRecord — HEAD Meta handling: stamps, language, skipped and rejected classes
 package stream
 

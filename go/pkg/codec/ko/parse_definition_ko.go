@@ -1,17 +1,17 @@
-//ff:func feature=tango type=parser control=sequence
+//ff:func feature=tangdown type=parser control=sequence
 //ff:what parseDefinitionKo — parse one 정의 entry (const value or struct head)
 package ko
 
 import (
 	"strings"
 
-	"github.com/toulminhq/tangocore/go/pkg/diag"
+	"github.com/tangine/tangcore/go/pkg/diag"
 
-	"github.com/toulminhq/tangocore/go/pkg/ast"
-	"github.com/toulminhq/tangocore/go/pkg/codec/scan"
+	"github.com/tangine/tangcore/go/pkg/ast"
+	"github.com/tangine/tangcore/go/pkg/codec/scan"
 )
 
-// parseDefinitionKo parses a tango:정의 entry. 뜻한다 sits mid-statement (a
+// parseDefinitionKo parses a tangdown:정의 entry. 뜻한다 sits mid-statement (a
 // ', 타입 <Ref>' tail may follow), so it is located by contains-keyword dispatch.
 // "다음(을) 뜻한다" — with the particle spaced, attached, or omitted — opens a
 // StructDef whose fields are the item's children; otherwise the head is a JSON

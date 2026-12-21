@@ -1,4 +1,4 @@
-//ff:func feature=tango type=validator control=sequence
+//ff:func feature=tangdown type=validator control=sequence
 //ff:what packageIdentIndex.declCollision — a declaration equal to an earlier document's declaration or import (not a TGV-030 repeat)
 package validate
 

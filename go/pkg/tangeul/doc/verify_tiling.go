@@ -1,4 +1,4 @@
-//ff:func feature=tango type=util control=iteration dimension=1
+//ff:func feature=tangdown type=util control=iteration dimension=1
 //ff:what VerifyTiling — check Blocks tile [0, len(Source)) in stream order with no gap/overlap
 package doc
 

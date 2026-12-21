@@ -1,4 +1,4 @@
-//ff:func feature=tango type=validator control=iteration dimension=1
+//ff:func feature=tangdown type=validator control=iteration dimension=1
 //ff:what DetectNameCycle — exported deterministic cycle search (sorted roots) returning every independent cycle once, for cross-package reuse
 package validate
 

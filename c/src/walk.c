@@ -1,5 +1,5 @@
 #define _GNU_SOURCE
-#include "tango.h"
+#include "tangdown.h"
 
 #include <dirent.h>
 #include <errno.h>
@@ -9,7 +9,7 @@
 
 /* The folder walk: every folder with .c files is a package, read with its
    .h files. Hidden entries, testdata/ folders, .md notes and test_*.c /
-   test_*.h files (the toulmin/c and tangostd/c test convention) are
+   test_*.h files (the tangine/c and tangstd/c test convention) are
    ignored. In std code an interface.yaml anywhere is read (TSV-013). */
 
 typedef struct pkgvec { pkg **v; size_t n, cap; } pkgvec;
@@ -73,7 +73,7 @@ static void walk(const target *t, const char *dir, const char *rel, pkgvec *pkgs
 }
 
 /* public_header loads include/<name>/<base>.h of the std manifest folder
-   for package p (tangostd/c keeps a package's public header there). */
+   for package p (tangstd/c keeps a package's public header there). */
 static void public_header(const target *t, pkg *p, diags *d) {
     char *path = xasprintf("%s/include/%s/%s.h", t->marker_dir, t->marker_name, p->base);
     struct stat st;

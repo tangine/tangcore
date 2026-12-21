@@ -1,4 +1,4 @@
-//ff:type feature=tango type=parser
+//ff:type feature=tangdown type=parser
 //ff:what parseErrorCase — one table row for ParseSource error regression tests
 package parser
 

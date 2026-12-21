@@ -1,4 +1,4 @@
-//ff:func feature=tango type=util control=sequence
+//ff:func feature=tangdown type=util control=sequence
 //ff:what TestSortedEntryNames — names come back sorted; no entries gives no names
 package gen
 

@@ -1,11 +1,11 @@
-//ff:func feature=tango type=util control=sequence
+//ff:func feature=tangdown type=util control=sequence
 //ff:what TestApplyFixupsUnknown — run/checking fixups naming an undeclared node Edge Id are errors
 package stream
 
 import (
 	"testing"
 
-	"github.com/toulminhq/tangocore/go/pkg/ast"
+	"github.com/tangine/tangcore/go/pkg/ast"
 )
 
 // TestApplyFixupsUnknown: a deferred `run` or `checking` target whose Edge Id

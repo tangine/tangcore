@@ -1,4 +1,4 @@
-//ff:func feature=tango type=parser control=iteration dimension=1
+//ff:func feature=tangdown type=parser control=iteration dimension=1
 //ff:what TestIsHeading — tests isHeading for heading prefixes, leading whitespace, and non-heading text
 package scan
 
@@ -8,8 +8,8 @@ func TestIsHeading(t *testing.T) {
 	if !isHeading("# Title") {
 		t.Errorf("isHeading(%q) = false, want true", "# Title")
 	}
-	if !isHeading("## tango:Subject") {
-		t.Errorf("isHeading(%q) = false, want true", "## tango:Subject")
+	if !isHeading("## tangdown:Subject") {
+		t.Errorf("isHeading(%q) = false, want true", "## tangdown:Subject")
 	}
 	// Leading whitespace is trimmed before the prefix check.
 	if !isHeading("  # indented") {

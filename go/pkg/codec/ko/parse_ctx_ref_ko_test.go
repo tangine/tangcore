@@ -1,4 +1,4 @@
-//ff:func feature=tango type=parser control=iteration dimension=1
+//ff:func feature=tangdown type=parser control=iteration dimension=1
 //ff:what TestParseCtxRefKo — one- and two-level 맥락 references, and the wrong-word, malformed, empty-key, and too-deep errors
 package ko
 

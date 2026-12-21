@@ -1,4 +1,4 @@
-//ff:func feature=tango type=validator control=iteration dimension=1
+//ff:func feature=tangdown type=validator control=iteration dimension=1
 //ff:what cycleRootOrder — DFS root order: declaration order first, then remaining edge sources sorted
 package validate
 

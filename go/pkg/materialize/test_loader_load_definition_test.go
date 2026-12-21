@@ -1,4 +1,4 @@
-//ff:func feature=tango type=engine control=sequence
+//ff:func feature=tangdown type=engine control=sequence
 //ff:what LoadDefinition — testLoader records the request and returns a fixed snapshot or an error
 package materialize
 

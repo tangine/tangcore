@@ -1,19 +1,19 @@
-//ff:func feature=tango type=util control=sequence
-//ff:what TestCaseTarget — an unqualified case in the package, a qualified one in the aliased TANGO package, not found otherwise
+//ff:func feature=tangdown type=util control=sequence
+//ff:what TestCaseTarget — an unqualified case in the package, a qualified one in the aliased TANGDOWN package, not found otherwise
 package registry
 
 import (
 	"testing"
 
-	"github.com/toulminhq/tangocore/go/pkg/ast"
+	"github.com/tangine/tangcore/go/pkg/ast"
 )
 
 func TestCaseTarget(t *testing.T) {
 	o := &packageDoc{Path: "adm/o.md", AST: &ast.Document{Cases: []ast.Case{{Name: "y"}}}}
-	other := &tangoPackage{Dir: "adm", Docs: []*packageDoc{o}}
+	other := &tangdownPackage{Dir: "adm", Docs: []*packageDoc{o}}
 	b := &packageDoc{Path: "p/b.md", AST: &ast.Document{Cases: []ast.Case{{Name: "x"}}}}
-	a := &packageDoc{Path: "p/a.md", AST: &ast.Document{}, Tango: map[string]*tangoPackage{"adm": other}}
-	p := &tangoPackage{Dir: "p", Docs: []*packageDoc{a, b}}
+	a := &packageDoc{Path: "p/a.md", AST: &ast.Document{}, Tangdown: map[string]*tangdownPackage{"adm": other}}
+	p := &tangdownPackage{Dir: "p", Docs: []*packageDoc{a, b}}
 	if tp, d, ok := caseTarget(p, a, "", "x"); !ok || tp != p || d != b {
 		t.Errorf("same package: %v %v %v", tp, d, ok)
 	}
@@ -21,7 +21,7 @@ func TestCaseTarget(t *testing.T) {
 		t.Errorf("aliased: %v %v %v", tp, d, ok)
 	}
 	if _, _, ok := caseTarget(p, a, "nope", "y"); ok {
-		t.Error("an alias naming no TANGO package must not resolve")
+		t.Error("an alias naming no TANGDOWN package must not resolve")
 	}
 	if _, _, ok := caseTarget(p, a, "", "none"); ok {
 		t.Error("an undeclared case must not resolve")

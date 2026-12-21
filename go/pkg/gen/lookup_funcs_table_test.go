@@ -1,17 +1,17 @@
-//ff:func feature=tango type=analyzer control=sequence
+//ff:func feature=tangdown type=analyzer control=sequence
 //ff:what TestLookupFuncsTable — cached tables are reused, a miss loads and caches
 package gen
 
 import (
 	"testing"
 
-	"github.com/toulminhq/tangocore/go/pkg/ast"
+	"github.com/tangine/tangcore/go/pkg/ast"
 )
 
 func TestLookupFuncsTable(t *testing.T) {
 	doc := &ast.Document{
 		Path: "testdata/funcsmod/policy.md",
-		Sees: []ast.See{{Alias: "t", Package: "toulmin"}},
+		Sees: []ast.See{{Alias: "t", Package: "tangine"}},
 	}
 	sentinel := &funcsTable{ImportPath: "cached"}
 	cache := map[string]*funcsTable{"x": sentinel}
@@ -19,7 +19,7 @@ func TestLookupFuncsTable(t *testing.T) {
 		t.Errorf("cached: got %+v", got)
 	}
 	got := lookupFuncsTable(doc, "t", cache)
-	if got == nil || got.ImportPath != "example.com/funcsmod/toulmin" || cache["t"] != got {
+	if got == nil || got.ImportPath != "example.com/funcsmod/tangine" || cache["t"] != got {
 		t.Errorf("miss: got %+v, cache %+v", got, cache["t"])
 	}
 	if again := lookupFuncsTable(doc, "t", cache); again != got {

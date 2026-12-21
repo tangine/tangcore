@@ -3,14 +3,14 @@ requires = ["hatchling"]
 build-backend = "hatchling.build"
 
 [project]
-name = "tango"
+name = "tangdown"
 version = "0.10.0"
 description = "Native TANGEUL Python generator and host function checker"
 requires-python = ">=3.11"
 license = "MIT"
 dependencies = [
-    # 개발 중에는 로컬 toulmin/py 포트를 참조한다(tangostd/py와 같은 방식, 배포용 의존 방식은 미정).
-    "toulmin @ {root:parent:parent:uri}/toulmin/py",
+    # 개발 중에는 로컬 tangine/py 포트를 참조한다(tangstd/py와 같은 방식, 배포용 의존 방식은 미정).
+    "tangine @ {root:parent:parent:uri}/tangine/py",
 ]
 
 [project.optional-dependencies]
@@ -20,9 +20,9 @@ dev = ["pytest>=8.0"]
 allow-direct-references = true
 
 [tool.hatch.build.targets.wheel]
-packages = ["src/tango"]
+packages = ["src/tangdown"]
 
 [tool.pytest.ini_options]
-# 설치 없이 시험을 돌리도록 tango와 로컬 toulmin 포트를 경로에 넣는다.
-pythonpath = ["src", "../../toulmin/py/src"]
+# 설치 없이 시험을 돌리도록 tangdown와 로컬 tangine 포트를 경로에 넣는다.
+pythonpath = ["src", "../../tangine/py/src"]
 testpaths = ["tests"]

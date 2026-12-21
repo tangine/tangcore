@@ -1,11 +1,11 @@
-//ff:func feature=tango type=util control=sequence
+//ff:func feature=tangdown type=util control=sequence
 //ff:what TestDecodeBody — empty body, an appendDecoded error, and a multi-packet success set the shared span once
 package stream
 
 import (
 	"testing"
 
-	"github.com/geul-org/gogeul/pkg/toulmin"
+	tangine "github.com/geul-org/gogeul/pkg/toulmin"
 )
 
 // TestDecodeBody covers decodeBody's loop and its two internal branches: the
@@ -18,7 +18,7 @@ func TestDecodeBody(t *testing.T) {
 		if err == nil {
 			t.Fatalf("expected error, got nil")
 		}
-		if nodes != nil || edges != nil || span != (toulmin.Span{}) {
+		if nodes != nil || edges != nil || span != (tangine.Span{}) {
 			t.Errorf("got nodes=%v edges=%v span=%v on error, want zero values", nodes, edges, span)
 		}
 	})
@@ -30,19 +30,19 @@ func TestDecodeBody(t *testing.T) {
 		if err == nil {
 			t.Fatalf("expected error, got nil")
 		}
-		if nodes != nil || edges != nil || span != (toulmin.Span{}) {
+		if nodes != nil || edges != nil || span != (tangine.Span{}) {
 			t.Errorf("got nodes=%v edges=%v span=%v on error, want zero values", nodes, edges, span)
 		}
 	})
 
 	t.Run("multiPacketKeepsFirstSpan", func(t *testing.T) {
-		spanA := toulmin.Span{Off: 0, Len: 4}
-		spanB := toulmin.Span{Off: 4, Len: 4}
-		nodeWs, err := toulmin.EncodeNode(toulmin.NodePacket{TID: 1, Type: toulmin.NodeNamespace, Span: spanA}, testWire)
+		spanA := tangine.Span{Off: 0, Len: 4}
+		spanB := tangine.Span{Off: 4, Len: 4}
+		nodeWs, err := tangine.EncodeNode(tangine.NodePacket{TID: 1, Type: tangine.NodeNamespace, Span: spanA}, testWire)
 		if err != nil {
 			t.Fatalf("EncodeNode: %v", err)
 		}
-		edgeWs, err := toulmin.EncodeEdge(toulmin.EdgePacket{ID: 2, Prop: toulmin.PropRequires, Src: 1, DstTID: 2, Span: spanB}, testWire)
+		edgeWs, err := tangine.EncodeEdge(tangine.EdgePacket{ID: 2, Prop: tangine.PropRequires, Src: 1, DstTID: 2, Span: spanB}, testWire)
 		if err != nil {
 			t.Fatalf("EncodeEdge: %v", err)
 		}

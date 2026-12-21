@@ -1,4 +1,4 @@
-//ff:func feature=tango type=util control=sequence
+//ff:func feature=tangdown type=util control=sequence
 //ff:what TestRegisterCodec — RegisterCodec + LookupCodec round-trip; duplicate locale panics
 package doc
 

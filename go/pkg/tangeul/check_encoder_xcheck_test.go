@@ -1,5 +1,5 @@
-//ff:func feature=tango type=util control=sequence
-//ff:what checkEncoderXCheck — one fixture: the tango-en encoder's stream agrees structurally with the step-1 golden
+//ff:func feature=tangdown type=util control=sequence
+//ff:what checkEncoderXCheck — one fixture: the tangdown-en encoder's stream agrees structurally with the step-1 golden
 package tangeul
 
 import (
@@ -8,11 +8,11 @@ import (
 	"reflect"
 	"testing"
 
-	"github.com/toulminhq/tangocore/go/pkg/codec/en"
+	"github.com/tangine/tangcore/go/pkg/codec/en"
 )
 
 // checkEncoderXCheck runs the Phase 008 step-2 cross-check for one fixture. It builds
-// the stream two independent ways — the tango-en encoder (en.ENCodec.Encode) and the
+// the stream two independent ways — the tangdown-en encoder (en.ENCodec.Encode) and the
 // frozen step-1 golden (reloaded from testdata via Load) — and asserts they agree on
 // the two axes that define stream-level equivalence here: (1) the recovered AST up to
 // Line (EqualIgnoringLine, with Document.Path aligned since each path stamps its own),
@@ -21,7 +21,7 @@ import (
 // deliberately NOT compared: the golden uses 4-byte placeholder spans (a pre-encoder
 // stand-in, per assembleDoc) while the encoder emits the real authored prose, so the
 // two streams differ in bytes by design. Mode-1 byte identity on the encoder's own
-// output is covered separately by the CLI e2e (TestEncodeDecodeEN in tangocli).
+// output is covered separately by the CLI e2e (TestEncodeDecodeEN in tangdowncli).
 // The golden holds the judgment-only form of the fixture (a provides do statement
 // has no stream slot), so the encoder side is reduced the same way first: its AST
 // by judgmentOnly and its blocks by judgmentOnlyBlocks.

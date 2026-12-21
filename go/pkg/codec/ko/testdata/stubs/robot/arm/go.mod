@@ -1,3 +1,3 @@
-module github.com/toulminhq/tangocore/go/robot/arm
+module github.com/tangine/tangcore/go/robot/arm
 
 go 1.27.5

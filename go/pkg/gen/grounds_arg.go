@@ -1,4 +1,4 @@
-//ff:func feature=tango type=codegen control=iteration dimension=1
+//ff:func feature=tangdown type=codegen control=iteration dimension=1
 //ff:what groundsArg — renders a Grounds name list as comma-separated Go string literals
 package gen
 

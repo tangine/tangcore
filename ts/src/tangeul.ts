@@ -15,7 +15,7 @@ export function readSections(source: string): Map<string, Line[]> {
     if (marker && !fence) { fence = marker; continue; }
     if (fence) { if (marker?.startsWith(fence)) fence = ""; continue; }
     if (/^#/.test(raw)) {
-      const header = raw.trim().match(/^## tango:(.+)$/);
+      const header = raw.trim().match(/^## tangdown:(.+)$/);
       if (!header) { section = ""; continue; }
       section = Object.hasOwn(names, header[1]) ? names[header[1]] : header[1];
       const index = order.indexOf(section);

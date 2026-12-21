@@ -1,14 +1,14 @@
-//ff:func feature=tango type=util control=sequence
+//ff:func feature=tangdown type=util control=sequence
 //ff:what TestEmitSee — encodes a package alias reference (Alias node + name label + importedFrom edge)
 package stream
 
 import (
 	"testing"
 
-	"github.com/geul-org/gogeul/pkg/toulmin"
+	tangine "github.com/geul-org/gogeul/pkg/toulmin"
 
-	"github.com/toulminhq/tangocore/go/pkg/ast"
-	"github.com/toulminhq/tangocore/go/pkg/tangeul/doc"
+	"github.com/tangine/tangcore/go/pkg/ast"
+	"github.com/tangine/tangcore/go/pkg/tangeul/doc"
 )
 
 // TestEmitSee is a single straight-line assertion: emitSee has no data-dependent
@@ -18,10 +18,10 @@ import (
 // through any legitimate call and are not exercised.
 func TestEmitSee(t *testing.T) {
 	ref := doc.StmtRef{Sec: 2, Path: []int{0}}
-	e := &enc{tt: &tidTable{byRef: map[string]toulmin.TID{}}, wire: testWire, next: 100}
+	e := &enc{tt: &tidTable{byRef: map[string]tangine.TID{}}, wire: testWire, next: 100}
 	see := ast.See{Alias: "bank", Package: "bank/core"}
 
-	got, err := emitSee(e, ref, see, toulmin.Span{})
+	got, err := emitSee(e, ref, see, tangine.Span{})
 	if err != nil {
 		t.Fatalf("emitSee: %v", err)
 	}

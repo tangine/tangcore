@@ -1,4 +1,4 @@
-//ff:func feature=tango type=parser control=iteration dimension=1
+//ff:func feature=tangdown type=parser control=iteration dimension=1
 //ff:what ctxEndKo — offset just past a 맥락[…][…] ctx reference at the start of s
 package ko
 

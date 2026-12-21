@@ -1,4 +1,4 @@
-//ff:type feature=tango type=model
+//ff:type feature=tangdown type=model
 //ff:what See — a `see ... from ...` package reference declaration
 package ast
 

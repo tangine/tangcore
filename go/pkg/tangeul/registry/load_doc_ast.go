@@ -1,10 +1,10 @@
-//ff:func feature=tango type=util control=sequence
+//ff:func feature=tangdown type=util control=sequence
 //ff:what loadDocAST — load a .geul file's AST via tangeul.Load
 package registry
 
 import (
-	"github.com/toulminhq/tangocore/go/pkg/ast"
-	"github.com/toulminhq/tangocore/go/pkg/tangeul"
+	"github.com/tangine/tangcore/go/pkg/ast"
+	"github.com/tangine/tangcore/go/pkg/tangeul"
 )
 
 // loadDocAST reads the .geul file at path (extension check, tiling gate

@@ -1,4 +1,4 @@
-//ff:func feature=tango type=parser control=iteration dimension=1
+//ff:func feature=tangdown type=parser control=iteration dimension=1
 //ff:what TestEventTextKo — qualified event forms (backtick names, ASCII identifiers, dotted) and rejects
 package ko
 

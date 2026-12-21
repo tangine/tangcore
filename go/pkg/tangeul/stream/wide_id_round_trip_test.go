@@ -1,4 +1,4 @@
-//ff:func feature=tango type=util control=iteration dimension=1
+//ff:func feature=tangdown type=util control=iteration dimension=1
 //ff:what TestWideIDRoundTrip — Edge Ids past 0xFFFF encode as 2-word LOCAL References and read back identically
 package stream
 
@@ -7,7 +7,7 @@ import (
 	"testing"
 
 	"github.com/geul-org/gogeul/pkg/core"
-	"github.com/geul-org/gogeul/pkg/toulmin"
+	tangine "github.com/geul-org/gogeul/pkg/toulmin"
 )
 
 // TestWideIDRoundTrip shifts every pass-1 Edge Id of the transfer document past
@@ -20,7 +20,7 @@ func TestWideIDRoundTrip(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	for _, m := range []map[string]toulmin.TID{tt.byRef, tt.aliasByName, tt.caseByName, tt.nodeByCase} {
+	for _, m := range []map[string]tangine.TID{tt.byRef, tt.aliasByName, tt.caseByName, tt.nodeByCase} {
 		for k := range m {
 			m[k] += 0x10000
 		}

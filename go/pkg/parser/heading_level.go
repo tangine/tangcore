@@ -1,11 +1,11 @@
-//ff:func feature=tango type=parser control=iteration dimension=1
+//ff:func feature=tangdown type=parser control=iteration dimension=1
 //ff:what headingLevel — report the CommonMark ATX heading level of a line (0 when not a heading)
 package parser
 
 // headingLevel returns the level (1-6) of line when it is a CommonMark ATX
 // heading — at most three leading spaces, one to six '#', then a space, a tab,
 // or end of line — and 0 otherwise. "#2 note" or "####### x" are text, not
-// headings, so they never close a tango section.
+// headings, so they never close a tangdown section.
 func headingLevel(line string) int {
 	i := 0
 	for i < len(line) && line[i] == ' ' {

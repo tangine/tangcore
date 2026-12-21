@@ -1,4 +1,4 @@
-//ff:func feature=tango type=codegen control=iteration dimension=1
+//ff:func feature=tangdown type=codegen control=iteration dimension=1
 //ff:what writeTickChecks — writes a discarded Evaluate call per ticker check case
 package gen
 

@@ -1,12 +1,12 @@
-//ff:func feature=tango type=validator control=iteration dimension=1
-//ff:what checkSeeAliasIdents — every tango:See alias must become a usable Go import name (TGV-011)
+//ff:func feature=tangdown type=validator control=iteration dimension=1
+//ff:what checkSeeAliasIdents — every tangdown:See alias must become a usable Go import name (TGV-011)
 package validate
 
 import (
 	"go/token"
 
-	"github.com/toulminhq/tangocore/go/pkg/ast"
-	"github.com/toulminhq/tangocore/go/pkg/diag"
+	"github.com/tangine/tangcore/go/pkg/ast"
+	"github.com/tangine/tangcore/go/pkg/diag"
 )
 
 // checkSeeAliasIdents reports a See alias whose Go import name (importName:

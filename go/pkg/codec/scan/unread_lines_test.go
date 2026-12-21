@@ -1,4 +1,4 @@
-//ff:func feature=tango type=parser control=iteration dimension=1
+//ff:func feature=tangdown type=parser control=iteration dimension=1
 //ff:what TestUnreadLines — tests UnreadLines flags unmarked, foreign-marker, and shallow-indent lines
 package scan
 

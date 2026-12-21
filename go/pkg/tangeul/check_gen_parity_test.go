@@ -1,4 +1,4 @@
-//ff:func feature=tango type=util control=sequence
+//ff:func feature=tangdown type=util control=sequence
 //ff:what checkGenParity — assert gen.Generate is byte-identical and gofmt-clean for one fixture
 package tangeul
 
@@ -6,7 +6,7 @@ import (
 	"go/format"
 	"testing"
 
-	"github.com/toulminhq/tangocore/go/pkg/gen"
+	"github.com/tangine/tangcore/go/pkg/gen"
 )
 
 // checkGenParity generates Go source from both the text-parse AST and the reloaded

@@ -1,24 +1,24 @@
-//ff:func feature=tango type=util control=iteration dimension=1
+//ff:func feature=tangdown type=util control=iteration dimension=1
 //ff:what TestFirstLabel — a populated label list, a missing TID and a present-but-empty list
 package stream
 
 import (
 	"testing"
 
-	"github.com/geul-org/gogeul/pkg/toulmin"
+	tangine "github.com/geul-org/gogeul/pkg/toulmin"
 )
 
 // TestFirstLabel covers both arms of firstLabel: a TID with one or more
 // labels returns the first, and a TID missing from the map or mapped to an
 // empty slice returns "".
 func TestFirstLabel(t *testing.T) {
-	labels := map[toulmin.TID][]string{
+	labels := map[tangine.TID][]string{
 		1: {"balance sufficient", "type"},
 		2: {},
 	}
 	cases := []struct {
 		name string
-		tid  toulmin.TID
+		tid  tangine.TID
 		want string
 	}{
 		{"present", 1, "balance sufficient"},

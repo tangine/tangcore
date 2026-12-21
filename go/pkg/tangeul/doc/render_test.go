@@ -1,11 +1,11 @@
-//ff:func feature=tango type=util control=sequence
+//ff:func feature=tangdown type=util control=sequence
 //ff:what TestRender — mode 2 regenerates section headers, list skeleton, and multi-line Rules subtrees
 package doc
 
 import (
 	"testing"
 
-	"github.com/geul-org/gogeul/pkg/toulmin"
+	tangine "github.com/geul-org/gogeul/pkg/toulmin"
 )
 
 // TestRender verifies the core mode-2 renderer: it regenerates locale section
@@ -17,20 +17,20 @@ func TestRender(t *testing.T) {
 	d := &Doc{
 		Source: src,
 		Blocks: []Block{
-			{Kind: SectionBlock, Ref: StmtRef{Sec: toulmin.SectionCases}},
-			{Kind: StmtBlock, Ref: StmtRef{Sec: toulmin.SectionCases, Path: []int{0}}},
-			{Kind: StmtBlock, Ref: StmtRef{Sec: toulmin.SectionCases, Path: []int{0, 1, 0}}},
+			{Kind: SectionBlock, Ref: StmtRef{Sec: tangine.SectionCases}},
+			{Kind: StmtBlock, Ref: StmtRef{Sec: tangine.SectionCases, Path: []int{0}}},
+			{Kind: StmtBlock, Ref: StmtRef{Sec: tangine.SectionCases, Path: []int{0, 1, 0}}},
 			{Kind: ProseBlock, Span: Span{Off: 0, Len: uint32(len(src))}},
-			{Kind: SectionBlock, Ref: StmtRef{Sec: toulmin.SectionRules}},
-			{Kind: StmtBlock, Ref: StmtRef{Sec: toulmin.SectionRules, Path: []int{0}}},
+			{Kind: SectionBlock, Ref: StmtRef{Sec: tangine.SectionRules}},
+			{Kind: StmtBlock, Ref: StmtRef{Sec: tangine.SectionRules, Path: []int{0}}},
 		},
 	}
 
-	want := "## tango:Cases\n" +
+	want := "## tangdown:Cases\n" +
 		"- in case of `x`\n" +
 		"  - `a` is a general rule\n" +
 		"extra prose\n" +
-		"## tango:Rules\n" +
+		"## tangdown:Rules\n" +
 		"- `r` when\n" +
 		"  `a` is 5\n" +
 		"  and `b`\n"
@@ -43,13 +43,13 @@ func TestRender(t *testing.T) {
 		t.Errorf("Render(en) mismatch:\n got %q\nwant %q", got, want)
 	}
 
-	ko := &Doc{Blocks: []Block{{Kind: SectionBlock, Ref: StmtRef{Sec: toulmin.SectionCases}}}}
+	ko := &Doc{Blocks: []Block{{Kind: SectionBlock, Ref: StmtRef{Sec: tangine.SectionCases}}}}
 	gotKo, err := Render(ko, stubCodec{locale: "ko"})
 	if err != nil {
 		t.Fatalf("Render(ko): unexpected error: %v", err)
 	}
-	if string(gotKo) != "## tango:사안\n" {
-		t.Errorf("Render(ko) header = %q, want %q", gotKo, "## tango:사안\n")
+	if string(gotKo) != "## tangdown:사안\n" {
+		t.Errorf("Render(ko) header = %q, want %q", gotKo, "## tangdown:사안\n")
 	}
 
 	if _, err := Render(nil, stubCodec{locale: "en"}); err == nil {

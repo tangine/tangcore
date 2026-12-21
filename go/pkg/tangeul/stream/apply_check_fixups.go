@@ -1,8 +1,8 @@
-//ff:func feature=tango type=util control=iteration dimension=1
+//ff:func feature=tangdown type=util control=iteration dimension=1
 //ff:what applyCheckFixups — fill each deferred `checking` target case name once all names are known
 package stream
 
-import "github.com/toulminhq/tangocore/go/pkg/ast"
+import "github.com/tangine/tangcore/go/pkg/ast"
 
 // applyCheckFixups resolves every deferred `checking` reference: verdict
 // composition can target a case declared later, so the node's Checking field is

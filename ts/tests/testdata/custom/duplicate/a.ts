@@ -1,4 +1,4 @@
-import type { Context, Specs } from "toulmin";
+import type { Context, Specs } from "tangine";
 
 export function Dup(ctx: Context, specs: Specs): void {
   void ctx;

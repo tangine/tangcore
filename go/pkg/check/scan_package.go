@@ -5,12 +5,12 @@ package check
 import (
 	"path/filepath"
 
-	"github.com/toulminhq/tangocore/go/pkg/tangeul/registry"
-	"github.com/toulminhq/toulmin/go/pkg/toulmin"
+	"github.com/tangine/tangcore/go/pkg/tangeul/registry"
+	"github.com/tangine/tangine/go/pkg/tangine"
 )
 
-func ScanPackage(ctx toulmin.Context, b toulmin.Backing) error {
-	path, err := toulmin.Arg[string](ctx, b, "path")
+func ScanPackage(ctx tangine.Context, b tangine.Backing) error {
+	path, err := tangine.Arg[string](ctx, b, "path")
 	if err != nil {
 		return err
 	}

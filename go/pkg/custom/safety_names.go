@@ -16,5 +16,5 @@ var unmarshalPkgs = map[string]bool{
 
 // safetyFix is the way out the runtime-safety messages (TSV-015 to
 // TSV-020) end with: a custom function that meets a value it cannot use
-// returns an error, which TANGO reports, rather than stopping the process.
+// returns an error, which TANGDOWN reports, rather than stopping the process.
 const safetyFix = "a custom function returns an error for a value it cannot use instead of panicking"

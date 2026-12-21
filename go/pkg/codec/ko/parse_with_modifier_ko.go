@@ -1,9 +1,9 @@
-//ff:func feature=tango type=parser control=iteration dimension=1
+//ff:func feature=tangdown type=parser control=iteration dimension=1
 //ff:what parseWithModifierKo — tentatively parse '`a` 그리고 {…} 을 기준으로 하는', backtracking on miss
 package ko
 
 import (
-	"github.com/toulminhq/tangocore/go/pkg/ast"
+	"github.com/tangine/tangcore/go/pkg/ast"
 )
 
 // parseWithModifierKo tentatively parses a leading 기준 adnominal modifier: terms

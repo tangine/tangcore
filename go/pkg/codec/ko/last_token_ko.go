@@ -1,4 +1,4 @@
-//ff:func feature=tango type=parser control=sequence
+//ff:func feature=tangdown type=parser control=sequence
 //ff:what lastTokenKo — return the last whitespace-delimited token for suffix dispatch
 package ko
 

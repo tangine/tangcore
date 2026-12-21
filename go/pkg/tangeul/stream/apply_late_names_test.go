@@ -1,4 +1,4 @@
-//ff:func feature=tango type=util control=sequence
+//ff:func feature=tangdown type=util control=sequence
 //ff:what TestApplyLateNames — queued names are filled once declared; an undeclared Edge Id errors
 package stream
 

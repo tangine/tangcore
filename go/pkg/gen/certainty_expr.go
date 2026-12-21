@@ -1,11 +1,11 @@
-//ff:func feature=tango type=codegen control=selection
+//ff:func feature=tangdown type=codegen control=selection
 //ff:what certaintyExpr — converts a certainty clause into a comparison of a verdict expression
 package gen
 
 import (
 	"fmt"
 
-	"github.com/toulminhq/tangocore/go/pkg/ast"
+	"github.com/tangine/tangcore/go/pkg/ast"
 )
 
 // certaintyExpr converts an "if <op> N% certain" clause into a comparison of

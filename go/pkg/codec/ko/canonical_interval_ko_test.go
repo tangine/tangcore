@@ -1,4 +1,4 @@
-//ff:func feature=tango type=parser control=iteration dimension=1
+//ff:func feature=tangdown type=parser control=iteration dimension=1
 //ff:what TestCanonicalIntervalKo — canonical interval spellings (H:MM, digit-led ASCII unit) versus Korean units
 package ko
 

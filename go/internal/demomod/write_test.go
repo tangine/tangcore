@@ -1,4 +1,4 @@
-//ff:func feature=tango type=util control=sequence
+//ff:func feature=tangdown type=util control=sequence
 //ff:what TestWrite — Write writes go.mod and copies go.sum, and propagates GoMod, go.mod write and go.sum read errors
 package demomod
 
@@ -15,7 +15,7 @@ func TestWrite(t *testing.T) {
 	if err := Write(dir, "m", root); err == nil {
 		t.Fatal("missing checkout go.mod: expected error")
 	}
-	if err := os.WriteFile(filepath.Join(root, "go.mod"), []byte("module x\n\nrequire "+toulminModule+" v0.9.1\nrequire "+tangostdModule+" v0.1.0\n"), 0o644); err != nil {
+	if err := os.WriteFile(filepath.Join(root, "go.mod"), []byte("module x\n\nrequire "+tangineModule+" v0.9.1\nrequire "+tangstdModule+" v0.1.0\n"), 0o644); err != nil {
 		t.Fatal(err)
 	}
 	if err := Write(filepath.Join(dir, "absent"), "m", root); err == nil {

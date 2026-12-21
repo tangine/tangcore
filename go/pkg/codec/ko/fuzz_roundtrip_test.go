@@ -1,4 +1,4 @@
-//ff:func feature=tango type=parser control=iteration dimension=1
+//ff:func feature=tangdown type=parser control=iteration dimension=1
 //ff:what FuzzRoundtrip — neither codec panics, and a document that encodes and validates keeps its AST through EN and KO rendering
 package ko
 
@@ -9,14 +9,14 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/toulminhq/tangocore/go/pkg/codec/en"
-	"github.com/toulminhq/tangocore/go/pkg/diag"
-	"github.com/toulminhq/tangocore/go/pkg/tangeul"
-	"github.com/toulminhq/tangocore/go/pkg/tangeul/doc"
-	"github.com/toulminhq/tangocore/go/pkg/validate"
+	"github.com/tangine/tangcore/go/pkg/codec/en"
+	"github.com/tangine/tangcore/go/pkg/diag"
+	"github.com/tangine/tangcore/go/pkg/tangeul"
+	"github.com/tangine/tangcore/go/pkg/tangeul/doc"
+	"github.com/tangine/tangcore/go/pkg/validate"
 )
 
-// FuzzRoundtrip feeds arbitrary text to the codec its first `## tango:` header
+// FuzzRoundtrip feeds arbitrary text to the codec its first `## tangdown:` header
 // selects (KO when a Korean section name appears, EN otherwise), seeded with
 // the KO and EN testdata documents. Encoding must not panic and its error must
 // be a diag.List (or, with the Doc, an encoder invariant error). A document that encodes and validates is rendered in both
@@ -38,7 +38,7 @@ func FuzzRoundtrip(f *testing.F) {
 	}
 	f.Fuzz(func(t *testing.T, src string) {
 		var codec doc.Codec = en.ENCodec{}
-		if strings.Contains(src, "## tango:주제") || strings.Contains(src, "## tango:사안") {
+		if strings.Contains(src, "## tangdown:주제") || strings.Contains(src, "## tangdown:사안") {
 			codec = KoCodec{}
 		}
 		d1, err := codec.Encode([]byte(src), "f.md")

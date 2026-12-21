@@ -1,11 +1,11 @@
-//ff:func feature=tango type=parser control=sequence
+//ff:func feature=tangdown type=parser control=sequence
 //ff:what renderDoStmtKo — render a do edge as '[`X` 면] [한 번만] [{이름: 값, …} 로] `F` (한다 | 해서 {이름: 맥락["k"], …} 에 쓴다)'
 package ko
 
 import (
 	"strings"
 
-	"github.com/toulminhq/tangocore/go/pkg/ast"
+	"github.com/tangine/tangcore/go/pkg/ast"
 )
 
 // renderDoStmtKo renders a do edge as a do statement: its condition clause

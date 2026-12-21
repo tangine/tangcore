@@ -1,4 +1,4 @@
-//ff:func feature=tango type=parser control=iteration dimension=1
+//ff:func feature=tangdown type=parser control=iteration dimension=1
 //ff:what TestFenceCloses — tests fenceCloses for matching, longer, shorter, and text-bearing closers
 package scan
 

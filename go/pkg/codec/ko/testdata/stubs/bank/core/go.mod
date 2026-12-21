@@ -1,3 +1,3 @@
-module github.com/toulminhq/tangocore/go/bank/core
+module github.com/tangine/tangcore/go/bank/core
 
 go 1.27.5

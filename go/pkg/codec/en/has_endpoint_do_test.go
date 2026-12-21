@@ -1,8 +1,8 @@
-//ff:func feature=tango type=util control=iteration dimension=1
+//ff:func feature=tangdown type=util control=iteration dimension=1
 //ff:what hasEndpointDo — whether any provides endpoint of a document holds a do statement
 package en
 
-import "github.com/toulminhq/tangocore/go/pkg/ast"
+import "github.com/tangine/tangcore/go/pkg/ast"
 
 // hasEndpointDo reports whether a provides endpoint of a carries a do statement,
 // which the .geul stream cannot encode.

@@ -1,8 +1,8 @@
-//ff:func feature=tango type=validator control=iteration dimension=1
+//ff:func feature=tangdown type=validator control=iteration dimension=1
 //ff:what caseAttackEdges — the node->node defeat graph induced by one case's don't edges
 package validate
 
-import "github.com/toulminhq/tangocore/go/pkg/ast"
+import "github.com/tangine/tangcore/go/pkg/ast"
 
 // caseAttackEdges returns, for every attacker node in c, the list of node
 // names it attacks via `don't <target> when <attacker>` edges.

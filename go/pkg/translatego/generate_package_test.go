@@ -1,5 +1,5 @@
-//ff:func feature=tango type=codegen control=iteration dimension=1
-//ff:what TestGeneratePackage — a package's files are named after its documents plus tango_helpers.go; import and generation failures carry the directory
+//ff:func feature=tangdown type=codegen control=iteration dimension=1
+//ff:what TestGeneratePackage — a package's files are named after its documents plus tangdown_helpers.go; import and generation failures carry the directory
 package translatego
 
 import (
@@ -7,8 +7,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/toulminhq/tangocore/go/pkg/ast"
-	"github.com/toulminhq/tangocore/go/pkg/tangeul/registry"
+	"github.com/tangine/tangcore/go/pkg/ast"
+	"github.com/tangine/tangcore/go/pkg/tangeul/registry"
 )
 
 func TestGeneratePackage(t *testing.T) {
@@ -20,11 +20,11 @@ func TestGeneratePackage(t *testing.T) {
 	if len(diags) != 0 {
 		t.Fatal(diags)
 	}
-	p := tangoPackage{Dir: shop, Docs: docs}
+	p := tangdownPackage{Dir: shop, Docs: docs}
 	if files, err := generatePackage(p, Options{}); err == nil || files != nil || !strings.HasPrefix(err.Error(), "translatego: "+shop+": ") {
 		t.Fatalf("no go.mod: files %v, err %v", files, err)
 	}
-	mixed := tangoPackage{Dir: "mixed", Docs: []*ast.Document{
+	mixed := tangdownPackage{Dir: "mixed", Docs: []*ast.Document{
 		{Path: "mixed/a.md", Package: "a", Subject: "a"},
 		{Path: "mixed/b.md", Package: "b", Subject: "b"},
 	}}
@@ -37,7 +37,7 @@ func TestGeneratePackage(t *testing.T) {
 	if err != nil || len(files) != 3 {
 		t.Fatalf("files %v, err %v", files, err)
 	}
-	want := []string{filepath.Join(shop, "order.go"), filepath.Join(shop, "payment.go"), filepath.Join(shop, "tango_helpers.go")}
+	want := []string{filepath.Join(shop, "order.go"), filepath.Join(shop, "payment.go"), filepath.Join(shop, "tangdown_helpers.go")}
 	for i, f := range files {
 		if f.Path != want[i] || !strings.Contains(f.Source, "package shop\n") {
 			t.Errorf("file %d: path %q (want %q), source:\n%s", i, f.Path, want[i], f.Source)

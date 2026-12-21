@@ -15,7 +15,7 @@ import (
 const wantTransferEffects = ""
 
 // TestEffectsCmdTransfer saves the transfer fixture to a .geul file and runs
-// "tango effects <file.geul> <endpoint>" with both a bare endpoint and a
+// "tangdown effects <file.geul> <endpoint>" with both a bare endpoint and a
 // backticked endpoint argument, checking the output equals wantTransferEffects
 // in both cases.
 func TestEffectsCmdTransfer(t *testing.T) {

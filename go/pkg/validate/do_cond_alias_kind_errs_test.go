@@ -1,11 +1,11 @@
-//ff:func feature=tango type=validator control=sequence
+//ff:func feature=tangdown type=validator control=sequence
 //ff:what TestDoCondAliasKindErrs — body do conditions are judged in document order; the package check reports them through checkAliasKinds
 package validate
 
 import (
 	"testing"
 
-	"github.com/toulminhq/tangocore/go/pkg/ast"
+	"github.com/tangine/tangcore/go/pkg/ast"
 )
 
 func TestDoCondAliasKindErrs(t *testing.T) {
@@ -18,11 +18,11 @@ func TestDoCondAliasKindErrs(t *testing.T) {
 			{Kind: ast.DoExec, Func: f, Node: "nope", NodeAlias: "adm", Line: 4},
 		}}},
 	}
-	tangoCases := map[string]map[string]bool{"adm": {"ok": true}}
-	if errs := doCondAliasKindErrs(doc, tangoCases); len(errs) != 1 {
+	tangdownCases := map[string]map[string]bool{"adm": {"ok": true}}
+	if errs := doCondAliasKindErrs(doc, tangdownCases); len(errs) != 1 {
 		t.Fatalf("errs = %v", errs)
 	}
-	if errs := checkAliasKinds(doc, tangoCases); len(errs) != 1 {
+	if errs := checkAliasKinds(doc, tangdownCases); len(errs) != 1 {
 		t.Fatalf("checkAliasKinds errs = %v", errs)
 	}
 }

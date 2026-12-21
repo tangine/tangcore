@@ -5,7 +5,7 @@ package check
 import (
 	"testing"
 
-	"github.com/toulminhq/tangocore/go/pkg/translatego"
+	"github.com/tangine/tangcore/go/pkg/translatego"
 )
 
 // TestWriteGenFiles covers writeGenFiles's filepath.Rel error: a relative

@@ -1,4 +1,4 @@
-//ff:func feature=tango type=util control=sequence
+//ff:func feature=tangdown type=util control=sequence
 //ff:what goKeywords — the 25 Go keywords, which no generated identifier may be
 package validate
 

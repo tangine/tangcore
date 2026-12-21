@@ -1,4 +1,4 @@
-//ff:type feature=tango type=parser pattern=error-collection
+//ff:type feature=tangdown type=parser pattern=error-collection
 //ff:what errorList — several parser diagnostics reported together, one per line
 package parser
 

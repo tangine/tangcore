@@ -1,4 +1,4 @@
-import { FuncKind, type Context, type Registry, type Specs } from "toulmin";
+import { FuncKind, type Context, type Registry, type Specs } from "tangine";
 
 export const Funcs: Registry = {
   BadName: { fn: BadName, kind: FuncKind.Rule, usage: "in:\n  Bad_Name: string\n" },

@@ -1,13 +1,13 @@
-//ff:type feature=tango type=model
+//ff:type feature=tangdown type=model
 //ff:what Exec — an execution statement (do in a provides body; do/undo/run in a legacy case)
 package ast
 
-// Exec is a single execution statement. In a tango:Provides endpoint body or a
-// tango:Internal trigger body it is a do statement whose Node is the condition
+// Exec is a single execution statement. In a tangdown:Provides endpoint body or a
+// tangdown:Internal trigger body it is a do statement whose Node is the condition
 // case name: the do fires when that case is established, or — when Unless is
 // set (KO `이 아니면`, EN `unless`) — when it is not. An empty Node is an
 // unconditional do that always fires. NodeAlias, when set, qualifies Node
-// with the See alias of another TANGO package (`alias`.`case`). Cases only
+// with the See alias of another TANGDOWN package (`alias`.`case`). Cases only
 // judge, so an Exec inside a Case (do, undo, run attached to a node) is no
 // longer valid; the field remains so older ASTs and streams can still be read
 // and rejected.
@@ -25,7 +25,7 @@ type Exec struct {
 	Outputs   []DoOutput  `json:"outputs,omitempty"`    // do outputs, in source order
 	Case      string      `json:"case,omitempty"`       // run target case
 	Node      string      `json:"node"`                 // when <node> trigger (a case name in a provides/internal body; "" = unconditional do)
-	NodeAlias string      `json:"node_alias,omitempty"` // See alias of a condition case in another TANGO package (`alias`.`case`); "" = same package
+	NodeAlias string      `json:"node_alias,omitempty"` // See alias of a condition case in another TANGDOWN package (`alias`.`case`); "" = same package
 	Unless    bool        `json:"unless,omitempty"`     // negated condition: fires when Node is not established
 	Once      bool        `json:"once,omitempty"`
 	Certainty *Certainty  `json:"certainty,omitempty"`

@@ -1,5 +1,5 @@
 //ff:func feature=custom type=rule control=sequence
-//ff:what pkgBuilder.contextAsserts — toulmin Context·Specs의 Get으로 받은 값을 comma-ok 없이 한 값으로 타입 단언하면 TSV-016
+//ff:what pkgBuilder.contextAsserts — tangine Context·Specs의 Get으로 받은 값을 comma-ok 없이 한 값으로 타입 단언하면 TSV-016
 package custom
 
 import (
@@ -8,14 +8,14 @@ import (
 )
 
 // contextAsserts reports a single-value type assertion v.(T) on a value
-// v the function read with Get from one of its toulmin.Context or
-// toulmin.Backing parameters (TSV-016, the old PRV-11 on
+// v the function read with Get from one of its tangine.Context or
+// tangine.Backing parameters (TSV-016, the old PRV-11 on
 // ctx.Value("currentUser")): the value is any and the assertion panics
 // when it has another type or is missing. The comma-ok form
-// (x, ok := v.(T)), a type switch and toulmin.Arg are safe. Variables are
+// (x, ok := v.(T)), a type switch and tangine.Arg are safe. Variables are
 // matched by name within the function.
 func (b *pkgBuilder) contextAsserts(f goFile, d *ast.FuncDecl, q qualifiers) {
-	vals := getValues(d.Body, toulminParams(d, q))
+	vals := getValues(d.Body, tangineParams(d, q))
 	if len(vals) == 0 {
 		return
 	}
@@ -26,7 +26,7 @@ func (b *pkgBuilder) contextAsserts(f goFile, d *ast.FuncDecl, q qualifiers) {
 			return true
 		}
 		if x, ok := ta.X.(*ast.Ident); ok && vals[x.Name] {
-			b.diags = append(b.diags, newDiagnostic(f.pos(ta.Pos()), CodeContextAssert, fmt.Sprintf("%s of %s asserts %s, read from Context or Backing, without comma-ok; write v, ok := %s.(T) and return an error when !ok, or use toulmin.Arg", d.Name.Name, b.pkg.Path, x.Name, x.Name)))
+			b.diags = append(b.diags, newDiagnostic(f.pos(ta.Pos()), CodeContextAssert, fmt.Sprintf("%s of %s asserts %s, read from Context or Backing, without comma-ok; write v, ok := %s.(T) and return an error when !ok, or use tangine.Arg", d.Name.Name, b.pkg.Path, x.Name, x.Name)))
 		}
 		return true
 	})

@@ -1,4 +1,4 @@
-//ff:func feature=tango type=util control=iteration dimension=1
+//ff:func feature=tangdown type=util control=iteration dimension=1
 //ff:what TestStreamRegressions — encode→Save→Load keeps the parser AST for chains and blank-split cases (en/ko)
 package tangeul
 
@@ -13,8 +13,8 @@ import (
 // case (B2), and edges written before their nodes lost the node names. Each row encodes with the named codec, saves, loads and requires
 // the loaded AST to equal the parser AST up to Line.
 func TestStreamRegressions(t *testing.T) {
-	const enHead = "## tango:Subject\n- this document is `x` of `p`\n\n## tango:See\n- see `s` from `a/s`\n\n## tango:Cases\n- in case of `c`\n"
-	const koHead = "## tango:주제\n- 이 문서는 `p` 의 `x` 이다\n\n## tango:참조\n- `s` 는 `a/s` 에서 참조한다\n\n## tango:사안\n- `c` 의 경우에\n"
+	const enHead = "## tangdown:Subject\n- this document is `x` of `p`\n\n## tangdown:See\n- see `s` from `a/s`\n\n## tangdown:Cases\n- in case of `c`\n"
+	const koHead = "## tangdown:주제\n- 이 문서는 `p` 의 `x` 이다\n\n## tangdown:참조\n- `s` 는 `a/s` 에서 참조한다\n\n## tangdown:사안\n- `c` 의 경우에\n"
 	const enNodes = "  1. `a` is a general rule using `s`.`a`\n  2. `b` is a general rule using `s`.`b`\n  3. `d` is a general rule using `s`.`d`\n  4. `e` is a general rule using `s`.`e`\n"
 	const koNodes = "  1. `a` 는 `s`.`a` 쓰는 일반 규칙이다\n  2. `b` 는 `s`.`b` 쓰는 일반 규칙이다\n  3. `d` 는 `s`.`d` 쓰는 일반 규칙이다\n  4. `e` 는 `s`.`e` 쓰는 일반 규칙이다\n"
 	rows := []struct {

@@ -1,11 +1,11 @@
-## tango:Subject
+## tangdown:Subject
 - this document is `api` of `testdata`
 
-## tango:See
+## tangdown:See
 - see `policy` from `bank/policy`
-- see `log` from `tango/log`
+- see `log` from `tangdown/log`
 
-## tango:Cases
+## tangdown:Cases
 - in case of `can access`
   1. `user` is required
   2. `authenticate` is a general rule
@@ -14,7 +14,7 @@
   5. don't `authenticate` when `block ip`
   6. don't `block ip` when `exempt internal ip`
 
-## tango:Provides
+## tangdown:Provides
 - provides `access`
   1. `user` is required
   2. do `policy`.`Allow` when `can access`

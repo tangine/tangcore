@@ -1,4 +1,4 @@
-//ff:func feature=tango type=util control=sequence
+//ff:func feature=tangdown type=util control=sequence
 //ff:what TestMatchPattern — a leading or inner / anchors to the root, none matches at any depth
 package tgignore
 

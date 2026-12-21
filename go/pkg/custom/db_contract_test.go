@@ -25,7 +25,7 @@ func TestDBContract(t *testing.T) {
 		t.Errorf("missing = %v", d)
 	}
 
-	// Outside the tangostd module interface.yaml is not read.
+	// Outside the tangstd module interface.yaml is not read.
 	app := writeTree(t, map[string]string{"go.mod": "module example.com/app\n", "p/p.go": "package p\n", "p/interface.yaml": "query: x\n"})
 	if _, d := ParseDir(app); len(d) != 0 {
 		t.Errorf("custom interface.yaml: %v", d)

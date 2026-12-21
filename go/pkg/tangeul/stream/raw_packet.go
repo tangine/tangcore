@@ -1,4 +1,4 @@
-//ff:type feature=tango type=model
+//ff:type feature=tangdown type=model
 //ff:what rawPacket — one BODY record with its TANGEUL record class, before typed decoding
 package stream
 

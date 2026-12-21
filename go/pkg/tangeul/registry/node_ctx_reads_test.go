@@ -1,11 +1,11 @@
-//ff:func feature=tango type=util control=sequence
+//ff:func feature=tangdown type=util control=sequence
 //ff:what TestNodeCtxReads — a node reads its own arguments, its rule declaration's when it names no function, or the checked case's
 package registry
 
 import (
 	"testing"
 
-	"github.com/toulminhq/tangocore/go/pkg/ast"
+	"github.com/tangine/tangcore/go/pkg/ast"
 )
 
 func TestNodeCtxReads(t *testing.T) {
@@ -14,7 +14,7 @@ func TestNodeCtxReads(t *testing.T) {
 		Rules: []ast.InlineRule{{Name: "r", Using: &ast.Ref{Alias: "f", Name: "R"}, Args: ctx("decl")}},
 		Cases: []ast.Case{{Name: "y", Nodes: []ast.Node{{Name: "r"}}}},
 	}}
-	p := &tangoPackage{Dir: "p", Docs: []*packageDoc{d}}
+	p := &tangdownPackage{Dir: "p", Docs: []*packageDoc{d}}
 	got := nodeCtxReads(p, d, "x", ast.Node{Name: "r", Args: ctx("own")}, map[string]bool{})
 	if len(got) != 2 || got[0].Key != "own" || got[1].Key != "decl" || got[0].Via != `rule "r" of case "x"` {
 		t.Errorf("declared rule: %+v", got)

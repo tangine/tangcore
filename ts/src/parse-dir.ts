@@ -7,12 +7,12 @@ import { checkPackage, type Package } from "./package.js";
 import { offsetIn, parseSource, readSource, type SourceFile } from "./source.js";
 import ts from "typescript";
 
-/** tangostdName is the package.json name that makes the target std. */
-export const tangostdName = "tangostd";
+/** tangstdName is the package.json name that makes the target std. */
+export const tangstdName = "tangstd";
 
 /**
  * Target is what parseDir learned about its PATH: std when the nearest
- * package.json at or above it is named tangostd; name and nameDir are that
+ * package.json at or above it is named tangstd; name and nameDir are that
  * package.json's name ("" when none) and folder.
  */
 export interface Target {
@@ -49,7 +49,7 @@ export function findManifest(dir: string): [string, string] {
 export function newTarget(path: string): Target {
   const root = resolve(path);
   const [name, nameDir] = findManifest(root);
-  return { std: name === tangostdName, name, nameDir, root };
+  return { std: name === tangstdName, name, nameDir, root };
 }
 
 function slash(p: string): string {
@@ -66,7 +66,7 @@ export function isSourceFile(name: string): boolean {
   return name.endsWith(".ts") && !name.endsWith(".d.ts") && !name.endsWith(".test.ts");
 }
 
-/** interfaceFile is the contract file of a tangostd package (TSV-013). */
+/** interfaceFile is the contract file of a tangstd package (TSV-013). */
 const interfaceFile = "interface.yaml";
 
 interface Walk {
@@ -181,7 +181,7 @@ export function dbImportDiags(pkgs: Package[]): Diagnostic[] {
  * parseDir checks the TypeScript host functions (rule and do) under path,
  * a folder read recursively: every folder with non-test .ts files is a
  * package and gets the function contract rules. When the nearest
- * package.json above path is named tangostd the target is std (no database
+ * package.json above path is named tangstd the target is std (no database
  * access: TSV-012, TSV-013); otherwise it is custom (no I/O: TSV-011).
  * Diagnostics are sorted by position.
  */

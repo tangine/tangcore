@@ -1,4 +1,4 @@
-//ff:func feature=tango type=parser control=sequence
+//ff:func feature=tangdown type=parser control=sequence
 //ff:what TestErrAtKo — formats "path:line: message" with argument substitution
 package ko
 

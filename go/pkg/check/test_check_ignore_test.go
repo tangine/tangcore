@@ -1,5 +1,5 @@
 //ff:func feature=check type=test control=sequence
-//ff:what TestCheckIgnore — tango check md <dir> skips what .tgignore leaves out (only the given dir's), checks a named file anyway, and gives TGV-039 for a See of an ignored package
+//ff:what TestCheckIgnore — tangdown check md <dir> skips what .tgignore leaves out (only the given dir's), checks a named file anyway, and gives TGV-039 for a See of an ignored package
 package check
 
 import (
@@ -40,7 +40,7 @@ func TestCheckIgnore(t *testing.T) {
 	genGoEnv(t)
 	tree := writeGenTree(t, true)
 	writeCheckFile(t, filepath.Join(tree, ".tgignore"), "/bank\n")
-	want := filepath.Join(tree, "shop", "order.md") + ":7:19: TGV-039 error: see \"bank\" names TANGO package " + filepath.Join(tree, "bank")
+	want := filepath.Join(tree, "shop", "order.md") + ":7:19: TGV-039 error: see \"bank\" names TANGDOWN package " + filepath.Join(tree, "bank")
 	if code, out := run("check", "md", tree); code != 1 || !strings.Contains(out, want) {
 		t.Errorf("see of an ignored package: exit %d, %q; want %q", code, out, want)
 	}

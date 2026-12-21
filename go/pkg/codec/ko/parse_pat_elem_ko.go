@@ -1,4 +1,4 @@
-//ff:func feature=tango type=parser control=iteration dimension=1
+//ff:func feature=tangdown type=parser control=iteration dimension=1
 //ff:what parsePatElemKo — compile one element word of the KO pattern notation (kind letter or keyword slot, with :cap and ?/*/+)
 package ko
 

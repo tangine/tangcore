@@ -1,16 +1,16 @@
-## tango:Subject
+## tangdown:Subject
 - this document is `공격세기` of `testdata`
 
-## tango:See
+## tangdown:See
 - see `심사` from `app/loan`
 
-## tango:Rules
+## tangdown:Rules
 - `신용 충분` uses `심사`.`creditOK`
 - `신용 부족` uses `심사`.`creditLow`
 - `연체 있음` uses `심사`.`hasArrears`
 - `내부 직원` uses `심사`.`isStaff`
 
-## tango:Cases
+## tangdown:Cases
 - in case of `승인 가능`
   1. `신용 충분` is a general rule
   2. `신용 부족` is a counter rule qualified 0.8

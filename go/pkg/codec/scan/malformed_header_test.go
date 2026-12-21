@@ -1,25 +1,25 @@
-//ff:func feature=tango type=parser control=iteration dimension=1
-//ff:what TestMalformedHeader — tests malformedHeader over the tango header variants and ordinary lines
+//ff:func feature=tangdown type=parser control=iteration dimension=1
+//ff:what TestMalformedHeader — tests malformedHeader over the tangdown header variants and ordinary lines
 package scan
 
 import "testing"
 
 func TestMalformedHeader(t *testing.T) {
 	cases := map[string]bool{
-		"## tango:Subject":       false,
-		"## tango:주제":            false,
-		"  ## tango:Cases":       false,
-		"##tango:Subject":        true,
-		"### tango:Subject":      true,
-		"# tango:Subject":        true,
-		"## Tango:Subject":       true,
-		"##  tango:Subject":      true,
-		"## tango :Subject":      true,
-		"## tango:":              true,
-		"## TANGO:주제":            true,
-		"## Rules (tango:Rules)": false,
+		"## tangdown:Subject":       false,
+		"## tangdown:주제":            false,
+		"  ## tangdown:Cases":       false,
+		"##tangdown:Subject":        true,
+		"### tangdown:Subject":      true,
+		"# tangdown:Subject":        true,
+		"## Tangdown:Subject":       true,
+		"##  tangdown:Subject":      true,
+		"## tangdown :Subject":      true,
+		"## tangdown:":              true,
+		"## TANGDOWN:주제":            true,
+		"## Rules (tangdown:Rules)": false,
 		"## tangled":             false,
-		"## tango notes":         false,
+		"## tangdown notes":         false,
 		"- `x` 는 필수다":            false,
 		"#tag":                   false,
 	}

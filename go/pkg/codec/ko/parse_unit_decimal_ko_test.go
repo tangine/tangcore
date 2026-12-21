@@ -1,4 +1,4 @@
-//ff:func feature=tango type=parser control=iteration dimension=1
+//ff:func feature=tangdown type=parser control=iteration dimension=1
 //ff:what TestParseUnitDecimalKo — KO weight literal: value with attached 의 remainder, missing digits, bad float, >4 decimals, out of range
 package ko
 

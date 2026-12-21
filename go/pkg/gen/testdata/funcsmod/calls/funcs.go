@@ -1,10 +1,10 @@
 // Package calls is the CheckFuncs fixture with a readable Funcs registry.
 package calls
 
-import "example.com/funcsmod/toulmin"
+import "example.com/funcsmod/tangine"
 
-// Funcs lists the functions TANGO may call from this package.
-var Funcs = toulmin.Registry{
+// Funcs lists the functions TANGDOWN may call from this package.
+var Funcs = tangine.Registry{
 	"Respond": {Fn: Respond, Usage: `
 in:
   code: int64

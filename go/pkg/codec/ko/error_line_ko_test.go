@@ -1,4 +1,4 @@
-//ff:func feature=tango type=parser control=iteration dimension=1
+//ff:func feature=tangdown type=parser control=iteration dimension=1
 //ff:what TestErrorLineKo — line of a positioned error, wrapped or not; 0 otherwise
 package ko
 

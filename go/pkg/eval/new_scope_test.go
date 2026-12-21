@@ -1,18 +1,18 @@
-//ff:func feature=tango type=engine control=sequence
+//ff:func feature=tangdown type=engine control=sequence
 //ff:what TestNewScope — tests fresh-scope seeding of ctx and backing
 package eval
 
 import (
 	"testing"
 
-	"github.com/toulminhq/toulmin/go/pkg/toulmin"
+	"github.com/tangine/tangine/go/pkg/tangine"
 )
 
 func TestNewScope(t *testing.T) {
 	ctx := testCtx()
-	backing := toulmin.Backing{&testSpec{Name: "s"}}
+	backing := tangine.Backing{&testSpec{Name: "s"}}
 	sc := newScope(ctx, backing)
-	if sc.ctx != toulmin.Context(ctx) {
+	if sc.ctx != tangine.Context(ctx) {
 		t.Fatal("scope ctx not seeded")
 	}
 	if len(sc.backing) != 1 {

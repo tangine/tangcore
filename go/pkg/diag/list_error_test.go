@@ -1,4 +1,4 @@
-//ff:func feature=tango type=util control=sequence
+//ff:func feature=tangdown type=util control=sequence
 //ff:what TestListError — a list renders one diagnostic per line; Err is nil only for an empty list
 package diag
 

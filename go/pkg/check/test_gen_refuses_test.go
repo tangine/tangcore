@@ -10,10 +10,10 @@ import (
 	"testing"
 )
 
-// TestGenRefuses covers what tango gen refuses: no --target and an unknown
+// TestGenRefuses covers what tangdown gen refuses: no --target and an unknown
 // one are usage errors (exit 2), and a tree with a check error (writeCheckTree,
 // whose refunds package repeats a rule) fails with exit 1 and the very
-// lines `tango check md` prints, with the output folder never created.
+// lines `tangdown check md` prints, with the output folder never created.
 func TestGenRefuses(t *testing.T) {
 	root := writeCheckTree(t)
 	out := filepath.Join(t.TempDir(), "out")

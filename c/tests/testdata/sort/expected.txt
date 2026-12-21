@@ -1,4 +1,4 @@
-tests/testdata/sort/a/z.c:3:16: TSV-010 [check]: exported rule function a_is_z is not in the toulmin_registry of a; TANGO calls only the functions registered there
-tests/testdata/sort/a/z.c:10:16: TSV-010 [check]: exported rule function a_is_y is not in the toulmin_registry of a; TANGO calls only the functions registered there
+tests/testdata/sort/a/z.c:3:16: TSV-010 [check]: exported rule function a_is_z is not in the tangine_registry of a; TANGDOWN calls only the functions registered there
+tests/testdata/sort/a/z.c:10:16: TSV-010 [check]: exported rule function a_is_y is not in the tangine_registry of a; TANGDOWN calls only the functions registered there
 tests/testdata/sort/b/x.c:1:13: TSP-002 [check]: { is never closed by }
 check 3, lint 0

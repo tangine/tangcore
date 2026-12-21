@@ -1,14 +1,14 @@
-module github.com/toulminhq/tangocore/go
+module github.com/tangine/tangcore/go
 
 go 1.27.5
 
 require (
 	github.com/geul-org/gogeul v0.0.0-20261030172829-fa01bc88711c
-	github.com/toulminhq/tangostd/go v0.0.0-20261214164259-c3915d0a2f56
-	github.com/toulminhq/toulmin/go v1.0.0
+	github.com/tangine/tangstd/go v0.0.0-20261221173745-a0e08a177c4f
+	github.com/tangine/tangine/go v1.0.1-0.20261221173640-b81eca9f2422
 	go.yaml.in/yaml/v3 v3.0.6
 )
 
-replace github.com/toulminhq/toulmin/go => ../../toulmin/go
+replace github.com/tangine/tangine/go => ../../tangine/go
 
-replace github.com/toulminhq/tangostd/go => ../../tangostd/go
+replace github.com/tangine/tangstd/go => ../../tangstd/go

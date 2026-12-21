@@ -1,4 +1,4 @@
-//ff:func feature=tango type=codegen control=sequence
+//ff:func feature=tangdown type=codegen control=sequence
 //ff:what writeCaseJudgment — judges a condition case once per do func, returning its verdict variable
 package gen
 
@@ -8,12 +8,12 @@ import (
 )
 
 // writeCaseJudgment returns the verdict variable of condition case caseName
-// (of the TANGO package See alias names, when alias is set) in the do func
+// (of the TANGDOWN package See alias names, when alias is set) in the do func
 // being written: "" for an unconditional do (caseName ""), the recorded
 // variable when the case was already judged earlier in the body, otherwise it
 // writes the judgment, records the variable in verdicts and returns it. A
-// same-package case is judged by tangoCaseVerdict on its case graph, an
-// Evaluate error returned at once; a case of another TANGO package by that
+// same-package case is judged by tangdownCaseVerdict on its case graph, an
+// Evaluate error returned at once; a case of another TANGDOWN package by that
 // package's exported "alias.Checking<Case>" rule func (renderCheckingWrapper),
 // whose Evaluate error panics; its variable "<alias>_<Case>Verdict" carries an
 // underscore no same-package case variable has. So a case is judged once per execution, at its
@@ -34,7 +34,7 @@ func writeCaseJudgment(w *strings.Builder, verdicts map[string]string, alias, ca
 	}
 	ident := goIdent(caseName)
 	v := ident + "Verdict"
-	fmt.Fprintf(w, "\t%s, _, err := tangoCaseVerdict(%sGraph, ctx)\n", v, ident)
+	fmt.Fprintf(w, "\t%s, _, err := tangdownCaseVerdict(%sGraph, ctx)\n", v, ident)
 	fmt.Fprintln(w, "\tif err != nil {")
 	fmt.Fprintln(w, "\t\treturn err")
 	fmt.Fprintln(w, "\t}")

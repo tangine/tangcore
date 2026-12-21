@@ -1,4 +1,4 @@
-//ff:func feature=tango type=parser control=iteration dimension=1
+//ff:func feature=tangdown type=parser control=iteration dimension=1
 //ff:what TestRoundtripReencode — L3 mode-2 self-consistency: re-encoding the normalized rendering yields the same AST
 package en
 
@@ -7,8 +7,8 @@ import (
 	"path/filepath"
 	"testing"
 
-	"github.com/toulminhq/tangocore/go/pkg/tangeul"
-	"github.com/toulminhq/tangocore/go/pkg/tangeul/doc"
+	"github.com/tangine/tangcore/go/pkg/tangeul"
+	"github.com/tangine/tangcore/go/pkg/tangeul/doc"
 )
 
 // TestRoundtripReencode pins mode-2 normalization self-consistency (Phase 004 L3):
@@ -17,7 +17,7 @@ import (
 // to Line. A normalized rendering fed back through the codec must reproduce the
 // same graph — the fixed point that makes mode-2 output re-executable. This runs
 // wholly in memory (no stream Save), so americano is included alongside the other
-// fixtures, two of them documents without a tango:Cases section.
+// fixtures, two of them documents without a tangdown:Cases section.
 func TestRoundtripReencode(t *testing.T) {
 	td := func(name string) string {
 		return filepath.Join("..", "..", "parser", "testdata", name)

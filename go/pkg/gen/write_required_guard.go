@@ -1,5 +1,5 @@
-//ff:func feature=tango type=codegen control=iteration dimension=1
-//ff:what writeRequiredGuard — writes the tango.Required precondition check
+//ff:func feature=tangdown type=codegen control=iteration dimension=1
+//ff:what writeRequiredGuard — writes the tangdown.Required precondition check
 package gen
 
 import (
@@ -8,7 +8,7 @@ import (
 	"strings"
 )
 
-// writeRequiredGuard writes the tango.Required(...) precondition check,
+// writeRequiredGuard writes the tangdown.Required(...) precondition check,
 // if fields is non-empty, returning the mode-appropriate zero value on
 // error.
 func writeRequiredGuard(w *strings.Builder, fields []string, returnsResults bool) {
@@ -19,7 +19,7 @@ func writeRequiredGuard(w *strings.Builder, fields []string, returnsResults bool
 	for i, f := range fields {
 		args[i] = strconv.Quote(f)
 	}
-	fmt.Fprintf(w, "\tif err := tango.Required(ctx, %s); err != nil {\n", strings.Join(args, ", "))
+	fmt.Fprintf(w, "\tif err := tangdown.Required(ctx, %s); err != nil {\n", strings.Join(args, ", "))
 	if returnsResults {
 		fmt.Fprintln(w, "\t\treturn nil, err")
 	} else {

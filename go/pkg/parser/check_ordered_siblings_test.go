@@ -1,4 +1,4 @@
-//ff:func feature=tango type=parser control=sequence
+//ff:func feature=tangdown type=parser control=sequence
 //ff:what TestCheckOrderedSiblings — tests checkOrderedSiblings for empty input, unordered items, correctly numbered items, misnumbered items, and child-error propagation
 package parser
 

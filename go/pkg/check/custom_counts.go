@@ -2,7 +2,7 @@
 //ff:what customCounts — counts the check-level and lint-level diagnostics of pkg/custom
 package check
 
-import "github.com/toulminhq/tangocore/go/pkg/custom"
+import "github.com/tangine/tangcore/go/pkg/custom"
 
 // customCounts returns how many of diags are check-level and how many are
 // lint-level.

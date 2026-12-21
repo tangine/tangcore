@@ -1,14 +1,14 @@
-//ff:func feature=tango type=util control=sequence
+//ff:func feature=tangdown type=util control=sequence
 //ff:what WriteDoc — serialize a Doc as one GEUL DOC: HEAD Meta, BODY records, END
 package stream
 
 import (
 	"errors"
 
-	"github.com/geul-org/gogeul/pkg/toulmin"
+	tangine "github.com/geul-org/gogeul/pkg/toulmin"
 
 	"github.com/geul-org/gogeul/pkg/core"
-	"github.com/toulminhq/tangocore/go/pkg/tangeul/doc"
+	"github.com/tangine/tangcore/go/pkg/tangeul/doc"
 )
 
 // WriteDoc serializes d as exactly one GEUL t002 document (GEUL t002 TOULMIN
@@ -42,7 +42,7 @@ func WriteDoc(d *doc.Doc) ([]byte, error) {
 	if err != nil {
 		return nil, err
 	}
-	body, err := emitBody(d, tt, toulmin.Wire{Span: core.MinWidth(uint64(len(d.Source)))})
+	body, err := emitBody(d, tt, tangine.Wire{Span: core.MinWidth(uint64(len(d.Source)))})
 	if err != nil {
 		return nil, err
 	}

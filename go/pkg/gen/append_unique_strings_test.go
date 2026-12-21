@@ -1,4 +1,4 @@
-//ff:func feature=tango type=codegen control=sequence
+//ff:func feature=tangdown type=codegen control=sequence
 //ff:what TestAppendUniqueStrings — values not already in dst (or earlier in values) are appended in order
 package gen
 

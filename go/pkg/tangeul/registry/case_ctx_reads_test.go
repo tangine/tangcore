@@ -1,11 +1,11 @@
-//ff:func feature=tango type=util control=sequence
+//ff:func feature=tangdown type=util control=sequence
 //ff:what TestCaseCtxReads — every node of the case is read once, a checking cycle ends
 package registry
 
 import (
 	"testing"
 
-	"github.com/toulminhq/tangocore/go/pkg/ast"
+	"github.com/tangine/tangcore/go/pkg/ast"
 )
 
 func TestCaseCtxReads(t *testing.T) {
@@ -15,7 +15,7 @@ func TestCaseCtxReads(t *testing.T) {
 		{Name: "x", Nodes: []ast.Node{{Name: "a", Using: f, Args: ctx("k1")}, {Name: "b", Checking: &ast.Ref{Name: "y"}}}},
 		{Name: "y", Nodes: []ast.Node{{Name: "c", Using: f, Args: ctx("k2")}, {Name: "d", Checking: &ast.Ref{Name: "x"}}}},
 	}}}
-	p := &tangoPackage{Dir: "p", Docs: []*packageDoc{d}}
+	p := &tangdownPackage{Dir: "p", Docs: []*packageDoc{d}}
 	seen := map[string]bool{}
 	got := caseCtxReads(p, d, "x", seen)
 	if len(got) != 2 || got[0].Key != "k1" || got[1].Key != "k2" {

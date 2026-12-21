@@ -9,8 +9,8 @@ import (
 
 func TestDetectLocaleFile(t *testing.T) {
 	cases := []struct{ src, want, wantErr string }{
-		{"```\n## tango:주제\n```\n## tango:Rules\n", "en", ""},
-		{"\uFEFFa\n## tango :Rules\n", "", "doc.md:2: malformed tango section header"},
+		{"```\n## tangdown:주제\n```\n## tangdown:Rules\n", "en", ""},
+		{"\uFEFFa\n## tangdown :Rules\n", "", "doc.md:2: malformed tangdown section header"},
 		{"prose\n", "", "doc.md: cannot determine locale"},
 	}
 	for _, c := range cases {

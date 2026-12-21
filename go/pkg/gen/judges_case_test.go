@@ -1,4 +1,4 @@
-//ff:func feature=tango type=codegen control=sequence
+//ff:func feature=tangdown type=codegen control=sequence
 //ff:what TestJudgesCase — requires and unconditional dos judge nothing; a conditional do judges its case
 
 //go:build ignore
@@ -8,7 +8,7 @@ package gen
 import (
 	"testing"
 
-	"github.com/toulminhq/tangocore/go/pkg/ast"
+	"github.com/tangine/tangcore/go/pkg/ast"
 )
 
 func TestJudgesCase(t *testing.T) {

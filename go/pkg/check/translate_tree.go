@@ -8,19 +8,19 @@ import (
 	"path/filepath"
 	"strings"
 
-	"github.com/toulminhq/toulmin/go/pkg/toulmin"
+	"github.com/tangine/tangine/go/pkg/tangine"
 )
 
-func TranslateTree(ctx toulmin.Context, b toulmin.Backing) error {
-	path, err := toulmin.Arg[string](ctx, b, "path")
+func TranslateTree(ctx tangine.Context, b tangine.Backing) error {
+	path, err := tangine.Arg[string](ctx, b, "path")
 	if err != nil {
 		return err
 	}
-	to, err := toulmin.Arg[string](ctx, b, "to")
+	to, err := tangine.Arg[string](ctx, b, "to")
 	if err != nil {
 		return err
 	}
-	out, err := toulmin.OptArg[string](ctx, b, "out")
+	out, err := tangine.OptArg[string](ctx, b, "out")
 	if err != nil {
 		return err
 	}

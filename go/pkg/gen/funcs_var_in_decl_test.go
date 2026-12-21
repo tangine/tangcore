@@ -1,4 +1,4 @@
-//ff:func feature=tango type=analyzer control=iteration dimension=1
+//ff:func feature=tangdown type=analyzer control=iteration dimension=1
 //ff:what TestFuncsVarInDecl — Funcs with and without an initializer, other vars, consts and funcs
 package gen
 

@@ -1,5 +1,5 @@
-//ff:func feature=tango type=codegen control=sequence
-//ff:what writeMemoHelper — writes the per-execution rule result memo (tangoMemoKey, tangoMemoScope, tangoMemo)
+//ff:func feature=tangdown type=codegen control=sequence
+//ff:what writeMemoHelper — writes the per-execution rule result memo (tangdownMemoKey, tangdownMemoScope, tangdownMemo)
 
 //go:build ignore
 
@@ -7,34 +7,34 @@ package gen
 
 import "strings"
 
-// writeMemoHelper writes the rule result memo the tangoRule* wrappers
+// writeMemoHelper writes the rule result memo the tangdownRule* wrappers
 // (renderMemoWrapper) and the do funcs (writeDoBody) share:
 //
-//   - tangoMemoKey is the ctx key the memo of the running execution lives
+//   - tangdownMemoKey is the ctx key the memo of the running execution lives
 //     under (a map[string][2]any, builtin types only, so generated packages
 //     calling each other's rules within one execution share it);
-//   - tangoMemoScope opens a fresh memo for one endpoint/internal execution
+//   - tangdownMemoScope opens a fresh memo for one endpoint/internal execution
 //     and returns the func that restores the previous value, so a nested
 //     execution gets its own memo and the memo never outlives the execution
 //     (a graph evaluated outside an execution calls its rules directly);
-//   - tangoMemo evaluates fn at most once per execution for the same backing:
+//   - tangdownMemo evaluates fn at most once per execution for the same backing:
 //     the key is the function's address plus the %#v rendering of the backing
 //     (one registration always renders the same), a hit returns the recorded
 //     verdict and evidence, a miss calls fn and records the result. A
-//     (bool, any) rule's verdict becomes +1/−1 as toulmin itself
+//     (bool, any) rule's verdict becomes +1/−1 as tangine itself
 //     maps it (deprecated, removed in the next cleanup). A panicking rule
 //     records nothing.
 func writeMemoHelper(w *strings.Builder) {
-	w.WriteString(`const tangoMemoKey = "tango:memo"
+	w.WriteString(`const tangdownMemoKey = "tangdown:memo"
 
-func tangoMemoScope(ctx toulmin.Context) func() {
-	prev, _ := ctx.Get(tangoMemoKey)
-	ctx.Set(tangoMemoKey, map[string][2]any{})
-	return func() { ctx.Set(tangoMemoKey, prev) }
+func tangdownMemoScope(ctx tangine.Context) func() {
+	prev, _ := ctx.Get(tangdownMemoKey)
+	ctx.Set(tangdownMemoKey, map[string][2]any{})
+	return func() { ctx.Set(tangdownMemoKey, prev) }
 }
 
-func tangoMemo[V float64 | bool](ctx toulmin.Context, backing toulmin.Backing, fn func(toulmin.Context, toulmin.Backing) (V, any)) (float64, any) {
-	cur, _ := ctx.Get(tangoMemoKey)
+func tangdownMemo[V float64 | bool](ctx tangine.Context, backing tangine.Backing, fn func(tangine.Context, tangine.Backing) (V, any)) (float64, any) {
+	cur, _ := ctx.Get(tangdownMemoKey)
 	memo, scoped := cur.(map[string][2]any)
 	key := fmt.Sprintf("%p#%#v", fn, backing)
 	if r, hit := memo[key]; scoped && hit {

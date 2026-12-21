@@ -1,4 +1,4 @@
-//ff:func feature=tango type=util control=sequence
+//ff:func feature=tangdown type=util control=sequence
 //ff:what TestFromError — FromError recovers a List, a single Diagnostic (also wrapped), and rejects other errors
 package diag
 

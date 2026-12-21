@@ -1,4 +1,4 @@
-//ff:func feature=tango type=validator control=iteration dimension=1
+//ff:func feature=tangdown type=validator control=iteration dimension=1
 //ff:what TestValidateGoIdents — names gen cannot turn into compilable Go are Validate errors naming both originals and the identifier
 package validate
 
@@ -6,7 +6,7 @@ import (
 	"fmt"
 	"testing"
 
-	"github.com/toulminhq/tangocore/go/pkg/ast"
+	"github.com/tangine/tangcore/go/pkg/ast"
 )
 
 // TestValidateGoIdents pins B5: every name gen would turn into Go that does
@@ -15,18 +15,18 @@ import (
 // node with more than one run edge is a Validate error, while ordinary
 // Hangul and English documents stay clean.
 func TestValidateGoIdents(t *testing.T) {
-	sub := "## tango:Subject\n- this document is `t` of `p`\n\n"
-	see := "## tango:See\n- see `m` from `x/m`\n\n"
+	sub := "## tangdown:Subject\n- this document is `t` of `p`\n\n"
+	see := "## tangdown:See\n- see `m` from `x/m`\n\n"
 	cases := []struct{ name, src, want string }{
-		{"clean hangul and english", sub + see + "## tango:Rules\n- `점수 충분` uses `m`.`isEnough`\n\n## tango:Cases\n- in case of `출금 가능`\n  1. `점수 충분` is a general rule\n  2. `order received` is a counter rule using `m`.`isA`\n  3. don't `점수 충분` when `order received`\n\n## tango:Provides\n- provides `출금`\n  1. do `m`.`act` when `출금 가능`\n", ""},
-		{"english camel collision", sub + see + "## tango:Rules\n- `order received` uses `m`.`isA`\n- `orderReceived` uses `m`.`isB`\n\n## tango:Cases\n- in case of `c`\n  1. `order received` is a general rule\n  2. `orderReceived` is a counter rule\n  3. don't `order received` when `orderReceived`\n", "id.md:14: case \"c\": node \"orderReceived\" becomes Go identifier \"orderReceived\", colliding with node \"order received\""},
-		{"hangul romanization collision", sub + "## tango:Cases\n- in case of `각 확인`\n  1. `a` is a general rule\n- in case of `갂 확인`\n  1. `a` is a general rule\n", "id.md:7: case \"갂 확인\" becomes Go identifier \"newGakHwakinGraph\", colliding with case \"각 확인\""},
-		{"nameless hanja and emoji", sub + "## tango:Cases\n- in case of `出金`\n  1. `😀` is a general rule\n", "id.md:5: case name \"出金\" has no Go identifier: gen keeps only ASCII letters/digits and Hangul syllables, leaving \"_\"\nid.md:6: node name \"😀\" has no Go identifier: gen keeps only ASCII letters/digits and Hangul syllables, leaving \"_\""},
-		{"keyword and reserved node names", sub + "## tango:Cases\n- in case of `c`\n  1. `type` is a general rule\n  2. `g` is a general rule\n  3. `tango` is a general rule\n  4. don't `type` when `g`\n  5. don't `type` when `tango`\n", "id.md:6: case \"c\": node \"type\" becomes Go identifier \"type\", colliding with Go keyword \"type\"\nid.md:7: case \"c\": node \"g\" becomes Go identifier \"g\", colliding with generated name \"g\"\nid.md:8: case \"c\": node \"tango\" becomes Go identifier \"tango\", colliding with generated name \"tango\""},
-		{"node var shadows later alias", sub + see + "## tango:Cases\n- in case of `c`\n  1. `m` is a general rule using `m`.`isA`\n  2. `b` is a counter rule using `m`.`isB`\n  3. don't `m` when `b`\n", "id.md:9: case \"c\": node \"m\" becomes Go variable \"m\", which shadows identifier \"m\" used later in the generated case builder"},
-		{"struct field and endpoint collisions", sub + "## tango:Definitions\n- `look` means\n  - has `a b` as Text\n  - has `aB` as Text\n\n## tango:Cases\n- in case of `c`\n  1. `r` is a general rule\n\n## tango:Provides\n- provides `look`\n  1. do `f` when `c`\n", "id.md:14: endpoint \"look\" becomes Go identifier \"Look\", colliding with definition \"look\"\nid.md:7: definition \"look\": field \"aB\" becomes Go identifier \"AB\", colliding with field \"a b\""},
-		{"package keyword", "## tango:Subject\n- this document is `t` of `type`\n\n## tango:Cases\n- in case of `c`\n  1. `r` is a general rule\n", "id.md:2: package name \"type\" is a Go keyword"},
-		{"package main", "## tango:Subject\n- this document is `t` of `main`\n\n## tango:Cases\n- in case of `c`\n  1. `r` is a general rule\n", "id.md:2: package name \"main\" cannot be a generated package: gen writes no func main and needs a named package"},
+		{"clean hangul and english", sub + see + "## tangdown:Rules\n- `점수 충분` uses `m`.`isEnough`\n\n## tangdown:Cases\n- in case of `출금 가능`\n  1. `점수 충분` is a general rule\n  2. `order received` is a counter rule using `m`.`isA`\n  3. don't `점수 충분` when `order received`\n\n## tangdown:Provides\n- provides `출금`\n  1. do `m`.`act` when `출금 가능`\n", ""},
+		{"english camel collision", sub + see + "## tangdown:Rules\n- `order received` uses `m`.`isA`\n- `orderReceived` uses `m`.`isB`\n\n## tangdown:Cases\n- in case of `c`\n  1. `order received` is a general rule\n  2. `orderReceived` is a counter rule\n  3. don't `order received` when `orderReceived`\n", "id.md:14: case \"c\": node \"orderReceived\" becomes Go identifier \"orderReceived\", colliding with node \"order received\""},
+		{"hangul romanization collision", sub + "## tangdown:Cases\n- in case of `각 확인`\n  1. `a` is a general rule\n- in case of `갂 확인`\n  1. `a` is a general rule\n", "id.md:7: case \"갂 확인\" becomes Go identifier \"newGakHwakinGraph\", colliding with case \"각 확인\""},
+		{"nameless hanja and emoji", sub + "## tangdown:Cases\n- in case of `出金`\n  1. `😀` is a general rule\n", "id.md:5: case name \"出金\" has no Go identifier: gen keeps only ASCII letters/digits and Hangul syllables, leaving \"_\"\nid.md:6: node name \"😀\" has no Go identifier: gen keeps only ASCII letters/digits and Hangul syllables, leaving \"_\""},
+		{"keyword and reserved node names", sub + "## tangdown:Cases\n- in case of `c`\n  1. `type` is a general rule\n  2. `g` is a general rule\n  3. `tangdown` is a general rule\n  4. don't `type` when `g`\n  5. don't `type` when `tangdown`\n", "id.md:6: case \"c\": node \"type\" becomes Go identifier \"type\", colliding with Go keyword \"type\"\nid.md:7: case \"c\": node \"g\" becomes Go identifier \"g\", colliding with generated name \"g\"\nid.md:8: case \"c\": node \"tangdown\" becomes Go identifier \"tangdown\", colliding with generated name \"tangdown\""},
+		{"node var shadows later alias", sub + see + "## tangdown:Cases\n- in case of `c`\n  1. `m` is a general rule using `m`.`isA`\n  2. `b` is a counter rule using `m`.`isB`\n  3. don't `m` when `b`\n", "id.md:9: case \"c\": node \"m\" becomes Go variable \"m\", which shadows identifier \"m\" used later in the generated case builder"},
+		{"struct field and endpoint collisions", sub + "## tangdown:Definitions\n- `look` means\n  - has `a b` as Text\n  - has `aB` as Text\n\n## tangdown:Cases\n- in case of `c`\n  1. `r` is a general rule\n\n## tangdown:Provides\n- provides `look`\n  1. do `f` when `c`\n", "id.md:14: endpoint \"look\" becomes Go identifier \"Look\", colliding with definition \"look\"\nid.md:7: definition \"look\": field \"aB\" becomes Go identifier \"AB\", colliding with field \"a b\""},
+		{"package keyword", "## tangdown:Subject\n- this document is `t` of `type`\n\n## tangdown:Cases\n- in case of `c`\n  1. `r` is a general rule\n", "id.md:2: package name \"type\" is a Go keyword"},
+		{"package main", "## tangdown:Subject\n- this document is `t` of `main`\n\n## tangdown:Cases\n- in case of `c`\n  1. `r` is a general rule\n", "id.md:2: package name \"main\" cannot be a generated package: gen writes no func main and needs a named package"},
 	}
 	for _, tc := range cases {
 		t.Run(tc.name, func(t *testing.T) { assertValidateStable(t, tc.src, "id.md", tc.want) })

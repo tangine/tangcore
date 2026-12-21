@@ -1,4 +1,4 @@
-//ff:func feature=tango type=util control=iteration dimension=1
+//ff:func feature=tangdown type=util control=iteration dimension=1
 //ff:what TestMarkerLen — list markers `- ` and `N. ` are measured; look-alikes are not
 package diag
 

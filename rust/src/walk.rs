@@ -1,5 +1,5 @@
 //! Reading the folder tree: which folders are module folders, which crate
-//! they belong to, and the target (tangostd or custom code).
+//! they belong to, and the target (tangstd or custom code).
 
 use std::fs;
 use std::path::{Path, PathBuf};
@@ -10,11 +10,11 @@ use crate::diag::Diagnostic;
 /// Folders never read: build output and cargo's non-library targets.
 const SKIPPED_DIRS: &[&str] = &["target", "tests", "benches", "examples"];
 
-/// The interface contract file of a tangostd module (TSV-013).
+/// The interface contract file of a tangstd module (TSV-013).
 pub const INTERFACE_FILE: &str = "interface.yaml";
 
 /// A folder of `.rs` files read as one module folder (the unit of
-/// toulmin's `Registry::check`).
+/// tangine's `Registry::check`).
 #[derive(Debug)]
 pub struct PkgDir {
     /// The `.rs` files, test files left out (`tests.rs`, `*_test.rs`).
@@ -143,7 +143,7 @@ pub fn is_module_name(name: &str) -> bool {
         && name != "_"
 }
 
-/// Whether file name n is a test file of toulmin's `Registry::check`.
+/// Whether file name n is a test file of tangine's `Registry::check`.
 pub fn is_test_file(n: &str) -> bool {
     n == "tests.rs" || n.ends_with("_test.rs")
 }
@@ -290,8 +290,8 @@ mod tests {
 
     #[test]
     fn package_name_reads_the_package_section_only() {
-        let m = "[workspace]\nname = \"no\"\n[package]\nversion = \"1\"\nname = \"tangostd\" # std\n[dependencies]\nname = \"x\"\n";
-        assert_eq!(package_name(m).as_deref(), Some("tangostd"));
+        let m = "[workspace]\nname = \"no\"\n[package]\nversion = \"1\"\nname = \"tangstd\" # std\n[dependencies]\nname = \"x\"\n";
+        assert_eq!(package_name(m).as_deref(), Some("tangstd"));
         assert_eq!(package_name("[workspace]\nmembers = []\n"), None);
         assert_eq!(
             package_name("[package]\nname = 'my-crate'\n").as_deref(),

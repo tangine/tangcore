@@ -1,4 +1,4 @@
-//ff:func feature=tango type=parser control=sequence
+//ff:func feature=tangdown type=parser control=sequence
 //ff:what isNumberKo — report whether a bare word is a decimal number (650, 0.5, -1.5e3)
 package ko
 

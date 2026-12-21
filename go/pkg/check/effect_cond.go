@@ -5,7 +5,7 @@ package check
 import (
 	"fmt"
 
-	"github.com/toulminhq/tangocore/go/pkg/effects"
+	"github.com/tangine/tangcore/go/pkg/effects"
 )
 
 // effectCond renders an effect entry's condition: "always" for an

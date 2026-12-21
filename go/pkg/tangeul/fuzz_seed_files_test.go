@@ -1,4 +1,4 @@
-//ff:func feature=tango type=util control=iteration dimension=1
+//ff:func feature=tangdown type=util control=iteration dimension=1
 //ff:what fuzzSeedFiles — add every file matching glob to a fuzz corpus as one seed each
 package tangeul
 

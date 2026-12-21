@@ -1,4 +1,4 @@
-//ff:func feature=tango type=util control=iteration dimension=1
+//ff:func feature=tangdown type=util control=iteration dimension=1
 //ff:what expectIgnored — runs a (patterns, path, is-dir, want) table through ignoredBy
 package tgignore
 

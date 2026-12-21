@@ -1,13 +1,13 @@
-//ff:func feature=tango type=parser control=sequence
+//ff:func feature=tangdown type=parser control=sequence
 //ff:what parseDoExecKo — parse a do statement '[`X` (면 | 가 아니면)] [한 번만] [{이름: 값, …} 로] `F` (한다 | 해서 {이름: 맥락["k"], …} 에 쓴다)'
 package ko
 
 import (
 	"strings"
 
-	"github.com/toulminhq/tangocore/go/pkg/diag"
+	"github.com/tangine/tangcore/go/pkg/diag"
 
-	"github.com/toulminhq/tangocore/go/pkg/ast"
+	"github.com/tangine/tangcore/go/pkg/ast"
 )
 
 // parseDoExecKo parses the body of a do statement whose verb (한다, or 쓴다 when

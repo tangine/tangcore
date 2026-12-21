@@ -1,4 +1,4 @@
-//ff:func feature=tango type=parser control=iteration dimension=1
+//ff:func feature=tangdown type=parser control=iteration dimension=1
 //ff:what compileIgnoreSegments — compiles a pattern's path components to one regexp each ("**" is nil)
 package tgignore
 

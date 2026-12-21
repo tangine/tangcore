@@ -1,4 +1,4 @@
-import type { Context, Registry, Specs } from "toulmin";
+import type { Context, Registry, Specs } from "tangine";
 
 function make(): Registry {
   return {};

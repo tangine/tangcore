@@ -1,4 +1,4 @@
-//ff:func feature=tango type=util control=sequence
+//ff:func feature=tangdown type=util control=sequence
 //ff:what TestRulesIgnored_Negation — with ! the last matching pattern wins
 package tgignore
 

@@ -1,8 +1,8 @@
-//ff:func feature=tango type=engine control=iteration dimension=1
+//ff:func feature=tangdown type=engine control=iteration dimension=1
 //ff:what compileRules — compiles rules in document order into the compiled map
 package eval
 
-import "github.com/toulminhq/tangocore/go/pkg/ast"
+import "github.com/tangine/tangcore/go/pkg/ast"
 
 // compileRules compiles each rule in document order with the document
 // resolver, writing the resulting closure into compiled. A sibling rule named

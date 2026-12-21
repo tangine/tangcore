@@ -1,14 +1,14 @@
-//ff:func feature=tango type=parser control=sequence
+//ff:func feature=tangdown type=parser control=sequence
 //ff:what renderRule — render a Rules host declaration (`` `n` uses <func> [with …] [grounded on …] ``)
 package en
 
 import (
 	"fmt"
 
-	"github.com/toulminhq/tangocore/go/pkg/ast"
+	"github.com/tangine/tangcore/go/pkg/ast"
 )
 
-// renderRule renders a tango:Rules entry, a host rule declaration. Its with
+// renderRule renders a tangdown:Rules entry, a host rule declaration. Its with
 // clause (terms, then the {…} rule argument block) is rendered by renderWith,
 // whose error it returns. A rule without a host function has no surface form
 // (the expression rule was removed) and is an error.

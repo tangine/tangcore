@@ -1,5 +1,5 @@
-//ff:func feature=tango type=codegen control=iteration dimension=1
-//ff:what buildProvides — renders every tango:Provides entry in document order
+//ff:func feature=tangdown type=codegen control=iteration dimension=1
+//ff:what buildProvides — renders every tangdown:Provides entry in document order
 package gen
 
 import (
@@ -7,7 +7,7 @@ import (
 	"strings"
 )
 
-// buildProvides renders every tango:Provides entry as an exported do func
+// buildProvides renders every tangdown:Provides entry as an exported do func
 // (renderEndpoint), in document order, stopping at the first endpoint that
 // carries the legacy run/check lists (checkLegacyRunsChecks) or a do statement
 // with a number argument int64 cannot hold (checkDoSpecs).

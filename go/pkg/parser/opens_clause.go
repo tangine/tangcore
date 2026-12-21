@@ -1,4 +1,4 @@
-//ff:func feature=tango type=parser control=sequence
+//ff:func feature=tangdown type=parser control=sequence
 //ff:what opensClause — report whether the text left after a statement starts a clause or an element (a comma, a name, a block, or an EN keyword)
 package parser
 

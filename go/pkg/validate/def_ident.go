@@ -1,9 +1,9 @@
-//ff:func feature=tango type=util control=selection
+//ff:func feature=tangdown type=util control=selection
 //ff:what defIdent — the package-level identifier gen derives for a Definition's value (const, Spec var or struct type)
 package validate
 
 import (
-	"github.com/toulminhq/tangocore/go/pkg/ast"
+	"github.com/tangine/tangcore/go/pkg/ast"
 )
 
 // defIdent returns the identifier a `with` clause naming d resolves to and,

@@ -1,4 +1,4 @@
-//ff:func feature=tango type=util control=sequence
+//ff:func feature=tangdown type=util control=sequence
 //ff:what TestEqualIgnoringLineValue — equalIgnoringLine's type-mismatch guard and its Struct/Slice/default dispatch
 package tangeul
 
@@ -6,7 +6,7 @@ import (
 	"reflect"
 	"testing"
 
-	"github.com/toulminhq/tangocore/go/pkg/ast"
+	"github.com/tangine/tangcore/go/pkg/ast"
 )
 
 // TestEqualIgnoringLineValue drives the non-nil-handling branches of

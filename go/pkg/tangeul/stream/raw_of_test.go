@@ -1,4 +1,4 @@
-//ff:func feature=tango type=util control=sequence
+//ff:func feature=tangdown type=util control=sequence
 //ff:what rawOf — test helper: decode and classify one encoded record into a rawPacket
 package stream
 

@@ -1,8 +1,8 @@
-//ff:func feature=tango type=util control=iteration dimension=1
+//ff:func feature=tangdown type=util control=iteration dimension=1
 //ff:what caseNamedItems — a case's name, required fields, nodes and their references as namedItems
 package validate
 
-import "github.com/toulminhq/tangocore/go/pkg/ast"
+import "github.com/tangine/tangcore/go/pkg/ast"
 
 // caseNamedItems returns c's name, required fields, every node name with its
 // using / checking references, with terms and grounds, and every do / undo

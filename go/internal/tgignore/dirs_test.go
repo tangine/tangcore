@@ -1,4 +1,4 @@
-//ff:func feature=tango type=util control=iteration dimension=1
+//ff:func feature=tangdown type=util control=iteration dimension=1
 //ff:what TestDirs — Dirs keeps root, skips ignored directories and everything under them (no ! re-include), keeps unreadable ones, and gives nil for a missing root
 package tgignore
 

@@ -1,11 +1,11 @@
-//ff:func feature=tango type=validator control=iteration dimension=1
+//ff:func feature=tangdown type=validator control=iteration dimension=1
 //ff:what caseIdentEntries — the package-level identifiers gen emits per case (builder, graph var, Checking wrapper)
 package validate
 
 import (
 	"fmt"
 
-	"github.com/toulminhq/tangocore/go/pkg/ast"
+	"github.com/tangine/tangcore/go/pkg/ast"
 )
 
 // caseIdentEntries lists, for every case with a usable name, the three
@@ -25,7 +25,7 @@ func caseIdentEntries(doc *ast.Document) []goIdentEntry {
 			goIdentEntry{Ident: "Checking" + exp, Owner: owner, At: orStmt(c.NameSpan, caseAt(c))})
 	}
 	for _, s := range doc.Systems {
-		out = append(out, goIdentEntry{Ident: "tangoSystem_" + goIdent(doc.Subject) + "_" + goIdent(s.Name), Owner: fmt.Sprintf("system %q", s.Name), At: ast.Span{Line: s.Line}})
+		out = append(out, goIdentEntry{Ident: "tangdownSystem_" + goIdent(doc.Subject) + "_" + goIdent(s.Name), Owner: fmt.Sprintf("system %q", s.Name), At: ast.Span{Line: s.Line}})
 	}
 	return out
 }

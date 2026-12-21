@@ -1,4 +1,4 @@
-//ff:func feature=tango type=parser control=sequence
+//ff:func feature=tangdown type=parser control=sequence
 //ff:what compileIgnoreRule — compiles one pattern line (! negates, a trailing / is directory-only, a leading or inner / anchors to the root)
 package tgignore
 

@@ -1,11 +1,11 @@
-//ff:func feature=tango type=util control=iteration dimension=1
+//ff:func feature=tangdown type=util control=iteration dimension=1
 //ff:what stepCtxReads — the context keys a do statement reads: its arguments and, when it first judges its condition case, that case's reads
 package registry
 
 import (
 	"fmt"
 
-	"github.com/toulminhq/tangocore/go/pkg/ast"
+	"github.com/tangine/tangcore/go/pkg/ast"
 )
 
 // stepCtxReads returns the context keys do statement e of document d of
@@ -14,9 +14,9 @@ import (
 // holds the cases judged at earlier steps — a body judges a case once, where
 // it first appears as a condition, and reuses the result), the keys judging
 // that case reads (caseCtxReads), placed at the condition. A condition case
-// that cannot be found (an alias that names no TANGO package, a case that
+// that cannot be found (an alias that names no TANGDOWN package, a case that
 // is not declared) reads nothing here — the document rules report it.
-func stepCtxReads(p *tangoPackage, d *packageDoc, e *ast.Exec, judged map[string]bool) []ctxRead {
+func stepCtxReads(p *tangdownPackage, d *packageDoc, e *ast.Exec, judged map[string]bool) []ctxRead {
 	if len(e.Each) > 0 {
 		inner := *e
 		inner.Each = nil

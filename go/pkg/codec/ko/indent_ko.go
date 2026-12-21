@@ -1,4 +1,4 @@
-//ff:func feature=tango type=parser control=iteration dimension=1
+//ff:func feature=tangdown type=parser control=iteration dimension=1
 //ff:what indentKo — leading whitespace width of a line (space 1, tab 4), as the scanner counts it
 package ko
 

@@ -1,4 +1,4 @@
-//ff:func feature=tango type=analyzer control=iteration dimension=2
+//ff:func feature=tangdown type=analyzer control=iteration dimension=2
 //ff:what fieldTypes — flattens a parameter/result list into one type expression per value
 package gen
 

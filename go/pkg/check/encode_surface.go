@@ -3,13 +3,13 @@
 package check
 
 import (
-	"github.com/toulminhq/tangocore/go/pkg/tangeul/doc"
-	"github.com/toulminhq/toulmin/go/pkg/toulmin"
+	"github.com/tangine/tangcore/go/pkg/tangeul/doc"
+	"github.com/tangine/tangine/go/pkg/tangine"
 )
 
-func EncodeSurface(ctx toulmin.Context, b toulmin.Backing) error {
+func EncodeSurface(ctx tangine.Context, b tangine.Backing) error {
 	registerCodecs()
-	path, err := toulmin.Arg[string](ctx, b, "path")
+	path, err := tangine.Arg[string](ctx, b, "path")
 	if err != nil {
 		return err
 	}

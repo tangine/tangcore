@@ -1,4 +1,4 @@
-//ff:func feature=tango type=parser control=iteration dimension=1
+//ff:func feature=tangdown type=parser control=iteration dimension=1
 //ff:what TestLiteralNeedsQuoteKo — literals that would not survive an unquoted round trip
 package ko
 

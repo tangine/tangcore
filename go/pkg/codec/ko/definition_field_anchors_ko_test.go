@@ -1,13 +1,13 @@
-//ff:func feature=tango type=parser control=sequence
+//ff:func feature=tangdown type=parser control=sequence
 //ff:what TestDefinitionFieldAnchorsKo — no children, struck field skipped, non-struck fields count with fi
 package ko
 
 import (
 	"testing"
 
-	"github.com/geul-org/gogeul/pkg/toulmin"
+	tangine "github.com/geul-org/gogeul/pkg/toulmin"
 
-	"github.com/toulminhq/tangocore/go/pkg/codec/scan"
+	"github.com/tangine/tangcore/go/pkg/codec/scan"
 )
 
 func TestDefinitionFieldAnchorsKo(t *testing.T) {
@@ -28,7 +28,7 @@ func TestDefinitionFieldAnchorsKo(t *testing.T) {
 		if len(anchors) != 2 {
 			t.Fatalf("anchors = %+v", anchors)
 		}
-		if anchors[0].Ref.Sec != toulmin.SectionDefinitions || len(anchors[0].Ref.Path) != 2 || anchors[0].Ref.Path[0] != 2 || anchors[0].Ref.Path[1] != 0 {
+		if anchors[0].Ref.Sec != tangine.SectionDefinitions || len(anchors[0].Ref.Path) != 2 || anchors[0].Ref.Path[0] != 2 || anchors[0].Ref.Path[1] != 0 {
 			t.Fatalf("anchors[0].Ref = %+v", anchors[0].Ref)
 		}
 		if anchors[1].Ref.Path[1] != 1 {

@@ -1,4 +1,4 @@
-//ff:func feature=tango type=parser control=iteration dimension=1
+//ff:func feature=tangdown type=parser control=iteration dimension=1
 //ff:what TestParseSubjectItems — every Subject shape error, the removed single-name form and the success path
 package parser
 
@@ -7,8 +7,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/toulminhq/tangocore/go/pkg/ast"
-	"github.com/toulminhq/tangocore/go/pkg/diag"
+	"github.com/tangine/tangcore/go/pkg/ast"
+	"github.com/tangine/tangcore/go/pkg/diag"
 )
 
 func TestParseSubjectItems(t *testing.T) {
@@ -31,8 +31,8 @@ func TestParseSubjectItems(t *testing.T) {
 		want  string
 		code  string
 	}{
-		{nil, "f.md:1: tango:Subject requires", diag.CodeRequiredSection},
-		{[]item{{Text: "this document is `t` of `p`", Line: 2}, {Text: "x", Line: 3}}, "f.md:3: tango:Subject takes exactly one item", diag.CodeRequiredSection},
+		{nil, "f.md:1: tangdown:Subject requires", diag.CodeRequiredSection},
+		{[]item{{Text: "this document is `t` of `p`", Line: 2}, {Text: "x", Line: 3}}, "f.md:3: tangdown:Subject takes exactly one item", diag.CodeRequiredSection},
 		{[]item{{Text: "this document is `t` of `p`", Line: 2, Children: []item{{Text: "x", Line: 3}}}}, "f.md:3: unexpected nested item", ""},
 		{[]item{{Text: "hello", Line: 2}}, "f.md:2: expected 'this document is `name` of `package`'", diag.CodeUnknownStatement},
 		{[]item{{Text: "this document is t", Line: 2}}, "f.md:2: expected backtick-quoted document name", diag.CodeSyntax},

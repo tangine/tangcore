@@ -1,11 +1,11 @@
-//ff:func feature=tango type=util control=iteration dimension=1
+//ff:func feature=tangdown type=util control=iteration dimension=1
 //ff:what TestBuildAlias — buildAlias resolves the package path from importedFrom, or leaves it empty without one
 package stream
 
 import (
 	"testing"
 
-	"github.com/geul-org/gogeul/pkg/toulmin"
+	tangine "github.com/geul-org/gogeul/pkg/toulmin"
 )
 
 // TestBuildAlias checks buildAlias appends an ast.See named after the label,
@@ -14,20 +14,20 @@ import (
 func TestBuildAlias(t *testing.T) {
 	cases := []struct {
 		name    string
-		rel     []toulmin.EdgePacket
-		texts   map[toulmin.TID]string
+		rel     []tangine.EdgePacket
+		texts   map[tangine.TID]string
 		wantPkg string
 	}{
 		{
 			name:    "with importedFrom edge",
-			rel:     []toulmin.EdgePacket{{Prop: toulmin.PropImportedFrom, DstTID: 5}},
-			texts:   map[toulmin.TID]string{5: "bank/pkg"},
+			rel:     []tangine.EdgePacket{{Prop: tangine.PropImportedFrom, DstTID: 5}},
+			texts:   map[tangine.TID]string{5: "bank/pkg"},
 			wantPkg: "bank/pkg",
 		},
 		{
 			name:    "without importedFrom edge",
 			rel:     nil,
-			texts:   map[toulmin.TID]string{},
+			texts:   map[tangine.TID]string{},
 			wantPkg: "",
 		},
 	}
@@ -45,7 +45,7 @@ func TestBuildAlias(t *testing.T) {
 		if got.Alias != "bank" || got.Package != c.wantPkg {
 			t.Errorf("%s: See = %+v, want Alias=bank Package=%q", c.name, got, c.wantPkg)
 		}
-		if ref.Sec != toulmin.SectionSee || len(ref.Path) != 1 || ref.Path[0] != 0 {
+		if ref.Sec != tangine.SectionSee || len(ref.Path) != 1 || ref.Path[0] != 0 {
 			t.Errorf("%s: StmtRef = %+v", c.name, ref)
 		}
 	}
