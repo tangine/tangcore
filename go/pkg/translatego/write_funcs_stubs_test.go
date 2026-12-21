@@ -25,7 +25,7 @@ func writeFuncsStubs(t *testing.T, dir string, stubs map[string][]string, mods .
 		for _, n := range names {
 			funcs += "\t\"" + n + "\": nil,\n"
 		}
-		files := map[string]string{"go.mod": "module " + imp + "\n\ngo 1.27.4\n", "funcs.go": funcs + "}\n"}
+		files := map[string]string{"go.mod": "module " + imp + "\n\ngo 1.27.5\n", "funcs.go": funcs + "}\n"}
 		for name, src := range files {
 			p := filepath.Join(dir, "stubs", filepath.FromSlash(imp), name)
 			if err := os.MkdirAll(filepath.Dir(p), 0o755); err != nil {
@@ -38,7 +38,7 @@ func writeFuncsStubs(t *testing.T, dir string, stubs map[string][]string, mods .
 		uses = append(uses, "./stubs/"+imp)
 	}
 	sort.Strings(uses)
-	work := "go 1.27.4\n\nuse (\n\t" + strings.Join(uses, "\n\t") + "\n)\n"
+	work := "go 1.27.5\n\nuse (\n\t" + strings.Join(uses, "\n\t") + "\n)\n"
 	if err := os.WriteFile(filepath.Join(dir, "go.work"), []byte(work), 0o644); err != nil {
 		t.Fatal(err)
 	}

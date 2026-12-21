@@ -26,7 +26,7 @@ func GoMod(module, repoRoot string) (string, error) {
 	if err != nil {
 		return "", err
 	}
-	return "module " + module + "\n\ngo 1.27.4\n\nrequire (\n" +
+	return "module " + module + "\n\ngo 1.27.5\n\nrequire (\n" +
 		"\t" + tangoModule + " v0.0.0\n" +
 		"\t" + toulminModule + " " + toulminVer + "\n" +
 		"\t" + tangostdModule + " " + stdVer + "\n" +
