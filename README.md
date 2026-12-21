@@ -1,6 +1,5 @@
 # tangocore
 
-[![version](https://img.shields.io/badge/version-0.10.0-blue)](https://github.com/toulminhq/tango/releases)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow)](https://opensource.org/licenses/MIT)
 
 TANGEUL is a markdown policy language compiled onto the [toulmin](https://github.com/toulminhq/toulmin) rule engine. A `tango:Cases` block compiles to a toulmin graph and only judges; execution is the ordered `do` statements of an endpoint or trigger body, each conditioned on a case.
@@ -13,6 +12,39 @@ The [TANGO CLI](https://github.com/toulminhq/tango) is generated from Yongol dec
 > Before adding a loop, a callback, or new syntax, check whether composing existing cases answers the question. Use `for each` when the workflow needs to act on each item.
 >
 > [Worked example for agents](go/MANUAL.md#design-a-judgment-from-the-top-down)
+
+## Go quick start
+
+Use Go 1.27.4 in a fresh parent directory. The workspace selects the local engine.
+
+```sh
+git clone https://github.com/toulminhq/toulmin.git
+git clone https://github.com/toulminhq/tangostd.git
+git clone https://github.com/toulminhq/tangocore.git
+go work init ./toulmin/go ./tangostd/go ./tangocore/go
+cd tangocore/go
+go test ./pkg/parser -run '^TestParseSource$'
+```
+
+Run this example in the same module.
+
+```go
+package main
+
+import (
+    "fmt"
+    "github.com/toulminhq/tangocore/go/pkg/parser"
+)
+
+func main() {
+    src := "## tango:Subject\n- this document is `t` of `p`\n\n## tango:Cases\n- in case of `c`\n"
+    doc, err := parser.ParseSource(src, "demo.md")
+    if err != nil { panic(err) }
+    fmt.Println(doc.Subject, len(doc.Cases)) // t 1
+}
+```
+
+This example parses a declaration. Use the validator before generating executable code. The [Go manual](go/MANUAL.md) covers complete cases and workflows. The Go CLI lives in [tango](https://github.com/toulminhq/tango).
 
 ## Languages
 

@@ -1,44 +1,25 @@
-tango
+tangocore
 Copyright (c) 2026 park-jun-woo
 
 This product is licensed under the MIT License. See the LICENSE file for the
 full license text.
 
 Origin: this code was split out of the toulmin repository
-(https://github.com/park-jun-woo/toulmin, commit 8e227d1, MIT License,
+(https://github.com/toulminhq/toulmin, commit 8e227d1, MIT License,
 same author). It depends on toulmin as a Go module rather than copying it.
 
 ================================================================================
 This product includes software developed by third parties.
 ================================================================================
 
-The following third-party Go modules are compiled into / linked with the
-`tango` binary and library:
+The Go module uses github.com/toulminhq/toulmin/go (MIT),
+github.com/toulminhq/tangostd/go (MIT), github.com/geul-org/gogeul
+(CC0 1.0 Universal) and go.yaml.in/yaml/v3 v3.0.6. See go/go.mod
+for the dependency versions and local replacements.
 
-* github.com/toulminhq/toulmin/go  v0.10.0
-    License:     MIT
-    Copyright:   Copyright (c) 2026 park-jun-woo
-    URL:         https://github.com/park-jun-woo/toulmin
-
-* github.com/geul-org/gogeul
-    License:     CC0 1.0 Universal (public domain dedication)
-    URL:         https://github.com/geul-org/gogeul
-
-* github.com/spf13/cobra  v1.10.2
-    License:     Apache-2.0
-    Copyright:   Copyright 2013-2023 The Cobra Authors
-    URL:         https://github.com/spf13/cobra
-
-* github.com/spf13/pflag  v1.0.9
-    License:     BSD-3-Clause
-    Copyright:   Copyright (c) 2012 Alex Ogier. All rights reserved.
-                 Copyright (c) 2012 The Go Authors. All rights reserved.
-    URL:         https://github.com/spf13/pflag
-
-* github.com/inconshreveable/mousetrap  v1.1.0
-    License:     Apache-2.0
-    Copyright:   Alan Shreve (inconshreveable)
-    URL:         https://github.com/inconshreveable/mousetrap
+The separate TANGO CLI has its own dependencies. Native ports resolve
+their dependencies through c/Makefile, py/pyproject.toml, ts/package.json
+and rust/Cargo.toml. Each dependency retains its own terms.
 
 Includes code adapted from:
 
@@ -77,9 +58,21 @@ Includes code adapted from:
   OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
   SOFTWARE.
 
-Apache-2.0 notice (applies to spf13/cobra and inconshreveable/mousetrap):
-  Licensed under the Apache License, Version 2.0 (the "License"); you may not
-  use these files except in compliance with the License. You may obtain a copy
-  of the License at http://www.apache.org/licenses/LICENSE-2.0
-  Neither cobra nor mousetrap ships its own NOTICE file, so no additional
-  attribution text is required beyond the above.
+Go YAML
+-------
+The YAML module uses MIT for the libyaml port and Apache-2.0 for other
+files as detailed in its LICENSE. Its upstream NOTICE follows.
+
+Copyright 2011-2016 Canonical Ltd.
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+    http://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
