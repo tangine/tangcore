@@ -34,6 +34,11 @@ func checkSystems(doc *ast.Document, pkgCases map[string]bool) []error {
 				errs = append(errs, errAt(doc.Path, at, diag.CodeMissingCase, "system %q references missing case %q", s.Name, name))
 			}
 		}
+		for _, e := range slices.Concat(s.Observations, s.Actions) {
+			if e.System != "" || len(e.Each) > 0 || e.NodeAlias != "" || (e.Node != "" && !slices.Contains(s.Cases, e.Node)) {
+				errs = append(errs, errAt(doc.Path, execAt(e), diag.CodeDoCondition, "system %q: expected a do statement gated only by a participant case", s.Name))
+			}
+		}
 	}
 	for _, o := range bodyExecs(doc) {
 		if s := o.Exec.System; s != "" && !declared[s] {

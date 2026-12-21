@@ -4,6 +4,7 @@ package validate
 
 import (
 	"fmt"
+	"slices"
 
 	"github.com/toulminhq/tangocore/go/pkg/ast"
 )
@@ -13,6 +14,11 @@ import (
 // `internal line N`, the parsers' prefix), each in source order.
 func bodyExecs(doc *ast.Document) []ownedExec {
 	var out []ownedExec
+	for _, s := range doc.Systems {
+		for _, e := range slices.Concat(s.Observations, s.Actions) {
+			out = append(out, ownedExec{Owner: fmt.Sprintf("system %q", s.Name), Exec: e})
+		}
+	}
 	for _, ep := range doc.Provides {
 		for _, e := range ep.Execs {
 			out = append(out, ownedExec{Owner: fmt.Sprintf("provides %q", ep.Name), Exec: e})

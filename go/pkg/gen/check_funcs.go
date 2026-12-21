@@ -28,6 +28,10 @@ func CheckFuncs(doc *ast.Document) error {
 	cache := map[string]*funcsTable{}
 	errs := inlineRuleFuncErrs(doc, cache)
 	errs = append(errs, caseNodeFuncErrs(doc, cache)...)
+	for _, s := range doc.Systems {
+		errs = append(errs, execFuncErrs(doc, cache, s.Observations)...)
+		errs = append(errs, execFuncErrs(doc, cache, s.Actions)...)
+	}
 	for _, ep := range doc.Provides {
 		errs = append(errs, execFuncErrs(doc, cache, ep.Execs)...)
 	}

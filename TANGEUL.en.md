@@ -904,3 +904,36 @@ After a successful case evaluation, `judgments["ready"]` reads the record at
 Reading does not trigger evaluation. The last successful evaluation of the
 same name replaces its record. Each iteration records its own judgments locally.
 The reserved root `judgments` cannot be an output target or iteration variable.
+
+## System phases (Go)
+
+Declare systems after Cases and before Provides. The original flat list of judgments and stop conditions remains valid. This example assumes local cases and host functions.
+
+```markdown
+## tango:Systems
+
+- System `drive` runs for at most 100 ticks
+  - Observe
+    1. do `sense`
+  - Judge
+    1. judge `advance`
+  - Act
+    1. do `move` when `advance`
+    2. do `halt` unless `advance`
+  - Stop
+    1. stop if `arrivalConfirmed`
+
+## tango:Provides
+
+- provides `start`
+  1. execute system `drive`
+```
+
+Observe and Act are optional. Judge and Stop each occur once and require distinct cases. Do not mix grouped and flat syntax.
+
+1. **Observe** reads prior verdicts, defaulting to zero for missing records.
+2. **Judge** evaluates participants against the updated context and prior verdicts.
+3. **Act** runs matching calls in order using this tick’s participant verdicts.
+4. **Stop** evaluates termination cases against current verdicts and action outputs. Any positive stop verdict terminates the system. The final allowed tick also runs Stop. The caller is responsible for safe shutdown on errors or exhaustion.
+
+Observe and Act accept numbered do statements with the usual arguments, outputs and once guards. Conditions can only name Judge participants. They read a snapshot at phase entry without reevaluation. Errors skip later phases. A failed tick publishes no new judgments. External effects and ordinary context writes are not rolled back. Systems support Markdown to Go generation only. GEUL encoding is unavailable.

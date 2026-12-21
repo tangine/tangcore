@@ -34,3 +34,20 @@ func TestContextOrderDiags(t *testing.T) {
 		t.Fatalf("host key h: %v", got)
 	}
 }
+
+func TestPhaseContextOrder(t *testing.T) {
+	sense := ast.Exec{Line: 3, Outputs: []ast.DoOutput{{Key: "distance", Name: "value"}}}
+	act := ast.Exec{Line: 8, Args: []ast.DoArg{{Name: "value", Kind: ast.CtxArg, Value: "distance"}}, Outputs: []ast.DoOutput{{Key: "receipt", Name: "id"}}}
+	sys := ast.System{Name: "move", Observations: []ast.Exec{sense}, Actions: []ast.Exec{act}}
+	ep := ast.Endpoint{Name: "start", Execs: []ast.Exec{{Line: 10, System: "move"}, {Line: 11, Args: []ast.DoArg{{Name: "id", Kind: ast.CtxArg, Value: "receipt"}}}}}
+	d := &packageDoc{Path: "p/a.md", AST: &ast.Document{Systems: []ast.System{sys}, Provides: []ast.Endpoint{ep}}}
+	p := &tangoPackage{Dir: "p", Docs: []*packageDoc{d}}
+	opts := PackageOptions{HostKeys: []string{}}
+	if ds := contextOrderDiags(p, opts); len(ds) != 0 {
+		t.Fatal(ds)
+	}
+	sys.Observations[0].Args = ep.Execs[1].Args
+	if ds := contextOrderDiags(p, opts); len(ds) != 1 || ds[0].Pos.Line != 3 {
+		t.Fatal(ds)
+	}
+}

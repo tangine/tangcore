@@ -2,7 +2,11 @@
 //ff:what collectUsedAliases — scans the whole Document for every See alias actually referenced
 package gen
 
-import "github.com/toulminhq/tangocore/go/pkg/ast"
+import (
+	"slices"
+
+	"github.com/toulminhq/tangocore/go/pkg/ast"
+)
 
 // collectUsedAliases scans the whole Document for every See alias
 // actually referenced — by a Definitions SpecRef, a case node's "using"
@@ -29,6 +33,13 @@ func collectUsedAliases(doc *ast.Document) map[string]bool {
 			}
 			if n.Checking != nil && n.Checking.Alias != "" {
 				used[n.Checking.Alias] = true
+			}
+		}
+	}
+	for _, s := range doc.Systems {
+		for _, e := range slices.Concat(s.Observations, s.Actions) {
+			if e.Func != nil && e.Func.Alias != "" {
+				used[e.Func.Alias] = true
 			}
 		}
 	}

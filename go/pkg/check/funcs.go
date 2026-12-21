@@ -103,6 +103,26 @@ out:
 in:
   target: any
 `},
+	"TranslateFile": {Fn: TranslateFile, Usage: `
+in:
+  path: string
+  to: string
+out:
+  files: any
+`},
+	"TranslateTree": {Fn: TranslateTree, Usage: `
+in:
+  path: string
+  to: string
+  out: string
+out:
+  files: any
+`},
+	"WriteTranslation": {Fn: WriteTranslation, Usage: `
+in:
+  files: any
+  out: string
+`},
 	"EncodeSurface": {Fn: EncodeSurface, Usage: `
 in:
   path: string

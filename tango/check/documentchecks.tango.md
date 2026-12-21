@@ -1,524 +1,524 @@
-## tango:Subject
-
-- this document is `DocumentChecks` of `check`
-
-## tango:See
-
-- see `expression` from `tangostd/expression`
-- see `ground` from `internal/ground`
-
-## tango:Rules
-
-- `declared present` uses `expression`.`IsTrue` with {value: ctx["declared"]}
-- `clock absent` uses `expression`.`IsNotTrue` with {value: ctx["clock"]}
-- `structure present` uses `expression`.`IsTrue` with {value: ctx["structure"]}
-- `list present` uses `expression`.`IsTrue` with {value: ctx["list"]}
-- `presumption` uses `expression`.`IsTrue` with {value: true}
-- `no errors` uses `expression`.`Equals` with {value: ctx["errors"], target: 0}
-- `standard present` uses `expression`.`IsTrue` with {value: ctx["standard"]}
-- `using absent` uses `expression`.`IsNotTrue` with {value: ctx["using"]}
-- `checking present` uses `expression`.`IsTrue` with {value: ctx["checking"]}
-- `declared absent` uses `expression`.`IsNotTrue` with {value: ctx["declared"]}
-- `using present` uses `expression`.`IsTrue` with {value: ctx["using"]}
-- `arguments above 0` uses `expression`.`IsGreaterThan` with {value: ctx["arguments"], target: 0}
-- `terms above 0` uses `expression`.`IsGreaterThan` with {value: ctx["terms"], target: 0}
-- `grounds above 0` uses `expression`.`IsGreaterThan` with {value: ctx["grounds"], target: 0}
-- `duration absent` uses `expression`.`IsNotTrue` with {value: ctx["duration"]}
-- `nonpositive interval` uses `expression`.`IsNotGreaterThan` with {value: ctx["length"], target: 0}
-- `clock present` uses `expression`.`IsTrue` with {value: ctx["clock"]}
-- `defined absent` uses `expression`.`IsNotTrue` with {value: ctx["defined"]}
-- `constant present` uses `expression`.`IsTrue` with {value: ctx["constant"]}
-- `reference absent` uses `expression`.`IsNotTrue` with {value: ctx["reference"]}
-- `list absent` uses `expression`.`IsNotTrue` with {value: ctx["list"]}
-- `fileSpec present` uses `expression`.`IsTrue` with {value: ctx["fileSpec"]}
-- `third level` uses `expression`.`Equals` with {value: ctx["depth"], target: 3}
-- `arrayParent absent` uses `expression`.`IsNotTrue` with {value: ctx["arrayParent"]}
-- `object absent` uses `expression`.`IsNotTrue` with {value: ctx["object"]}
-- `depth above 2` uses `expression`.`IsGreaterThan` with {value: ctx["depth"], target: 2}
-- `reserved name` uses `expression`.`IsIn` with {value: ctx["package"], list: ["_", "main"]}
-- `trigger already used` uses `expression`.`HasKey` with {value: ctx["triggers"], key: ctx["trigger"]}
-- `unsupported extension` uses `expression`.`IsNotIn` with {value: ctx["extension"], list: [".md", ".geul"]}
-- `known absent` uses `expression`.`IsNotTrue` with {value: ctx["known"]}
-- `name empty` uses `expression`.`IsEmpty` with {value: ctx["name"]}
-- `alias provided` uses `expression`.`IsNotEmpty` with {value: ctx["alias"]}
-- `undo present` uses `expression`.`IsTrue` with {value: ctx["undo"]}
-- `armed present` uses `expression`.`IsTrue` with {value: ctx["armed"]}
-- `checking absent` uses `expression`.`IsNotTrue` with {value: ctx["checking"]}
-- `absolute present` uses `expression`.`IsTrue` with {value: ctx["absolute"]}
-- `path provided` uses `expression`.`IsNotEmpty` with {value: ctx["path"]}
-- `names repeated` uses `expression`.`HasDuplicates` with {list: ctx["names"]}
-- `seen present` uses `expression`.`IsTrue` with {value: ctx["seen"]}
-- `doAction present` uses `expression`.`IsTrue` with {value: ctx["doAction"]}
-- `once present` uses `expression`.`IsTrue` with {value: ctx["once"]}
-- `periodic absent` uses `expression`.`IsNotTrue` with {value: ctx["periodic"]}
-- `stub present` uses `expression`.`IsTrue` with {value: ctx["stub"]}
-- `host absent` uses `expression`.`IsNotTrue` with {value: ctx["host"]}
-- `host present` uses `expression`.`IsTrue` with {value: ctx["host"]}
-- `exported absent` uses `expression`.`IsNotTrue` with {value: ctx["exported"]}
-- `registered present` uses `expression`.`IsTrue` with {value: ctx["registered"]}
-- `key mismatch` uses `expression`.`NotEquals` with {value: ctx["key"], target: ctx["function"]}
-- `generic present` uses `expression`.`IsTrue` with {value: ctx["generic"]}
-- `value signature` uses `expression`.`Equals` with {value: ctx["signature"], target: ctx["deprecated"]}
-- `reason provided` uses `expression`.`IsNotEmpty` with {value: ctx["reason"]}
-- `problem provided` uses `expression`.`IsNotEmpty` with {value: ctx["problem"]}
-- `utf8 absent` uses `expression`.`IsNotTrue` with {value: ctx["utf8"]}
-- `control present` uses `expression`.`IsTrue` with {value: ctx["control"]}
-- `trim changes name` uses `expression`.`NotEquals` with {value: ctx["name"], target: ctx["trimmed"]}
-- `consecutive present` uses `expression`.`IsTrue` with {value: ctx["consecutive"]}
-- `helper name` uses `expression`.`Equals` with {value: ctx["file"], target: ctx["helper"]}
-- `ignored file` uses `expression`.`MatchesPattern` with {value: ctx["file"], pattern: "^[_.]"}
-- `test file` uses `expression`.`MatchesPattern` with {value: ctx["stem"], pattern: "_test$"}
-- `platform present` uses `expression`.`IsTrue` with {value: ctx["platform"]}
-- `fields present` uses `expression`.`IsTrue` with {value: ctx["fields"]}
-- `strings present` uses `expression`.`IsTrue` with {value: ctx["strings"]}
-- `load present` uses `expression`.`IsTrue` with {value: ctx["load"]}
-- `filePath present` uses `expression`.`IsTrue` with {value: ctx["filePath"]}
-- `value present` uses `expression`.`IsTrue` with {value: ctx["value"]}
-- `reference present` uses `expression`.`IsTrue` with {value: ctx["reference"]}
-- `load absent` uses `expression`.`IsNotTrue` with {value: ctx["load"]}
-- `filePath absent` uses `expression`.`IsNotTrue` with {value: ctx["filePath"]}
-- `recognized absent` uses `expression`.`IsNotTrue` with {value: ctx["recognized"]}
-- `percent above 100` uses `expression`.`IsGreaterThan` with {value: ctx["percent"], target: 100}
-- `operator differs from at least` uses `expression`.`NotEquals` with {value: ctx["operator"], target: "at least"}
-- `operator differs from less than` uses `expression`.`NotEquals` with {value: ctx["operator"], target: "less than"}
-- `maximum reached` uses `expression`.`IsNotLessThan` with {value: ctx["percent"], target: 100}
-- `operator differs from above` uses `expression`.`NotEquals` with {value: ctx["operator"], target: "above"}
-- `operator differs from at most` uses `expression`.`NotEquals` with {value: ctx["operator"], target: "at most"}
-- `half or below` uses `expression`.`IsNotGreaterThan` with {value: ctx["percent"], target: 50}
-
-- `alias registered` uses `expression`.`HasKey` with {value: ctx["aliases"], key: ctx["alias"]}
-
-- `HTTP status constructed` uses `expression`.`IsTrue` with {value: ctx["httpStatus"]}
-- `explicit refusal` uses `expression`.`Equals` with {value: ctx["function"], target: "github.com/toulminhq/tangostd/go/errors.Response"}
-
-## tango:Cases
-
-- in case of `do-http-status`
-  1. `HTTP status constructed` is a general rule
-  2. `explicit refusal` is an except rule
-  3. don't `HTTP status constructed` when `explicit refusal`
-
-- in case of `declared-alias`
-  1. `alias registered` is a general rule
-
-- in case of `unknown-reference`
-  1. `known absent` is a general rule
-
-- in case of `unresolved-target`
-  1. `known absent` is a general rule
-  2. `alias provided` is an except rule
-  3. don't `known absent` when `alias provided`
-
-- in case of `host-ready`
-  1. `no errors` is a general rule
-
-- in case of `standard-library`
-  1. `standard present` is a general rule
-
-- in case of `missing-host`
-  1. `using absent` is a general rule
-
-- in case of `conflicting-binding`
-  1. `checking present` is a general rule
-  2. `declared absent` is an except rule
-  3. don't `checking present` when `declared absent`
-
-- in case of `no repeated properties`
-  1. `presumption` is a general rule
-  2. `using present` is an except rule
-  3. `arguments above 0` is an except rule
-  4. `terms above 0` is an except rule
-  5. `grounds above 0` is an except rule
-  6. don't `presumption` when `using present`
-  7. don't `presumption` when `arguments above 0`
-  8. don't `presumption` when `terms above 0`
-  9. don't `presumption` when `grounds above 0`
-
-- in case of `repeated-properties`
-  1. `declared present` is a general rule
-  2. `no repeated properties applies` is an except rule checking `no repeated properties`
-  3. don't `declared present` when `no repeated properties applies`
-
-- in case of `valid interval`
-  1. `presumption` is a general rule
-  2. `duration absent` is an except rule
-  3. `nonpositive interval` is an except rule
-  4. don't `presumption` when `duration absent`
-  5. don't `presumption` when `nonpositive interval`
-
-- in case of `invalid-interval`
-  1. `clock absent` is a general rule
-  2. `valid interval applies` is an except rule checking `valid interval`
-  3. don't `clock absent` when `valid interval applies`
-
-- in case of `undefined-term`
-  1. `defined absent` is a general rule
-
-- in case of `typed-constant`
-  1. `constant present` is a general rule
-  2. `reference absent` is an except rule
-  3. don't `constant present` when `reference absent`
-
-- in case of `invalid-spec`
-  1. `list absent` is a general rule
-  2. `fileSpec present` is an except rule
-  3. `typed constant` is an except rule checking `typed-constant`
-  4. don't `list absent` when `fileSpec present`
-  5. don't `list absent` when `typed constant`
-
-- in case of `array-object`
-  1. `third level` is a general rule
-  2. `arrayParent absent` is an except rule
-  3. `object absent` is an except rule
-  4. don't `third level` when `arrayParent absent`
-  5. don't `third level` when `object absent`
-
-- in case of `excessive-depth`
-  1. `depth above 2` is a general rule
-  2. `array object` is an except rule checking `array-object`
-  3. don't `depth above 2` when `array object`
-
-- in case of `reserved-package`
-  1. `reserved name` is a general rule
-
-- in case of `repeat-run`
-  1. `trigger already used` is a general rule
-
-- in case of `invalid-extension`
-  1. `unsupported extension` is a general rule
-
-- in case of `missing-local-case`
-  1. `known absent` is a general rule
-  2. `name empty` is an except rule
-  3. `alias provided` is an except rule
-  4. don't `known absent` when `name empty`
-  5. don't `known absent` when `alias provided`
-
-- in case of `missing-trigger`
-  1. `undo present` is a general rule
-  2. `armed present` is an except rule
-  3. don't `undo present` when `armed present`
-
-- in case of `checking-arguments`
-  1. `arguments above 0` is a general rule
-  2. `checking absent` is an except rule
-  3. don't `arguments above 0` when `checking absent`
-
-- in case of `orphan-file`
-  1. `fileSpec present` is a general rule
-  2. `absolute present` is an except rule
-  3. `path provided` is an except rule
-  4. don't `fileSpec present` when `absolute present`
-  5. don't `fileSpec present` when `path provided`
-
-- in case of `duplicate-names`
-  1. `names repeated` is a general rule
-
-- in case of `unnamed-argument`
-  1. `name empty` is a general rule
-  2. `object absent` is an except rule
-  3. don't `name empty` when `object absent`
-
-- in case of `reused-argument`
-  1. `seen present` is a general rule
-  2. `object absent` is an except rule
-  3. don't `seen present` when `object absent`
-
-- in case of `unguarded-action`
-  1. `doAction present` is a general rule
-  2. `once present` is an except rule
-  3. don't `doAction present` when `once present`
-
-- in case of `clock-schedule`
-  1. `clock present` is a general rule
-  2. `periodic absent` is an except rule
-  3. don't `clock present` when `periodic absent`
-
-- in case of `host-stub`
-  1. `stub present` is a general rule
-  2. `host absent` is an except rule
-  3. don't `stub present` when `host absent`
-
-- in case of `missing-registration`
-  1. `host present` is a general rule
-  2. `exported absent` is an except rule
-  3. `registered present` is an except rule
-  4. don't `host present` when `exported absent`
-  5. don't `host present` when `registered present`
-
-- in case of `invalid-host-key`
-  1. `key mismatch` is a general rule
-
-- in case of `generic-host`
-  1. `generic present` is a general rule
-
-- in case of `value-signature`
-  1. `value signature` is a general rule
-
-- in case of `unreadable-entry`
-  1. `reason provided` is a general rule
-
-- in case of `invalid-usage`
-  1. `problem provided` is a general rule
-
-- in case of `empty-name`
-  1. `name empty` is a general rule
-
-- in case of `malformed-name`
-  1. `utf8 absent` is a general rule
-
-- in case of `control-name`
-  1. `control present` is a general rule
-
-- in case of `padded-name`
-  1. `trim changes name` is a general rule
-
-- in case of `spaced-name`
-  1. `consecutive present` is a general rule
-
-- in case of `reserved-helper`
-  1. `helper name` is a general rule
-
-- in case of `hidden-output`
-  1. `ignored file` is a general rule
-
-- in case of `test-output`
-  1. `test file` is a general rule
-
-- in case of `platform-output`
-  1. `platform present` is a general rule
-
-- in case of `valid constant fields`
-  1. `presumption` is a general rule
-  2. `fields present` is an except rule
-  3. `strings present` is an except rule
-  4. `load present` is an except rule
-  5. `filePath present` is an except rule
-  6. don't `presumption` when `fields present`
-  7. don't `presumption` when `strings present`
-  8. don't `presumption` when `load present`
-  9. don't `presumption` when `filePath present`
-
-- in case of `invalid-constant-fields`
-  1. `constant present` is a general rule
-  2. `valid constant fields applies` is an except rule checking `valid constant fields`
-  3. don't `constant present` when `valid constant fields applies`
-
-- in case of `valid structure fields`
-  1. `presumption` is a general rule
-  2. `value present` is an except rule
-  3. `reference present` is an except rule
-  4. `strings present` is an except rule
-  5. `load present` is an except rule
-  6. `filePath present` is an except rule
-  7. don't `presumption` when `value present`
-  8. don't `presumption` when `reference present`
-  9. don't `presumption` when `strings present`
-  10. don't `presumption` when `load present`
-  11. don't `presumption` when `filePath present`
-
-- in case of `invalid-structure-fields`
-  1. `structure present` is a general rule
-  2. `valid structure fields applies` is an except rule checking `valid structure fields`
-  3. don't `structure present` when `valid structure fields applies`
-
-- in case of `valid list fields`
-  1. `presumption` is a general rule
-  2. `value present` is an except rule
-  3. `reference present` is an except rule
-  4. `fields present` is an except rule
-  5. `load present` is an except rule
-  6. `filePath present` is an except rule
-  7. don't `presumption` when `value present`
-  8. don't `presumption` when `reference present`
-  9. don't `presumption` when `fields present`
-  10. don't `presumption` when `load present`
-  11. don't `presumption` when `filePath present`
-
-- in case of `invalid-list-fields`
-  1. `list present` is a general rule
-  2. `valid list fields applies` is an except rule checking `valid list fields`
-  3. don't `list present` when `valid list fields applies`
-
-- in case of `valid filespec fields`
-  1. `presumption` is a general rule
-  2. `value present` is an except rule
-  3. `reference present` is an except rule
-  4. `fields present` is an except rule
-  5. `strings present` is an except rule
-  6. `load absent` is an except rule
-  7. `filePath absent` is an except rule
-  8. don't `presumption` when `value present`
-  9. don't `presumption` when `reference present`
-  10. don't `presumption` when `fields present`
-  11. don't `presumption` when `strings present`
-  12. don't `presumption` when `load absent`
-  13. don't `presumption` when `filePath absent`
-
-- in case of `invalid-filespec-fields`
-  1. `fileSpec present` is a general rule
-  2. `valid filespec fields applies` is an except rule checking `valid filespec fields`
-  3. don't `fileSpec present` when `valid filespec fields applies`
-
-- in case of `well formed definition`
-  1. `presumption` is a general rule
-  2. `recognized absent` is an except rule
-  3. `invalid constant fields applies` is an except rule checking `invalid-constant-fields`
-  4. `invalid structure fields applies` is an except rule checking `invalid-structure-fields`
-  5. `invalid list fields applies` is an except rule checking `invalid-list-fields`
-  6. `invalid filespec fields applies` is an except rule checking `invalid-filespec-fields`
-  7. don't `presumption` when `recognized absent`
-  8. don't `presumption` when `invalid constant fields applies`
-  9. don't `presumption` when `invalid structure fields applies`
-  10. don't `presumption` when `invalid list fields applies`
-  11. don't `presumption` when `invalid filespec fields applies`
-
-- in case of `invalid-definition`
-  1. `presumption` is a general rule
-  2. `well formed definition applies` is an except rule checking `well formed definition`
-  3. don't `presumption` when `well formed definition applies`
-
-- in case of `impossible-minimum`
-  1. `percent above 100` is a general rule
-  2. `operator differs from at least` is an except rule
-  3. don't `percent above 100` when `operator differs from at least`
-
-- in case of `certain-minimum`
-  1. `percent above 100` is a general rule
-  2. `operator differs from less than` is an except rule
-  3. don't `percent above 100` when `operator differs from less than`
-
-- in case of `impossible-lower`
-  1. `maximum reached` is a general rule
-  2. `operator differs from above` is an except rule
-  3. don't `maximum reached` when `operator differs from above`
-
-- in case of `certain-lower`
-  1. `maximum reached` is a general rule
-  2. `operator differs from at most` is an except rule
-  3. don't `maximum reached` when `operator differs from at most`
-
-- in case of `impossible-upper`
-  1. `half or below` is a general rule
-  2. `operator differs from less than` is an except rule
-  3. don't `half or below` when `operator differs from less than`
-
-- in case of `certain-upper`
-  1. `half or below` is a general rule
-  2. `operator differs from at least` is an except rule
-  3. don't `half or below` when `operator differs from at least`
-
-- in case of `impossible-maximum`
-  1. `half or below` is a general rule
-  2. `operator differs from at most` is an except rule
-  3. don't `half or below` when `operator differs from at most`
-
-- in case of `certain-maximum`
-  1. `half or below` is a general rule
-  2. `operator differs from above` is an except rule
-  3. don't `half or below` when `operator differs from above`
-
-- in case of `feasible gate`
-  1. `presumption` is a general rule
-  2. `impossible minimum applies` is an except rule checking `impossible-minimum`
-  3. `impossible lower applies` is an except rule checking `impossible-lower`
-  4. `impossible upper applies` is an except rule checking `impossible-upper`
-  5. `impossible maximum applies` is an except rule checking `impossible-maximum`
-  6. don't `presumption` when `impossible minimum applies`
-  7. don't `presumption` when `impossible lower applies`
-  8. don't `presumption` when `impossible upper applies`
-  9. don't `presumption` when `impossible maximum applies`
-
-- in case of `impossible-gate`
-  1. `presumption` is a general rule
-  2. `feasible gate applies` is an except rule checking `feasible gate`
-  3. don't `presumption` when `feasible gate applies`
-
-- in case of `uncertain gate`
-  1. `presumption` is a general rule
-  2. `certain minimum applies` is an except rule checking `certain-minimum`
-  3. `certain lower applies` is an except rule checking `certain-lower`
-  4. `certain upper applies` is an except rule checking `certain-upper`
-  5. `certain maximum applies` is an except rule checking `certain-maximum`
-  6. don't `presumption` when `certain minimum applies`
-  7. don't `presumption` when `certain lower applies`
-  8. don't `presumption` when `certain upper applies`
-  9. don't `presumption` when `certain maximum applies`
-
-- in case of `certain-gate`
-  1. `presumption` is a general rule
-  2. `uncertain gate applies` is an except rule checking `uncertain gate`
-  3. don't `presumption` when `uncertain gate applies`
-
-## tango:Provides
-
-- provides `inspect packages`
-  1. for each `folder` in ctx["folders"]
-    1. do `ground`.`Apply` with {action: ctx["folder"]}
-
-- provides `inspect hosts`
-  1. for each `document` in ctx["documents"]
-    1. do `ground`.`Apply` with {action: ctx["document"]} when `host-ready`
-
-- provides `validate document`
-  1. do `ground`.`Apply` with {action: ctx["actions"]["checkNameForms"]}
-  2. do `ground`.`Apply` with {action: ctx["actions"]["checkReservedFileName"]}
-  3. do `ground`.`Apply` with {action: ctx["actions"]["checkDuplicateCaseNames"]}
-  4. do `ground`.`Apply` with {action: ctx["actions"]["checkDuplicateNodeNames"]}
-  5. do `ground`.`Apply` with {action: ctx["actions"]["checkDuplicateSeeAlias"]}
-  6. do `ground`.`Apply` with {action: ctx["actions"]["checkSeeAliasIdents"]}
-  7. do `ground`.`Apply` with {action: ctx["actions"]["checkDuplicateDefNames"]}
-  8. do `ground`.`Apply` with {action: ctx["actions"]["checkDefinitionKinds"]}
-  9. do `ground`.`Apply` with {action: ctx["actions"]["checkDuplicateRuleNames"]}
-  10. do `ground`.`Apply` with {action: ctx["actions"]["checkRuleBindings"]}
-  11. do `ground`.`Apply` with {action: ctx["actions"]["checkDuplicateEndpointNames"]}
-  12. do `ground`.`Apply` with {action: ctx["actions"]["referenceErrs"]}
-  13. do `ground`.`Apply` with {action: ctx["actions"]["checkInternalIntervals"]}
-  14. do `ground`.`Apply` with {action: ctx["actions"]["checkWithRefs"]}
-  15. do `ground`.`Apply` with {action: ctx["actions"]["checkWeights"]}
-  16. do `ground`.`Apply` with {action: ctx["actions"]["checkCaseExecs"]}
-  17. do `ground`.`Apply` with {action: ctx["actions"]["checkEndpointExecs"]}
-  18. do `ground`.`Apply` with {action: ctx["actions"]["checkUndoRequiresDo"]}
-  19. do `ground`.`Apply` with {action: ctx["actions"]["checkDoArgs"]}
-  20. do `ground`.`Apply` with {action: ctx["actions"]["checkRuleArgs"]}
-  21. do `ground`.`Apply` with {action: ctx["actions"]["checkSingleRunPerNode"]}
-  22. do `ground`.`Apply` with {action: ctx["actions"]["checkGoIdents"]}
-  23. do `ground`.`Apply` with {action: ctx["actions"]["checkCheckingCycle"]}
-  24. do `ground`.`Apply` with {action: ctx["actions"]["checkRunCycle"]}
-  25. do `ground`.`Apply` with {action: ctx["actions"]["checkAttackCycle"]}
-  26. do `ground`.`Apply` with {action: ctx["actions"]["checkSupersedeCycle"]}
-
-- provides `validate references`
-  1. do `ground`.`Apply` with {action: ctx["actions"]["checkAttackRefs"]}
-  2. do `ground`.`Apply` with {action: ctx["actions"]["checkSupersedeRefs"]}
-  3. do `ground`.`Apply` with {action: ctx["actions"]["checkExecNodeRefs"]}
-  4. do `ground`.`Apply` with {action: ctx["actions"]["checkRunCaseRefs"]}
-  5. do `ground`.`Apply` with {action: ctx["actions"]["checkCheckingRefs"]}
-  6. do `ground`.`Apply` with {action: ctx["actions"]["checkCheckingAliasRefs"]}
-  7. do `ground`.`Apply` with {action: ctx["actions"]["checkDoCondAliasRefs"]}
-  8. do `ground`.`Apply` with {action: ctx["actions"]["checkEndpointCaseRefs"]}
-  9. do `ground`.`Apply` with {action: ctx["actions"]["checkInternalCaseRefs"]}
-  10. do `ground`.`Apply` with {action: ctx["actions"]["checkUsingAliasRefs"]}
-  11. do `ground`.`Apply` with {action: ctx["actions"]["checkSpecRefAliasRefs"]}
-  12. do `ground`.`Apply` with {action: ctx["actions"]["checkExecFuncAliasRefs"]}
-
-- provides `validate identifiers`
-  1. do `ground`.`Apply` with {action: ctx["actions"]["checkSubjectPackage"]}
-  2. do `ground`.`Apply` with {action: ctx["actions"]["checkNamelessNames"]}
-  3. do `ground`.`Apply` with {action: ctx["actions"]["checkPackageIdents"]}
-  4. do `ground`.`Apply` with {action: ctx["actions"]["checkCaseLocalIdents"]}
-  5. do `ground`.`Apply` with {action: ctx["actions"]["checkStructFieldIdents"]}
-
-- provides `lint document`
-  1. do `ground`.`Apply` with {action: ctx["actions"]["unguardedDoWarnings"]}
-  2. do `ground`.`Apply` with {action: ctx["actions"]["certaintyGateWarnings"]}
-  3. do `ground`.`Apply` with {action: ctx["actions"]["clockScheduleWarnings"]}
-
-- provides `inspect package`
-  1. do `ground`.`Apply` with {action: ctx["actions"]["packageNameDiags"]}
-  2. do `ground`.`Apply` with {action: ctx["actions"]["duplicateNameDiags"]}
-  3. do `ground`.`Apply` with {action: ctx["actions"]["duplicateDocDiags"]}
-  4. do `ground`.`Apply` with {action: ctx["actions"]["identCollisionDiags"]}
-  5. do `ground`.`Apply` with {action: ctx["actions"]["memberDiags"]}
-  6. do `ground`.`Apply` with {action: ctx["actions"]["contextOrderDiags"]}
-  7. do `ground`.`Apply` with {action: ctx["actions"]["crossDocCycleDiags"]}
+## tango:주제
+
+- 이 문서는 `check` 의 `DocumentChecks` 이다
+
+## tango:참조
+
+- `expression` 는 `tangostd/expression` 에서 참조한다
+- `ground` 는 `internal/ground` 에서 참조한다
+
+## tango:규칙
+
+- `declared present` 는 {value: 맥락["declared"]} 을 기준으로 하는 `expression`.`IsTrue` 쓰는 규칙이다
+- `clock absent` 는 {value: 맥락["clock"]} 을 기준으로 하는 `expression`.`IsNotTrue` 쓰는 규칙이다
+- `structure present` 는 {value: 맥락["structure"]} 을 기준으로 하는 `expression`.`IsTrue` 쓰는 규칙이다
+- `list present` 는 {value: 맥락["list"]} 을 기준으로 하는 `expression`.`IsTrue` 쓰는 규칙이다
+- `presumption` 는 {value: true} 을 기준으로 하는 `expression`.`IsTrue` 쓰는 규칙이다
+- `no errors` 는 {value: 맥락["errors"], target: 0} 을 기준으로 하는 `expression`.`Equals` 쓰는 규칙이다
+- `standard present` 는 {value: 맥락["standard"]} 을 기준으로 하는 `expression`.`IsTrue` 쓰는 규칙이다
+- `using absent` 는 {value: 맥락["using"]} 을 기준으로 하는 `expression`.`IsNotTrue` 쓰는 규칙이다
+- `checking present` 는 {value: 맥락["checking"]} 을 기준으로 하는 `expression`.`IsTrue` 쓰는 규칙이다
+- `declared absent` 는 {value: 맥락["declared"]} 을 기준으로 하는 `expression`.`IsNotTrue` 쓰는 규칙이다
+- `using present` 는 {value: 맥락["using"]} 을 기준으로 하는 `expression`.`IsTrue` 쓰는 규칙이다
+- `arguments above 0` 은 {value: 맥락["arguments"], target: 0} 을 기준으로 하는 `expression`.`IsGreaterThan` 쓰는 규칙이다
+- `terms above 0` 은 {value: 맥락["terms"], target: 0} 을 기준으로 하는 `expression`.`IsGreaterThan` 쓰는 규칙이다
+- `grounds above 0` 은 {value: 맥락["grounds"], target: 0} 을 기준으로 하는 `expression`.`IsGreaterThan` 쓰는 규칙이다
+- `duration absent` 는 {value: 맥락["duration"]} 을 기준으로 하는 `expression`.`IsNotTrue` 쓰는 규칙이다
+- `nonpositive interval` 는 {value: 맥락["length"], target: 0} 을 기준으로 하는 `expression`.`IsNotGreaterThan` 쓰는 규칙이다
+- `clock present` 는 {value: 맥락["clock"]} 을 기준으로 하는 `expression`.`IsTrue` 쓰는 규칙이다
+- `defined absent` 는 {value: 맥락["defined"]} 을 기준으로 하는 `expression`.`IsNotTrue` 쓰는 규칙이다
+- `constant present` 는 {value: 맥락["constant"]} 을 기준으로 하는 `expression`.`IsTrue` 쓰는 규칙이다
+- `reference absent` 는 {value: 맥락["reference"]} 을 기준으로 하는 `expression`.`IsNotTrue` 쓰는 규칙이다
+- `list absent` 는 {value: 맥락["list"]} 을 기준으로 하는 `expression`.`IsNotTrue` 쓰는 규칙이다
+- `fileSpec present` 는 {value: 맥락["fileSpec"]} 을 기준으로 하는 `expression`.`IsTrue` 쓰는 규칙이다
+- `third level` 는 {value: 맥락["depth"], target: 3} 을 기준으로 하는 `expression`.`Equals` 쓰는 규칙이다
+- `arrayParent absent` 는 {value: 맥락["arrayParent"]} 을 기준으로 하는 `expression`.`IsNotTrue` 쓰는 규칙이다
+- `object absent` 는 {value: 맥락["object"]} 을 기준으로 하는 `expression`.`IsNotTrue` 쓰는 규칙이다
+- `depth above 2` 는 {value: 맥락["depth"], target: 2} 을 기준으로 하는 `expression`.`IsGreaterThan` 쓰는 규칙이다
+- `reserved name` 는 {value: 맥락["package"], list: ["_", "main"]} 을 기준으로 하는 `expression`.`IsIn` 쓰는 규칙이다
+- `trigger already used` 는 {value: 맥락["triggers"], key: 맥락["trigger"]} 을 기준으로 하는 `expression`.`HasKey` 쓰는 규칙이다
+- `unsupported extension` 는 {value: 맥락["extension"], list: [".md", ".geul"]} 을 기준으로 하는 `expression`.`IsNotIn` 쓰는 규칙이다
+- `known absent` 는 {value: 맥락["known"]} 을 기준으로 하는 `expression`.`IsNotTrue` 쓰는 규칙이다
+- `name empty` 는 {value: 맥락["name"]} 을 기준으로 하는 `expression`.`IsEmpty` 쓰는 규칙이다
+- `alias provided` 는 {value: 맥락["alias"]} 을 기준으로 하는 `expression`.`IsNotEmpty` 쓰는 규칙이다
+- `undo present` 는 {value: 맥락["undo"]} 을 기준으로 하는 `expression`.`IsTrue` 쓰는 규칙이다
+- `armed present` 는 {value: 맥락["armed"]} 을 기준으로 하는 `expression`.`IsTrue` 쓰는 규칙이다
+- `checking absent` 는 {value: 맥락["checking"]} 을 기준으로 하는 `expression`.`IsNotTrue` 쓰는 규칙이다
+- `absolute present` 는 {value: 맥락["absolute"]} 을 기준으로 하는 `expression`.`IsTrue` 쓰는 규칙이다
+- `path provided` 는 {value: 맥락["path"]} 을 기준으로 하는 `expression`.`IsNotEmpty` 쓰는 규칙이다
+- `names repeated` 는 {list: 맥락["names"]} 을 기준으로 하는 `expression`.`HasDuplicates` 쓰는 규칙이다
+- `seen present` 는 {value: 맥락["seen"]} 을 기준으로 하는 `expression`.`IsTrue` 쓰는 규칙이다
+- `doAction present` 는 {value: 맥락["doAction"]} 을 기준으로 하는 `expression`.`IsTrue` 쓰는 규칙이다
+- `once present` 는 {value: 맥락["once"]} 을 기준으로 하는 `expression`.`IsTrue` 쓰는 규칙이다
+- `periodic absent` 는 {value: 맥락["periodic"]} 을 기준으로 하는 `expression`.`IsNotTrue` 쓰는 규칙이다
+- `stub present` 는 {value: 맥락["stub"]} 을 기준으로 하는 `expression`.`IsTrue` 쓰는 규칙이다
+- `host absent` 는 {value: 맥락["host"]} 을 기준으로 하는 `expression`.`IsNotTrue` 쓰는 규칙이다
+- `host present` 는 {value: 맥락["host"]} 을 기준으로 하는 `expression`.`IsTrue` 쓰는 규칙이다
+- `exported absent` 는 {value: 맥락["exported"]} 을 기준으로 하는 `expression`.`IsNotTrue` 쓰는 규칙이다
+- `registered present` 는 {value: 맥락["registered"]} 을 기준으로 하는 `expression`.`IsTrue` 쓰는 규칙이다
+- `key mismatch` 는 {value: 맥락["key"], target: 맥락["function"]} 을 기준으로 하는 `expression`.`NotEquals` 쓰는 규칙이다
+- `generic present` 는 {value: 맥락["generic"]} 을 기준으로 하는 `expression`.`IsTrue` 쓰는 규칙이다
+- `value signature` 는 {value: 맥락["signature"], target: 맥락["deprecated"]} 을 기준으로 하는 `expression`.`Equals` 쓰는 규칙이다
+- `reason provided` 는 {value: 맥락["reason"]} 을 기준으로 하는 `expression`.`IsNotEmpty` 쓰는 규칙이다
+- `problem provided` 는 {value: 맥락["problem"]} 을 기준으로 하는 `expression`.`IsNotEmpty` 쓰는 규칙이다
+- `utf8 absent` 는 {value: 맥락["utf8"]} 을 기준으로 하는 `expression`.`IsNotTrue` 쓰는 규칙이다
+- `control present` 는 {value: 맥락["control"]} 을 기준으로 하는 `expression`.`IsTrue` 쓰는 규칙이다
+- `trim changes name` 는 {value: 맥락["name"], target: 맥락["trimmed"]} 을 기준으로 하는 `expression`.`NotEquals` 쓰는 규칙이다
+- `consecutive present` 는 {value: 맥락["consecutive"]} 을 기준으로 하는 `expression`.`IsTrue` 쓰는 규칙이다
+- `helper name` 는 {value: 맥락["file"], target: 맥락["helper"]} 을 기준으로 하는 `expression`.`Equals` 쓰는 규칙이다
+- `ignored file` 는 {value: 맥락["file"], pattern: "^[_.]"} 을 기준으로 하는 `expression`.`MatchesPattern` 쓰는 규칙이다
+- `test file` 는 {value: 맥락["stem"], pattern: "_test$"} 을 기준으로 하는 `expression`.`MatchesPattern` 쓰는 규칙이다
+- `platform present` 는 {value: 맥락["platform"]} 을 기준으로 하는 `expression`.`IsTrue` 쓰는 규칙이다
+- `fields present` 는 {value: 맥락["fields"]} 을 기준으로 하는 `expression`.`IsTrue` 쓰는 규칙이다
+- `strings present` 는 {value: 맥락["strings"]} 을 기준으로 하는 `expression`.`IsTrue` 쓰는 규칙이다
+- `load present` 는 {value: 맥락["load"]} 을 기준으로 하는 `expression`.`IsTrue` 쓰는 규칙이다
+- `filePath present` 는 {value: 맥락["filePath"]} 을 기준으로 하는 `expression`.`IsTrue` 쓰는 규칙이다
+- `value present` 는 {value: 맥락["value"]} 을 기준으로 하는 `expression`.`IsTrue` 쓰는 규칙이다
+- `reference present` 는 {value: 맥락["reference"]} 을 기준으로 하는 `expression`.`IsTrue` 쓰는 규칙이다
+- `load absent` 는 {value: 맥락["load"]} 을 기준으로 하는 `expression`.`IsNotTrue` 쓰는 규칙이다
+- `filePath absent` 는 {value: 맥락["filePath"]} 을 기준으로 하는 `expression`.`IsNotTrue` 쓰는 규칙이다
+- `recognized absent` 는 {value: 맥락["recognized"]} 을 기준으로 하는 `expression`.`IsNotTrue` 쓰는 규칙이다
+- `percent above 100` 은 {value: 맥락["percent"], target: 100} 을 기준으로 하는 `expression`.`IsGreaterThan` 쓰는 규칙이다
+- `operator differs from at least` 는 {value: 맥락["operator"], target: "at least"} 을 기준으로 하는 `expression`.`NotEquals` 쓰는 규칙이다
+- `operator differs from less than` 는 {value: 맥락["operator"], target: "less than"} 을 기준으로 하는 `expression`.`NotEquals` 쓰는 규칙이다
+- `maximum reached` 는 {value: 맥락["percent"], target: 100} 을 기준으로 하는 `expression`.`IsNotLessThan` 쓰는 규칙이다
+- `operator differs from above` 는 {value: 맥락["operator"], target: "above"} 을 기준으로 하는 `expression`.`NotEquals` 쓰는 규칙이다
+- `operator differs from at most` 는 {value: 맥락["operator"], target: "at most"} 을 기준으로 하는 `expression`.`NotEquals` 쓰는 규칙이다
+- `half or below` 는 {value: 맥락["percent"], target: 50} 을 기준으로 하는 `expression`.`IsNotGreaterThan` 쓰는 규칙이다
+
+- `alias registered` 는 {value: 맥락["aliases"], key: 맥락["alias"]} 을 기준으로 하는 `expression`.`HasKey` 쓰는 규칙이다
+
+- `HTTP status constructed` 는 {value: 맥락["httpStatus"]} 을 기준으로 하는 `expression`.`IsTrue` 쓰는 규칙이다
+- `explicit refusal` 는 {value: 맥락["function"], target: "github.com/toulminhq/tangostd/go/errors.Response"} 을 기준으로 하는 `expression`.`Equals` 쓰는 규칙이다
+
+## tango:사안
+
+- `do-http-status` 의 경우에
+  1. `HTTP status constructed` 는 일반 규칙이다
+  2. `explicit refusal` 는 예외 규칙이다
+  3. `explicit refusal` 면 `HTTP status constructed` 무효다
+
+- `declared-alias` 의 경우에
+  1. `alias registered` 는 일반 규칙이다
+
+- `unknown-reference` 의 경우에
+  1. `known absent` 는 일반 규칙이다
+
+- `unresolved-target` 의 경우에
+  1. `known absent` 는 일반 규칙이다
+  2. `alias provided` 는 예외 규칙이다
+  3. `alias provided` 면 `known absent` 무효다
+
+- `host-ready` 의 경우에
+  1. `no errors` 는 일반 규칙이다
+
+- `standard-library` 의 경우에
+  1. `standard present` 는 일반 규칙이다
+
+- `missing-host` 의 경우에
+  1. `using absent` 는 일반 규칙이다
+
+- `conflicting-binding` 의 경우에
+  1. `checking present` 는 일반 규칙이다
+  2. `declared absent` 는 예외 규칙이다
+  3. `declared absent` 면 `checking present` 무효다
+
+- `no repeated properties` 의 경우에
+  1. `presumption` 는 일반 규칙이다
+  2. `using present` 는 예외 규칙이다
+  3. `arguments above 0` 은 예외 규칙이다
+  4. `terms above 0` 은 예외 규칙이다
+  5. `grounds above 0` 은 예외 규칙이다
+  6. `using present` 면 `presumption` 무효다
+  7. `arguments above 0` 이면 `presumption` 무효다
+  8. `terms above 0` 이면 `presumption` 무효다
+  9. `grounds above 0` 이면 `presumption` 무효다
+
+- `repeated-properties` 의 경우에
+  1. `declared present` 는 일반 규칙이다
+  2. `no repeated properties applies` 는 `no repeated properties` 판정 쓰는 예외 규칙이다
+  3. `no repeated properties applies` 면 `declared present` 무효다
+
+- `valid interval` 의 경우에
+  1. `presumption` 는 일반 규칙이다
+  2. `duration absent` 는 예외 규칙이다
+  3. `nonpositive interval` 는 예외 규칙이다
+  4. `duration absent` 면 `presumption` 무효다
+  5. `nonpositive interval` 면 `presumption` 무효다
+
+- `invalid-interval` 의 경우에
+  1. `clock absent` 는 일반 규칙이다
+  2. `valid interval applies` 는 `valid interval` 판정 쓰는 예외 규칙이다
+  3. `valid interval applies` 면 `clock absent` 무효다
+
+- `undefined-term` 의 경우에
+  1. `defined absent` 는 일반 규칙이다
+
+- `typed-constant` 의 경우에
+  1. `constant present` 는 일반 규칙이다
+  2. `reference absent` 는 예외 규칙이다
+  3. `reference absent` 면 `constant present` 무효다
+
+- `invalid-spec` 의 경우에
+  1. `list absent` 는 일반 규칙이다
+  2. `fileSpec present` 는 예외 규칙이다
+  3. `typed constant` 는 `typed-constant` 판정 쓰는 예외 규칙이다
+  4. `fileSpec present` 면 `list absent` 무효다
+  5. `typed constant` 면 `list absent` 무효다
+
+- `array-object` 의 경우에
+  1. `third level` 는 일반 규칙이다
+  2. `arrayParent absent` 는 예외 규칙이다
+  3. `object absent` 는 예외 규칙이다
+  4. `arrayParent absent` 면 `third level` 무효다
+  5. `object absent` 면 `third level` 무효다
+
+- `excessive-depth` 의 경우에
+  1. `depth above 2` 는 일반 규칙이다
+  2. `array object` 는 `array-object` 판정 쓰는 예외 규칙이다
+  3. `array object` 면 `depth above 2` 무효다
+
+- `reserved-package` 의 경우에
+  1. `reserved name` 는 일반 규칙이다
+
+- `repeat-run` 의 경우에
+  1. `trigger already used` 는 일반 규칙이다
+
+- `invalid-extension` 의 경우에
+  1. `unsupported extension` 는 일반 규칙이다
+
+- `missing-local-case` 의 경우에
+  1. `known absent` 는 일반 규칙이다
+  2. `name empty` 는 예외 규칙이다
+  3. `alias provided` 는 예외 규칙이다
+  4. `name empty` 면 `known absent` 무효다
+  5. `alias provided` 면 `known absent` 무효다
+
+- `missing-trigger` 의 경우에
+  1. `undo present` 는 일반 규칙이다
+  2. `armed present` 는 예외 규칙이다
+  3. `armed present` 면 `undo present` 무효다
+
+- `checking-arguments` 의 경우에
+  1. `arguments above 0` 은 일반 규칙이다
+  2. `checking absent` 는 예외 규칙이다
+  3. `checking absent` 면 `arguments above 0` 무효다
+
+- `orphan-file` 의 경우에
+  1. `fileSpec present` 는 일반 규칙이다
+  2. `absolute present` 는 예외 규칙이다
+  3. `path provided` 는 예외 규칙이다
+  4. `absolute present` 면 `fileSpec present` 무효다
+  5. `path provided` 면 `fileSpec present` 무효다
+
+- `duplicate-names` 의 경우에
+  1. `names repeated` 는 일반 규칙이다
+
+- `unnamed-argument` 의 경우에
+  1. `name empty` 는 일반 규칙이다
+  2. `object absent` 는 예외 규칙이다
+  3. `object absent` 면 `name empty` 무효다
+
+- `reused-argument` 의 경우에
+  1. `seen present` 는 일반 규칙이다
+  2. `object absent` 는 예외 규칙이다
+  3. `object absent` 면 `seen present` 무효다
+
+- `unguarded-action` 의 경우에
+  1. `doAction present` 는 일반 규칙이다
+  2. `once present` 는 예외 규칙이다
+  3. `once present` 면 `doAction present` 무효다
+
+- `clock-schedule` 의 경우에
+  1. `clock present` 는 일반 규칙이다
+  2. `periodic absent` 는 예외 규칙이다
+  3. `periodic absent` 면 `clock present` 무효다
+
+- `host-stub` 의 경우에
+  1. `stub present` 는 일반 규칙이다
+  2. `host absent` 는 예외 규칙이다
+  3. `host absent` 면 `stub present` 무효다
+
+- `missing-registration` 의 경우에
+  1. `host present` 는 일반 규칙이다
+  2. `exported absent` 는 예외 규칙이다
+  3. `registered present` 는 예외 규칙이다
+  4. `exported absent` 면 `host present` 무효다
+  5. `registered present` 면 `host present` 무효다
+
+- `invalid-host-key` 의 경우에
+  1. `key mismatch` 는 일반 규칙이다
+
+- `generic-host` 의 경우에
+  1. `generic present` 는 일반 규칙이다
+
+- `value-signature` 의 경우에
+  1. `value signature` 는 일반 규칙이다
+
+- `unreadable-entry` 의 경우에
+  1. `reason provided` 는 일반 규칙이다
+
+- `invalid-usage` 의 경우에
+  1. `problem provided` 는 일반 규칙이다
+
+- `empty-name` 의 경우에
+  1. `name empty` 는 일반 규칙이다
+
+- `malformed-name` 의 경우에
+  1. `utf8 absent` 는 일반 규칙이다
+
+- `control-name` 의 경우에
+  1. `control present` 는 일반 규칙이다
+
+- `padded-name` 의 경우에
+  1. `trim changes name` 는 일반 규칙이다
+
+- `spaced-name` 의 경우에
+  1. `consecutive present` 는 일반 규칙이다
+
+- `reserved-helper` 의 경우에
+  1. `helper name` 는 일반 규칙이다
+
+- `hidden-output` 의 경우에
+  1. `ignored file` 는 일반 규칙이다
+
+- `test-output` 의 경우에
+  1. `test file` 는 일반 규칙이다
+
+- `platform-output` 의 경우에
+  1. `platform present` 는 일반 규칙이다
+
+- `valid constant fields` 의 경우에
+  1. `presumption` 는 일반 규칙이다
+  2. `fields present` 는 예외 규칙이다
+  3. `strings present` 는 예외 규칙이다
+  4. `load present` 는 예외 규칙이다
+  5. `filePath present` 는 예외 규칙이다
+  6. `fields present` 면 `presumption` 무효다
+  7. `strings present` 면 `presumption` 무효다
+  8. `load present` 면 `presumption` 무효다
+  9. `filePath present` 면 `presumption` 무효다
+
+- `invalid-constant-fields` 의 경우에
+  1. `constant present` 는 일반 규칙이다
+  2. `valid constant fields applies` 는 `valid constant fields` 판정 쓰는 예외 규칙이다
+  3. `valid constant fields applies` 면 `constant present` 무효다
+
+- `valid structure fields` 의 경우에
+  1. `presumption` 는 일반 규칙이다
+  2. `value present` 는 예외 규칙이다
+  3. `reference present` 는 예외 규칙이다
+  4. `strings present` 는 예외 규칙이다
+  5. `load present` 는 예외 규칙이다
+  6. `filePath present` 는 예외 규칙이다
+  7. `value present` 면 `presumption` 무효다
+  8. `reference present` 면 `presumption` 무효다
+  9. `strings present` 면 `presumption` 무효다
+  10. `load present` 면 `presumption` 무효다
+  11. `filePath present` 면 `presumption` 무효다
+
+- `invalid-structure-fields` 의 경우에
+  1. `structure present` 는 일반 규칙이다
+  2. `valid structure fields applies` 는 `valid structure fields` 판정 쓰는 예외 규칙이다
+  3. `valid structure fields applies` 면 `structure present` 무효다
+
+- `valid list fields` 의 경우에
+  1. `presumption` 는 일반 규칙이다
+  2. `value present` 는 예외 규칙이다
+  3. `reference present` 는 예외 규칙이다
+  4. `fields present` 는 예외 규칙이다
+  5. `load present` 는 예외 규칙이다
+  6. `filePath present` 는 예외 규칙이다
+  7. `value present` 면 `presumption` 무효다
+  8. `reference present` 면 `presumption` 무효다
+  9. `fields present` 면 `presumption` 무효다
+  10. `load present` 면 `presumption` 무효다
+  11. `filePath present` 면 `presumption` 무효다
+
+- `invalid-list-fields` 의 경우에
+  1. `list present` 는 일반 규칙이다
+  2. `valid list fields applies` 는 `valid list fields` 판정 쓰는 예외 규칙이다
+  3. `valid list fields applies` 면 `list present` 무효다
+
+- `valid filespec fields` 의 경우에
+  1. `presumption` 는 일반 규칙이다
+  2. `value present` 는 예외 규칙이다
+  3. `reference present` 는 예외 규칙이다
+  4. `fields present` 는 예외 규칙이다
+  5. `strings present` 는 예외 규칙이다
+  6. `load absent` 는 예외 규칙이다
+  7. `filePath absent` 는 예외 규칙이다
+  8. `value present` 면 `presumption` 무효다
+  9. `reference present` 면 `presumption` 무효다
+  10. `fields present` 면 `presumption` 무효다
+  11. `strings present` 면 `presumption` 무효다
+  12. `load absent` 면 `presumption` 무효다
+  13. `filePath absent` 면 `presumption` 무효다
+
+- `invalid-filespec-fields` 의 경우에
+  1. `fileSpec present` 는 일반 규칙이다
+  2. `valid filespec fields applies` 는 `valid filespec fields` 판정 쓰는 예외 규칙이다
+  3. `valid filespec fields applies` 면 `fileSpec present` 무효다
+
+- `well formed definition` 의 경우에
+  1. `presumption` 는 일반 규칙이다
+  2. `recognized absent` 는 예외 규칙이다
+  3. `invalid constant fields applies` 는 `invalid-constant-fields` 판정 쓰는 예외 규칙이다
+  4. `invalid structure fields applies` 는 `invalid-structure-fields` 판정 쓰는 예외 규칙이다
+  5. `invalid list fields applies` 는 `invalid-list-fields` 판정 쓰는 예외 규칙이다
+  6. `invalid filespec fields applies` 는 `invalid-filespec-fields` 판정 쓰는 예외 규칙이다
+  7. `recognized absent` 면 `presumption` 무효다
+  8. `invalid constant fields applies` 면 `presumption` 무효다
+  9. `invalid structure fields applies` 면 `presumption` 무효다
+  10. `invalid list fields applies` 면 `presumption` 무효다
+  11. `invalid filespec fields applies` 면 `presumption` 무효다
+
+- `invalid-definition` 의 경우에
+  1. `presumption` 는 일반 규칙이다
+  2. `well formed definition applies` 는 `well formed definition` 판정 쓰는 예외 규칙이다
+  3. `well formed definition applies` 면 `presumption` 무효다
+
+- `impossible-minimum` 의 경우에
+  1. `percent above 100` 은 일반 규칙이다
+  2. `operator differs from at least` 는 예외 규칙이다
+  3. `operator differs from at least` 면 `percent above 100` 무효다
+
+- `certain-minimum` 의 경우에
+  1. `percent above 100` 은 일반 규칙이다
+  2. `operator differs from less than` 는 예외 규칙이다
+  3. `operator differs from less than` 면 `percent above 100` 무효다
+
+- `impossible-lower` 의 경우에
+  1. `maximum reached` 는 일반 규칙이다
+  2. `operator differs from above` 는 예외 규칙이다
+  3. `operator differs from above` 면 `maximum reached` 무효다
+
+- `certain-lower` 의 경우에
+  1. `maximum reached` 는 일반 규칙이다
+  2. `operator differs from at most` 는 예외 규칙이다
+  3. `operator differs from at most` 면 `maximum reached` 무효다
+
+- `impossible-upper` 의 경우에
+  1. `half or below` 는 일반 규칙이다
+  2. `operator differs from less than` 는 예외 규칙이다
+  3. `operator differs from less than` 면 `half or below` 무효다
+
+- `certain-upper` 의 경우에
+  1. `half or below` 는 일반 규칙이다
+  2. `operator differs from at least` 는 예외 규칙이다
+  3. `operator differs from at least` 면 `half or below` 무효다
+
+- `impossible-maximum` 의 경우에
+  1. `half or below` 는 일반 규칙이다
+  2. `operator differs from at most` 는 예외 규칙이다
+  3. `operator differs from at most` 면 `half or below` 무효다
+
+- `certain-maximum` 의 경우에
+  1. `half or below` 는 일반 규칙이다
+  2. `operator differs from above` 는 예외 규칙이다
+  3. `operator differs from above` 면 `half or below` 무효다
+
+- `feasible gate` 의 경우에
+  1. `presumption` 는 일반 규칙이다
+  2. `impossible minimum applies` 는 `impossible-minimum` 판정 쓰는 예외 규칙이다
+  3. `impossible lower applies` 는 `impossible-lower` 판정 쓰는 예외 규칙이다
+  4. `impossible upper applies` 는 `impossible-upper` 판정 쓰는 예외 규칙이다
+  5. `impossible maximum applies` 는 `impossible-maximum` 판정 쓰는 예외 규칙이다
+  6. `impossible minimum applies` 면 `presumption` 무효다
+  7. `impossible lower applies` 면 `presumption` 무효다
+  8. `impossible upper applies` 면 `presumption` 무효다
+  9. `impossible maximum applies` 면 `presumption` 무효다
+
+- `impossible-gate` 의 경우에
+  1. `presumption` 는 일반 규칙이다
+  2. `feasible gate applies` 는 `feasible gate` 판정 쓰는 예외 규칙이다
+  3. `feasible gate applies` 면 `presumption` 무효다
+
+- `uncertain gate` 의 경우에
+  1. `presumption` 는 일반 규칙이다
+  2. `certain minimum applies` 는 `certain-minimum` 판정 쓰는 예외 규칙이다
+  3. `certain lower applies` 는 `certain-lower` 판정 쓰는 예외 규칙이다
+  4. `certain upper applies` 는 `certain-upper` 판정 쓰는 예외 규칙이다
+  5. `certain maximum applies` 는 `certain-maximum` 판정 쓰는 예외 규칙이다
+  6. `certain minimum applies` 면 `presumption` 무효다
+  7. `certain lower applies` 면 `presumption` 무효다
+  8. `certain upper applies` 면 `presumption` 무효다
+  9. `certain maximum applies` 면 `presumption` 무효다
+
+- `certain-gate` 의 경우에
+  1. `presumption` 는 일반 규칙이다
+  2. `uncertain gate applies` 는 `uncertain gate` 판정 쓰는 예외 규칙이다
+  3. `uncertain gate applies` 면 `presumption` 무효다
+
+## tango:업무
+
+- `inspect packages` 를 한다면
+  1. 맥락["folders"] 의 각 `folder` 에 대하여
+    1. {action: 맥락["folder"]} 로 `ground`.`Apply` 한다
+
+- `inspect hosts` 를 한다면
+  1. 맥락["documents"] 의 각 `document` 에 대하여
+    1. `host-ready` 면 {action: 맥락["document"]} 로 `ground`.`Apply` 한다
+
+- `validate document` 를 한다면
+  1. {action: 맥락["actions"]["checkNameForms"]} 로 `ground`.`Apply` 한다
+  2. {action: 맥락["actions"]["checkReservedFileName"]} 로 `ground`.`Apply` 한다
+  3. {action: 맥락["actions"]["checkDuplicateCaseNames"]} 로 `ground`.`Apply` 한다
+  4. {action: 맥락["actions"]["checkDuplicateNodeNames"]} 로 `ground`.`Apply` 한다
+  5. {action: 맥락["actions"]["checkDuplicateSeeAlias"]} 로 `ground`.`Apply` 한다
+  6. {action: 맥락["actions"]["checkSeeAliasIdents"]} 로 `ground`.`Apply` 한다
+  7. {action: 맥락["actions"]["checkDuplicateDefNames"]} 로 `ground`.`Apply` 한다
+  8. {action: 맥락["actions"]["checkDefinitionKinds"]} 로 `ground`.`Apply` 한다
+  9. {action: 맥락["actions"]["checkDuplicateRuleNames"]} 로 `ground`.`Apply` 한다
+  10. {action: 맥락["actions"]["checkRuleBindings"]} 로 `ground`.`Apply` 한다
+  11. {action: 맥락["actions"]["checkDuplicateEndpointNames"]} 로 `ground`.`Apply` 한다
+  12. {action: 맥락["actions"]["referenceErrs"]} 로 `ground`.`Apply` 한다
+  13. {action: 맥락["actions"]["checkInternalIntervals"]} 로 `ground`.`Apply` 한다
+  14. {action: 맥락["actions"]["checkWithRefs"]} 로 `ground`.`Apply` 한다
+  15. {action: 맥락["actions"]["checkWeights"]} 로 `ground`.`Apply` 한다
+  16. {action: 맥락["actions"]["checkCaseExecs"]} 로 `ground`.`Apply` 한다
+  17. {action: 맥락["actions"]["checkEndpointExecs"]} 로 `ground`.`Apply` 한다
+  18. {action: 맥락["actions"]["checkUndoRequiresDo"]} 로 `ground`.`Apply` 한다
+  19. {action: 맥락["actions"]["checkDoArgs"]} 로 `ground`.`Apply` 한다
+  20. {action: 맥락["actions"]["checkRuleArgs"]} 로 `ground`.`Apply` 한다
+  21. {action: 맥락["actions"]["checkSingleRunPerNode"]} 로 `ground`.`Apply` 한다
+  22. {action: 맥락["actions"]["checkGoIdents"]} 로 `ground`.`Apply` 한다
+  23. {action: 맥락["actions"]["checkCheckingCycle"]} 로 `ground`.`Apply` 한다
+  24. {action: 맥락["actions"]["checkRunCycle"]} 로 `ground`.`Apply` 한다
+  25. {action: 맥락["actions"]["checkAttackCycle"]} 로 `ground`.`Apply` 한다
+  26. {action: 맥락["actions"]["checkSupersedeCycle"]} 로 `ground`.`Apply` 한다
+
+- `validate references` 를 한다면
+  1. {action: 맥락["actions"]["checkAttackRefs"]} 로 `ground`.`Apply` 한다
+  2. {action: 맥락["actions"]["checkSupersedeRefs"]} 로 `ground`.`Apply` 한다
+  3. {action: 맥락["actions"]["checkExecNodeRefs"]} 로 `ground`.`Apply` 한다
+  4. {action: 맥락["actions"]["checkRunCaseRefs"]} 로 `ground`.`Apply` 한다
+  5. {action: 맥락["actions"]["checkCheckingRefs"]} 로 `ground`.`Apply` 한다
+  6. {action: 맥락["actions"]["checkCheckingAliasRefs"]} 로 `ground`.`Apply` 한다
+  7. {action: 맥락["actions"]["checkDoCondAliasRefs"]} 로 `ground`.`Apply` 한다
+  8. {action: 맥락["actions"]["checkEndpointCaseRefs"]} 로 `ground`.`Apply` 한다
+  9. {action: 맥락["actions"]["checkInternalCaseRefs"]} 로 `ground`.`Apply` 한다
+  10. {action: 맥락["actions"]["checkUsingAliasRefs"]} 로 `ground`.`Apply` 한다
+  11. {action: 맥락["actions"]["checkSpecRefAliasRefs"]} 로 `ground`.`Apply` 한다
+  12. {action: 맥락["actions"]["checkExecFuncAliasRefs"]} 로 `ground`.`Apply` 한다
+
+- `validate identifiers` 를 한다면
+  1. {action: 맥락["actions"]["checkSubjectPackage"]} 로 `ground`.`Apply` 한다
+  2. {action: 맥락["actions"]["checkNamelessNames"]} 로 `ground`.`Apply` 한다
+  3. {action: 맥락["actions"]["checkPackageIdents"]} 로 `ground`.`Apply` 한다
+  4. {action: 맥락["actions"]["checkCaseLocalIdents"]} 로 `ground`.`Apply` 한다
+  5. {action: 맥락["actions"]["checkStructFieldIdents"]} 로 `ground`.`Apply` 한다
+
+- `lint document` 를 한다면
+  1. {action: 맥락["actions"]["unguardedDoWarnings"]} 로 `ground`.`Apply` 한다
+  2. {action: 맥락["actions"]["certaintyGateWarnings"]} 로 `ground`.`Apply` 한다
+  3. {action: 맥락["actions"]["clockScheduleWarnings"]} 로 `ground`.`Apply` 한다
+
+- `inspect package` 를 한다면
+  1. {action: 맥락["actions"]["packageNameDiags"]} 로 `ground`.`Apply` 한다
+  2. {action: 맥락["actions"]["duplicateNameDiags"]} 로 `ground`.`Apply` 한다
+  3. {action: 맥락["actions"]["duplicateDocDiags"]} 로 `ground`.`Apply` 한다
+  4. {action: 맥락["actions"]["identCollisionDiags"]} 로 `ground`.`Apply` 한다
+  5. {action: 맥락["actions"]["memberDiags"]} 로 `ground`.`Apply` 한다
+  6. {action: 맥락["actions"]["contextOrderDiags"]} 로 `ground`.`Apply` 한다
+  7. {action: 맥락["actions"]["crossDocCycleDiags"]} 로 `ground`.`Apply` 한다

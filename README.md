@@ -1,5 +1,6 @@
 # tangocore
 
+[![version](https://img.shields.io/badge/version-v1.0.1-blue)](https://github.com/toulminhq/tangocore/releases)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow)](https://opensource.org/licenses/MIT)
 
 TANGEUL은 [toulmin](https://github.com/toulminhq/toulmin) 규칙 엔진으로 컴파일하는 마크다운 정책 언어입니다. `tango:Cases` 블록은 툴민 그래프가 되어 판정을 담당합니다. 엔드포인트나 트리거 본문에서 사안별 조건을 따르는 `do` 문을 순서대로 실행합니다.

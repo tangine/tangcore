@@ -1,5 +1,5 @@
 //ff:func feature=tango type=parser control=iteration dimension=2
-//ff:what parseSystems — accept only ordered judgments and mandatory final stop conditions
+//ff:what parseSystems — parse flat judgments or ordered tick phases
 package parser
 
 import (
@@ -29,7 +29,11 @@ func parseSystems(items []item, path string, header int) ([]ast.System, error) {
 			return nil, errAt(path, it.Line, diag.CodeUnknownStatement, "expected a positive tick limit")
 		}
 		s := ast.System{Name: m[1], MaxTicks: n, Line: it.Line}
-		for _, ch := range it.Children {
+		judgments, err := systemPhases(&s, it.Children, path)
+		if err != nil {
+			return nil, err
+		}
+		for _, ch := range judgments {
 			if ch.Struck {
 				continue
 			}
@@ -55,4 +59,66 @@ func parseSystems(items []item, path string, header int) ([]ast.System, error) {
 		return nil, errAt(path, header, diag.CodeUnknownStatement, "empty systems section")
 	}
 	return out, nil
+}
+
+// systemPhases preserves the original flat body and normalizes the grouped form.
+func systemPhases(s *ast.System, items []item, path string) ([]item, error) {
+	var judgments []item
+	phase := 0
+	for _, block := range items {
+		if block.Struck {
+			continue
+		}
+		if block.Ordered && phase == 0 {
+			phase = -1
+		}
+		if block.Ordered && phase == -1 {
+			judgments = append(judgments, block)
+			continue
+		}
+		next := map[string]int{"Observe": 1, "Judge": 2, "Act": 3, "Stop": 4}[block.Text]
+		if block.Ordered || phase < 0 || next <= phase || (next >= 3 && phase < 2) {
+			return nil, errAt(path, block.Line, diag.CodeUnknownStatement, "expected optional Observe, Judge, optional Act in that order")
+		}
+		phase = next
+		if phase == 2 || phase == 4 {
+			match := systemClaim
+			if phase == 4 {
+				match = systemStop
+			}
+			for _, step := range block.Children {
+				if step.Struck {
+					continue
+				}
+				if !match.MatchString(step.Text) {
+					return nil, errAt(path, step.Line, diag.CodeUnknownStatement, "invalid step in %s", block.Text)
+				}
+				judgments = append(judgments, step)
+			}
+			continue
+		}
+		var steps []ast.Exec
+		for _, it := range block.Children {
+			if it.Struck {
+				continue
+			}
+			if !it.Ordered || len(it.Children) > 0 || systemRun.MatchString(it.Text) {
+				return nil, errAt(path, it.Line, diag.CodeUnknownStatement, "expected a numbered do statement in %s", block.Text)
+			}
+			e, err := parseBodyDo(it, block.Text, path)
+			if err != nil {
+				return nil, err
+			}
+			steps = append(steps, e)
+		}
+		if len(steps) == 0 {
+			return nil, errAt(path, block.Line, diag.CodeUnknownStatement, "empty %s phase", block.Text)
+		}
+		if phase == 1 {
+			s.Observations = steps
+		} else {
+			s.Actions = steps
+		}
+	}
+	return judgments, nil
 }

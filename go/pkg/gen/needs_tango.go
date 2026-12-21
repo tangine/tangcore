@@ -9,6 +9,11 @@ import "github.com/toulminhq/tangocore/go/pkg/ast"
 // checks, and a "once" do in a provides or internal body needs the
 // tango.OnceDone/OnceMark guard. Nothing else calls it (cases only judge).
 func needsTango(doc *ast.Document) bool {
+	for _, s := range doc.Systems {
+		if hasOnce(s.Observations) || hasOnce(s.Actions) {
+			return true
+		}
+	}
 	for _, ep := range doc.Provides {
 		for _, e := range ep.Execs {
 			if len(e.Each) > 0 {
