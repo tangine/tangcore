@@ -1,135 +1,133 @@
 # tango (C) — `gen`, `check custom`
 
-[한국어](README.ko.md)
+[한국어 문서](README.ko.md)
 
-A C port of Go's `tango check custom`, version 0.10.0, MIT license (see
-`../LICENSE`). It checks that C host functions (rule and do) are written
-to the toulmin/c function contract. It has two uses: checking tangostd/c,
-and checking your own custom functions.
+Go `tango check custom`의 C 이식판이다. 버전 0.10.0, MIT 라이선스(`../LICENSE`).
+C 호스트 함수(rule, do)가 toulmin/c 함수 계약대로 쓰였는지 검사한다. 쓰임은
+둘이다. tangostd/c를 검사하고, 사용자가 직접 쓴 custom 함수를 검사한다.
 
-It only reads source. It never preprocesses, builds or runs the checked
-code. libclang is not used: the parser is a small hand-written C reader
-(comments, strings, `#include` lines and brackets, then top-level
-declarations and function definitions), enough for the shapes below.
+소스만 읽는다. 검사 대상을 전처리하거나 빌드하거나 실행하지 않는다.
+libclang은 쓰지 않는다. 파서는 손으로 쓴 작은 C 읽개다(주석, 문자열,
+`#include` 줄, 괄호를 읽고, 그다음 최상위 선언과 함수 정의를 읽는다). 아래
+모양을 가리는 데 필요한 만큼만 읽는다.
 
-## Generate C
+## C 생성
 
-Run `build/tango gen PATH -t c -o OUT`. The target defaults to C. PATH is a Markdown document or a directory of sibling `*.tango.md` documents. OUT is a directory for `tango_gen.c` or an explicit `.c` path. Omit OUT for stdout. The compiler runs entirely in C. Link the generated unit against the referenced tangostd packages and toulmin. See `tests/gen/run.c` for the calling convention.
+`build/tango gen PATH -t c -o OUT`에서 대상 언어 기본값은 C다. PATH는 마크다운 파일 또는 같은 폴더의 `*.tango.md` 문서 묶음이다. OUT이 폴더면 `tango_gen.c`를 쓰고, `.c` 경로면 해당 파일을 쓴다. 생략하면 표준 출력에 쓴다. Go 도구 없이 실행한다. 생성한 C 파일은 참조하는 tangostd 패키지와 toulmin에 링크한다. 호출 예시는 `tests/gen/run.c`에 있다.
 
-- `tango_checking(name, ctx, host, &verdict)` calculates the maximum active warrant verdict or −1. Composition preserves graded verdicts, including All and Any.
-- `tango_provide(name, ctx, host)` runs ordered actions. Nested each steps have per-item local writes and a fresh judgment cache. A successful once action records its position on the root context.
-- `tango_internal(kind, name, ctx, host, &done)` handles one event (`on`) or tick (`every`). The host schedules ticks. The until case is evaluated before the body and sets done when it prevails.
-- Use a map context owning `toulmin_value` pointers. Host functions are entries of a `toulmin_registry`. A qualified custom function uses the name `alias.function`. To supply user_data, set a pointer value whose tag and key match, for example `ctx->set(ctx, "tangostd/mail", toulmin_value_ptr("tangostd/mail", &transport, NULL))`. For custom functions use `host/function`. Host evidence must be a transferred `toulmin_value`. Release a returned error with `toulmin_error_free`.
+- `tango_checking(name, ctx, host, &verdict)`는 활성 일반 규칙의 최댓값을 반환한다. 없으면 −1이다. 다른 사안의 연속 판정값을 All과 Any에서도 그대로 쓴다.
+- `tango_provide(name, ctx, host)`는 업무를 순서대로 실행한다. 중첩 반복의 각 원소는 쓰기 영역과 사안 캐시를 따로 갖는다. 한 번만 실행하는 단계는 성공했을 때만 루트 맥락에 위치별로 기록한다.
+- `tango_internal(kind, name, ctx, host, &done)`은 이벤트(`on`) 또는 틱(`every`) 한 번을 처리한다. 주기 호출은 호스트가 담당한다. 각 틱 시작 전에 종료 사안을 판정하고 성립하면 done을 켠다.
+- 맥락에 `toulmin_value_release` 소멸자를 등록한다. host는 사용자 함수 레지스트리이며 별칭이 붙은 함수 이름은 `별칭.함수명`이다. user_data는 키와 태그가 일치하는 포인터로 주입한다. 예를 들어 `ctx->set(ctx, "tangostd/mail", toulmin_value_ptr("tangostd/mail", &transport, NULL))`이다. 사용자 함수는 `host/함수명`을 쓴다. 규칙의 근거는 소유권을 넘기는 `toulmin_value`이며 반환 오류는 `toulmin_error_free`로 해제한다.
 
-After successful case evaluation, read `judgments["case"]` in an argument block. Its `["verdict"]` and `["results"]` fields also accept dot notation. The canonical path is `ctx["judgments"]["case"]`. These paths are read-only. Reads use the latest record and never trigger reevaluation. Each iteration has its own writes.
+사안을 성공적으로 평가하면 인자 블록에서 `판정["사안명"]`으로 결과를 읽는다. `["verdict"]`와 `["results"]` 필드는 점 표기법으로도 읽을 수 있다. 정식 경로는 `맥락["judgments"]["사안명"]`이다. 읽기 전용이며 조회는 재평가를 일으키지 않는다. 반복마다 기록은 해당 원소의 맥락에만 남는다.
 
-The compiler supports the ordinary Korean and English rule, case and action forms with named input/output blocks. Definitions support inline JSON string lists, JSON list files loaded relative to their document at generation time and named list criteria combined with argument blocks. It rejects unsupported forms including constructor-backed definitions, level/grounds metadata, typed requirements and cross-package case references. Host functions resolve at execution. Each compiled package exports the same entry points and should be linked separately.
+한국어·영어 규칙, 사안, 업무와 이름 붙인 입력·출력 블록을 지원한다. 정의는 JSON 문자열 목록과 문서 상대 경로의 JSON 목록 파일을 지원한다. 목록은 생성할 때 읽어 내장하며 기준절에 이름과 인자 블록을 함께 쓸 수 있다. 생성자형 정의, 보고 수준·근거 메타데이터, 타입이 붙은 필수 입력, 다른 패키지 사안 참조는 지원하지 않는다. 호스트 함수는 실행 시 찾는다. 생성된 패키지들은 같은 진입점 이름을 쓰므로 별도로 링크한다.
 
-## Install
+## 설치
 
 ```sh
 make            # builds build/tango; toulmin/c is taken from ../../toulmin/c
 make test       # builds and runs build/test_tango (run from this folder)
 ```
 
-It needs a C11 compiler and toulmin/c (`libtoulmin.a`, built by `make`
-when missing). Another toulmin/c can be given with `make TOULMIN=path`.
+C11 컴파일러와 toulmin/c(`libtoulmin.a`, 없으면 `make`가 만든다)가 필요하다.
+다른 toulmin/c는 `make TOULMIN=경로`로 준다.
 
-## Usage
+## 사용
 
 ```sh
 build/tango check custom [PATH]   # PATH defaults to "."
 ```
 
-PATH is a folder. Each folder under it that holds `.c` files is one
-package: its `.c` and `.h` files. The checker skips `test_*.c` and
-`test_*.h` files, `testdata` folders, `.md` files and hidden entries.
+PATH는 폴더다. 그 아래에서 `.c` 파일이 있는 폴더 하나가 패키지 하나이고,
+그 폴더의 `.c`·`.h` 파일이 패키지 파일이다. `test_*.c`·`test_*.h` 파일,
+`testdata` 폴더, `.md` 파일, 숨은 항목은 건너뛴다.
 
-Each diagnostic is printed as one line on stdout. The lines are sorted by
-file, line, column, code and message, and a count line comes last:
+진단은 하나에 한 줄씩 stdout에 찍는다. 파일, 줄, 열, 코드, 메시지 순으로
+정렬하고, 맨 끝에 개수 줄을 찍는다.
 
 ```
 file:line:col: CODE [level]: message
 check N, lint M
 ```
 
-Lines and columns start at 1, and columns count bytes. A file that cannot
-be read is reported at `0:0`. The exit codes are the same as Go's:
+줄과 열은 1부터 세고, 열은 바이트로 센다. 읽지 못한 파일은 `0:0`에 보고한다.
+종료 코드는 Go와 같다.
 
-| Exit | When |
+| 종료 | 언제 |
 |---|---|
-| 0 | No check diagnostics. Lint-only output still exits 0. |
-| 1 | Check diagnostics, or PATH is missing or not a folder. stderr says `PATH: N check diagnostics`, `PATH: not a folder`, or `stat PATH: …`. |
-| 2 | Usage mistake: more than one PATH, an unknown flag, or an unknown command. stderr shows `Error: …` and the usage. |
-| 3 | Internal error (a tango bug, or out of memory). |
+| 0 | check 진단이 없다. lint만 있어도 0이다. |
+| 1 | check 진단이 있거나, PATH가 없거나 폴더가 아니다. stderr에 `PATH: N check diagnostics`, `PATH: not a folder`, `stat PATH: …` 중 하나가 찍힌다. |
+| 2 | 사용법 잘못: PATH가 둘 이상, 모르는 플래그, 모르는 명령. stderr에 `Error: …`와 사용법이 찍힌다. |
+| 3 | 내부 오류(tango 버그, 또는 메모리 부족). |
 
-### std or custom
+### std인가 custom인가
 
-There is no flag for this. The nearest folder at or above PATH that holds
-a pkg-config template (`*.pc.in`) decides. If its `Name:` is `tangostd`
-(tangostd/c's `tangostd.pc.in`), the code is **std**. In every other case,
-including no template at all, the code is **custom**.
+플래그로 정하지 않는다. PATH나 그 위에서 가장 가까운, pkg-config 틀
+(`*.pc.in`)이 있는 폴더가 정한다. 그 `Name:`이 `tangostd`이면(tangostd/c의
+`tangostd.pc.in`) **std**다. 틀이 아예 없는 경우를 포함해 나머지는 모두
+**custom**이다.
 
-In std code a package's public header `include/tangostd/<package>.h`
-(next to the template) belongs to that package, and `<tangostd/X.h>` and
-`"../X/…"` name package X of the same run.
+std 코드에서는 패키지의 공개 헤더 `include/tangostd/<패키지>.h`(틀 옆)가
+그 패키지에 속하고, `<tangostd/X.h>`와 `"../X/…"`는 같은 실행에서 읽은
+패키지 X를 가리킨다.
 
-## Rules
+## 규칙
 
-Every code comes from `../go/pkg/custom/codes.yaml`, the single source of
-codes. `tests/test_tango.c` checks that every code reported here is a live
-code there, that the live codes are exactly the reported ones and the ones
-listed as not reported, and that each reported code has a test case.
+모든 코드는 코드의 유일한 원천인 `../go/pkg/custom/codes.yaml`에서 온다.
+`tests/test_tango.c`가 여기서 내는 코드가 모두 그곳의 살아 있는 코드인지,
+살아 있는 코드가 내는 코드와 내지 않는다고 적은 코드로 빠짐없이 나뉘는지,
+내는 코드마다 시험 사례가 있는지 확인한다.
 
-| Code | Level | What it checks in C | Target |
+| 코드 | 수준 | C에서 검사하는 것 | 대상 |
 |---|---|---|---|
-| TSP-001 | check | A folder or a `.c`/`.h` file cannot be read. The rest is still read. | both |
-| TSP-002 | check | A file cannot be read as C tokens: an unclosed comment, string or character literal, or brackets `()[]{}` that do not match. That file adds nothing else. | both |
-| TSV-006 | check | A function or variable is defined twice in one package: twice in one file, or non-`static` in two files. A second non-`static` `toulmin_registry` in the package is also reported. | both |
-| TSV-007 | check | The package's `toulmin_registry` cannot be read statically. It must be `{entries, sizeof entries / sizeof entries[0]}` (or `{NULL, 0}`) over a `toulmin_func_entry` array with an initializer in the same file, and every entry must be `{"Name", rule, do_fn, "usage"}` (designated fields allowed) with a string-literal name and usage. An entry whose name cannot be read is reported and skipped by TSV-008/009. | both |
-| TSV-008 | check | An entry is not a rule or do function of its own package: neither or both of `rule` and `do_fn` set; a slot that is not a function name; a name that is not the snake_case of the entry name or does not end in `_` plus it (`"IsPaid"` → `is_paid`, `tangostd_approve_is_paid`); a function not defined in the package; a `static` function; a do in `rule` or a rule in `do_fn`; the old bool rule (`bool *out_activated`); any other signature. | both |
-| TSV-009 | check | The usage is rejected by toulmin/c `toulmin_parse_usage`. A rule with `out:` is also reported. | both |
-| TSV-010 | check | A non-`static` function with a rule or do signature is not registered in its package's `toulmin_registry`. | both |
-| TSV-011 | check | Custom code does I/O: it includes a database, Redis, network (sockets, `netdb.h`, libcurl, gRPC, AWS), process (`spawn.h`, `sys/wait.h`) or file-walking header (`dirent.h`, `ftw.h`, `fts.h`, `glob.h`, …), or calls a file function (`fopen`, `open`, `stat`, `mkdir`, `unlink`, `rename`, …) or a process function (`system`, `popen`, `fork`, `exec*`, `posix_spawn*`) in a function body. | custom |
-| TSV-012 | check | tangostd code includes a SQL client header (the list of tangostd/c `tests/nodb/test_nodb.c`: `libpq-fe.h`, `sqlite3.h`, `mysql.h`, `sql.h`, `sqlext.h`, and `libpq/`, `postgresql/`, `mysql/`, `mariadb/`). Including a package of the same run that reaches one of them is also reported, with the include chain in the message. | std |
-| TSV-013 | check | A tangostd `interface.yaml` declares a database contract. It uses the same signs as Go: `query:` ports, `canonical_ddl`/`canonical_queries`, DDL, SQL statements and `postgres`. | std |
+| TSP-001 | check | 폴더나 `.c`/`.h` 파일을 읽을 수 없다. 나머지는 계속 읽는다. | 둘 다 |
+| TSP-002 | check | 파일을 C 토큰으로 읽을 수 없다: 닫히지 않은 주석·문자열·문자 상수, 짝이 맞지 않는 괄호 `()[]{}`. 그 파일은 더 기여하지 않는다. | 둘 다 |
+| TSV-006 | check | 한 패키지에서 함수나 변수가 두 번 정의됐다: 한 파일 안에서 두 번, 또는 두 파일에서 `static` 아니게. 패키지의 두 번째 비`static` `toulmin_registry`도 보고한다. | 둘 다 |
+| TSV-007 | check | 패키지의 `toulmin_registry`를 정적으로 읽을 수 없다. 같은 파일에서 초기값과 함께 정의한 `toulmin_func_entry` 배열에 대해 `{entries, sizeof entries / sizeof entries[0]}`(또는 `{NULL, 0}`)이어야 하고, 항목은 모두 이름과 usage가 문자열 상수인 `{"Name", rule, do_fn, "usage"}`(지정 필드 허용)여야 한다. 이름을 읽을 수 없는 항목은 보고하고 TSV-008/009에서 건너뛴다. | 둘 다 |
+| TSV-008 | check | 항목이 자기 패키지의 rule이나 do 함수가 아니다: `rule`과 `do_fn`이 둘 다 없거나 둘 다 있음, 함수 이름이 아닌 슬롯, 항목 이름의 snake_case가 아니고 `_`+그것으로 끝나지도 않는 이름(`"IsPaid"` → `is_paid`, `tangostd_approve_is_paid`), 패키지에 정의되지 않은 함수, `static` 함수, `rule`에 든 do나 `do_fn`에 든 rule, 옛 bool rule(`bool *out_activated`), 그 밖의 시그니처. | 둘 다 |
+| TSV-009 | check | usage를 toulmin/c `toulmin_parse_usage`가 거부한다. `out:`이 있는 rule도 보고한다. | 둘 다 |
+| TSV-010 | check | rule이나 do 시그니처인 비`static` 함수가 자기 패키지의 `toulmin_registry`에 등록되지 않았다. | 둘 다 |
+| TSV-011 | check | custom 코드가 I/O를 한다: 데이터베이스, Redis, 네트워크(소켓, `netdb.h`, libcurl, gRPC, AWS), 프로세스(`spawn.h`, `sys/wait.h`), 파일 순회(`dirent.h`, `ftw.h`, `fts.h`, `glob.h` 등) 헤더를 include하거나, 함수 본문에서 파일 함수(`fopen`, `open`, `stat`, `mkdir`, `unlink`, `rename` 등)나 프로세스 함수(`system`, `popen`, `fork`, `exec*`, `posix_spawn*`)를 부른다. | custom |
+| TSV-012 | check | tangostd 코드가 SQL 클라이언트 헤더를 include한다(tangostd/c `tests/nodb/test_nodb.c`의 목록: `libpq-fe.h`, `sqlite3.h`, `mysql.h`, `sql.h`, `sqlext.h`, 그리고 `libpq/`, `postgresql/`, `mysql/`, `mariadb/`). 같은 실행에서 읽은 패키지를 거쳐 그것에 닿는 include도 보고하고, include 사슬을 메시지에 적는다. | std |
+| TSV-013 | check | tangostd `interface.yaml`이 데이터베이스 계약을 선언한다. Go와 같은 표지를 쓴다: `query:` 포트, `canonical_ddl`/`canonical_queries`, DDL, SQL 문, `postgres`. | std |
 
-A rule is `toulmin_status f(toulmin_context *, toulmin_spec *const *,
-size_t, void *, double *out_verdict, void **out_evidence)` and a do is
-`toulmin_error *f(toulmin_context *, toulmin_spec *const *, size_t,
-void *)`, the `toulmin_verdict_func` and `toulmin_do_func` of
-`toulmin/toulmin.h`. Parameter names are free.
+rule은 `toulmin_status f(toulmin_context *, toulmin_spec *const *, size_t,
+void *, double *out_verdict, void **out_evidence)`, do는 `toulmin_error
+*f(toulmin_context *, toulmin_spec *const *, size_t, void *)`이다.
+`toulmin/toulmin.h`의 `toulmin_verdict_func`와 `toulmin_do_func`다. 매개변수
+이름은 자유다.
 
-These codes are not reported:
+다음 코드는 내지 않는다.
 
-| Code | Why |
+| 코드 | 까닭 |
 |---|---|
-| TSP-003, TSP-004, TSV-002 | The specs folder layout is not part of this port. |
-| TSP-005 | Nothing in C ignores a `_` name the way Go does. |
-| TSP-006 | C has no import path, so a folder name is never invalid. |
-| TSV-001 | C has no package clause. |
-| TSV-003 | C has no `package main`. |
-| TSV-004, TSV-005 | Retired in codes.yaml. |
+| TSP-003, TSP-004, TSV-002 | specs 폴더 배치는 이 이식판의 범위가 아니다. |
+| TSP-005 | C에는 Go처럼 `_` 이름을 무시하는 것이 없다. |
+| TSP-006 | C에는 import 경로가 없어 폴더 이름이 틀릴 일이 없다. |
+| TSV-001 | C에는 package 절이 없다. |
+| TSV-003 | C에는 `package main`이 없다. |
+| TSV-004, TSV-005 | codes.yaml에서 폐기됐다. |
 
-## Differences from Go
+## Go와 다른 점
 
-- The parser is a hand-written reader, not a compiler front end. It does
-  not run the preprocessor: every `#if` branch is read, and macros are not
-  expanded, so a function written through a macro is not seen.
-- A package is a folder with `.c` files, and the registry is the
-  package's non-`static` `toulmin_registry` (Go: `var Funcs`).
-- TSP-002 reports token and bracket errors only, one per file.
-- TSV-006 compares functions and variables, not types or macros.
-- TSV-011 has no generated-file exemption, since C has no standard
-  "generated" marker.
-- std or custom is decided by `*.pc.in` instead of `go.mod`.
+- 파서는 컴파일러 앞단이 아니라 손으로 쓴 읽개다. 전처리기를 돌리지
+  않는다. `#if` 갈래는 모두 읽고 매크로는 펼치지 않으므로, 매크로로 쓴
+  함수는 보이지 않는다.
+- 패키지는 `.c` 파일이 있는 폴더이고, 등록부는 패키지의 비`static`
+  `toulmin_registry`다(Go: `var Funcs`).
+- TSP-002는 토큰과 괄호 오류만, 파일마다 하나 보고한다.
+- TSV-006은 함수와 변수만 비교한다. 타입과 매크로는 비교하지 않는다.
+- C에는 표준 "생성된 파일" 표시가 없어 TSV-011에 생성 파일 면제가 없다.
+- std/custom은 `go.mod` 대신 `*.pc.in`으로 가린다.
 
-## Case properties
+## 사안 속성
 
-Case properties precede numbered rules and edges. Use each bullet at most once, in any order. Cycles default to disabled. Alpha and exponent are independent positive decimals with default 1. Every attack path must lead to the same general claim. Cyclic groups must have an exit and may not contain exceptions.
+사안 머리 아래 번호 목록 전에 속성을 각각 한 번씩 순서와 무관하게 선언한다. 기본은 비순환이며 알파와 지수는 각각 양의 십진수로 기본값은 1이다. 모든 규칙은 공격 간선을 따라 유일한 일반 결론에 도달해야 한다. 예외가 포함된 순환과 출구 없는 순환은 거부한다.
 
-- `- Cycles are allowed.`
-- `- Alpha is 1.5.`
-- `- Exponent is 2.`
+- `- 순환 가능하다.`
+- `- 알파는 1.5이다.`
+- `- 지수는 2이다.`
 
-Before the numbered case steps, use `- Alpha is ctx["tune"]["alpha"].` or `- Exponent is ctx["power"].`. Each property accepts one constant or context reference and defaults to 1 when omitted. To use a prior verdict, map it to a positive finite number in the workflow and store it in context. Each evaluation reads the values once and holds them fixed through all cycles. Missing or invalid referenced values fail evaluation.
+사안의 번호 목록 앞에 `- 알파는 맥락["조정"]["알파"] 이다.`, `- 지수는 맥락["지수"] 이다.`처럼 쓸 수 있다. 각 속성은 상수와 맥락 참조 중 하나로 한 번만 선언한다. 생략하면 1이다. 앞 사안의 판정을 활용하려면 업무에서 판정을 유한한 양수로 변환해 맥락에 저장한다. 평가를 시작할 때 값을 읽고 순환 중에는 고정한다. 참조한 값이 없거나 유한한 양수가 아니면 평가 오류다.

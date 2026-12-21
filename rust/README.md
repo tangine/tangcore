@@ -1,33 +1,32 @@
 # tango (Rust) — `gen`, `check custom`
 
-[한국어](README.ko.md)
+[한국어 문서](README.ko.md)
 
-The CLI generates Rust from TANGEUL and checks Rust host functions. It checks that Rust host
-functions (rule and do) follow the toulmin/rust function contract. It has
-two uses: checking tangostd/rust, and checking your own custom functions.
+TANGEUL 문서를 Rust로 변환하고 호스트 함수를 검사한다. Rust 호스트 함수(rule, do)가
+toulmin/rust 함수 계약을 따르는지 검사한다. 쓰임은 둘이다. tangostd/rust를
+검사하고, 사용자의 custom 함수를 검사한다.
 
-It only reads source, using [syn](https://docs.rs/syn). It never builds,
-runs or imports the checked code.
+소스는 [syn](https://docs.rs/syn)으로 읽기만 한다. 검사 대상을 빌드하거나
+실행하거나 가져오지 않는다.
 
-## Rust generation
+## Rust 코드 생성
 
 ```sh
 tango gen ./rules -t rust -o rules.rs
 tango gen example.tango.md > example.rs
 ```
 
-The generator reads one English or Korean TANGEUL document or the `*.tango.md`
-files directly under a directory. A directory produces one Rust module for
-one package. The Rust CLI defaults to `-t rust`. When `-o` names an existing
-directory the module uses the input stem or `tango.rs` for package input.
+영어 또는 한국어 TANGEUL 문서 하나나 폴더 바로 아래의 `*.tango.md`를 읽는다.
+폴더 안의 문서는 같은 패키지에 속해야 하며 Rust 모듈 하나를 생성한다.
+대상의 기본값은 `rust`다. 출력 경로를 생략하면 표준 출력에 쓴다.
+기존 폴더에 출력할 때는 입력 파일 이름에 `.rs` 확장자를 붙이고, 입력이 폴더면
+`tango.rs`에 쓴다.
 
-The generated module requires `toulmin` and, for standard calls, `tangostd`.
-Include it with `mod rules;`. Pass a `toulmin::Registry` for host functions,
-keyed by the written name or `alias.name`. An empty registry suffices for
-standard functions. At generation time the CLI reads the adjacent
-`tangostd/rust/src` registries when present to check function names, kinds and
-argument names. At execution time it checks registry lookups and propagates
-evaluation and action errors.
+생성한 모듈은 `toulmin`을 사용한다. 표준 함수를 호출하면 `tangostd`도 필요하다.
+`mod rules;`로 모듈을 읽고, 직접 작성한 함수는 `toulmin::Registry`에
+문서에 쓴 함수명이나 `별칭.함수명`으로 등록한다. 표준 함수만 쓰면 빈 레지스트리로 충분하다.
+생성 시 이웃 저장소의 `tangostd/rust/src`가 있으면 함수명, 종류, 인자명을 대조한다.
+실행 시 등록된 함수의 종류를 확인하고 사안 판정과 업무 실행 오류를 호출자에게 돌려준다.
 
 ```rust
 let ctx = toulmin::MapContext::new();
@@ -36,144 +35,130 @@ let (verdict, evidence) = rules::evaluate("gate", &ctx, &hosts)?;
 rules::execute("inspect", &ctx, &hosts)?;
 ```
 
-Cases support rule composition, attacks, supersession, qualifiers, and
-`for all` / `for any`. Endpoints support required inputs, `when`, `unless`,
-certainty gates, `once`, input/output blocks, and nested `for each`. A case
-condition is evaluated once per execution scope. Each item has local writes
-and reads through to its parent. Successful once guards persist in the root context
-by nested position, from the innermost index to the outermost one. Required inputs
-in cases are documentation. Endpoints enforce them when the step is reached. Use `Vec<Rc<dyn Any>>` for mixed items and
-`HashMap<String, Rc<dyn Any>>` for records. Primitive vectors also work.
+사안은 규칙 조합, 공격, 배제, 가중치, 전체·존재 판정을 지원한다.
+업무는 필수값, 조건과 부정 조건, 확신, 한 번만, 입출력 블록, 중첩 반복을 지원한다.
+같은 조건 사안은 실행 범위마다 한 번 평가한다. 항목별 맥락에서 상위 값을 읽을 수 있고
+쓰기 결과는 해당 항목에만 남는다. 한 번만 실행하는 단계의 성공 기록은 가장 안쪽 항목부터
+바깥 항목까지의 위치를 키로 삼아 루트 맥락에 남긴다. 사안의 필수값은 주석으로 기록하고
+업무의 필수값은 해당 단계에 도달할 때 검사한다. 목록은 기본형 벡터 또는 `Vec<Rc<dyn Any>>`로,
+레코드는 `HashMap<String, Rc<dyn Any>>`로 전달한다.
 
-A successful case evaluation stores its latest judgment by case name.
-A rule or action can read `judgments["gate"]` for the record,
-`judgments["gate"]["verdict"]` for the single claim verdict
-or `judgments["gate"]["results"]` for the single claim snapshot in `Vec<toulmin::EvalResult>`.
-The equivalent long form starts with `ctx["judgments"]`. These references
-read existing results without triggering an evaluation. The path is read-only.
-Each loop iteration has its own judgment scope.
+사안을 성공적으로 평가하면 현재 맥락에 사안 이름별 최신 판정이 남는다.
+규칙과 업무 인자에서 `판정["검사"]`는 전체 기록을, `판정["검사"]["verdict"]`는
+최종 판정값을, `판정["검사"]["results"]`는 결론 한 건을 담은
+`Vec<toulmin::EvalResult>`를 읽는다.
+`판정` 자리에 `맥락["judgments"]`를 써도 된다. 참조할 때 새로 평가하지 않으며
+출력 경로로는 쓸 수 없다. 항목별 반복에서 새 판정은 해당 항목에만 남는다.
 
-For Internal, `INTERNAL` lists (document, event or interval text, optional
-period) in source order. The host delivers one event or tick by calling
-`internal(index, &ctx, &hosts)`. Retain the context across ticks for `once`.
-A true result means `until` is satisfied and the timer can stop. Errors
-propagate to the host. The host schedules ticks and chooses whether to retry.
-Loops are only valid under Provides.
+내부 업무가 있으면 `INTERNAL`에 문서명, 이벤트명 또는 간격 원문, 선택적 주기가
+선언 순서로 담긴다. 호스트가 이벤트나 틱마다 `internal(index, &ctx, &hosts)`를
+호출한다. 틱 사이에 같은 맥락을 유지하면 한 번만 실행한 기록도 유지된다.
+종료 조건이 성립하면 `true`가 반환된다. 오류는 호스트에 전달하며 주기 실행과
+재시도는 호스트가 관리한다. 항목별 반복은 업무에서만 허용한다.
 
-This version rejects cross-package case calls, ground contracts, reporting
-levels, typed requirements, clock-of-day schedules and definitions beyond
-literal string lists. The CLI emits Rust directly and checks its syntax
-with syn. Compile generated modules in the host crate to check Rust types.
+다른 패키지 사안 호출, 근거 계약, 보고 수준, 타입이 명시된 필수값,
+시각 기반 일정과 문자열 목록 리터럴 이외의 정의는 생성 단계에서 거부한다.
+Rust로 직접 생성하고 syn으로 문법을 검사한다. 타입 검증은 호스트 크레이트에서 빌드할 때 이뤄진다.
 
-## Install
+## 설치
 
 ```sh
 cargo install --path rust   # from the tango repository; toulmin is taken from ../../toulmin/rust
 ```
 
-You can also run it without installing: `cargo run -- check custom [PATH]`
-in this folder. It needs a Rust toolchain with `LazyLock` (1.80 or later)
-and the toulmin repository next to tango.
+설치하지 않고 이 폴더에서 `cargo run -- check custom [PATH]`로 돌려도 된다.
+`LazyLock`이 있는 Rust(1.80 이상)와, tango 옆의 toulmin 저장소가 필요하다.
 
-## Usage
+## 사용
 
 ```sh
 tango check custom [PATH]   # PATH defaults to "."
 ```
 
-PATH is a folder. The checker reads it like this:
+PATH는 폴더다. 검사기는 이렇게 읽는다.
 
-- Inside a crate, that is, a folder whose `Cargo.toml` has a `[package]`
-  name, only `src/` is read. `target`, `tests`, `benches`, `examples` and
-  `src/bin` are skipped, as are hidden entries.
-- Each module folder is one package, as in toulmin's `Registry::check`.
-  The package holds the folder's `.rs` files, and its `mod.rs`, `lib.rs` or
-  `main.rs` registers `FUNCS`. Its path is `crate::mod::...`.
-- A folder outside any crate is read as a loose package named by its
-  relative path.
-- `tests.rs`, `*_test.rs` and items under `#[test]` or `#[cfg(test)]` are
-  left out.
+- 크레이트(`Cargo.toml`에 `[package]` 이름이 있는 폴더) 안에서는 `src/`만
+  읽는다. `target`, `tests`, `benches`, `examples`, `src/bin`과 숨은 항목은
+  건너뛴다.
+- 모듈 폴더 하나가 패키지 하나다(toulmin `Registry::check`와 같다). 패키지는
+  그 폴더의 `.rs` 파일들이고, `mod.rs`·`lib.rs`·`main.rs`가 `FUNCS`를
+  등록한다. 경로는 `crate::mod::...`다.
+- 크레이트 밖의 폴더는 상대 경로를 이름으로 한 느슨한 패키지로 읽는다.
+- `tests.rs`, `*_test.rs`, `#[test]`·`#[cfg(test)]` 아래 항목은 뺀다.
 
-Each diagnostic is printed as one line on stdout. The lines are sorted by
-file, line, column and code, and a count line comes last:
+진단은 한 줄에 하나씩 stdout에 찍는다. 파일, 줄, 칸, 코드 순으로 정렬하고
+맨 끝에 개수 줄을 둔다.
 
 ```
 file:line:col: CODE [level]: message
 check N, lint M
 ```
 
-Lines and columns start at 1, and columns count bytes. A diagnostic about a
-whole file or folder is printed at `0:0`. The exit codes are the same as
-Go's:
+줄과 칸은 1부터 세고, 칸은 바이트로 센다. 파일·폴더 전체에 대한 진단은
+`0:0`에 찍는다. 종료 코드는 Go와 같다.
 
-| Exit | When |
+| 종료 | 언제 |
 |---|---|
-| 0 | No check diagnostics. Lint-only output still exits 0. |
-| 1 | Check diagnostics, or PATH is missing or not a folder. stderr says `PATH: N check diagnostics`, `PATH: not a folder` or `PATH: <error>`. |
-| 2 | Usage mistake: more than one PATH, an unknown flag or an unknown command. stderr shows `Error: …` and the usage. |
-| 3 | Internal error (a tango bug). |
+| 0 | check 진단이 없다. lint만 있어도 0이다. |
+| 1 | check 진단이 있거나, PATH가 없거나 폴더가 아니다. stderr에 `PATH: N check diagnostics`, `PATH: not a folder`, `PATH: <오류>`가 찍힌다. |
+| 2 | 사용법 오류: PATH가 둘 이상, 모르는 플래그, 모르는 명령. stderr에 `Error: …`와 사용법이 찍힌다. |
+| 3 | 내부 오류(tango 버그). |
 
-### std or custom
+### std와 custom
 
-There is no flag for this. The nearest `Cargo.toml` at or above PATH that
-has a `[package]` name decides. If the name is `tangostd`, the code is
-**std**. In every other case, including a missing manifest, the code is
-**custom**.
+플래그는 없다. PATH나 그 위에서 가장 가까운, `[package]` 이름이 있는
+`Cargo.toml`이 정한다. 이름이 `tangostd`면 **std**, 그 밖에는(매니페스트가
+없어도) **custom**이다.
 
-## Rules
+## 규칙
 
-Every code comes from `../go/pkg/custom/codes.yaml`, the single source of
-codes. The unit tests in `src/codes.rs` read that file and check that each
-code reported here is a live code there with the same Go name.
+코드는 모두 단일 출처 `../go/pkg/custom/codes.yaml`에서 온다.
+`src/codes.rs`의 단위 시험이 그 파일을 읽어, 여기서 내는 코드가 그곳의 살아
+있는 코드이고 Go 이름이 같은지 확인한다.
 
-| Code | Level | What it checks in Rust | Target |
+| 코드 | 수준 | Rust에서 검사하는 것 | 대상 |
 |---|---|---|---|
-| TSP-001 | check | A folder or `.rs` file cannot be read. The rest is still read. | both |
-| TSP-002 | check | syn rejects a `.rs` file. The error is reported at its span, and the file is then left out. | both |
-| TSP-006 | check | A folder below `src/` is not a Rust module name (an ASCII identifier, not `_`), such as `my-pay`. Its files are not read. | both |
-| TSV-003 | check | The crate is a binary crate (`src/main.rs` without `src/lib.rs`). It cannot be imported, so its host functions can never be called. Reported at `fn main`. | both |
-| TSV-006 | check | A public function, or `FUNCS`, is declared twice in one module folder. Reported at the later declaration. | both |
-| TSV-007 | check | `FUNCS` cannot be read statically. It must be `pub static FUNCS: LazyLock<Registry> = LazyLock::new(\|\| Registry(BTreeMap::from([...])))` (or `BTreeMap::new()`), each element `("Key", FuncEntry { func: Func::Rule(name) or Func::Do(name), usage: "..." })` with a string-literal key and usage. If `FUNCS` or a key cannot be read, TSV-010 is not reported for that folder. | both |
-| TSV-008 | check | A `FUNCS` entry is not a rule or do function of its own folder: no `func`; a `func` that is not `Func::Rule(name)`/`Func::Do(name)`; a key that is not PascalCase or whose snake_case is not the function name (`"IsPaid"` → `is_paid`); a function not declared in the folder; a function that is not `pub`; generics, `const`, `async`, `unsafe` or `extern`; the wrong signature; a `Func::Rule` on a do function or the reverse. The deprecated value form `-> Result<Option<Rc<dyn Any>>, Box<dyn Error>>` has its own message. | both |
-| TSV-009 | check | The usage is rejected by `toulmin::parse_usage`, or a rule has `out:`. | both |
-| TSV-010 | check | A `pub fn` with a rule or do signature is not registered in its folder's `FUNCS`. | both |
-| TSV-011 | check | Custom code names an I/O path, in `use`, `extern crate`, a path in code or a path inside a macro: `std::fs`, the sockets of `std::net`, `std::os::unix::{fs,net}`, `std::process::{Command,Child,Stdio}`, the `fs`/`net`/`process` modules of tokio and async-std, HTTP, gRPC, mail, Redis and S3 clients (`reqwest`, `ureq`, `hyper`, `tonic`, `lettre`, `redis`, `s3`, `aws_sdk_*`, …) and the database crates. The first use of each path per file is reported. | custom |
-| TSV-012 | check | tangostd reaches a database crate (the list in tangostd/rust `tests/no_db.rs`: `sqlx`, `postgres`, `tokio-postgres`, `diesel`, `rusqlite`, …). This covers a `[dependencies]` entry of `Cargo.toml` (dev-dependencies are allowed), a path naming the crate, and a path to another module of the run that reaches one, with the chain in the message. | std |
-| TSV-013 | check | A tangostd `interface.yaml` declares a database contract. It uses the same signs as Go: `query:` ports, `canonical_ddl`/`canonical_queries`, DDL, SQL statements and `postgres`. | std |
+| TSP-001 | check | 폴더나 `.rs` 파일을 읽을 수 없다. 나머지는 계속 읽는다. | 둘 다 |
+| TSP-002 | check | syn이 `.rs` 파일을 거부한다. 오류 위치에 찍고 그 파일은 뺀다. | 둘 다 |
+| TSP-006 | check | `src/` 아래 폴더 이름이 Rust 모듈 이름(ASCII 식별자, `_` 아님)이 아니다(예: `my-pay`). 그 안의 파일은 읽지 않는다. | 둘 다 |
+| TSV-003 | check | 바이너리 크레이트다(`src/lib.rs` 없이 `src/main.rs`). 가져올 수 없으니 호스트 함수를 부를 수 없다. `fn main`에 찍는다. | 둘 다 |
+| TSV-006 | check | 모듈 폴더 하나에 공개 함수나 `FUNCS`가 두 번 선언됐다. 뒤의 선언에 찍는다. | 둘 다 |
+| TSV-007 | check | `FUNCS`를 정적으로 읽을 수 없다. `pub static FUNCS: LazyLock<Registry> = LazyLock::new(\|\| Registry(BTreeMap::from([...])))`(또는 `BTreeMap::new()`)이고, 원소마다 `("Key", FuncEntry { func: Func::Rule(name) 또는 Func::Do(name), usage: "..." })`이며 키와 usage가 문자열 리터럴이어야 한다. `FUNCS`나 키를 못 읽으면 그 폴더에는 TSV-010을 내지 않는다. | 둘 다 |
+| TSV-008 | check | `FUNCS` 항목이 제 폴더의 rule·do 함수가 아니다: `func` 없음, `Func::Rule(name)`·`Func::Do(name)`이 아님, 키가 PascalCase가 아니거나 snake_case가 함수 이름과 다름(`"IsPaid"` → `is_paid`), 폴더에 선언되지 않음, `pub` 아님, 제네릭·`const`·`async`·`unsafe`·`extern`, 시그니처가 틀림, do 함수에 `Func::Rule`(또는 반대). 폐기된 값 형태 `-> Result<Option<Rc<dyn Any>>, Box<dyn Error>>`는 따로 알린다. | 둘 다 |
+| TSV-009 | check | `toulmin::parse_usage`가 usage를 거부하거나, rule에 `out:`이 있다. | 둘 다 |
+| TSV-010 | check | rule·do 시그니처의 `pub fn`이 제 폴더 `FUNCS`에 없다. | 둘 다 |
+| TSV-011 | check | custom 코드가 I/O 경로를 쓴다(`use`, `extern crate`, 코드의 경로, 매크로 안의 경로): `std::fs`, `std::net`의 소켓, `std::os::unix::{fs,net}`, `std::process::{Command,Child,Stdio}`, tokio·async-std의 `fs`/`net`/`process`, HTTP·gRPC·메일·Redis·S3 클라이언트(`reqwest`, `ureq`, `hyper`, `tonic`, `lettre`, `redis`, `s3`, `aws_sdk_*` 등), DB 크레이트. 파일마다 경로별 첫 사용에 찍는다. | custom |
+| TSV-012 | check | tangostd가 DB 크레이트(tangostd/rust `tests/no_db.rs`의 목록: `sqlx`, `postgres`, `tokio-postgres`, `diesel`, `rusqlite` 등)에 닿는다. `Cargo.toml` `[dependencies]` 항목(dev-dependencies는 허용), 그 크레이트를 부르는 경로, 그 크레이트에 닿는 이번 실행의 다른 모듈을 부르는 경로가 대상이고, 사슬을 문구에 적는다. | std |
+| TSV-013 | check | tangostd `interface.yaml`이 DB 계약을 선언한다. Go와 같은 표지를 쓴다: `query:` 포트, `canonical_ddl`/`canonical_queries`, DDL, SQL 문, `postgres`. | std |
 
-A rule is `fn(&dyn Context, &[Rc<dyn Spec>]) -> Result<(f64, Option<Rc<dyn Any>>), Box<dyn Error>>`.
-The older `(bool, …)` result still works. A do is
-`fn(&dyn Context, &[Rc<dyn Spec>]) -> Result<(), Box<dyn Error>>`. Types
-may be written with their `std::`, `core::`, `alloc::` or `toulmin::`
-paths. Parameter names are free.
+rule은 `fn(&dyn Context, &[Rc<dyn Spec>]) -> Result<(f64, Option<Rc<dyn Any>>), Box<dyn Error>>`다.
+예전 `(bool, …)` 결과도 아직 된다. do는
+`fn(&dyn Context, &[Rc<dyn Spec>]) -> Result<(), Box<dyn Error>>`다. 타입은
+`std::`, `core::`, `alloc::`, `toulmin::` 경로를 붙여 써도 된다. 매개변수
+이름은 자유다.
 
-## Differences from Go
+## Go와 다른 점
 
-- **Codes not reported.** TSP-005 is not reported because cargo does not
-  skip `_` names. TSV-001 is not reported because Rust has no package
-  clause. TSP-003, TSP-004 and TSV-002 are about yongol and only apply to
-  Go. TSV-004 and TSV-005 are retired.
-- **Package unit.** A Go package is a folder, and so is a Rust module
-  folder here. A file module (`src/pay.rs`) belongs to the folder it
-  lies in.
-- **Binary crates (TSV-003).** In Go, `package main` cannot be imported.
-  The Rust equivalent is a crate with `src/main.rs` and no `src/lib.rs`.
-- **I/O (TSV-011).** Go looks at import paths and calls of os file
-  functions. Rust has no import list, so every path the code names is
-  checked after `use` aliases are expanded. Go bans `net/http`, `net/rpc`
-  and `net/smtp`. In Rust the raw sockets of `std::net` are banned, while
-  its address types (`IpAddr` and the like) stay allowed. The yongl
-  generated-file exemption does not apply, because yongl import writes
-  Go only.
-- **Database imports (TSV-012).** Go reports only imports in code. Rust
-  also reports a database crate listed under `[dependencies]` in
-  `Cargo.toml`, as tangostd/rust `tests/no_db.rs` does, at its line.
-- **No type information.** Like Go's checker without go/types, names are
-  matched by their written paths. A `use toulmin as t` alias for the
-  toulmin types is not followed.
+- **내지 않는 코드.** TSP-005: cargo는 `_` 이름을 건너뛰지 않는다. TSV-001:
+  Rust에는 package 절이 없다. TSP-003, TSP-004, TSV-002: yongol 관련이라
+  Go에만 해당한다. TSV-004, TSV-005: 폐기됐다.
+- **패키지 단위.** Go 패키지가 폴더이듯, 여기서도 Rust 모듈 폴더가 단위다.
+  파일 모듈(`src/pay.rs`)은 그 파일이 놓인 폴더에 속한다.
+- **바이너리 크레이트(TSV-003).** Go에서 `package main`은 가져올 수 없다.
+  Rust에서는 `src/lib.rs` 없이 `src/main.rs`만 있는 크레이트가 그렇다.
+- **I/O(TSV-011).** Go는 import 경로와 os 파일 함수 호출을 본다. Rust에는
+  import 목록이 따로 없으니, `use` 별칭을 펼친 뒤 코드가 부르는 모든 경로를
+  본다. Go는 `net/http`, `net/rpc`, `net/smtp`를 막는다. Rust에서는
+  `std::net`의 소켓을 막고, 주소 타입(`IpAddr` 등)은 허용한다. yongl 생성
+  파일 예외는 두지 않는다. yongl import는 Go만 쓰기 때문이다.
+- **DB 가져오기(TSV-012).** Go는 코드의 import만 본다. Rust는
+  tangostd/rust `tests/no_db.rs`처럼 `Cargo.toml` `[dependencies]`의 DB
+  크레이트도 그 줄에 알린다.
+- **타입 정보 없음.** go/types 없는 Go 검사기처럼, 이름은 쓰인 경로로
+  맞춘다. toulmin 타입에 대한 `use toulmin as t` 별칭은 따라가지 않는다.
 
-### Case properties
+### 사안 속성
 
-Before numbered statements, use `- Cycles are allowed.`, `- Alpha is 1.5.` and `- Exponent is 2.` at most once each in any order. Cases default to acyclic evaluation with alpha and exponent 1. Both accept finite positive decimals independently of cycle permission. Only rebuttal cycles reaching a single general claim are allowed.
+번호 목록 앞에서 `- 순환 가능하다.`, `- 알파는 1.5이다.`, `- 지수는 2이다.`를 각각 한 번까지 순서 없이 선언한다. 기본값은 비순환, 알파 1, 지수 1이다. 두 수는 유한한 양의 십진수로 비순환 사안에도 적용된다. 순환은 하나의 일반 결론에 도달하는 반박에만 허용한다.
 
-Before the numbered case steps, use `- Alpha is ctx["tune"]["alpha"].` or `- Exponent is ctx["power"].`. Each property accepts one constant or context reference and defaults to 1 when omitted. To use a prior verdict, map it to a positive finite number in the workflow and store it in context. Each evaluation reads the values once and holds them fixed through all cycles. Missing or invalid referenced values fail evaluation.
+사안의 번호 목록 앞에 `- 알파는 맥락["조정"]["알파"] 이다.`, `- 지수는 맥락["지수"] 이다.`처럼 쓸 수 있다. 각 속성은 상수와 맥락 참조 중 하나로 한 번만 선언한다. 생략하면 1이다. 앞 사안의 판정을 활용하려면 업무에서 판정을 유한한 양수로 변환해 맥락에 저장한다. 평가를 시작할 때 값을 읽고 순환 중에는 고정한다. 참조한 값이 없거나 유한한 양수가 아니면 평가 오류다.

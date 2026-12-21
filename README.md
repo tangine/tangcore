@@ -2,20 +2,20 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow)](https://opensource.org/licenses/MIT)
 
-TANGEUL is a markdown policy language compiled onto the [toulmin](https://github.com/toulminhq/toulmin) rule engine. A `tango:Cases` block compiles to a toulmin graph and only judges; execution is the ordered `do` statements of an endpoint or trigger body, each conditioned on a case.
+TANGEUL은 [toulmin](https://github.com/toulminhq/toulmin) 규칙 엔진으로 컴파일하는 마크다운 정책 언어입니다. `tango:Cases` 블록은 툴민 그래프가 되어 판정을 담당합니다. 엔드포인트나 트리거 본문에서 사안별 조건을 따르는 `do` 문을 순서대로 실행합니다.
 
-The [TANGO CLI](https://github.com/toulminhq/tango) is generated from Yongol declarations in a separate checkout. This repository holds the TANGEUL toolchain, one folder per language, together with the grammar and diagnostic references they share. Each folder has its own README for installation, usage and API details.
+[TANGO CLI](https://github.com/toulminhq/tango)는 별도 저장소의 용골 명세에서 생성합니다. 이 저장소에는 언어별 TANGEUL 도구와 공통 문법·진단 자료가 있습니다. 각 언어 폴더의 README에 설치와 사용법, API를 설명합니다.
 
 > [!IMPORTANT]
-> **Start with the question the application must answer.** For example, “Does this file violate any rule?” can be a parent case. Give each independent reason its own child case and express rebuttals and exceptions where they apply.
+> **애플리케이션이 답해야 할 질문부터 정하세요.** “이 파일은 규칙을 하나라도 위반하는가?”를 상위 사안으로 삼을 수 있습니다. 독립된 이유마다 하위 사안을 두고 반박과 예외는 해당 사안에 명시합니다.
 >
-> Before adding a loop, a callback, or new syntax, check whether composing existing cases answers the question. Use `for each` when the workflow needs to act on each item.
+> 반복문이나 콜백, 새 문법을 추가하기 전에 기존 사안을 조합해 답할 수 있는지 살펴보세요. 업무가 각 항목에 대해 동작을 수행할 때는 `for each`를 사용합니다.
 >
-> [Worked example for agents](go/MANUAL.md#design-a-judgment-from-the-top-down)
+> [에이전트를 위한 실습](go/MANUAL.md#design-a-judgment-from-the-top-down)
 
-## Go quick start
+## Go로 시작하기
 
-Use Go 1.27.5 in a fresh parent directory. The workspace selects the local engine.
+새 상위 디렉터리에서 Go 1.27.5를 사용합니다. 워크스페이스는 로컬 엔진을 선택합니다.
 
 ```sh
 git clone https://github.com/toulminhq/toulmin.git
@@ -26,7 +26,7 @@ cd tangocore/go
 go test ./pkg/parser -run '^TestParseSource$'
 ```
 
-Run this example in the same module.
+같은 모듈에서 다음 예제를 실행합니다.
 
 ```go
 package main
@@ -44,33 +44,33 @@ func main() {
 }
 ```
 
-This example parses a declaration. Use the validator before generating executable code. The [Go manual](go/MANUAL.md) covers complete cases and workflows. The Go CLI lives in [tango](https://github.com/toulminhq/tango).
+이 예제는 선언을 파싱합니다. 실행 코드를 생성하기 전에 검사기를 사용하세요. [Go 매뉴얼](go/MANUAL.md)에서 전체 사안과 업무를 다룹니다. Go CLI는 [tango](https://github.com/toulminhq/tango)에 있습니다.
 
-## Languages
+## 언어별 구현
 
-| Language | Folder | Contents |
+| 언어 | 폴더 | 구성 |
 |---|---|---|
-| Go | [go/](go/) | Reference implementation: parser, validator, evaluator, Go code generator, EN/KO codecs, the `.geul` binary stream, and the `pkg/check` host functions. [README](go/README.md) · [한국어](go/README.ko.md) · [MANUAL](go/MANUAL.md) |
-| TypeScript | [ts/](ts/) | Native `tango gen` for Markdown and `tango check custom`. The latter checks TypeScript rule/do functions against the toulmin/ts function contract (reads source with TypeScript compiler API; entry: package.json `bin` `tango`). [README](ts/README.md) · [한국어](ts/README.ko.md) |
-| Python | [py/](py/) | Native `tango gen` for Markdown and `tango check custom`. The latter checks Python rule/do functions against the toulmin/py function contract (reads source with `ast`; entry: `python -m tango`). [README](py/README.md) · [한국어](py/README.ko.md) |
-| C | [c/](c/) | Native `tango gen` for Markdown and `tango check custom`. The latter checks C rule/do functions against the toulmin/c function contract (reads source with a narrow hand parser; entry: `make` → `build/tango`). [README](c/README.md) · [한국어](c/README.ko.md) |
-| Rust | [rust/](rust/) | Native `tango gen` for Markdown and `tango check custom`. The latter checks Rust rule/do functions against the toulmin/rust function contract (reads source with `syn`; entry: cargo bin `tango`). [README](rust/README.md) · [한국어](rust/README.ko.md) |
+| Go | [go/](go/) | 기준 구현. 파서, 검사기, 평가기, Go 코드 생성기, 한·영 코덱, `.geul` 바이너리 스트림과 `pkg/check` 호스트 함수. [README](go/README.md) · [한국어](go/README.ko.md) · [MANUAL](go/MANUAL.md) |
+| TypeScript | [ts/](ts/) | 마크다운용 `tango gen`과 `tango check custom`을 제공합니다. TypeScript 컴파일러 API로 규칙과 동작의 toulmin/ts 계약을 검사합니다. 진입점은 package.json의 `bin`인 `tango`입니다. [README](ts/README.md) · [한국어](ts/README.ko.md) |
+| Python | [py/](py/) | `tango gen`과 `tango check custom`을 제공합니다. `ast`로 규칙과 동작의 toulmin/py 계약을 검사합니다. 진입점은 `python -m tango`입니다. [README](py/README.md) · [한국어](py/README.ko.md) |
+| C | [c/](c/) | `tango gen`과 `tango check custom`을 제공합니다. 전용 파서로 규칙과 동작의 toulmin/c 계약을 검사합니다. `make` 후 `build/tango`로 실행합니다. [README](c/README.md) · [한국어](c/README.ko.md) |
+| Rust | [rust/](rust/) | `tango gen`과 `tango check custom`을 제공합니다. `syn`으로 규칙과 동작의 toulmin/rust 계약을 검사합니다. 진입점은 cargo 바이너리 `tango`입니다. [README](rust/README.md) · [한국어](rust/README.ko.md) |
 
-## Shared references
+## 공통 참고 자료
 
-- [TANGEUL.en.md](TANGEUL.en.md): English grammar reference
-- [TANGEUL.ko.md](TANGEUL.ko.md): Korean grammar reference
-- [DIAGNOSTICS.ko.md](DIAGNOSTICS.ko.md): diagnostic codes and the validation rulebook (Korean)
+- [TANGEUL.en.md](TANGEUL.en.md) 영어 문법
+- [TANGEUL.ko.md](TANGEUL.ko.md) 한국어 문법
+- [DIAGNOSTICS.ko.md](DIAGNOSTICS.ko.md) 진단 코드와 검증 규칙집
 
-## Related
+## 관련 프로젝트
 
-- [toulmin](https://github.com/toulminhq/toulmin): the rule engine TANGEUL compiles onto
-- [tangostd](https://github.com/toulminhq/tangostd): standard host functions (rule, do) for TANGO documents
+- [toulmin](https://github.com/toulminhq/toulmin) TANGEUL의 컴파일 대상인 규칙 엔진
+- [tangostd](https://github.com/toulminhq/tangostd) TANGO 문서용 표준 호스트 함수(rule, do)
 
-## Contributors
+## 기여자
 
-[Park Jun Woo](https://github.com/park-jun-woo) leads design and development. [OpenAI Codex](https://github.com/codex) and Claude contributed to the implementation and documentation.
+[박준우](https://github.com/park-jun-woo)가 설계와 개발을 이끌고 [OpenAI Codex](https://github.com/codex)와 Claude가 구현과 문서 작성에 참여했습니다.
 
-## License
+## 라이선스
 
-MIT. See [LICENSE](LICENSE) and [NOTICE](NOTICE).
+MIT. [LICENSE](LICENSE)와 [NOTICE](NOTICE)를 참조하세요.
