@@ -67,6 +67,10 @@ This example parses a declaration. Use the validator before generating executabl
 - [toulmin](https://github.com/toulminhq/toulmin): the rule engine TANGEUL compiles onto
 - [tangostd](https://github.com/toulminhq/tangostd): standard host functions (rule, do) for TANGO documents
 
+## Contributors
+
+[Park Jun Woo](https://github.com/park-jun-woo) leads design and development. [OpenAI Codex](https://github.com/codex) and Claude contributed to the implementation and documentation.
+
 ## License
 
 MIT. See [LICENSE](LICENSE) and [NOTICE](NOTICE).
