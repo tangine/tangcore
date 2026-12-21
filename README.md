@@ -22,9 +22,18 @@ TANGEUL은 [toulmin](https://github.com/toulminhq/toulmin) 규칙 엔진으로 �
 git clone https://github.com/toulminhq/toulmin.git
 git clone https://github.com/toulminhq/tangostd.git
 git clone https://github.com/toulminhq/tangocore.git
-go work init ./toulmin/go ./tangostd/go ./tangocore/go
+go work init ./toulmin/go ./tangostd/go ./tangocore/go ./tangocore/go/pkg/gen/testdata/funcsmod
 cd tangocore/go
 go test ./pkg/parser -run '^TestParseSource$'
+```
+
+생성기 시험에서는 별도 Go 모듈인 `testdata/funcsmod`를 불러옵니다. 상위 디렉터리에 이미 `go.work`가 있다면 초기화 명령 대신 같은 경로 목록으로 `go work use`를 실행합니다. 검사 중에는 `GOWORK=off`를 해제합니다.
+
+전체 Go 시험은 형제 저장소 [TANGO CLI 빌드 절차](https://github.com/toulminhq/tango#빌드)에 따라 `tango/artifacts/tango`를 먼저 만든 뒤 `tangocore/go`에서 실행합니다.
+
+```sh
+go test ./...
+go vet ./...
 ```
 
 같은 모듈에서 다음 예제를 실행합니다.
