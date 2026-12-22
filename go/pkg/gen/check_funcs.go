@@ -22,12 +22,23 @@ import "github.com/tangine/tangcore/go/pkg/ast"
 // there are none), in document order: the See errors, then rules, case
 // nodes, provides and internals.
 func CheckFuncs(doc *ast.Document) error {
+	return checkFuncs(doc, make(map[string]*funcsTable))
+}
+
+func checkFuncs(doc *ast.Document, cache map[string]*funcsTable) error {
 	if !docDirExists(doc) {
 		return nil
 	}
-	cache := map[string]*funcsTable{}
+
 	errs := inlineRuleFuncErrs(doc, cache)
 	errs = append(errs, caseNodeFuncErrs(doc, cache)...)
+	for _, c := range doc.Cases {
+		for _, n := range c.Nodes {
+			if ref := n.Checking; ref != nil {
+				errs = append(errs, externalTarget(doc, cache, ref.Alias, "case", ref.Name, ast.Span{Line: n.Line})...)
+			}
+		}
+	}
 	for _, s := range doc.Systems {
 		errs = append(errs, execFuncErrs(doc, cache, s.Observations)...)
 		errs = append(errs, execFuncErrs(doc, cache, s.Actions)...)

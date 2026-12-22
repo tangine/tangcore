@@ -7,12 +7,7 @@ import (
 	"strings"
 )
 
-// seePathProblemKo reports whether the See path p is a Go import path rather
-// than a language-neutral logical path (TANGEUL §References): its first
-// element holds a "." (a domain, "github.com/…"), other than the relative
-// "." and "..". The message names the logical path to write: tangstd and
-// tangdown packages by their built-in prefix, anything else relative to the
-// project root without the module path.
+// Builtins keep logical paths. Public external modules use full Go paths.
 func seePathProblemKo(p string) (string, bool) {
 	first, _, _ := strings.Cut(p, "/")
 	if !strings.Contains(first, ".") || first == "." || first == ".." {
@@ -25,5 +20,8 @@ func seePathProblemKo(p string) (string, bool) {
 	case strings.HasPrefix(p, tangdown):
 		return fmt.Sprintf("see path %q is a Go import path; write the logical path %q", p, "tangdown/"+strings.TrimPrefix(p, tangdown)), true
 	}
-	return fmt.Sprintf("see path %q is a Go import path; write the logical path relative to the project root, without the module path (\"internal/pay\" for \"<module>/internal/pay\")", p), true
+	if strings.Contains(p+"/", "/internal/") {
+		return "internal packages require a logical path relative to the project root, without the module path", true
+	}
+	return "", false
 }

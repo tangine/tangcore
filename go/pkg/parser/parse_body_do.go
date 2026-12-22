@@ -14,7 +14,7 @@ import (
 // anything else is unrecognized.
 func parseBodyDo(child item, owner, path string) (ast.Exec, error) {
 	if m := systemRun.FindStringSubmatch(child.Text); m != nil {
-		return ast.Exec{System: m[1], Line: child.Line, Col: child.Col}, nil
+		return ast.Exec{SystemAlias: m[1], System: m[2], Line: child.Line, Col: child.Col}, nil
 	}
 	if _, _, ok, _ := parseRunCheckItem(child, path); ok {
 		return ast.Exec{}, errAt(path, child.Line, diag.CodeRemovedForm, "%s: run/check statements are not accepted in a body; name the case in a do statement's condition", owner)

@@ -21,7 +21,7 @@ func resolveSeePath(pkgPath, module string) string {
 		pkg := strings.TrimPrefix(pkgPath, stdPrefix)
 		name, _, _ := strings.Cut(pkg, "/")
 		return "github.com/tangine/" + standardModule(name) + "go/" + pkg
-	case module == "":
+	case externalModule(pkgPath), module == "":
 		return pkgPath
 	}
 	return module + "/" + pkgPath

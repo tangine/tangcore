@@ -44,3 +44,21 @@ func TestTranslateMarkdown(t *testing.T) {
 		t.Error("invalid source")
 	}
 }
+
+func TestTranslateExternalModule(t *testing.T) {
+	src := "## tangdown:Subject\n- this document is `use` of `client`\n## tangdown:See\n- see `lib` from `example.org/library`\n## tangdown:Cases\n- in case of `ok`\n  1. `enabled` is a general rule checking `lib`.`Ready`\n## tangdown:Provides\n- provides `start`\n  1. do `lib`.`Prepare` when `ok`\n  2. execute system `lib`.`Run`\n"
+	ko, err := translateMarkdown("use.md", []byte(src), "ko")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if !strings.Contains(string(ko), "`lib`.`Run` 시스템을 실행한다") {
+		t.Fatal(string(ko))
+	}
+	en, err := translateMarkdown("use.md", ko, "en")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if string(en) != src {
+		t.Fatal(string(en))
+	}
+}

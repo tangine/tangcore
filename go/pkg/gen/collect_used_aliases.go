@@ -48,6 +48,9 @@ func collectUsedAliases(doc *ast.Document) map[string]bool {
 			if e.Func != nil && e.Func.Alias != "" {
 				used[e.Func.Alias] = true
 			}
+			if e.SystemAlias != "" {
+				used[e.SystemAlias] = true
+			}
 			if e.NodeAlias != "" {
 				used[e.NodeAlias] = true
 			}
@@ -57,6 +60,9 @@ func collectUsedAliases(doc *ast.Document) map[string]bool {
 		for _, e := range in.Execs {
 			if e.Func != nil && e.Func.Alias != "" {
 				used[e.Func.Alias] = true
+			}
+			if e.SystemAlias != "" {
+				used[e.SystemAlias] = true
 			}
 			if e.NodeAlias != "" {
 				used[e.NodeAlias] = true

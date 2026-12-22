@@ -13,7 +13,7 @@ import (
 var systemHead = regexp.MustCompile("^`([^`]+)` 시스템은 최대 ([0-9]+)틱 동안$")
 var systemClaim = regexp.MustCompile("^`([^`]+)` 판정한다$")
 var systemStop = regexp.MustCompile("^`([^`]+)` (?:이)?면 종료한다$")
-var systemRun = regexp.MustCompile("^`([^`]+)` 시스템을 실행한다$")
+var systemRun = regexp.MustCompile("^(?:`([^`]+)`\\.)?`([^`]+)` 시스템을 실행한다$")
 
 func parseSystems(items []scan.Item, path string, header int) ([]ast.System, error) {
 	var out []ast.System

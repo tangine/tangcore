@@ -29,6 +29,10 @@ func writeDoBody(w *strings.Builder, subject, owner string, steps []bodyStep) {
 			writeRequiredGuard(w, []string{s.Require.Field}, false)
 			continue
 		}
+		if a := s.Exec.SystemAlias; a != "" {
+			fmt.Fprintf(w, "if err:=%s.System%s(ctx);err!=nil{return err}\n", goImportName(a), goIdentExported(s.Exec.System))
+			continue
+		}
 		if s.Exec.System != "" {
 			fmt.Fprintf(w, "if err:=tangdownSystem_%s_%s(ctx);err!=nil{return err}\n", goIdent(subject), goIdent(s.Exec.System))
 			continue

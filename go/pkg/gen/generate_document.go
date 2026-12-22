@@ -25,9 +25,11 @@ import (
 // function's own name. The See aliases naming TANGDOWN packages are imported by
 // opts.Imports.
 func generateDocument(doc *ast.Document, opts GenerateOptions, inlineHelpers bool) (string, error) {
-	if err := CheckFuncs(doc); err != nil {
+	cache := map[string]*funcsTable{}
+	if err := checkFuncs(doc, cache); err != nil {
 		return "", err
 	}
+	doc = bindProvides(doc, cache)
 	materialized, err := materialize.Lists(doc, opts.Loaders)
 	if err != nil {
 		return "", err

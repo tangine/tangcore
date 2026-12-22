@@ -17,6 +17,7 @@ import (
 // silent). Endpoint and internal bodies judge cases through tangdownCaseVerdict
 // directly and get the error as a value.
 func renderCheckingWrapper(w *strings.Builder, fnName, targetCase string) {
+	fmt.Fprintf(w, "// Tangdown case %q\n", targetCase)
 	fmt.Fprintf(w, "func %s(ctx tangine.Context, backing tangine.Backing) (float64, any) {\n", fnName)
 	fmt.Fprintf(w, "\tv, results, err := tangdownCaseVerdict(%sGraph, ctx)\n", goIdent(targetCase))
 	fmt.Fprintln(w, "\tif err != nil {")

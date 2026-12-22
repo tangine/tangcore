@@ -14,7 +14,7 @@ import (
 // removed forms; any other ending is an unknown statement.
 func bodyItemKo(it scan.Item, owner, path string) (ast.Exec, error) {
 	if m := systemRun.FindStringSubmatch(it.Text); m != nil {
-		return ast.Exec{System: m[1], Line: it.No, Col: it.Col}, nil
+		return ast.Exec{SystemAlias: m[1], System: m[2], Line: it.No, Col: it.Col}, nil
 	}
 	toks, err := blockToksKo(it, path)
 	if err != nil {

@@ -69,7 +69,7 @@ An empty list gives +1 for `all` and −1 for `any`. In Provides, use
 | Section | Purpose |
 |---|---|
 | `tangdown:Subject` | names the package and the document (`this document is \`name\` of \`package\``) |
-| `tangdown:See` | imports (`see \`alias\` from \`pkg/path\``); a TANGDOWN package directory relative to the document, or a Go package's language-neutral logical path (`tangdown/<pkg>`, `tangstd/<pkg>`, else relative to the project root) — a Go import path (`github.com/…`) is TGP-026 |
+| `tangdown:See` | imports (`see \`alias\` from \`pkg/path\``); a TANGDOWN package directory relative to the document, or a Go package's language-neutral logical path (`tangdown/<pkg>`, `tangstd/<pkg>`, else relative to the project root) — public generated packages accept full Go import paths. Built-in and internal packages require logical paths (TGP-026) |
 | `tangdown:Definitions` | constants, struct types, inline JSON string-list Backing, and registry-loaded file Backing |
 | `tangdown:Rules` | named host rules (`` `n` uses `alias`.`F` ``, KO `` `n` 은 … `별칭`.`F` 쓰는 규칙이다 ``); owns `with` criteria and `{…}` arguments and `grounded on` fact contracts. The condition-rule (expression) grammar is removed (TGP-020) |
 | `tangdown:Cases` | binds named Rules to general/counter/except graph roles and case-specific qualifier/level; also owns supports, attacks, supersedes, and checking. Cases only judge — a `do`/`undo`/`run` edge in a case is an error |

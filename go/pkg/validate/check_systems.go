@@ -41,6 +41,12 @@ func checkSystems(doc *ast.Document, pkgCases map[string]bool) []error {
 		}
 	}
 	for _, o := range bodyExecs(doc) {
+		if alias := o.Exec.SystemAlias; alias != "" {
+			if !aliasDeclared(seeAliasSet(doc), alias) {
+				errs = append(errs, errAt(doc.Path, execAt(o.Exec), diag.CodeUndeclaredAlias, "unknown system alias %q", alias))
+			}
+			continue
+		}
 		if s := o.Exec.System; s != "" && !declared[s] {
 			errs = append(errs, errAt(doc.Path, execAt(o.Exec), diag.CodeMissingCase, "unknown system %q", s))
 		}

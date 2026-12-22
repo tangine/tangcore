@@ -9,6 +9,7 @@ import (
 )
 
 func renderSystem(w *strings.Builder, subject string, s ast.System) {
+	fmt.Fprintf(w, "// Tangdown system %q\nfunc System%s(ctx tangine.Context) error { return tangdownSystem_%s_%s(ctx) }\n", s.Name, goIdentExported(s.Name), goIdent(subject), goIdent(s.Name))
 	fmt.Fprintf(w, "func tangdownSystem_%s_%s(ctx tangine.Context) error {\n", goIdent(subject), goIdent(s.Name))
 	for i, list := range [][]string{s.Cases, s.Stops} {
 		fmt.Fprintf(w, "group%d:=[]*tangine.Graph{", i)

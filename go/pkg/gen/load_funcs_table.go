@@ -22,13 +22,14 @@ func loadFuncsTable(doc *ast.Document, alias string) *funcsTable {
 	if err != nil {
 		return &funcsTable{ImportPath: spec.Path, Problem: strings.Join(strings.Fields(err.Error()), " ")}
 	}
+	exports := generatedExports(files)
 	value, declared := findFuncsVar(files)
 	if !declared {
-		return &funcsTable{ImportPath: spec.Path}
+		return &funcsTable{ImportPath: spec.Path, Exports: exports}
 	}
 	entries, ok := readFuncsEntries(value, files)
 	if !ok {
 		return &funcsTable{ImportPath: spec.Path, Declared: true, Problem: "Funcs of Go package \"" + spec.Path + "\" cannot be read statically: it must be a map literal (tangine.Registry{…}) whose keys are string literals"}
 	}
-	return &funcsTable{ImportPath: spec.Path, Declared: true, Entries: entries}
+	return &funcsTable{ImportPath: spec.Path, Declared: true, Entries: entries, Exports: exports}
 }

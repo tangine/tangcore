@@ -12,7 +12,7 @@ func TestRenderCheckingWrapper(t *testing.T) {
 	renderCheckingWrapper(&w, "checkOrderWrapper", "targetCase")
 	out := w.String()
 
-	want := "func checkOrderWrapper(ctx tangine.Context, backing tangine.Backing) (float64, any) {\n" +
+	want := "// Tangdown case \"targetCase\"\nfunc checkOrderWrapper(ctx tangine.Context, backing tangine.Backing) (float64, any) {\n" +
 		"\tv, results, err := tangdownCaseVerdict(targetCaseGraph, ctx)\n" +
 		"\tif err != nil {\n" +
 		"\t\tcollect, _ := tangine.GoContext(ctx).Value(tangdownCaseErrorKey{}).(func(tangine.Context, string, error) bool)\n" +

@@ -14,6 +14,7 @@ import (
 // endpoint's is-required checks and do statements in written order
 // (writeDoBody), once keys owned by the endpoint name.
 func renderEndpoint(w *strings.Builder, subject string, ep ast.Endpoint) {
+	fmt.Fprintf(w, "// Tangdown provides %q\n", ep.Name)
 	fmt.Fprintf(w, "func %s(ctx tangine.Context, backing tangine.Backing) error {\n", goIdentExported(ep.Name))
 	writeDoBody(w, subject, ep.Name, orderBodySteps(ep.Requires, ep.Execs))
 	fmt.Fprintln(w, "}")

@@ -79,7 +79,7 @@
   summary: "host-call marker of the removed condition rule."
 - code: TGP-026
   name: CodeSeePath
-  summary: "See path written as a Go import path (domain first element) instead of a logical path"
+  summary: "Built-in or internal package must use a logical See path"
 
 # Validate
 - code: TGV-001

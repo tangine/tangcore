@@ -17,21 +17,22 @@ package ast
 // output name written to a ctx path). Args and Outputs keep source order for
 // rendering; as named entries their order has no meaning.
 type Exec struct {
-	Each      []Iteration `json:"each,omitempty"`
-	System    string      `json:"system,omitempty"`
-	Kind      ExecKind    `json:"kind"`
-	Func      *Ref        `json:"func,omitempty"`       // do/undo target
-	Args      []DoArg     `json:"args,omitempty"`       // do named arguments, in source order
-	Outputs   []DoOutput  `json:"outputs,omitempty"`    // do outputs, in source order
-	Case      string      `json:"case,omitempty"`       // run target case
-	Node      string      `json:"node"`                 // when <node> trigger (a case name in a provides/internal body; "" = unconditional do)
-	NodeAlias string      `json:"node_alias,omitempty"` // See alias of a condition case in another TANGDOWN package (`alias`.`case`); "" = same package
-	Unless    bool        `json:"unless,omitempty"`     // negated condition: fires when Node is not established
-	Once      bool        `json:"once,omitempty"`
-	Certainty *Certainty  `json:"certainty,omitempty"`
-	Line      int         `json:"line"`
-	Col       int         `json:"col,omitempty"`     // byte column of the statement start (1-based; 0 = unknown)
-	EndLine   int         `json:"endLine,omitempty"` // line where the statement ends
-	EndCol    int         `json:"endCol,omitempty"`  // byte column just past the statement end (exclusive)
-	CondSpan  Span        `json:"condSpan,omitzero"` // the condition case reference (`case` or `alias`.`case`)
+	Each        []Iteration `json:"each,omitempty"`
+	SystemAlias string      `json:"systemAlias,omitempty"`
+	System      string      `json:"system,omitempty"`
+	Kind        ExecKind    `json:"kind"`
+	Func        *Ref        `json:"func,omitempty"`       // do/undo target
+	Args        []DoArg     `json:"args,omitempty"`       // do named arguments, in source order
+	Outputs     []DoOutput  `json:"outputs,omitempty"`    // do outputs, in source order
+	Case        string      `json:"case,omitempty"`       // run target case
+	Node        string      `json:"node"`                 // when <node> trigger (a case name in a provides/internal body; "" = unconditional do)
+	NodeAlias   string      `json:"node_alias,omitempty"` // See alias of a condition case in another TANGDOWN package (`alias`.`case`); "" = same package
+	Unless      bool        `json:"unless,omitempty"`     // negated condition: fires when Node is not established
+	Once        bool        `json:"once,omitempty"`
+	Certainty   *Certainty  `json:"certainty,omitempty"`
+	Line        int         `json:"line"`
+	Col         int         `json:"col,omitempty"`     // byte column of the statement start (1-based; 0 = unknown)
+	EndLine     int         `json:"endLine,omitempty"` // line where the statement ends
+	EndCol      int         `json:"endCol,omitempty"`  // byte column just past the statement end (exclusive)
+	CondSpan    Span        `json:"condSpan,omitzero"` // the condition case reference (`case` or `alias`.`case`)
 }

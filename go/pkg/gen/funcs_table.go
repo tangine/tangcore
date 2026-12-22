@@ -10,6 +10,7 @@ package gen
 // the alias's call sites are then not checked, and the problem itself is the
 // diagnostic (TGV-040).
 type funcsTable struct {
+	Exports    map[string]string
 	ImportPath string
 	Declared   bool
 	Entries    map[string]funcsEntry

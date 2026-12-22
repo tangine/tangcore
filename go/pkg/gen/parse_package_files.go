@@ -27,7 +27,7 @@ func parsePackageFiles(dir, importPath string) ([]*goast.File, error) {
 	fset := token.NewFileSet()
 	var files []*goast.File
 	for _, name := range pkg.GoFiles {
-		f, err := parser.ParseFile(fset, filepath.Join(pkg.Dir, name), nil, parser.SkipObjectResolution)
+		f, err := parser.ParseFile(fset, filepath.Join(pkg.Dir, name), nil, parser.SkipObjectResolution|parser.ParseComments)
 		if err != nil {
 			return nil, fmt.Errorf("the Go package %q does not parse: %w", importPath, err)
 		}

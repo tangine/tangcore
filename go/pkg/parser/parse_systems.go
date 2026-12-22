@@ -12,7 +12,7 @@ import (
 var systemHead = regexp.MustCompile("^System `([^`]+)` runs for at most ([0-9]+) ticks$")
 var systemClaim = regexp.MustCompile("^judge `([^`]+)`$")
 var systemStop = regexp.MustCompile("^stop if `([^`]+)`$")
-var systemRun = regexp.MustCompile("^execute system `([^`]+)`$")
+var systemRun = regexp.MustCompile("^execute system (?:`([^`]+)`\\.)?`([^`]+)`$")
 
 func parseSystems(items []item, path string, header int) ([]ast.System, error) {
 	var out []ast.System
