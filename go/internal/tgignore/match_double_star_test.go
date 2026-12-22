@@ -16,6 +16,9 @@ func TestMatchDoubleStar(t *testing.T) {
 		want  bool
 	}{
 		{nil, nil, false},
+		{[]string{"b"}, append(b, nil), false},
+		{[]string{"b", "x"}, append(b, nil), true},
+		{[]string{"b", "x", "b"}, []*regexp.Regexp{b[0], nil, nil, b[0]}, true},
 		{[]string{"x"}, nil, true},
 		{[]string{"b"}, b, true},
 		{[]string{"x", "y", "b"}, b, true},
