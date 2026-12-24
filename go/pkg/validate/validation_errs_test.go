@@ -19,7 +19,7 @@ func TestValidationErrs(t *testing.T) {
 		Cases: []ast.Case{{Name: "c", Line: 2, Nodes: []ast.Node{{Name: "ok"}}}, {Name: "c", Line: 3, Nodes: []ast.Node{{Name: "ok"}}}},
 	}
 	errs := validationErrs(bad, nil)
-	if len(errs) != 2 || errs[0].(diag.Diagnostic).Code != diag.CodeDuplicateName || errs[1].(diag.Diagnostic).Code != diag.CodeAliasIdent {
+	if len(errs) != 2 || errs[0].(diag.List)[0].Code != diag.CodeDuplicateName || errs[1].(diag.List)[0].Code != diag.CodeAliasIdent {
 		t.Fatalf("violations = %v", errs)
 	}
 }

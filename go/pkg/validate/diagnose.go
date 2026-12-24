@@ -8,8 +8,8 @@ import (
 )
 
 // Diagnose returns the diagnostics of doc: every Validate violation
-// (error-severity, TGV codes) in check order, then every Lint warning
-// (warning-severity, TGL codes). Positions carry the line only; a caller with
+// (check-level, TGV codes) in check order, then every Lint warning
+// (lint-level, TGL codes). Positions carry the line only; a caller with
 // the source fills the statement span with diag.List.Locate.
 func Diagnose(doc *ast.Document) diag.List {
 	return append(toList(validationErrs(doc, nil)), lintDiagnostics(doc)...)

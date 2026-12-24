@@ -14,9 +14,9 @@ func TestPackageIdentIndexReport(t *testing.T) {
 	prev := packageIdent{Entry: goIdentEntry{Ident: "cGraph", Owner: `case "c"`, At: ast.Span{Line: 2}}, Path: "a.md"}
 	e := goIdentEntry{Ident: "cGraph", Owner: `definition "c graph"`, At: ast.Span{Line: 7}}
 	err := x.report("b.md", e, prev)
-	d, ok := err.(diag.Diagnostic)
-	if !ok || d.Code != diag.CodeIdentCollision || d.Path != "b.md" || d.Pos.Line != 7 ||
-		d.Message != `definition "c graph" becomes Go identifier "cGraph", colliding with case "c" of a.md` {
+	l, ok := err.(diag.List)
+	if !ok || len(l) != 1 || l[0].Code != diag.CodeIdentCollision || l[0].File != "b.md" || l[0].Line != 7 ||
+		l[0].Message != `definition "c graph" becomes Go identifier "cGraph", colliding with case "c" of a.md` {
 		t.Fatalf("report = %v", err)
 	}
 	if err := x.report("b.md", e, prev); err != nil {

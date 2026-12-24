@@ -18,7 +18,7 @@ func TestPackageNameDiags(t *testing.T) {
 		{Path: "app/b.md", AST: &ast.Document{Package: "other"}},
 	}}
 	out := packageNameDiags(p)
-	if len(out) != 2 || out[0].Code != diag.CodePackageMismatch || out[1].Code != diag.CodePackageDirName || out[1].Path != "app/b.md" {
+	if len(out) != 2 || out[0].Code != diag.CodePackageMismatch || out[1].Code != diag.CodePackageDirName || out[1].File != "app/b.md" {
 		t.Fatalf("diags = %v", out)
 	}
 }

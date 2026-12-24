@@ -39,7 +39,7 @@ func TestFuncsErrs(t *testing.T) {
 	}
 	warned := diag.List{diag.Warnf(diag.CodePackageDirName, "x.md", 0, "warn")}
 	errs := funcsErrs(warned, docs)
-	if len(errs) != 1 || errs[0].Code != diag.CodeFuncsMissing || !strings.Contains(errs[0].Error(), "has no Funcs") {
+	if len(errs) != 1 || errs[0].Code != diag.CodeFuncsMissing || !strings.Contains(errs[:1].Error(), "has no Funcs") {
 		t.Errorf("errs = %v, want the one no-Funcs error", errs)
 	}
 }

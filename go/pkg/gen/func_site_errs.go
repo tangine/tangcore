@@ -9,7 +9,7 @@ import "github.com/tangine/tangcore/go/pkg/diag"
 // package must declare Funcs, the name must be listed, its kind (when
 // readable) must be the one the site needs, and (when the Usage is readable)
 // the site's argument and output names must be Usage names. Each violation
-// is an error-severity diagnostic: TGV-033 (no Funcs), TGV-034 (not
+// is a check-level diagnostic: TGV-033 (no Funcs), TGV-034 (not
 // listed), TGV-035 (kind), and usageNameErrs' TGV-036/037.
 func funcSiteErrs(path string, site funcSite, t *funcsTable) diag.List {
 	if t.Problem != "" {

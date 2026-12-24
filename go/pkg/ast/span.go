@@ -6,7 +6,7 @@ package ast
 // its backticks, an alias-qualified reference `a`.`b`, an argument's key or
 // value as written. Line and Col are where it starts, EndLine and EndCol
 // where it ends (exclusive), all 1-based; Col counts bytes from the start of
-// the line, as diag.Pos does. The zero Span means unknown: a document read
+// the line, as tangstd diagnostic.Pos does. The zero Span means unknown: a document read
 // from a .geul stream or built by a program carries none.
 type Span struct {
 	Line    int `json:"line,omitempty"`

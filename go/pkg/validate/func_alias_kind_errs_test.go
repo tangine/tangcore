@@ -15,7 +15,7 @@ func TestFuncAliasKindErrs(t *testing.T) {
 		{Func: &ast.Ref{Alias: "log", Name: "F"}, Line: 4},
 	}}}}
 	errs := funcAliasKindErrs(doc, map[string]map[string]bool{"adm": {"x": true}})
-	if len(errs) != 1 || errs[0].(diag.Diagnostic).Code != diag.CodeRefKind || errs[0].Error() != `a.md:3: provides "e" calls a function through "adm", which names a TANGDOWN package, not a Go package` {
+	if len(errs) != 1 || errs[0].(diag.List)[0].Code != diag.CodeRefKind || errs[0].Error() != `a.md:3: provides "e" calls a function through "adm", which names a TANGDOWN package, not a Go package` {
 		t.Fatalf("got %v", errs)
 	}
 }

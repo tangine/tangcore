@@ -17,7 +17,7 @@ func TestCheckDir(t *testing.T) {
 	diags := checkDir(root)
 	got := map[string]string{}
 	for _, d := range diags {
-		rel, _ := filepath.Rel(root, d.Path)
+		rel, _ := filepath.Rel(root, d.File)
 		got[rel] = d.Code
 	}
 	want := map[string]string{

@@ -34,7 +34,7 @@ func TestDiagnosePackage(t *testing.T) {
 	for _, tt := range tests {
 		var got []string
 		for _, d := range DiagnosePackage("testdata/" + tt.dir) {
-			got = append(got, fmt.Sprintf("%s %s:%d", d.Code, d.Path, d.Pos.Line))
+			got = append(got, fmt.Sprintf("%s %s:%d", d.Code, d.File, d.Pos.Line))
 		}
 		if !reflect.DeepEqual(got, tt.want) {
 			t.Errorf("%s: got %q, want %q", tt.dir, got, tt.want)

@@ -27,7 +27,7 @@ func TestCaseNodeFuncErrs(t *testing.T) {
 		p + ":5: rule `c`.`Respond`: \"Respond\" in Funcs of package \"example.com/funcsmod/calls\" is a do function; a case node needs a rule function",
 		p + ":6: rule `c`.`Allow`: argument \"bogus\" is not an in: name in the Usage of \"Allow\" (allowed: user-id)",
 	}
-	if len(errs) != 2 || errs[0].Error() != want[0] || errs[1].Error() != want[1] {
+	if len(errs) != 2 || errs[:1].Error() != want[0] || errs[1:2].Error() != want[1] {
 		t.Fatalf("got %v, want %v", errs, want)
 	}
 	if errs := caseNodeFuncErrs(&ast.Document{Path: p}, nil); errs != nil {

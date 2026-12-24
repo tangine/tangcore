@@ -29,7 +29,7 @@ func TestCheckingAliasErr(t *testing.T) {
 		err := checkingAliasErr("a.md", "c", ast.Node{Name: "n", Checking: tt.ref, Line: 4}, declared, tangdown)
 		got := ""
 		if err != nil {
-			got = err.(diag.Diagnostic).Code
+			got = err.(diag.List)[0].Code
 		}
 		if got != tt.want {
 			t.Errorf("%s: got %q (%v), want %q", tt.name, got, err, tt.want)

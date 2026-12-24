@@ -17,7 +17,7 @@ func TestCheckReservedFileName(t *testing.T) {
 		t.Errorf("ordinary: %v", errs)
 	}
 	errs := checkReservedFileName(&ast.Document{Path: "shop/tangdown_helpers.geul"})
-	if len(errs) != 1 || errs[0].(diag.Diagnostic).Code != diag.CodeReservedFileName {
+	if len(errs) != 1 || errs[0].(diag.List)[0].Code != diag.CodeReservedFileName {
 		t.Fatalf("helper name: %v", errs)
 	}
 	if goFileName("a/b/x.y.md") != "x.y.go" {

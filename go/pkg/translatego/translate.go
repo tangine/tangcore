@@ -13,6 +13,7 @@ package translatego
 
 import (
 	"github.com/tangine/tangcore/go/pkg/diag"
+	"github.com/tangine/tangstd/go/pkg/diagnostic"
 )
 
 // Translate checks and generates the TANGDOWN packages dirs (each a directory,
@@ -34,7 +35,7 @@ import (
 // (tangdown_helpers.go in the directory). Writing them is the caller's job.
 func Translate(dirs []string, opts Options) (files []File, diags diag.List, err error) {
 	pkgs, diags := checkPackages(dirs)
-	if errs := diags.Filter(diag.Error); errs != nil {
+	if errs := diags.Filter(diagnostic.LevelCheck); errs != nil {
 		return nil, diags, errs
 	}
 	if err := checkFuncs(pkgs); err != nil {

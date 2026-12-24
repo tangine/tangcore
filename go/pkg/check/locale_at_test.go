@@ -23,7 +23,7 @@ func localeAt(diags diag.List, code, dir string, tree bool) (codes, at string) {
 			continue
 		}
 		at = fmt.Sprintf("%d:%d", d.Pos.Line, d.Pos.Col)
-		if rel, err := filepath.Rel(dir, d.Path); tree && err == nil {
+		if rel, err := filepath.Rel(dir, d.File); tree && err == nil {
 			at = filepath.ToSlash(rel) + ":" + at
 		}
 	}

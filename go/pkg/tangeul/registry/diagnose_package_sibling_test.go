@@ -7,6 +7,7 @@ import (
 
 	"github.com/tangine/tangcore/go/pkg/diag"
 	"github.com/tangine/tangcore/go/pkg/validate"
+	"github.com/tangine/tangstd/go/pkg/diagnostic"
 )
 
 func TestDiagnosePackageSibling(t *testing.T) {
@@ -14,7 +15,7 @@ func TestDiagnosePackageSibling(t *testing.T) {
 	if diags != nil {
 		t.Fatal(diags)
 	}
-	single := validate.Diagnose(d).Filter(diag.Error)
+	single := validate.Diagnose(d).Filter(diagnostic.LevelCheck)
 	if len(single) != 2 || single[0].Code != diag.CodeMissingCase || single[1].Code != diag.CodeMissingCase {
 		t.Fatalf("single document: %v", single)
 	}

@@ -20,8 +20,8 @@ func TestDuplicateNameDiags(t *testing.T) {
 		{Path: "app/d.md", AST: &ast.Document{Provides: []ast.Endpoint{{Name: "pay", Line: 8}}}},
 	}}
 	out := duplicateNameDiags(p)
-	if len(out) != 2 || out[0].Code != diag.CodePackageDuplicate || out[0].Path != "app/b.md" || out[0].Pos.Line != 7 ||
-		out[1].Code != diag.CodePackageDuplicate || out[1].Path != "app/d.md" || out[1].Pos.Line != 8 ||
+	if len(out) != 2 || out[0].Code != diag.CodePackageDuplicate || out[0].File != "app/b.md" || out[0].Pos.Line != 7 ||
+		out[1].Code != diag.CodePackageDuplicate || out[1].File != "app/d.md" || out[1].Pos.Line != 8 ||
 		out[1].Message != `endpoint "pay" is also declared by app/c.md of the same package` {
 		t.Fatalf("diags = %v", out)
 	}

@@ -2,7 +2,10 @@
 //ff:what Lint — non-fatal advisories as text (tick-idempotency guards, unreachable/redundant certainty gates, time-of-day schedules)
 package validate
 
-import "github.com/tangine/tangcore/go/pkg/ast"
+import (
+	"github.com/tangine/tangcore/go/pkg/ast"
+	"github.com/tangine/tangcore/go/pkg/diag"
+)
 
 // Lint returns the TGL warnings of doc (lintDiagnostics) as text, one
 // "path:line: warning: message" each: a missing `once` guard on a do in a
@@ -12,7 +15,7 @@ import "github.com/tangine/tangcore/go/pkg/ast"
 func Lint(doc *ast.Document) []string {
 	var out []string
 	for _, d := range lintDiagnostics(doc) {
-		out = append(out, d.Error())
+		out = append(out, diag.List{d}.Error())
 	}
 	return out
 }

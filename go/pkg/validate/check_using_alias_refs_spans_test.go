@@ -7,6 +7,7 @@ import (
 
 	"github.com/tangine/tangcore/go/pkg/ast"
 	"github.com/tangine/tangcore/go/pkg/diag"
+	"github.com/tangine/tangstd/go/pkg/diagnostic"
 )
 
 func TestCheckUsingAliasRefsSpans(t *testing.T) {
@@ -23,11 +24,11 @@ func TestCheckUsingAliasRefsSpans(t *testing.T) {
 	if len(errs) != 2 {
 		t.Fatalf("expected both references to Std, got %v", errs)
 	}
-	first, second := errs[0].(diag.Diagnostic), errs[1].(diag.Diagnostic)
-	if first.Code != diag.CodeUndeclaredAlias || first.Pos != (diag.Pos{Line: 2, Col: 9}) || first.End != (diag.Pos{Line: 2, Col: 18}) {
+	first, second := errs[0].(diag.List)[0], errs[1].(diag.List)[0]
+	if first.Code != diag.CodeUndeclaredAlias || first.Pos != (diagnostic.Pos{File: "alias.md", Line: 2, Col: 9}) || first.End != (diagnostic.Pos{Line: 2, Col: 18}) {
 		t.Errorf("first reference: %+v", first)
 	}
-	if second.Code != diag.CodeUndeclaredAlias || second.Pos != (diag.Pos{Line: 7, Col: 12}) || second.End != (diag.Pos{Line: 7, Col: 21}) {
+	if second.Code != diag.CodeUndeclaredAlias || second.Pos != (diagnostic.Pos{File: "alias.md", Line: 7, Col: 12}) || second.End != (diagnostic.Pos{Line: 7, Col: 21}) {
 		t.Errorf("second reference: %+v", second)
 	}
 }

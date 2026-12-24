@@ -7,6 +7,7 @@ import (
 
 	"github.com/tangine/tangcore/go/pkg/ast"
 	"github.com/tangine/tangcore/go/pkg/diag"
+	"github.com/tangine/tangstd/go/pkg/diagnostic"
 )
 
 func TestErrAt(t *testing.T) {
@@ -15,8 +16,8 @@ func TestErrAt(t *testing.T) {
 	if err.Error() != want {
 		t.Fatalf("expected %q, got %q", want, err.Error())
 	}
-	d := err.(diag.Diagnostic)
-	if d.Pos != (diag.Pos{Line: 12, Col: 3}) || d.End != (diag.Pos{Line: 12, Col: 9}) {
+	d := err.(diag.List)[0]
+	if d.Pos != (diagnostic.Pos{File: "doc.md", Line: 12, Col: 3}) || d.End != (diagnostic.Pos{Line: 12, Col: 9}) {
 		t.Errorf("pos %v end %v, want 12:3 and 12:9", d.Pos, d.End)
 	}
 }

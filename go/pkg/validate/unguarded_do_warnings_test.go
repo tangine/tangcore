@@ -42,7 +42,7 @@ func TestUnguardedDoWarnings(t *testing.T) {
 			"doc.md:6: warning: internal line 5: do m.send has no once guard and runs on every tangdown:Internal trigger",
 			"doc.md:9: warning: internal line 8: do fn has no once guard and runs on every tangdown:Internal trigger",
 		}
-		if len(warnings) != 2 || warnings[0].Error() != want[0] || warnings[1].Error() != want[1] {
+		if len(warnings) != 2 || warnings[:1].Error() != want[0] || warnings[1:2].Error() != want[1] {
 			t.Fatalf("warnings = %q, want %q", warnings, want)
 		}
 	})

@@ -5,18 +5,19 @@ package gen
 import (
 	"github.com/tangine/tangcore/go/pkg/ast"
 	"github.com/tangine/tangcore/go/pkg/diag"
+	"github.com/tangine/tangstd/go/pkg/diagnostic"
 )
 
-// locatedErr returns an error-severity diagnostic with code located at sub,
+// locatedErr returns a check-level diagnostic with code located at sub,
 // the span of the part of the statement the problem is about (a reference,
 // an argument or output name), or at stmt, the statement's span, when the
 // parser did not locate sub. Pos is the start, End the (exclusive) end.
-func locatedErr(code, path string, sub, stmt ast.Span, format string, args ...any) diag.Diagnostic {
+func locatedErr(code, path string, sub, stmt ast.Span, format string, args ...any) diagnostic.Diagnostic {
 	at := sub
 	if at.Line == 0 {
 		at = stmt
 	}
 	d := diag.Errorf(code, path, at.Line, format, args...)
-	d.Pos.Col, d.End = at.Col, diag.Pos{Line: at.EndLine, Col: at.EndCol}
+	d.Pos.Col, d.End = at.Col, diagnostic.Pos{Line: at.EndLine, Col: at.EndCol}
 	return d
 }

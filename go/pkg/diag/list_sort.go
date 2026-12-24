@@ -8,9 +8,9 @@ import "sort"
 // diagnostics at the same position.
 func (l List) Sort() {
 	sort.SliceStable(l, func(i, j int) bool {
-		if l[i].Pos.Line != l[j].Pos.Line {
-			return l[i].Pos.Line < l[j].Pos.Line
+		if l[i].Line != l[j].Line {
+			return l[i].Line < l[j].Line
 		}
-		return l[i].Pos.Col < l[j].Pos.Col
+		return l[i].Col < l[j].Col
 	})
 }

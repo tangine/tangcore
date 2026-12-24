@@ -25,7 +25,7 @@ func TestCheckSeeAliasIdents(t *testing.T) {
 		t.Fatalf("got %v, want lines %v", errs, want)
 	}
 	for i, e := range errs {
-		d := e.(diag.Diagnostic)
+		d := e.(diag.List)[0]
 		if d.Pos.Line != want[i] || d.Code != diag.CodeAliasIdent {
 			t.Errorf("error %d = %#v, want line %d", i, d, want[i])
 		}

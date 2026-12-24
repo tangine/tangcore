@@ -7,6 +7,7 @@ import (
 	"testing"
 
 	"github.com/tangine/tangcore/go/pkg/ast"
+	"github.com/tangine/tangcore/go/pkg/diag"
 )
 
 func TestPackageIdentCollisions(t *testing.T) {
@@ -21,7 +22,7 @@ func TestPackageIdentCollisions(t *testing.T) {
 		Internals: []ast.Internal{{Kind: ast.OnEvent, Event: "start", Line: 8}}}
 	var got []string
 	for _, d := range PackageIdentCollisions([]*ast.Document{a, b}) {
-		got = append(got, d.Code+" "+d.Error())
+		got = append(got, d.Code+" "+diag.List{d}.Error())
 	}
 	want := []string{
 		`TGV-025 b.md:5: case "Can pay" becomes Go identifier "newCanPayGraph", colliding with case "can pay" of a.md`,

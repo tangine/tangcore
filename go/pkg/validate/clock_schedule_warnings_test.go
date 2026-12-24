@@ -16,7 +16,7 @@ func TestClockScheduleWarnings(t *testing.T) {
 	}}
 	got := clockScheduleWarnings(doc)
 	want := "x.geul:3: warning: every 7:00: time-of-day schedule is not supported by gen (only durations such as 30s or 1hour)"
-	if len(got) != 1 || got[0].Error() != want {
+	if len(got) != 1 || got[:1].Error() != want {
 		t.Fatalf("got %q, want [%q]", got, want)
 	}
 	if lint := Lint(doc); len(lint) != 1 || lint[0] != want {

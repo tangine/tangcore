@@ -30,12 +30,12 @@ func TestCheckPackage(t *testing.T) {
 	}
 	t.Cleanup(func() { _ = os.Chmod(locked, 0o755) })
 	docs, diags = CheckPackage(locked)
-	if docs != nil || len(diags) != 1 || diags[0].Code != diag.CodePackageLoad || diags[0].Path != locked {
+	if docs != nil || len(diags) != 1 || diags[0].Code != diag.CodePackageLoad || diags[0].File != locked {
 		t.Fatalf("unreadable directory: docs=%v diags=%v", docs, diags)
 	}
 	withRemovedCwd(t)
 	docs, diags = CheckPackage("relative")
-	if docs != nil || len(diags) != 1 || diags[0].Code != diag.CodePackageLoad || diags[0].Path != "relative" {
+	if docs != nil || len(diags) != 1 || diags[0].Code != diag.CodePackageLoad || diags[0].File != "relative" {
 		t.Fatalf("unresolvable directory: docs=%v diags=%v", docs, diags)
 	}
 }

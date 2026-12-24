@@ -18,7 +18,7 @@ func TestReadDocument(t *testing.T) {
 		t.Fatalf("parse error: %+v, %v", d, diags)
 	}
 	d, diags = ReadDocument("testdata/none.md")
-	if d != nil || len(diags) != 1 || diags[0].Code != diag.CodePackageLoad || diags[0].Path != "testdata/none.md" {
+	if d != nil || len(diags) != 1 || diags[0].Code != diag.CodePackageLoad || diags[0].File != "testdata/none.md" {
 		t.Fatalf("missing: %+v, %v", d, diags)
 	}
 }

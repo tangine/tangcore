@@ -22,7 +22,7 @@ func TestCheckAliasKinds(t *testing.T) {
 	if len(errs) != 2 {
 		t.Fatalf("got %v", errs)
 	}
-	first, second := errs[0].(diag.Diagnostic), errs[1].(diag.Diagnostic)
+	first, second := errs[0].(diag.List)[0], errs[1].(diag.List)[0]
 	if first.Code != diag.CodeRefKind || first.Pos.Line != 6 || second.Code != diag.CodeRefKind || second.Pos.Line != 3 {
 		t.Fatalf("got %v", errs)
 	}

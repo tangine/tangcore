@@ -6,6 +6,7 @@ import (
 	"testing"
 
 	"github.com/tangine/tangcore/go/pkg/diag"
+	"github.com/tangine/tangstd/go/pkg/diagnostic"
 )
 
 func TestDiagnostics(t *testing.T) {
@@ -23,7 +24,7 @@ func TestDiagnostics(t *testing.T) {
 	if l[0].Code != diag.CodeListNumber || l[0].Pos.Line != 7 || l[0].Pos.Col != 6 || l[0].End.Col != 27 {
 		t.Fatalf("first: %#v", l[0])
 	}
-	if l[1].Severity != diag.Error || l[1].Pos.Line != 8 {
+	if l[1].Level != diagnostic.LevelCheck || l[1].Pos.Line != 8 {
 		t.Fatalf("second: %#v", l[1])
 	}
 	if l.Error() != err.Error() {

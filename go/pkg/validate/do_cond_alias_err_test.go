@@ -28,7 +28,7 @@ func TestDoCondAliasErr(t *testing.T) {
 		{do("adm", "nope"), diag.CodeMissingCase},
 	} {
 		err := doCondAliasErr("x.md", tc.o, declared, tangdownCases)
-		if d, ok := err.(diag.Diagnostic); !ok || d.Code != tc.code {
+		if l, ok := err.(diag.List); !ok || l[0].Code != tc.code {
 			t.Errorf("%+v: got %v, want %s", tc.o.Exec, err, tc.code)
 		}
 	}

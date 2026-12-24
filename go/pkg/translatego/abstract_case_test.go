@@ -12,6 +12,7 @@ import (
 	"github.com/tangine/tangcore/go/pkg/gen"
 	"github.com/tangine/tangcore/go/pkg/tangeul/doc"
 	"github.com/tangine/tangcore/go/pkg/tangeul/registry"
+	"github.com/tangine/tangstd/go/pkg/diagnostic"
 )
 
 func TestAbstractCase(t *testing.T) {
@@ -22,7 +23,7 @@ func TestAbstractCase(t *testing.T) {
 	writeTree(t, dir, map[string]string{"a.md": contract, "b.md": consumer, "c.md": framework})
 	docs, diags := registry.CheckPackage(dir)
 	for _, d := range diags {
-		if d.Severity == diag.Error {
+		if d.Level == diagnostic.LevelCheck {
 			t.Fatal(diags)
 		}
 	}
@@ -73,7 +74,7 @@ func TestAbstractCase(t *testing.T) {
 			docs, diags := registry.CheckPackage(dir)
 			found := false
 			for _, d := range diags {
-				found = found || d.Severity == diag.Error && strings.HasPrefix(d.Code, tc.code)
+				found = found || d.Level == diagnostic.LevelCheck && strings.HasPrefix(d.Code, tc.code)
 			}
 			if !found {
 				t.Fatalf("want %s, got %v", tc.code, diags)

@@ -8,6 +8,7 @@ import (
 	"github.com/tangine/tangcore/go/pkg/diag"
 	"github.com/tangine/tangcore/go/pkg/gen"
 	"github.com/tangine/tangine/go/pkg/tangine"
+	"github.com/tangine/tangstd/go/pkg/diagnostic"
 )
 
 // funcsErrs checks every document of docs against the Funcs registries of the
@@ -16,7 +17,7 @@ import (
 // only valid documents.
 func funcsErrs(diags diag.List, docs []*ast.Document) diag.List {
 	ctx := tangine.NewContext()
-	ctx.Set("errors", len(diags.Filter(diag.Error)))
+	ctx.Set("errors", len(diags.Filter(diagnostic.LevelCheck)))
 	var out diag.List
 	documents := make([]func() error, 0, len(docs))
 	for _, doc := range docs {

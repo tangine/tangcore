@@ -12,7 +12,7 @@ func packageReadErr(p *tangdownPackage) error {
 		return p.Err
 	}
 	if len(p.Diags) > 0 {
-		return fmt.Errorf("document cannot be read: %s", p.Diags[0].Error())
+		return fmt.Errorf("document cannot be read: %s", p.Diags[:1].Error())
 	}
 	return nil
 }

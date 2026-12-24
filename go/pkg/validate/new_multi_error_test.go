@@ -29,7 +29,7 @@ func TestNewMultiError(t *testing.T) {
 		if !ok {
 			t.Fatalf("expected diag.List, got %T", err)
 		}
-		if len(l) != 1 || l[0].Error() != "a.md:1: boom" {
+		if len(l) != 1 || l.Error() != "a.md:1: boom" {
 			t.Fatalf("expected wrapped errs to match input, got %v", l)
 		}
 	})

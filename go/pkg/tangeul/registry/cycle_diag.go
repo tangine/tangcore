@@ -8,6 +8,7 @@ import (
 
 	"github.com/tangine/tangcore/go/pkg/ast"
 	"github.com/tangine/tangcore/go/pkg/diag"
+	"github.com/tangine/tangstd/go/pkg/diagnostic"
 )
 
 // cycleDiag words the checking cycle cyc (graph keys from its re-entry case
@@ -15,7 +16,7 @@ import (
 // package. ok is false when the cycle stays inside one document (the
 // single-document rule reports it) or touches no document of the checked
 // package (that package's own check reports it).
-func cycleDiag(g *checkingGraph, cyc []string) (diag.Diagnostic, bool) {
+func cycleDiag(g *checkingGraph, cyc []string) (diagnostic.Diagnostic, bool) {
 	first := g.Vertices[cyc[0]]
 	var at *caseVertex
 	spans := false
@@ -29,7 +30,7 @@ func cycleDiag(g *checkingGraph, cyc []string) (diag.Diagnostic, bool) {
 		}
 	}
 	if !spans || at == nil {
-		return diag.Diagnostic{}, false
+		return diagnostic.Diagnostic{}, false
 	}
 	return located(diag.Errorf(diag.CodeCycle, at.Path, 0, "checking cycle across documents at %q: %s", at.Label, strings.Join(labels, " -> ")), at.At, ast.Span{}), true
 }

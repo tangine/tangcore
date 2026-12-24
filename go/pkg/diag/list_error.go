@@ -9,7 +9,7 @@ import "strings"
 func (l List) Error() string {
 	lines := make([]string, len(l))
 	for i, d := range l {
-		lines[i] = d.Error()
+		lines[i] = errorText(d)
 	}
 	return strings.Join(lines, "\n")
 }

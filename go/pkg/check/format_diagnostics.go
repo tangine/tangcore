@@ -1,5 +1,5 @@
 //ff:func feature=check type=util control=sequence
-//ff:what FormatDiagnostics — locate and order the findings while preserving their severity
+//ff:what FormatDiagnostics — locate and order the findings while preserving their level
 package check
 
 import (

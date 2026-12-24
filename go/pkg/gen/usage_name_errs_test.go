@@ -17,7 +17,7 @@ func TestUsageNameErrs(t *testing.T) {
 		`d.md:0: W: argument "z" is not an in: name in the Usage of "F" (allowed: a, b)`,
 		`d.md:0: W: output "nope" is not an out: name in the Usage of "F" (allowed: id)`,
 	}
-	if len(errs) != 2 || errs[0].Error() != want[0] || errs[1].Error() != want[1] || errs[0].Code != diag.CodeFuncInName || errs[1].Code != diag.CodeFuncOutName {
+	if len(errs) != 2 || errs[:1].Error() != want[0] || errs[1:2].Error() != want[1] || errs[0].Code != diag.CodeFuncInName || errs[1].Code != diag.CodeFuncOutName {
 		t.Errorf("got %v, want %v", errs, want)
 	}
 	site = funcSite{Ref: site.Ref, Args: []ast.DoArg{{Name: "b"}}, Outputs: []ast.DoOutput{{Key: "r", Name: "id"}}}
@@ -30,7 +30,7 @@ func TestUsageNameErrs(t *testing.T) {
 	}
 	site = funcSite{Ref: site.Ref, Args: []ast.DoArg{{Name: "user"}, {Name: "access_token"}}, Outputs: []ast.DoOutput{{Key: "r", Name: "nope"}}}
 	errs = usageNameErrs("d.md", "W", site, funcsEntry{In: []string{"*"}, Out: []string{"id"}})
-	if len(errs) != 1 || errs[0].Error() != `d.md:0: W: output "nope" is not an out: name in the Usage of "F" (allowed: id)` {
+	if len(errs) != 1 || errs[:1].Error() != `d.md:0: W: output "nope" is not an out: name in the Usage of "F" (allowed: id)` {
 		t.Errorf("wildcard in: got %v", errs)
 	}
 }

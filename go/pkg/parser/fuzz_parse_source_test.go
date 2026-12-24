@@ -9,11 +9,12 @@ import (
 	"testing"
 
 	"github.com/tangine/tangcore/go/pkg/diag"
+	"github.com/tangine/tangstd/go/pkg/diagnostic"
 )
 
 // FuzzParseSource feeds arbitrary text to ParseSource, seeded with every
 // testdata/*.md document. It must not panic, and an error must be a non-empty
-// diag.List whose diagnostics are error-severity TGP codes at a non-negative
+// diag.List whose diagnostics are check-level TGP codes at a non-negative
 // line. `go test` runs the seeds; `go test -fuzz FuzzParseSource` explores.
 func FuzzParseSource(f *testing.F) {
 	seeds, _ := filepath.Glob("testdata/*.md")
@@ -37,7 +38,7 @@ func FuzzParseSource(f *testing.F) {
 			t.Fatalf("error is not a non-empty diag.List: %T %v", err, err)
 		}
 		for _, d := range l {
-			if d.Severity != diag.Error || len(d.Code) != 7 || d.Code[:3] != "TGP" || d.Pos.Line < 0 {
+			if d.Level != diagnostic.LevelCheck || len(d.Code) != 7 || d.Code[:3] != "TGP" || d.Pos.Line < 0 {
 				t.Fatalf("bad diagnostic %#v", d)
 			}
 		}

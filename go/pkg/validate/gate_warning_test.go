@@ -6,6 +6,7 @@ import (
 	"testing"
 
 	"github.com/tangine/tangcore/go/pkg/ast"
+	"github.com/tangine/tangcore/go/pkg/diag"
 )
 
 func TestGateWarning(t *testing.T) {
@@ -22,8 +23,8 @@ func TestGateWarning(t *testing.T) {
 	for _, c := range cases {
 		e := ast.Exec{Kind: ast.DoExec, Node: "c", Certainty: c.gate, Line: 3}
 		got, ok := gateWarning("g.md", `provides "p"`, e)
-		if ok != c.ok || (ok && got.Error() != c.want) {
-			t.Errorf("gateWarning(%+v) = %q, %v; want %q, %v", c.gate, got.Error(), ok, c.want, c.ok)
+		if ok != c.ok || (ok && diag.List{got}.Error() != c.want) {
+			t.Errorf("gateWarning(%+v) = %q, %v; want %q, %v", c.gate, diag.List{got}.Error(), ok, c.want, c.ok)
 		}
 	}
 }

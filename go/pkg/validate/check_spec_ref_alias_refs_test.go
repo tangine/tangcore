@@ -24,7 +24,7 @@ func TestCheckSpecRefAliasRefs(t *testing.T) {
 	if len(errs) != 1 {
 		t.Fatalf("errs = %v", errs)
 	}
-	if d := errs[0].(diag.Diagnostic); d.Code != diag.CodeUndeclaredAlias || d.Pos.Line != 6 {
+	if d := errs[0].(diag.List)[0]; d.Code != diag.CodeUndeclaredAlias || d.Pos.Line != 6 {
 		t.Fatalf("diag = %+v", d)
 	}
 }

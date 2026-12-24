@@ -2,7 +2,10 @@
 //ff:what checkLines — the located, sorted output lines of a check's diagnostics, and whether any is an error
 package check
 
-import "github.com/tangine/tangcore/go/pkg/diag"
+import (
+	"github.com/tangine/tangcore/go/pkg/diag"
+	"github.com/tangine/tangstd/go/pkg/diagnostic"
+)
 
 // checkLines locates diags (locateDiags), sorts them by path, line and
 // column (sortDiags) and formats them one per line (diagLines), the way
@@ -10,5 +13,5 @@ import "github.com/tangine/tangcore/go/pkg/diag"
 func checkLines(diags diag.List) (lines []string, failed bool) {
 	l := locateDiags(diags)
 	sortDiags(l)
-	return diagLines(l), len(l.Filter(diag.Error)) > 0
+	return diagLines(l), len(l.Filter(diagnostic.LevelCheck)) > 0
 }

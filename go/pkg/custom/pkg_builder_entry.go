@@ -4,7 +4,6 @@ package custom
 
 import (
 	"github.com/tangine/tangcore/go/internal/check"
-
 	"github.com/tangine/tangstd/go/pkg/diagnostic"
 )
 

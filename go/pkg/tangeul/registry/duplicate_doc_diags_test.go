@@ -16,7 +16,7 @@ func TestDuplicateDocDiags(t *testing.T) {
 		{Path: "app/c.md", AST: &ast.Document{Subject: "order"}},
 	}}
 	out := duplicateDocDiags(p)
-	if len(out) != 1 || out[0].Code != diag.CodeDocumentDuplicate || out[0].Path != "app/c.md" {
+	if len(out) != 1 || out[0].Code != diag.CodeDocumentDuplicate || out[0].File != "app/c.md" {
 		t.Fatalf("diags = %v", out)
 	}
 }

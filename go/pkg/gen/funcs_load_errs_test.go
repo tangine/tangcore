@@ -7,6 +7,7 @@ import (
 
 	"github.com/tangine/tangcore/go/pkg/ast"
 	"github.com/tangine/tangcore/go/pkg/diag"
+	"github.com/tangine/tangstd/go/pkg/diagnostic"
 )
 
 // TestFuncsLoadErrs gives Sees for an alias never looked up, one with a
@@ -29,7 +30,7 @@ func TestFuncsLoadErrs(t *testing.T) {
 	if len(errs) != 2 {
 		t.Fatalf("funcsLoadErrs = %v, want two", errs)
 	}
-	if errs[0].Code != diag.CodeFuncsLoad || errs[0].Pos != (diag.Pos{Line: 3, Col: 9}) || errs[1].Pos != (diag.Pos{Line: 5, Col: 1}) || errs[1].End != (diag.Pos{Line: 5, Col: 30}) {
+	if errs[0].Code != diag.CodeFuncsLoad || errs[0].Pos != (diagnostic.Pos{File: "a.md", Line: 3, Col: 9}) || errs[1].Pos != (diagnostic.Pos{File: "a.md", Line: 5, Col: 1}) || errs[1].End != (diagnostic.Pos{Line: 5, Col: 30}) {
 		t.Errorf("funcsLoadErrs = %+v", errs)
 	}
 }

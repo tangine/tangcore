@@ -6,11 +6,12 @@ import (
 	"testing"
 
 	"github.com/tangine/tangcore/go/pkg/diag"
+	"github.com/tangine/tangstd/go/pkg/diagnostic"
 )
 
 // TestFormatDiag renders an error with a position and a warning without one.
 func TestFormatDiag(t *testing.T) {
-	e := diag.Diagnostic{Code: "TGV-002", Severity: diag.Error, Path: "a.md", Pos: diag.Pos{Line: 9, Col: 6}, Message: "dup"}
+	e := diagnostic.Diagnostic{Code: "TGV-002", Level: diagnostic.LevelCheck, Pos: diagnostic.Pos{File: "a.md", Line: 9, Col: 6}, Message: "dup"}
 	if got, want := formatDiag(e), "a.md:9:6: TGV-002 error: dup"; got != want {
 		t.Errorf("error = %q, want %q", got, want)
 	}

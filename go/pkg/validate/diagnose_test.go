@@ -7,6 +7,7 @@ import (
 
 	"github.com/tangine/tangcore/go/pkg/ast"
 	"github.com/tangine/tangcore/go/pkg/diag"
+	"github.com/tangine/tangstd/go/pkg/diagnostic"
 )
 
 func TestDiagnose(t *testing.T) {
@@ -18,16 +19,16 @@ func TestDiagnose(t *testing.T) {
 	if len(l) != 2 {
 		t.Fatalf("Diagnose = %v", l)
 	}
-	if l[0].Code != diag.CodeDuplicateName || l[0].Severity != diag.Error || l[0].Pos.Line != 3 {
+	if l[0].Code != diag.CodeDuplicateName || l[0].Level != diagnostic.LevelCheck || l[0].Pos.Line != 3 {
 		t.Errorf("first = %#v", l[0])
 	}
-	if l[1].Code != diag.CodeClockSchedule || l[1].Severity != diag.Warning || l[1].Pos.Line != 5 {
+	if l[1].Code != diag.CodeClockSchedule || l[1].Level != diagnostic.LevelLint || l[1].Pos.Line != 5 {
 		t.Errorf("second = %#v", l[1])
 	}
-	if err := Validate(doc); err == nil || err.Error() != l.Filter(diag.Error).Error() {
+	if err := Validate(doc); err == nil || err.Error() != l.Filter(diagnostic.LevelCheck).Error() {
 		t.Errorf("Validate = %v", err)
 	}
-	if w := Lint(doc); len(w) != 1 || w[0] != l[1].Error() {
+	if w := Lint(doc); len(w) != 1 || w[0] != l[1:2].Error() {
 		t.Errorf("Lint = %v", w)
 	}
 }

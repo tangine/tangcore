@@ -26,7 +26,7 @@ func TestInlineRuleFuncErrs(t *testing.T) {
 		t.Fatalf("got %v, want %v", errs, want)
 	}
 	for i := range want {
-		if errs[i].Error() != want[i] {
+		if errs[i:i+1].Error() != want[i] {
 			t.Errorf("error %d:\n got  %s\n want %s", i, errs[i], want[i])
 		}
 	}

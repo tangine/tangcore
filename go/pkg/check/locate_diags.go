@@ -12,10 +12,10 @@ func locateDiags(l diag.List) diag.List {
 	sources := make(map[string][]byte)
 	out := make(diag.List, 0, len(l))
 	for _, d := range l {
-		src, ok := sources[d.Path]
+		src, ok := sources[d.File]
 		if !ok {
-			src = diagSource(d.Path)
-			sources[d.Path] = src
+			src = diagSource(d.File)
+			sources[d.File] = src
 		}
 		out = append(out, diag.List{d}.Locate(src)...)
 	}

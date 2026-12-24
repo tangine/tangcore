@@ -9,6 +9,7 @@ import (
 	"testing"
 
 	"github.com/tangine/tangcore/go/pkg/diag"
+	"github.com/tangine/tangstd/go/pkg/diagnostic"
 )
 
 func TestTranslate(t *testing.T) {
@@ -57,7 +58,7 @@ func TestTranslate(t *testing.T) {
 	if err != nil || len(files) != 7 {
 		t.Fatalf("files %v, diags %v, err %v", files, diags, err)
 	}
-	if len(diags) != 1 || diags[0].Code != diag.CodePackageDirName || diags[0].Severity != diag.Warning {
+	if len(diags) != 1 || diags[0].Code != diag.CodePackageDirName || diags[0].Level != diagnostic.LevelLint {
 		t.Errorf("diags = %v, want the one TGL-005 warning", diags)
 	}
 	if files[len(files)-1].Path != filepath.Join(dir("warn"), "tangdown_helpers.go") {

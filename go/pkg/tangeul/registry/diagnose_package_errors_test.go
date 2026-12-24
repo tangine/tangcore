@@ -24,12 +24,12 @@ func TestDiagnosePackageErrors(t *testing.T) {
 		t.Fatalf("unreadable referenced directory: %v", got)
 	}
 	got = DiagnosePackage(locked)
-	if len(got) != 1 || got[0].Code != diag.CodePackageLoad || got[0].Path != locked {
+	if len(got) != 1 || got[0].Code != diag.CodePackageLoad || got[0].File != locked {
 		t.Fatalf("unreadable directory: %v", got)
 	}
 	withRemovedCwd(t)
 	got = DiagnosePackage("relative")
-	if len(got) != 1 || got[0].Code != diag.CodePackageLoad || got[0].Path != "relative" {
+	if len(got) != 1 || got[0].Code != diag.CodePackageLoad || got[0].File != "relative" {
 		t.Fatalf("unresolvable directory: %v", got)
 	}
 }

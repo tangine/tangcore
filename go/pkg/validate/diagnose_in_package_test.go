@@ -7,6 +7,7 @@ import (
 
 	"github.com/tangine/tangcore/go/pkg/ast"
 	"github.com/tangine/tangcore/go/pkg/diag"
+	"github.com/tangine/tangstd/go/pkg/diagnostic"
 )
 
 func TestDiagnoseInPackage(t *testing.T) {
@@ -18,15 +19,15 @@ func TestDiagnoseInPackage(t *testing.T) {
 		}}},
 		Provides: []ast.Endpoint{{Name: "e", Line: 9, Execs: []ast.Exec{{Kind: ast.DoExec, Func: &ast.Ref{Name: "f"}, Node: "sibling", Line: 10}}}},
 	}
-	single := Diagnose(doc).Filter(diag.Error)
+	single := Diagnose(doc).Filter(diagnostic.LevelCheck)
 	if len(single) != 2 || single[0].Code != diag.CodeMissingCase || single[1].Code != diag.CodeMissingCase {
 		t.Fatalf("single document must not know the sibling case: %v", single)
 	}
-	got := DiagnoseInPackage(doc, map[string]bool{"sibling": true}, map[string]map[string]bool{"adm": {"ok": true}}).Filter(diag.Error)
+	got := DiagnoseInPackage(doc, map[string]bool{"sibling": true}, map[string]map[string]bool{"adm": {"ok": true}}).Filter(diagnostic.LevelCheck)
 	if len(got) != 0 {
 		t.Fatalf("package check: %v", got)
 	}
-	got = DiagnoseInPackage(doc, map[string]bool{"sibling": true}, map[string]map[string]bool{"adm": {}}).Filter(diag.Error)
+	got = DiagnoseInPackage(doc, map[string]bool{"sibling": true}, map[string]map[string]bool{"adm": {}}).Filter(diagnostic.LevelCheck)
 	if len(got) != 1 || got[0].Code != diag.CodeMissingCase || got[0].Pos.Line != 7 {
 		t.Fatalf("missing case in the referenced package: %v", got)
 	}

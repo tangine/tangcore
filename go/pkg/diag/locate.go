@@ -2,6 +2,8 @@
 //ff:what Locate — fill the statement span (column, end) of each line-only diagnostic from the source
 package diag
 
+import "github.com/tangine/tangstd/go/pkg/diagnostic"
+
 // Locate returns a copy of l in which every diagnostic that has a line but no
 // column is given the span of its statement on that line of src: Pos.Col is
 // the first byte after the indentation and any list marker (`- `, `N. `), End
@@ -12,15 +14,15 @@ func (l List) Locate(src []byte) List {
 	out := make(List, len(l))
 	for i, d := range l {
 		out[i] = d
-		if d.Pos.Line < 1 || d.Pos.Col != 0 || d.Pos.Line > len(lines) {
+		if d.Line < 1 || d.Col != 0 || d.Line > len(lines) {
 			continue
 		}
-		start, end := statementSpan(lines[d.Pos.Line-1])
+		start, end := statementSpan(lines[d.Line-1])
 		if end == 0 {
 			continue
 		}
-		out[i].Pos.Col = start
-		out[i].End = Pos{Line: d.Pos.Line, Col: end}
+		out[i].Col = start
+		out[i].End = diagnostic.Pos{Line: d.Line, Col: end}
 	}
 	return out
 }

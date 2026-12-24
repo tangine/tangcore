@@ -17,7 +17,7 @@ func TestCheckPackages(t *testing.T) {
 	if len(pkgs) != 2 || pkgs[0].Dir != shop || len(pkgs[0].Docs) != 2 || pkgs[1].Dir != missing || pkgs[1].Docs != nil {
 		t.Fatalf("pkgs = %+v", pkgs)
 	}
-	if len(diags) != 1 || diags[0].Code != diag.CodePackageLoad || diags[0].Path != missing {
+	if len(diags) != 1 || diags[0].Code != diag.CodePackageLoad || diags[0].File != missing {
 		t.Fatalf("diags = %v", diags)
 	}
 	if pkgs, diags := checkPackages(nil); len(pkgs) != 0 || diags != nil {

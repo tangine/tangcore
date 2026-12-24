@@ -4,18 +4,18 @@ package registry
 
 import (
 	"github.com/tangine/tangcore/go/pkg/ast"
-	"github.com/tangine/tangcore/go/pkg/diag"
+	"github.com/tangine/tangstd/go/pkg/diagnostic"
 )
 
 // located returns d placed at sub, the span of the part of a statement the
 // problem is about (a name, a See path), or at stmt when the parser did not
-// locate sub: Pos is the start, End the (exclusive) end. Both zero leave d
+// locate sub: Line and Col are the start, End the (exclusive) end. Both zero leave d
 // at its path alone (a .geul or hand-built document).
-func located(d diag.Diagnostic, sub, stmt ast.Span) diag.Diagnostic {
+func located(d diagnostic.Diagnostic, sub, stmt ast.Span) diagnostic.Diagnostic {
 	at := sub
 	if at.Line == 0 {
 		at = stmt
 	}
-	d.Pos, d.End = diag.Pos{Line: at.Line, Col: at.Col}, diag.Pos{Line: at.EndLine, Col: at.EndCol}
+	d.Line, d.Col, d.End = at.Line, at.Col, diagnostic.Pos{Line: at.EndLine, Col: at.EndCol}
 	return d
 }

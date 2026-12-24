@@ -8,13 +8,14 @@ import (
 
 	"github.com/tangine/tangcore/go/pkg/ast"
 	"github.com/tangine/tangcore/go/pkg/diag"
+	"github.com/tangine/tangstd/go/pkg/diagnostic"
 )
 
 // loadCycleDiag reports the package load cycle closed by See s of document d:
 // chain is the active reference path from the package s refers back to up to
 // d's package, so the cycle reads chain..., chain[0]. Generated Go packages
 // cannot import each other in a cycle, so the cycle is an error (TGV-032).
-func loadCycleDiag(chain []*tangdownPackage, d *packageDoc, s ast.See) diag.Diagnostic {
+func loadCycleDiag(chain []*tangdownPackage, d *packageDoc, s ast.See) diagnostic.Diagnostic {
 	parts := make([]string, 0, len(chain)+1)
 	for _, p := range chain {
 		parts = append(parts, strconv.Quote(p.Dir))

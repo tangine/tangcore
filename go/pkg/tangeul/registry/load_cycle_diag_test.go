@@ -14,7 +14,7 @@ func TestLoadCycleDiag(t *testing.T) {
 	chain := []*tangdownPackage{{Dir: "a"}, {Dir: "b"}}
 	d := &packageDoc{Path: "b/b.md"}
 	got := loadCycleDiag(chain, d, ast.See{Alias: "back", Package: "../a", Line: 6})
-	if got.Code != diag.CodePackageLoad || got.Path != "b/b.md" || got.Pos.Line != 6 || !strings.Contains(got.Message, `"a" -> "b" -> "a"`) {
+	if got.Code != diag.CodePackageLoad || got.File != "b/b.md" || got.Pos.Line != 6 || !strings.Contains(got.Message, `"a" -> "b" -> "a"`) {
 		t.Fatalf("diag = %+v", got)
 	}
 }

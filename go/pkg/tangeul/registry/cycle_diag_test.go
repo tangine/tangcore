@@ -19,7 +19,7 @@ func TestCycleDiag(t *testing.T) {
 		"b2": {Label: "app/b.md#b2", Path: "app/b.md", At: ast.Span{Line: 6}, Doc: b, Root: true},
 	}}
 	d, ok := cycleDiag(g, []string{"a1", "b1", "b2", "a1"})
-	if !ok || d.Code != diag.CodeCycle || d.Path != "app/b.md" || d.Pos.Line != 5 || !strings.Contains(d.Message, `"lib/a.md#a1" -> "app/b.md#b1"`) {
+	if !ok || d.Code != diag.CodeCycle || d.File != "app/b.md" || d.Pos.Line != 5 || !strings.Contains(d.Message, `"lib/a.md#a1" -> "app/b.md#b1"`) {
 		t.Fatalf("spanning cycle: %+v, %v", d, ok)
 	}
 	if _, ok := cycleDiag(g, []string{"a1", "a2", "a1"}); ok {

@@ -6,6 +6,8 @@ import (
 	"path/filepath"
 	"strings"
 	"testing"
+
+	"github.com/tangine/tangstd/go/pkg/diagnostic"
 )
 
 // TestCheckFile covers every branch of checkFile: a .txt is an error; a .md
@@ -50,7 +52,7 @@ func TestCheckFile(t *testing.T) {
 	geul := filepath.Join(dir, "bad.geul")
 	saveTangeul(t, geul, buildLintErrorDoc())
 	diags, err = checkFile(geul)
-	if err != nil || len(diags.Filter("error")) == 0 || len(diags.Filter("warning")) == 0 {
+	if err != nil || len(diags.Filter(diagnostic.LevelCheck)) == 0 || len(diags.Filter(diagnostic.LevelLint)) == 0 {
 		t.Errorf("bad.geul: %v, %v", diags, err)
 	}
 }

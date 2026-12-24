@@ -7,6 +7,7 @@ import (
 	"testing"
 
 	"github.com/tangine/tangcore/go/pkg/diag"
+	"github.com/tangine/tangstd/go/pkg/diagnostic"
 )
 
 // TestLocateDiags gives two line-only diagnostics of one .md (the second
@@ -19,7 +20,7 @@ func TestLocateDiags(t *testing.T) {
 	in := diag.List{
 		diag.Errorf(diag.CodeCycle, md, 3, "one"),
 		diag.Errorf(diag.CodeCycle, md, 4, "two"),
-		{Code: diag.CodeCycle, Path: md, Pos: diag.Pos{Line: 4, Col: 9}},
+		{Code: diag.CodeCycle, Pos: diagnostic.Pos{File: md, Line: 4, Col: 9}},
 		diag.Errorf(diag.CodeCycle, "<cross-document>", 2, "three"),
 	}
 	got := locateDiags(in)

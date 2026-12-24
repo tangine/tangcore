@@ -24,7 +24,7 @@ func TestExecFuncErrs(t *testing.T) {
 		p + ":4: do `c`.`Respond`: argument \"bogus\" is not an in: name in the Usage of \"Respond\" (allowed: code, message)",
 		p + ":4: do `c`.`Respond`: output \"nope\" is not an out: name in the Usage of \"Respond\" (allowed: id)",
 	}
-	if len(errs) != len(want) || errs[0].Error() != want[0] || errs[1].Error() != want[1] {
+	if len(errs) != len(want) || errs[:1].Error() != want[0] || errs[1:2].Error() != want[1] {
 		t.Fatalf("got %v, want %v", errs, want)
 	}
 	if errs := execFuncErrs(doc, nil, nil); errs != nil {

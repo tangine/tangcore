@@ -1,11 +1,16 @@
 //ff:func feature=tangdown type=util control=sequence
-//ff:what Warnf — build a warning-severity Diagnostic at a line
+//ff:what Warnf — build a lint-level Diagnostic (a warning) at a line
 package diag
 
-import "fmt"
+import (
+	"fmt"
 
-// Warnf returns a warning-severity Diagnostic with code at line of path; the
-// message is fmt.Sprintf(format, args...).
-func Warnf(code, path string, line int, format string, args ...any) Diagnostic {
-	return Diagnostic{Code: code, Severity: Warning, Path: path, Pos: Pos{Line: line}, Message: fmt.Sprintf(format, args...)}
+	"github.com/tangine/tangstd/go/pkg/diagnostic"
+)
+
+// Warnf returns a LevelLint diagnostic, which is advisory, with code at line
+// of path; the message is fmt.Sprintf(format, args...). Phase, Advice and
+// Basis stay empty.
+func Warnf(code, path string, line int, format string, args ...any) diagnostic.Diagnostic {
+	return diagnostic.Diagnostic{Pos: diagnostic.Pos{File: path, Line: line}, Level: diagnostic.LevelLint, Code: code, Message: fmt.Sprintf(format, args...)}
 }

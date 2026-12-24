@@ -7,6 +7,7 @@ import (
 
 	"github.com/tangine/tangcore/go/pkg/ast"
 	"github.com/tangine/tangcore/go/pkg/diag"
+	"github.com/tangine/tangstd/go/pkg/diagnostic"
 )
 
 func TestLintDiagnostics(t *testing.T) {
@@ -21,7 +22,7 @@ func TestLintDiagnostics(t *testing.T) {
 		t.Fatalf("lintDiagnostics = %v", l)
 	}
 	for i, c := range want {
-		if l[i].Code != c || l[i].Severity != diag.Warning {
+		if l[i].Code != c || l[i].Level != diagnostic.LevelLint {
 			t.Errorf("warning %d = %#v, want %s", i, l[i], c)
 		}
 	}
