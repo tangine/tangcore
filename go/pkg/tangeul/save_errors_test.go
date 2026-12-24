@@ -1,5 +1,5 @@
 //ff:func feature=tangdown type=util control=sequence
-//ff:what TestSaveErrors — Save surfaces WriteDoc, temp-file, write and rename failures unchanged
+//ff:what TestSaveErrors — Save surfaces WriteDoc, missing-folder, write and rename failures
 package tangeul
 
 import (
@@ -13,7 +13,7 @@ import (
 
 // TestSaveErrors exercises the atomic-write error branches that TestSave's
 // happy-path and extension-rejection cases do not reach: stream.WriteDoc
-// failing on a Doc with no AST, os.CreateTemp failing because the
+// failing on a Doc with no AST, atomicfile.WriteFile failing because the
 // destination directory does not exist, the temp file's Write failing
 // (simulated via RLIMIT_FSIZE so it deterministically returns EFBIG instead
 // of relying on real disk exhaustion), and os.Rename failing because the
@@ -28,8 +28,7 @@ func TestSaveErrors(t *testing.T) {
 		t.Fatal("Save accepted a nil Doc")
 	}
 
-	// os.CreateTemp fails: the destination directory does not exist, so no
-	// temp file can be created in it.
+	// atomicfile.WriteFile fails: the destination directory does not exist.
 	missingDir := filepath.Join(dir, "no-such-subdir", "x.geul")
 	if err := Save(buildTransferDoc(), missingDir); err == nil {
 		t.Fatal("Save accepted a path in a non-existent directory")
@@ -58,7 +57,7 @@ func TestSaveErrors(t *testing.T) {
 		t.Fatalf("rename-case dir has %d entries, want 1 (leftover temp file after Rename failure)", len(entries))
 	}
 
-	// tmp.Write fails: lower RLIMIT_FSIZE below the size of the encoded
+	// The temp file's Write fails: lower RLIMIT_FSIZE below the size of the encoded
 	// stream so the temp file's Write syscall deterministically returns
 	// EFBIG. SIGXFSZ is ignored first so the process observes the error
 	// instead of being killed by the default disposition, and both the
