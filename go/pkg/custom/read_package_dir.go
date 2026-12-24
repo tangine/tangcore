@@ -4,6 +4,8 @@ package custom
 
 import (
 	"os"
+
+	"github.com/tangine/tangstd/go/pkg/diagnostic"
 )
 
 // readPackageDir reads folder dir of target t, whose path below the root
@@ -11,10 +13,10 @@ import (
 // folders are read in turn); then finishDir turns the folder's own .go
 // files into its package, which comes before the packages below it. A
 // folder that cannot be read is TSP-001.
-func readPackageDir(t target, dir, rel string) ([]Package, []Diagnostic) {
+func readPackageDir(t target, dir, rel string) ([]Package, []diagnostic.Diagnostic) {
 	entries, err := os.ReadDir(dir)
 	if err != nil {
-		return nil, []Diagnostic{newDiagnostic(Pos{File: dir}, CodeRead, err.Error())}
+		return nil, []diagnostic.Diagnostic{newDiagnostic(diagnostic.Pos{File: dir}, CodeRead, err.Error())}
 	}
 	s := scanEntries(t, dir, rel, entries)
 	return finishDir(s, dir, rel)

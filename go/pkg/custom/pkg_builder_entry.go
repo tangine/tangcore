@@ -4,13 +4,15 @@ package custom
 
 import (
 	"github.com/tangine/tangcore/go/internal/check"
+
+	"github.com/tangine/tangstd/go/pkg/diagnostic"
 )
 
 // entry records the readable Funcs entry name (key at at): its kind
 // from Fn (entryKind; TSV-008 when Fn is no rule or do function of the
 // package) and its Usage names (usageNames; TSV-009 when the Usage is
 // invalid for the kind).
-func (b *pkgBuilder) entry(name string, at Pos, raw rawEntry) {
+func (b *pkgBuilder) entry(name string, at diagnostic.Pos, raw rawEntry) {
 	kind, why := b.entryKind(name, raw.fn)
 	if contract(check.CheckingUnreadableentry, map[string]any{"reason": why}) {
 		b.diags = append(b.diags, newDiagnostic(at, CodeFuncsEntry, "Funcs entry "+name+" "+why))

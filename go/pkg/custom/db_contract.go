@@ -5,17 +5,19 @@ package custom
 import (
 	"fmt"
 	"os"
+
+	"github.com/tangine/tangstd/go/pkg/diagnostic"
 )
 
 // dbContract reads the interface.yaml at p and reports TSV-013 once for
 // every sign of dbContractSigns it shows, at the first match, in sign
 // order. A file that cannot be read is TSP-001.
-func dbContract(p string) []Diagnostic {
+func dbContract(p string) []diagnostic.Diagnostic {
 	src, err := os.ReadFile(p)
 	if err != nil {
-		return []Diagnostic{newDiagnostic(Pos{File: p}, CodeRead, err.Error())}
+		return []diagnostic.Diagnostic{newDiagnostic(diagnostic.Pos{File: p}, CodeRead, err.Error())}
 	}
-	var diags []Diagnostic
+	var diags []diagnostic.Diagnostic
 	for _, sign := range dbContractSigns {
 		loc := sign.re.FindIndex(src)
 		if loc == nil {

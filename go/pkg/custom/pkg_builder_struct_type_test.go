@@ -5,6 +5,8 @@ package custom
 import (
 	"go/ast"
 	"testing"
+
+	"github.com/tangine/tangstd/go/pkg/diagnostic"
 )
 
 func TestPkgBuilderStructType(t *testing.T) {
@@ -17,7 +19,7 @@ func TestPkgBuilderStructType(t *testing.T) {
 		t.Fatalf("structs = %+v", b.pkg.Structs)
 	}
 	s := b.pkg.Structs[0]
-	if s.Name != "In" || s.Pos != (Pos{File: "p/a.go", Line: 3, Col: 6}) || len(s.Fields) != 3 || s.Fields[2].Tag != `json:"c"` {
+	if s.Name != "In" || s.Pos != (diagnostic.Pos{File: "p/a.go", Line: 3, Col: 6}) || len(s.Fields) != 3 || s.Fields[2].Tag != `json:"c"` {
 		t.Errorf("struct = %+v", s)
 	}
 }

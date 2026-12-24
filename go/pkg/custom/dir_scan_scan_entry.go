@@ -7,6 +7,8 @@ import (
 	"path"
 	"path/filepath"
 	"strings"
+
+	"github.com/tangine/tangstd/go/pkg/diagnostic"
 )
 
 // scanEntry sorts entry e of folder dir (rel below the root, "" for the
@@ -20,7 +22,7 @@ import (
 func (s *dirScan) scanEntry(dir, rel string, e fs.DirEntry) {
 	name := e.Name()
 	p := filepath.Join(dir, name)
-	at := Pos{File: p}
+	at := diagnostic.Pos{File: p}
 	switch {
 	case strings.HasPrefix(name, "."), e.IsDir() && name == testdataDir:
 	case strings.HasPrefix(name, "_"):

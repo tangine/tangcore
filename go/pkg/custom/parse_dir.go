@@ -5,6 +5,8 @@ package custom
 import (
 	"github.com/tangine/tangcore/go/internal/check"
 	"github.com/tangine/tangine/go/pkg/tangine"
+
+	"github.com/tangine/tangstd/go/pkg/diagnostic"
 )
 
 // ParseDir parses and checks the Go code of the host functions (rule and
@@ -31,7 +33,7 @@ import (
 // TSV-013 interface.yaml contracts) instead of the custom no-I/O rule
 // (TSV-011). Packages come in path order (a folder before the folders
 // inside it); diagnostics are sorted by position.
-func ParseDir(path string) ([]Package, []Diagnostic) {
+func ParseDir(path string) ([]Package, []diagnostic.Diagnostic) {
 	root, t, ok := newTarget(path)
 	if !ok {
 		return nil, nil

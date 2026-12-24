@@ -7,6 +7,8 @@ import (
 	"go/parser"
 	"go/scanner"
 	"go/token"
+
+	"github.com/tangine/tangstd/go/pkg/diagnostic"
 )
 
 // parseGoFile parses src (the file path) with go/parser, reporting all
@@ -14,7 +16,7 @@ import (
 // AST: its partial tree would give false findings. With the source
 // passed as bytes, go/parser reports syntax errors only, always as a
 // scanner.ErrorList (its documented contract), so the assertion holds.
-func parseGoFile(fset *token.FileSet, path string, src []byte) (*ast.File, []Diagnostic) {
+func parseGoFile(fset *token.FileSet, path string, src []byte) (*ast.File, []diagnostic.Diagnostic) {
 	f, err := parser.ParseFile(fset, path, src, parser.AllErrors|parser.SkipObjectResolution)
 	if err != nil {
 		return nil, syntaxDiags(err.(scanner.ErrorList))

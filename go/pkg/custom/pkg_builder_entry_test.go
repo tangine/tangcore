@@ -7,11 +7,13 @@ import (
 	"reflect"
 	"slices"
 	"testing"
+
+	"github.com/tangine/tangstd/go/pkg/diagnostic"
 )
 
 func TestPkgBuilderEntry(t *testing.T) {
 	b, _ := builderOf(t, "func Do(c tm.Context, s tm.Backing) error { c.Set(\"k\", 1); return nil }\n")
-	at := Pos{File: "p/a.go", Line: 9, Col: 2}
+	at := diagnostic.Pos{File: "p/a.go", Line: 9, Col: 2}
 	b.entry("Do", at, rawEntry{fn: ast.NewIdent("Do"), usage: "in:\n  a: string\n  b: int64\nout:\n  c: string\n"})
 	b.entry("Bad", at, rawEntry{usage: "in: ["})
 	want := []Func{

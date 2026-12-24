@@ -4,12 +4,14 @@ package custom
 
 import (
 	"testing"
+
+	"github.com/tangine/tangstd/go/pkg/diagnostic"
 )
 
 func TestSortDiagnostics(t *testing.T) {
-	at := Pos{File: "a.go", Line: 1}
-	got := sortDiagnostics([]Diagnostic{
-		{Pos: Pos{File: "b.go"}, Code: CodeRead},
+	at := diagnostic.Pos{File: "a.go", Line: 1}
+	got := sortDiagnostics([]diagnostic.Diagnostic{
+		{Pos: diagnostic.Pos{File: "b.go"}, Code: CodeRead},
 		{Pos: at, Code: CodeSyntax, Message: "z"},
 		{Pos: at, Code: CodeSyntax, Message: "a"},
 	})

@@ -2,6 +2,8 @@
 //ff:what Func — var Funcs(tangine.Registry) 항목 하나(키 이름·종류·Usage in/out 이름·Usage 읽힘·키 위치)
 package custom
 
+import "github.com/tangine/tangstd/go/pkg/diagnostic"
+
 // Func is one entry of the package's var Funcs = tangine.Registry{...},
 // the functions TANGDOWN may call (tangine R2). Name is the key (the Go
 // function name). Kind is KindRule or KindDo when Fn is an exported rule
@@ -17,5 +19,5 @@ type Func struct {
 	In         []string
 	Out        []string
 	UsageKnown bool
-	Pos        Pos
+	Pos        diagnostic.Pos
 }

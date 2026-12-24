@@ -5,6 +5,8 @@ package custom
 import (
 	"slices"
 	"testing"
+
+	"github.com/tangine/tangstd/go/pkg/diagnostic"
 )
 
 func TestCodeInfosExamples(t *testing.T) {
@@ -20,7 +22,7 @@ func TestCodeInfosExamples(t *testing.T) {
 			continue
 		}
 		_, diags := ParseDir(writeExample(t, bad))
-		if !slices.ContainsFunc(diags, func(d Diagnostic) bool { return d.Code == c.Code }) {
+		if !slices.ContainsFunc(diags, func(d diagnostic.Diagnostic) bool { return d.Code == c.Code }) {
 			t.Errorf("%s: bad example gives %v", c.Code, diags)
 		}
 		if _, diags := ParseDir(writeExample(t, good)); len(diags) != 0 {

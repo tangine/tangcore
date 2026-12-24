@@ -4,15 +4,17 @@ package custom
 
 import (
 	"testing"
+
+	"github.com/tangine/tangstd/go/pkg/diagnostic"
 )
 
 func TestPkgBuilderImports(t *testing.T) {
 	b := newBuilder()
 	b.imports(mustGoFile(t, "p/a.go", "package p\n\nimport (\n\t\"fmt\"\n\tx \"example.com/m/internal/pay\"\n\t_ \"embed\"\n)\n"))
 	want := []Import{
-		{Path: "fmt", Pos: Pos{File: "p/a.go", Line: 4, Col: 2}},
-		{Name: "x", Path: "example.com/m/internal/pay", Pos: Pos{File: "p/a.go", Line: 5, Col: 4}},
-		{Name: "_", Path: "embed", Pos: Pos{File: "p/a.go", Line: 6, Col: 4}},
+		{Path: "fmt", Pos: diagnostic.Pos{File: "p/a.go", Line: 4, Col: 2}},
+		{Name: "x", Path: "example.com/m/internal/pay", Pos: diagnostic.Pos{File: "p/a.go", Line: 5, Col: 4}},
+		{Name: "_", Path: "embed", Pos: diagnostic.Pos{File: "p/a.go", Line: 6, Col: 4}},
 	}
 	if len(b.pkg.Imports) != 3 || b.pkg.Imports[0] != want[0] || b.pkg.Imports[1] != want[1] || b.pkg.Imports[2] != want[2] {
 		t.Errorf("imports = %+v", b.pkg.Imports)

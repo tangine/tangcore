@@ -4,12 +4,14 @@ package custom
 
 import (
 	"go/token"
+
+	"github.com/tangine/tangstd/go/pkg/diagnostic"
 )
 
 // pos converts p to a diagnostic position. go/token columns already
-// count bytes from the start of the line, the unit of Pos, so
+// count bytes from the start of the line, the unit of diagnostic.Pos, so
 // no ByteCol conversion is needed.
-func (f goFile) pos(p token.Pos) Pos {
+func (f goFile) pos(p token.Pos) diagnostic.Pos {
 	at := f.fset.Position(p)
-	return Pos{File: f.path, Line: at.Line, Col: at.Column}
+	return diagnostic.Pos{File: f.path, Line: at.Line, Col: at.Column}
 }

@@ -4,16 +4,18 @@ package custom
 
 import (
 	"testing"
+
+	"github.com/tangine/tangstd/go/pkg/diagnostic"
 )
 
 func TestNewDiagnostic(t *testing.T) {
-	at := Pos{File: "a.go", Line: 1, Col: 2}
+	at := diagnostic.Pos{File: "a.go", Line: 1, Col: 2}
 	p := newDiagnostic(at, CodeSyntax, "m")
 	v := newDiagnostic(at, CodeDuplicate, "m")
-	if p.Phase != PhaseParse || p.Level != LevelCheck || p.Pos != at || p.Message != "m" || p.Code != CodeSyntax {
+	if p.Phase != diagnostic.PhaseParse || p.Level != diagnostic.LevelCheck || p.Pos != at || p.Message != "m" || p.Code != CodeSyntax {
 		t.Errorf("P = %+v", p)
 	}
-	if v.Phase != PhaseValidate || v.Level != LevelCheck {
+	if v.Phase != diagnostic.PhaseValidate || v.Level != diagnostic.LevelCheck {
 		t.Errorf("V = %+v", v)
 	}
 }

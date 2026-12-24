@@ -4,16 +4,18 @@ package custom
 
 import (
 	"strings"
+
+	"github.com/tangine/tangstd/go/pkg/diagnostic"
 )
 
 // newDiagnostic builds the diagnostic every rule of the package reports.
-// Level follows the kind letter of code (codeLevel); Phase is
+// Level follows the kind letter of code (diagnostic.CodeLevel); Phase is
 // validate for TSV codes and parse for TSP codes.
-func newDiagnostic(pos Pos, code, message string) Diagnostic {
-	level, _ := codeLevel(code)
-	phase := PhaseParse
+func newDiagnostic(pos diagnostic.Pos, code, message string) diagnostic.Diagnostic {
+	level, _ := diagnostic.CodeLevel(code)
+	phase := diagnostic.PhaseParse
 	if strings.Index(code, "V-") == 2 {
-		phase = PhaseValidate
+		phase = diagnostic.PhaseValidate
 	}
-	return Diagnostic{Pos: pos, Phase: phase, Level: level, Code: code, Message: message}
+	return diagnostic.Diagnostic{Pos: pos, Phase: phase, Level: level, Code: code, Message: message}
 }

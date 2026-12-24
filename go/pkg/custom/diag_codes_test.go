@@ -6,11 +6,13 @@ import (
 	"fmt"
 	"path/filepath"
 	"strings"
+
+	"github.com/tangine/tangstd/go/pkg/diagnostic"
 )
 
 // diagCodes returns "file:line:col code" for every diagnostic, the file
 // relative to root with slashes, for comparing in tests.
-func diagCodes(root string, diags []Diagnostic) []string {
+func diagCodes(root string, diags []diagnostic.Diagnostic) []string {
 	out := make([]string, 0, len(diags))
 	for _, d := range diags {
 		rel := strings.TrimPrefix(filepath.ToSlash(strings.TrimPrefix(d.File, root)), "/")

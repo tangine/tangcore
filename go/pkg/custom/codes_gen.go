@@ -1,10 +1,10 @@
-// Code generated from codes.yaml by generateCodes (generate_codes_test.go). DO NOT EDIT.
+// Code generated from codes.yaml by diagnostic.GenerateCodes. DO NOT EDIT.
 
 package custom
 
 // Diagnostic codes, generated from codes.yaml: the single source of each
-// code's summary, legacy names, explanation and examples (CodeInfos;
-// yongl explain <code>). The level follows the kind letter (codeLevel).
+// code's summary, legacy names, explanation and examples (yongl <ssot> codes,
+// yongl explain <code>). The level follows the kind letter (CodeLevel).
 const (
 	CodeRead          = "TSP-001" // a folder or a file the checker reads (under specs/internal or the checked package tree) cannot be read
 	CodeSyntax        = "TSP-002" // .go file of a checked package has a Go syntax error (go/parser rejects it)

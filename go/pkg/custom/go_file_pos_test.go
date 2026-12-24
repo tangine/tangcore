@@ -5,12 +5,14 @@ package custom
 import (
 	"go/ast"
 	"testing"
+
+	"github.com/tangine/tangstd/go/pkg/diagnostic"
 )
 
 func TestGoFilePos(t *testing.T) {
 	f := mustGoFile(t, "p/a.go", "package p\n\nvar 가, X = 1, 2\n")
 	x := f.ast.Decls[0].(*ast.GenDecl).Specs[0].(*ast.ValueSpec).Names[1]
-	if got := f.pos(x.Pos()); got != (Pos{File: "p/a.go", Line: 3, Col: 10}) {
+	if got := f.pos(x.Pos()); got != (diagnostic.Pos{File: "p/a.go", Line: 3, Col: 10}) {
 		t.Errorf("pos = %v", got)
 	}
 }

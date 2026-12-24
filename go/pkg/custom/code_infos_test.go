@@ -8,15 +8,17 @@ import (
 	"slices"
 	"strings"
 	"testing"
+
+	"github.com/tangine/tangstd/go/pkg/diagnostic"
 )
 
 func TestCodeInfos(t *testing.T) {
 	infos := CodeInfos()
 	gen, err := os.ReadFile("codes_gen.go")
-	if err != nil || string(generateCodes("custom", infos)) != string(gen) {
-		t.Fatalf("codes_gen.go is stale (regenerate with generateCodes): %v", err)
+	if err != nil || string(diagnostic.GenerateCodes("custom", infos)) != string(gen) {
+		t.Fatalf("codes_gen.go is stale (regenerate with diagnostic.GenerateCodes): %v", err)
 	}
-	for _, e := range checkCodeUse(infos, ".") {
+	for _, e := range diagnostic.CheckCodeUse(infos, ".") {
 		t.Error(e)
 	}
 	retired := []string{"TSV-004", "TSV-005"}
@@ -25,7 +27,7 @@ func TestCodeInfos(t *testing.T) {
 		head := c.Code[:3]
 		next[head]++
 		order += head + " "
-		if err := checkCode(c.Code, c.Level); err != nil || c.Code[:2] != "TS" || c.Code != fmt.Sprintf("%s-%03d", head, next[head]) {
+		if err := diagnostic.CheckCode(c.Code, c.Level); err != nil || c.Code[:2] != "TS" || c.Code != fmt.Sprintf("%s-%03d", head, next[head]) {
 			t.Errorf("code %s: err %v, want number %03d", c.Code, err, next[head])
 		}
 		if c.Retired != slices.Contains(retired, c.Code) || !c.Retired && c.Fix == "" || c.Retired && (c.Name != "" || !strings.HasPrefix(c.Explain, "Retired: ")) {

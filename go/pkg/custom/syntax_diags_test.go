@@ -6,6 +6,8 @@ import (
 	"go/scanner"
 	"go/token"
 	"testing"
+
+	"github.com/tangine/tangstd/go/pkg/diagnostic"
 )
 
 func TestSyntaxDiags(t *testing.T) {
@@ -13,8 +15,8 @@ func TestSyntaxDiags(t *testing.T) {
 	list.Add(token.Position{Filename: "p/a.go", Line: 2, Column: 5}, "expected ';'")
 	list.Add(token.Position{Filename: "p/a.go", Line: 2, Column: 5}, "expected ';'")
 	got := syntaxDiags(list)
-	want := Diagnostic{Pos: Pos{File: "p/a.go", Line: 2, Col: 5}, Phase: PhaseParse, Level: LevelCheck, Code: CodeSyntax, Message: "expected ';'", Basis: []string{"p/a.go:2:5: expected ';'"}}
-	if len(got) != 2 || !equalDiagnostic(got[0], want) || !equalDiagnostic(got[1], want) {
+	want := diagnostic.Diagnostic{Pos: diagnostic.Pos{File: "p/a.go", Line: 2, Col: 5}, Phase: diagnostic.PhaseParse, Level: diagnostic.LevelCheck, Code: CodeSyntax, Message: "expected ';'", Basis: []string{"p/a.go:2:5: expected ';'"}}
+	if len(got) != 2 || !diagnostic.Equal(got[0], want) || !diagnostic.Equal(got[1], want) {
 		t.Errorf("diags = %v", got)
 	}
 	if got := syntaxDiags(nil); len(got) != 0 {

@@ -5,6 +5,8 @@ package custom
 import (
 	"go/ast"
 	"testing"
+
+	"github.com/tangine/tangstd/go/pkg/diagnostic"
 )
 
 func TestFieldsOf(t *testing.T) {
@@ -14,10 +16,10 @@ func TestFieldsOf(t *testing.T) {
 	ab := fieldsOf(f, list[0])
 	emb := fieldsOf(f, list[1])
 	c := fieldsOf(f, list[2])
-	if len(ab) != 2 || ab[0] != (Field{Name: "A", Type: "[]*time.Time", Tag: `json:"a"`, Pos: Pos{File: "p/a.go", Line: 4, Col: 2}}) || ab[1].Name != "B" || ab[1].Pos.Col != 5 {
+	if len(ab) != 2 || ab[0] != (Field{Name: "A", Type: "[]*time.Time", Tag: `json:"a"`, Pos: diagnostic.Pos{File: "p/a.go", Line: 4, Col: 2}}) || ab[1].Name != "B" || ab[1].Pos.Col != 5 {
 		t.Errorf("A, B = %+v", ab)
 	}
-	if len(emb) != 1 || emb[0] != (Field{Type: "*Base", Pos: Pos{File: "p/a.go", Line: 5, Col: 2}}) {
+	if len(emb) != 1 || emb[0] != (Field{Type: "*Base", Pos: diagnostic.Pos{File: "p/a.go", Line: 5, Col: 2}}) {
 		t.Errorf("embedded = %+v", emb)
 	}
 	if len(c) != 1 || c[0].Type != "map[string]any" || c[0].Tag != `db:"c"` {

@@ -5,6 +5,8 @@ package custom
 import (
 	"fmt"
 	"strings"
+
+	"github.com/tangine/tangstd/go/pkg/diagnostic"
 )
 
 // dbImportDiags reports TSV-012 at every import of pkgs that is a SQL
@@ -12,12 +14,12 @@ import (
 // run (by its Path, the import path in a module) that reaches one
 // (dbImportChain); the message gives the chain. Files of a test are
 // never read, so their imports never count.
-func dbImportDiags(pkgs []Package) []Diagnostic {
+func dbImportDiags(pkgs []Package) []diagnostic.Diagnostic {
 	imports := map[string][]Import{}
 	for _, p := range pkgs {
 		imports[p.Path] = p.Imports
 	}
-	var diags []Diagnostic
+	var diags []diagnostic.Diagnostic
 	for _, p := range pkgs {
 		model := isDuckDBModel(p)
 		for _, imp := range p.Imports {

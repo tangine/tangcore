@@ -6,17 +6,17 @@ import (
 	"fmt"
 	"os"
 
-	"github.com/tangine/tangcore/go/pkg/custom"
 	"github.com/tangine/tangine/go/pkg/tangine"
+	"github.com/tangine/tangstd/go/pkg/diagnostic"
 )
 
 func ReportCustom(ctx tangine.Context, b tangine.Backing) error {
-	diagnostics, err := tangine.Arg[[]custom.Diagnostic](ctx, b, "diagnostics")
+	diagnostics, err := tangine.Arg[[]diagnostic.Diagnostic](ctx, b, "diagnostics")
 	if err != nil {
 		return err
 	}
 
-	custom.Sort(diagnostics)
+	diagnostic.Sort(diagnostics)
 	for _, d := range diagnostics {
 		if _, err := fmt.Fprintln(os.Stdout, d.String()); err != nil {
 			return err

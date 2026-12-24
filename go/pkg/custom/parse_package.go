@@ -4,6 +4,8 @@ package custom
 
 import (
 	"go/token"
+
+	"github.com/tangine/tangstd/go/pkg/diagnostic"
 )
 
 // parsePackage reads and parses the .go files of folder dir (rel below
@@ -11,9 +13,9 @@ import (
 // files that parsed, and the package rules a pkgBuilder checks file by
 // file and then, for var Funcs, over the whole package (finish). Files
 // that do not read or parse are reported and add nothing.
-func parsePackage(t target, dir, rel string, paths []string) (Package, []Diagnostic) {
+func parsePackage(t target, dir, rel string, paths []string) (Package, []diagnostic.Diagnostic) {
 	files, diags := parseFiles(token.NewFileSet(), paths)
-	b := &pkgBuilder{std: t.std, pkg: Package{Path: t.pkgPath(rel), Dir: dir}, names: map[string]Pos{}, fns: map[string]topFunc{}}
+	b := &pkgBuilder{std: t.std, pkg: Package{Path: t.pkgPath(rel), Dir: dir}, names: map[string]diagnostic.Pos{}, fns: map[string]topFunc{}}
 	for _, f := range files {
 		b.file(f)
 	}

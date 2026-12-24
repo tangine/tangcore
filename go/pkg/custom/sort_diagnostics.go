@@ -5,14 +5,16 @@ package custom
 import (
 	"cmp"
 	"slices"
+
+	"github.com/tangine/tangstd/go/pkg/diagnostic"
 )
 
-// sortDiagnostics orders diagnostics by Compare (file, line,
+// sortDiagnostics orders diagnostics by diagnostic.Compare (file, line,
 // column, code) and breaks ties by message, so output does not depend on
 // processing order.
-func sortDiagnostics(d []Diagnostic) []Diagnostic {
-	slices.SortStableFunc(d, func(a, b Diagnostic) int {
-		return cmp.Or(Compare(a, b), cmp.Compare(a.Message, b.Message))
+func sortDiagnostics(d []diagnostic.Diagnostic) []diagnostic.Diagnostic {
+	slices.SortStableFunc(d, func(a, b diagnostic.Diagnostic) int {
+		return cmp.Or(diagnostic.Compare(a, b), cmp.Compare(a.Message, b.Message))
 	})
 	return d
 }

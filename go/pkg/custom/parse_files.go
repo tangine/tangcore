@@ -5,18 +5,20 @@ package custom
 import (
 	"go/token"
 	"os"
+
+	"github.com/tangine/tangstd/go/pkg/diagnostic"
 )
 
 // parseFiles reads and parses each of paths, all in fset. A file that
 // cannot be read is TSP-001; a file with syntax errors gives its errors
 // (TSP-002) and is left out. The files that parsed come in paths order.
-func parseFiles(fset *token.FileSet, paths []string) ([]goFile, []Diagnostic) {
+func parseFiles(fset *token.FileSet, paths []string) ([]goFile, []diagnostic.Diagnostic) {
 	var files []goFile
-	var diags []Diagnostic
+	var diags []diagnostic.Diagnostic
 	for _, p := range paths {
 		src, err := os.ReadFile(p)
 		if err != nil {
-			diags = append(diags, newDiagnostic(Pos{File: p}, CodeRead, err.Error()))
+			diags = append(diags, newDiagnostic(diagnostic.Pos{File: p}, CodeRead, err.Error()))
 			continue
 		}
 		f, errs := parseGoFile(fset, p, src)
