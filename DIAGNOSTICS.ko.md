@@ -91,7 +91,7 @@
 | ~~TGP-023~~ | 은퇴 | 아직 지원하지 않는 한정사(forall·count·sum) — 조건식 규칙과 함께 없어졌다 | — |
 | TGP-024 | 소유권 | 규칙 선언에 가중치·레벨(`가중치 …의`·`…를 보고하는` / `qualified …`·`, level …`), 규칙 선언이 호스트 함수 대신 사안 판정(`판정` / `checking`)을 씀 | ko §판정 용어(소유권과 수식어) / en §Rules |
 | ~~TGP-025~~ | 은퇴 | 판정식 호스트 호출 표지(`의 결과`/`참이면`) — 조건식 규칙과 함께 없어졌다 | — |
-| TGP-026 | 참조 경로 꼴 | 첫 마디(첫 `/` 앞)에 `.`이 든 참조 경로(도메인 꼴)가 내장 패키지의 Go import 경로이거나 `internal` 마디를 품음. 그 밖의 독립 Go 모듈 전체 경로(`example.org/library`)는 받는다. `.`·`..` 자체(`./admin`, `../admin`, `..`)는 해당하지 않는다. 메시지가 고칠 경로를 알려 준다: `github.com/tangine/tangstd/go/<pkg>` → `tangstd/<pkg>`, `github.com/tangine/tangcore/go/pkg/<pkg>` → `tangdown/<pkg>`, `internal` 경로는 module 경로를 뺀 프로젝트 루트 기준 경로 | ko §참조(논리 경로) / en §Logical paths |
+| TGP-026 | 참조 경로 꼴 | 첫 마디(첫 `/` 앞)에 `.`이 든 참조 경로(도메인 꼴)가 내장 패키지의 Go import 경로이거나 `internal` 마디를 품음. 그 밖의 독립 Go 모듈 전체 경로(`example.org/library`)는 받는다. `.`·`..` 자체(`./admin`, `../admin`, `..`)는 해당하지 않는다. 메시지가 고칠 경로를 알려 준다: `github.com/tangine/tangstd/go/pkg/<pkg>` → `tangstd/<pkg>`, `github.com/tangine/tangcore/go/pkg/<pkg>` → `tangdown/<pkg>`, `internal` 경로는 module 경로를 뺀 프로젝트 루트 기준 경로 | ko §참조(논리 경로) / en §Logical paths |
 
 ## 검증 규칙서 — TGV
 

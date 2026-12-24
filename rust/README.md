@@ -63,11 +63,11 @@ Rust로 직접 생성하고 syn으로 문법을 검사한다. 타입 검증은 �
 ## 설치
 
 ```sh
-cargo install --path rust   # from the tangdown repository; tangine is taken from ../../tangine/rust
+cargo install --path rust   # from the tangcore repository; tangine is taken from ../../tangine/rust
 ```
 
 설치하지 않고 이 폴더에서 `cargo run -- check custom [PATH]`로 돌려도 된다.
-`LazyLock`이 있는 Rust(1.80 이상)와, tangdown 옆의 tangine 저장소가 필요하다.
+`LazyLock`이 있는 Rust(1.80 이상)와, tangcore 옆의 tangine 저장소가 필요하다.
 
 ## 사용
 

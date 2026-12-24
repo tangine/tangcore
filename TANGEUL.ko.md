@@ -171,14 +171,14 @@ TANGEUL의 설계 원리는 "AI가 작성, 인간이 읽는다". 읽는 인간�
 
 | 문서 | Go | Python | TS | Rust | C |
 |---|---|---|---|---|---|
-| `tangstd/<pkg>` | `github.com/tangine/tangstd/go/<pkg>` | `tangstd.<pkg>` | `tangstd/<pkg>` | `tangstd::<pkg>` | 접두사 `tangstd_<pkg>_` |
+| `tangstd/<pkg>` | `github.com/tangine/<표준 모듈>/go/pkg/<pkg>` | `tangstd.<pkg>` | `tangstd/<pkg>` | `tangstd::<pkg>` | 접두사 `tangstd_<pkg>_` |
 | `tangdown/<pkg>` | `github.com/tangine/tangcore/go/pkg/<pkg>` | `tangdown.<pkg>` | `tangdown/<pkg>` | `tangdown::<pkg>` | `tangdown_<pkg>_` |
 | 그 밖 `a/b` | `<모듈 루트>/a/b` | `<패키지 루트>.a.b` | `<패키지 루트>/a/b` | `<크레이트>::a::b` | `<접두사>_a_b_` |
 
 - Go 도구는 Go 열의 규칙으로 푼다. Python·TS·Rust·C 생성기의 참조 범위와 호스트 연결 방법은 언어별 README에 적는다.
-- `tangdown/<pkg>`는 tangdown 모듈 안의 패키지다(모듈에 있는 것은 `tangdown/types`). `tangstd/<pkg>`는 표준 함수 패키지 tangstd다 — 예: `` `error` 는 `tangstd/errors` 에서 참조한다 ``는 `import errorpkg "github.com/tangine/tangstd/go/errors"`가 된다.
+- `tangdown/<pkg>`는 tangdown 모듈 안의 패키지다(모듈에 있는 것은 `tangdown/types`). `tangstd/<pkg>`는 표준 함수 패키지다. Go에서는 패키지마다 정해진 표준 모듈로 풀린다: `source`는 tangast, `file`·`storage`·`session`·`cache`·`pgtypex`는 tangmodel, `auth`·`authz`·`mfa`·`crypto`·`redact`는 tangauth, `response`·`client`·`pagination`은 tangweb, `approve`·`moderate`·`price`·`policy`·`state`·`feature`는 tangbiz, `google`·`mail`·`queue`·`config`는 tanginfra, 나머지는 tangstd — 예: `` `error` 는 `tangstd/errors` 에서 참조한다 ``는 `import errorpkg "github.com/tangine/tangstd/go/pkg/errors"`가 된다.
 - **프로젝트 루트는 문서에 쓰지 않고 도구가 얻는다.** tangdown CLI는 문서(패키지 디렉터리)에서 가장 가까운 상위 `go.mod`의 module 경로를, yongol은 manifest의 `backend.module`을 루트로 쓴다. 그래서 응용의 패키지는 module 경로 없이 루트 기준으로 쓴다 — module이 `example.com/shop`이면 `` `은행` 은 `bank/core` 에서 참조한다 ``의 `bank/core`는 `example.com/shop/bank/core`로, `app/log`는 `example.com/shop/app/log`로 풀린다. 루트를 알 수 없으면(경로 없는 AST, 감싸는 `go.mod`가 없음) 적힌 그대로 쓴다.
-- **도메인 꼴 경로는 독립 Go 모듈을 가리킬 때만 쓴다.** 첫 마디(첫 `/` 앞)에 `.`이 든 경로(`example.org/library`)는 적힌 그대로 Go import 경로로 쓰고, 그 별칭으로 그 패키지의 사안·공개 업무·시스템을 참조할 수 있다. 다음 둘은 파서 오류(TGP-026)다. 내장 패키지의 Go import 경로는 메시지가 고칠 논리 경로를 알려 준다: `github.com/tangine/tangstd/go/errors`는 `tangstd/errors`로, `github.com/tangine/tangcore/go/pkg/log`는 `tangdown/log`로 쓴다. `internal` 마디가 든 전체 경로는 module 경로를 뺀 루트 기준 경로(`<모듈>/internal/pay`는 `internal/pay`)로 쓰라고 한다. `.`·`..`으로 시작하는 상대 경로(`./admin`, `../admin`, `..`)는 해당하지 않는다.
+- **도메인 꼴 경로는 독립 Go 모듈을 가리킬 때만 쓴다.** 첫 마디(첫 `/` 앞)에 `.`이 든 경로(`example.org/library`)는 적힌 그대로 Go import 경로로 쓰고, 그 별칭으로 그 패키지의 사안·공개 업무·시스템을 참조할 수 있다. 다음 둘은 파서 오류(TGP-026)다. 내장 패키지의 Go import 경로는 메시지가 고칠 논리 경로를 알려 준다: `github.com/tangine/tangstd/go/pkg/errors`는 `tangstd/errors`로, `github.com/tangine/tangcore/go/pkg/log`는 `tangdown/log`로 쓴다. `internal` 마디가 든 전체 경로는 module 경로를 뺀 루트 기준 경로(`<모듈>/internal/pay`는 `internal/pay`)로 쓰라고 한다. `.`·`..`으로 시작하는 상대 경로(`./admin`, `../admin`, `..`)는 해당하지 않는다.
 - TANGDOWN 패키지 참조(위)는 여전히 **문서 디렉터리 기준**이다 — 경로가 문서 디렉터리에서 TANGDOWN 문서 디렉터리를 가리키지 않을 때만 Go 패키지 논리 경로로 루트 기준 규칙을 쓴다.
 - Go 표준 라이브러리 패키지(`fmt` 등)는 See로 가리킬 수 없다 — `fmt`도 루트 아래(`<모듈 루트>/fmt`)로 풀린다. 부를 수 있는 함수는 `Funcs`가 있는 패키지의 것뿐이므로(TGV-033) 표준 라이브러리를 가리킬 일은 없다.
 
@@ -856,7 +856,7 @@ do   log.TransferComplete    (when can deposit)
 | TANGEUL | Go |
 |---|---|
 | `` 이 문서는 `p` 의 `d` 이다 `` | `package p` (문서 `d`의 생성 파일) |
-| `` `p` 는 `path` 에서 참조한다 `` | `import p "…"` — 논리 경로 `path`를 §참조의 Go 규칙으로 푼 import 경로: `tangdown/<pkg>` → `import p "github.com/tangine/tangcore/go/pkg/<pkg>"`, `tangstd/<pkg>` → `import p "github.com/tangine/tangstd/go/<pkg>"`, 그 밖 `a/b` → `import p "<모듈 루트>/a/b"`. TANGDOWN 패키지 참조는 registry가 그 디렉터리에서 도출한 import 경로 |
+| `` `p` 는 `path` 에서 참조한다 `` | `import p "…"` — 논리 경로 `path`를 §참조의 Go 규칙으로 푼 import 경로: `tangdown/<pkg>` → `import p "github.com/tangine/tangcore/go/pkg/<pkg>"`, `tangstd/<pkg>` → `import p "github.com/tangine/<표준 모듈>/go/pkg/<pkg>"`, 그 밖 `a/b` → `import p "<모듈 루트>/a/b"`. TANGDOWN 패키지 참조는 registry가 그 디렉터리에서 도출한 import 경로 |
 | `` `x` 는 ["a", "b"] 을 뜻한다 `` | `tangine.NewStringListSpec("x", []string{"a", "b"})` |
 | `` `x` 는 `loader` 을 "./x.json" 파일에서 읽는다 `` | 컴파일·생성 시점의 loader 스냅샷, 그 뒤 같은 `NewStringListSpec` |
 | `` `x` 의 경우에 `` | `x := tangine.NewGraph("subject.x")` |

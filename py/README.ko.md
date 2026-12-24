@@ -25,7 +25,7 @@ tangine/py 함수 계약대로 쓰였는지 검사한다. tangstd/py 검사와 �
 ## 설치
 
 ```sh
-pip install ./py   # tangdown 저장소에서; tangine은 ../../tangine/py를 쓴다
+pip install ./py   # tangcore 저장소에서; tangine은 ../../tangine/py를 쓴다
 ```
 
 설치하지 않으려면 이 폴더에서 `PYTHONPATH=src:../../tangine/py/src`로 돌린다.

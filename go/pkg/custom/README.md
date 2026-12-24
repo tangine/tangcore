@@ -13,7 +13,7 @@
 TANGDOWN이 부르는 Go host 함수(rule, do — 패키지의 `var Funcs = tangine.Registry{…}`에 등록한 것)와 그 보조 코드를 읽어 함수 계약으로 검사한다. 대상은 둘이다:
 
 - **custom**: 사용자가 쓴 커스텀 함수(yongol specs의 `specs/internal/**`, 또는 아무 Go 모듈). 받은 값만 처리하고 I/O를 하지 않는다(TSV-011).
-- **std** 그룹은 tangstd, tangmodel, tangauth, tangweb, tangbiz, tanginfra, tangast의 Go 모듈과 하위 모듈이다. SQL 접근은 TSV-012·TSV-013으로 제한한다. 별도 `tangmodel/go/duckdb` 모듈의 루트 패키지에만 `database/sql`과 DuckDB Go 드라이버 직접 참조를 허용한다.
+- **std** 그룹은 tangstd, tangmodel, tangauth, tangweb, tangbiz, tanginfra, tangast의 Go 모듈과 하위 모듈이다. SQL 접근은 TSV-012·TSV-013으로 제한한다. 별도 `tangmodel/go/pkg/duckdb` 모듈의 루트 패키지에만 `database/sql`과 DuckDB Go 드라이버 직접 참조를 허용한다.
 
 파싱 결과는 모델(`[]Package`)이고, yongol은 `yongol.Fullstack.Custom`에 담아 교차 검사에 쓴다.
 
