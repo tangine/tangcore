@@ -67,9 +67,9 @@
 | 코드 | 이름 | 조건 | 근거 |
 |---|---|---|---|
 | TGP-001 | 섹션 머리 형식 | `## tangdown:`로 시작하려 했으나 정확히 `## tangdown:<이름>`이 아닌 머리 줄 | ko §위치 선언(헤더는 정확히 `## tangdown:<섹션>`) / en §File format |
-| TGP-002 | 모르는 섹션 | 일곱 섹션 이름이 아닌 `## tangdown:` 섹션. 한 문서는 한 로캘이고 첫 `## tangdown:` 헤더가 그 로캘을 정하므로, 그 뒤 다른 로캘의 섹션 이름도 여기 든다 | ko §일곱 섹션, §혼용 문서 / en §The seven sections |
+| TGP-002 | 모르는 섹션 | 여덟 섹션 이름이 아닌 `## tangdown:` 섹션. 한 문서는 한 로캘이고 첫 `## tangdown:` 헤더가 그 로캘을 정하므로, 그 뒤 다른 로캘의 섹션 이름도 여기 든다 | ko §일곱 섹션, §혼용 문서 / en §The seven sections |
 | TGP-003 | 섹션 중복 | 같은 섹션을 두 번 씀(첫 선언 줄을 적는다) | ko §일곱 섹션 / en §The seven sections |
-| TGP-004 | 섹션 순서 | 주제 → 참조 → 정의 → 규칙 → 사안 → 업무 → 내부 순서를 어김 | 같음 |
+| TGP-004 | 섹션 순서 | 주제 → 참조 → 정의 → 규칙 → 사안 → 시스템 → 업무 → 내부 순서를 어김 | 같음 |
 | TGP-005 | 필수 섹션·항목 | `tangdown:주제`가 없음, `tangdown:사안`·`tangdown:업무`·`tangdown:내부`가 모두 없음(사안은 선택이지만 셋 중 하나는 있어야 한다), 주제 항목이 `` 이 문서는 `p` 의 `d` 이다 `` 하나가 아님, 사안 절이 있는데 사안이 없음 | 같음 |
 | TGP-006 | 읽을 수 없는 줄 | 섹션 안에서 빈 줄도 `- `/`N. ` 항목도 아닌 줄 | ko §위치 선언 / en §File format |
 | TGP-007 | 목록 들여쓰기 | 형제 항목의 들여쓰기가 첫 형제와 다름 | ko §파일 형식 / en §File format |
@@ -91,7 +91,7 @@
 | ~~TGP-023~~ | 은퇴 | 아직 지원하지 않는 한정사(forall·count·sum) — 조건식 규칙과 함께 없어졌다 | — |
 | TGP-024 | 소유권 | 규칙 선언에 가중치·레벨(`가중치 …의`·`…를 보고하는` / `qualified …`·`, level …`), 규칙 선언이 호스트 함수 대신 사안 판정(`판정` / `checking`)을 씀 | ko §판정 용어(소유권과 수식어) / en §Rules |
 | ~~TGP-025~~ | 은퇴 | 판정식 호스트 호출 표지(`의 결과`/`참이면`) — 조건식 규칙과 함께 없어졌다 | — |
-| TGP-026 | 참조 경로 꼴 | 참조 경로의 첫 마디(첫 `/` 앞)에 `.`이 있음 — `github.com/…` 같은 Go import 경로(도메인 꼴)를 논리 경로 대신 씀. `.`·`..` 자체(`./admin`, `../admin`, `..`)는 해당하지 않는다. 메시지가 고칠 논리 경로를 알려 준다: `github.com/tangine/tangstd/go/<pkg>` → `tangstd/<pkg>`, `github.com/tangine/tangcore/go/pkg/<pkg>` → `tangdown/<pkg>`, 그 밖은 module 경로를 뺀 프로젝트 루트 기준 경로 | ko §참조(논리 경로) / en §Logical paths |
+| TGP-026 | 참조 경로 꼴 | 첫 마디(첫 `/` 앞)에 `.`이 든 참조 경로(도메인 꼴)가 내장 패키지의 Go import 경로이거나 `internal` 마디를 품음. 그 밖의 독립 Go 모듈 전체 경로(`example.org/library`)는 받는다. `.`·`..` 자체(`./admin`, `../admin`, `..`)는 해당하지 않는다. 메시지가 고칠 경로를 알려 준다: `github.com/tangine/tangstd/go/<pkg>` → `tangstd/<pkg>`, `github.com/tangine/tangcore/go/pkg/<pkg>` → `tangdown/<pkg>`, `internal` 경로는 module 경로를 뺀 프로젝트 루트 기준 경로 | ko §참조(논리 경로) / en §Logical paths |
 
 ## 검증 규칙서 — TGV
 

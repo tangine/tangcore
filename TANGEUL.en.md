@@ -49,11 +49,12 @@ A backtick name must be non-empty, with no leading or trailing whitespace, no ru
 | `tangdown:See` | Reference declaration | optional | `see ... from` |
 | `tangdown:Definitions` | Term and Spec definitions | optional | `means ... as`, JSON string arrays, `reads ... from`, `has ... as` |
 | `tangdown:Rules` | Predicate declarations | optional | `` `name` uses ``, `with`, `grounded on` |
-| `tangdown:Cases` | Judgment | optional | `in case of`, `is required`, `is a .../counter/except rule`, `checking`, `qualified`, `don't ... when`, `attacks ... with force`, `supersedes`, `supersede in order:` |
+| `tangdown:Cases` | Judgment | optional | `in case of`, `is required`, `is a .../counter/except rule`, `checking`, `qualified`, `don't ... when`, `attacks ... with force`, `supports`, `supports ... with force`, `supersedes`, `supersede in order:` |
+| `tangdown:Systems` | Several cases judged tick by tick | optional | `System ... runs for at most N ticks`, `Observe`, `Judge`, `Act`, `Stop`, `judge`, `stop if`, `do` (in Observe and Act) |
 | `tangdown:Provides` | Endpoints — executed in order | optional | `provides`, `is required`, `do`, `do ... once`, `do ... when`, **`do ... once when`**, **`do ... unless`**, `do ... when … if … % certain`, `with {…}`, `into {name: ctx["k"], …}` |
 | `tangdown:Internal` | Internal work (ticks/events) — executed in order | optional | `on`, `every`, `until`, `do` (same forms as Provides) |
 
-Order: Subject → See → Definitions → Rules → Cases → Provides → Internal. Each statement type belongs only to its designated section — in particular, an execution statement (`do`, `do … once`, a certainty-gated `do`, `run C when X`, `undo`) inside a case is an error, and `run`/`check` (removed) inside an endpoint or Internal body is an error (TGP-020).
+Order: Subject → See → Definitions → Rules → Cases → Systems → Provides → Internal. Each statement type belongs only to its designated section — in particular, an execution statement (`do`, `do … once`, a certainty-gated `do`, `run C when X`, `undo`) inside a case is an error, and `run`/`check` (removed) inside an endpoint or Internal body is an error (TGP-020).
 
 Only `tangdown:Subject` is required. `tangdown:Cases`, `tangdown:Provides` and `tangdown:Internal` are each optional, but **a document needs at least one of the three** — a document with none of them is an error (TGP-005). A `tangdown:Cases` section, when present, needs at least one concrete or abstract case (TGP-005). A document without cases — an operation document with only Provides and/or Internal — names in its `do` conditions the cases of other documents of the same package (§Subject). A case of another TANGDOWN package is a `do` condition as `` `alias`.`case` `` (§Provides). `gen` emits no `Checking<Case>` wrapper and no graph for a document without cases.
 
@@ -112,7 +113,7 @@ External case references in **another** package go through a See-declared **loca
 
 ### Logical paths
 
-A See path is a **language-neutral logical path** — elements separated by `/`; a language's own path (a Go import path, a Python module name, …) is never written in the document. Turning a logical path into a language's path is the tools' job (generators and checkers). `tangdown/` and `tangstd/` are built-in prefixes; any other path is **relative to the project root**:
+A See path is a **language-neutral logical path** — elements separated by `/`; a language's own path (a Go import path, a Python module name, …) is never written in the document. Turning a logical path into a language's path is the tools' job (generators and checkers). `tangdown/` and `tangstd/` are built-in prefixes; any other path is **relative to the project root**. The one exception is a package of an independent Go module, written with its full Go path (below):
 
 | Document | Go | Python | TS | Rust | C |
 |---|---|---|---|---|---|
@@ -123,7 +124,7 @@ A See path is a **language-neutral logical path** — elements separated by `/`;
 - Go resolves by the Go column. The native C, Python, Rust and TypeScript generators document supported references in their respective READMEs.
 - `tangdown/<pkg>` names a package inside the tangdown module (the module ships `tangdown/types`). `tangstd/<pkg>` names a package of tangstd, the standard function packages — e.g. `` see `error` from `tangstd/errors` `` becomes `import errorpkg "github.com/tangine/tangstd/go/errors"`.
 - **The project root is not written in the document; the tool obtains it.** The tangdown CLI uses the module path of the nearest `go.mod` at or above the document (its package directory); yongol uses the manifest's `backend.module`. An application's own packages are therefore written relative to the root, without the module path — with module `example.com/shop`, `bank/core` in `` see `bank` from `bank/core` `` resolves to `example.com/shop/bank/core` and `app/log` to `example.com/shop/app/log`. When the root is unknown (an AST without a path, no enclosing `go.mod`) the path is used as written.
-- **Domain-form paths are rejected.** A path whose first element (before the first `/`) holds a `.` — a Go import path such as `github.com/…` — is a parser error (TGP-026). The message names the logical path to write: `tangstd/errors` for `github.com/tangine/tangstd/go/errors`, `tangdown/log` for `github.com/tangine/tangcore/go/pkg/log`, and otherwise the path relative to the project root without the module path (`internal/pay` for `<module>/internal/pay`). Relative paths starting with `.` or `..` (`./admin`, `../admin`, `..`) are not affected.
+- **A domain-form path is only for an independent Go module.** A path whose first element (before the first `/`) holds a `.` (`example.org/library`) is used as written as the Go import path, and its alias can reference that package's cases, provided endpoints and systems. Two kinds are a parser error (TGP-026). For the Go import path of a built-in package the message names the logical path to write: `tangstd/errors` for `github.com/tangine/tangstd/go/errors`, `tangdown/log` for `github.com/tangine/tangcore/go/pkg/log`. For a full path with an `internal` element it asks for the path relative to the project root without the module path (`internal/pay` for `<module>/internal/pay`). Relative paths starting with `.` or `..` (`./admin`, `../admin`, `..`) are not affected.
 - A TANGDOWN package reference (above) is still **relative to the document's directory** — the root-relative rule applies only when the path does not name a TANGDOWN document directory from the document's directory, i.e. to a Go package's logical path.
 - A Go standard library package (`fmt`, …) cannot be named by See — `fmt` too resolves under the root (`<module root>/fmt`). Only functions of a package with `Funcs` are callable (TGV-033), so there is no reason to name the standard library.
 
@@ -337,13 +338,17 @@ A `strict` node ignores its incoming signals. Whether an attacker is a rebuttal 
 ```
 1. don't `<target>` when `<attacker>`
 2. `<attacker>` attacks `<target>` with force <F>
+3. `<supporter>` supports `<target>`
+4. `<supporter>` supports `<target>` with force <F>
 ```
-While the attacker's final verdict is positive, it attacks the target. `do not` is equivalent to `don't`.
+While the attacker's final verdict is positive, it attacks the target. A `supports` edge strengthens the target instead. `do not` is equivalent to `don't`.
 
 | Form | Force | GEUL | Engine |
 |---|---|---|---|
 | `` don't `<target>` when `<attacker>` `` (omitted) | 1 | ATTACKS, `F_FORCE` off | `attacker.Attacks(target)` |
 | `` `<attacker>` attacks `<target>` with force <F> `` (explicit) | `F` | ATTACKS, `F_FORCE` on + SIGNED-DECIMAL | `attacker.Attacks(target, F)` |
+| `` `<supporter>` supports `<target>` `` (omitted) | 1 | none — `tangdown encode` is an error | `supporter.Supports(target)` |
+| `` `<supporter>` supports `<target>` with force <F> `` (explicit) | `F` | none — `tangdown encode` is an error | `supporter.Supports(target, F)` |
 
 - **Force** `F` scales one attack: the attacker's signal `max(0, v)` is multiplied by `F` before it enters the rebuttal sum (rebuttal) or the gate (exception) — §Judgment terms. It is a property of the edge; do not confuse it with a node's Strength (defeasible/strict) or its qualifier.
 - `F` is a number in `[0, 1]` with at most four decimal places. A value outside the range or a finer one is a load error (the parser rejects the literal; `Validate` rejects such a value in any AST).
@@ -365,6 +370,7 @@ keeps its own power to exclude. → `superseder.Supersedes(superseded)`
 | Edge | Effect | Engine |
 |---|---|---|
 | `don't <y> when <x>` / `<x> attacks <y> with force F` | graded: a rebuttal `<x>` lowers `<y>` through both numerator and denominator, an exception `<x>` gates `<y>`'s applicability (enters the tally) | `x.Attacks(y[, F])` |
+| `<x> supports <y>` / `<x> supports <y> with force F` | graded: a positive verdict of `<x>` enters the support sum and strengthens `<y>` (enters the tally) | `x.Supports(y[, F])` |
 | `<x> supersedes <y>` | crisply excludes `<y>` from the tally while `a_eff(x) > 0` (deterministic priority) | `x.Supersedes(y)` |
 
 The priority-chain form requires at least three distinct names. It is parser
@@ -805,6 +811,7 @@ using_clause = "using" FUNC_REF [with_clause] [qual_clause] [grounded_clause]   
 level_clause = "," "level" ("fail" | "review")             # crisp reporting level
 edge_decl  = DONT NAME "when" NAME                          # defeat edge, force omitted (1)
            | NAME "attacks" NAME "with" "force" WEIGHT      # defeat edge, explicit force
+           | NAME "supports" NAME ["with" "force" WEIGHT]   # support edge, force omitted = 1
            | NAME "supersedes" NAME                         # supersede edge
            | "supersede" "in" "order" ":" NAME (">" NAME){2,} # desugared priority chain
 with_clause = "with" (with_arg | do_args) [("and") (with_arg | do_args)]*   # at most one do_args block
@@ -847,7 +854,7 @@ CASE_REF = NAME | NAME "." NAME        # same grammar as FUNC_REF: bare local ca
 - Use bullets for optional case properties before the numbered body. Number case rules and edges, endpoint steps and internal steps consecutively from 1.
 - An item that matches no form of its section gets its code by the same rule as in the KO edition (DIAGNOSTICS.ko.md): when the item cut at a word boundary is a complete statement and the rest does not open a clause (it starts with no comma, name, block or keyword), the rest is text left over, TGP-015; otherwise, when a keyword of the section's forms is a bare word anywhere in the item, the form is broken, TGP-014 (a misplaced keyword — the EN counterpart of a misplaced KO particle —, leading text and a broken clause included); otherwise it is no statement of the section, TGP-013. A number out of range in a number slot is TGP-016; a `{…}` block without its `with`/`into`, or left unclosed, is TGP-019.
 - A ctx reference is `ctx[…]` only; the KO spelling `맥락[…]` is not accepted in an EN document (and `ctx[…]` not in a KO one).
-- Keywords: `this`, `document`, `see`, `means`, **`reads`**, `as`, `is`, `a`, `an`, `from`, `general`, `rule`, `counter`, `except`, `case`, `using`, **`uses`**, `checking`, `with`, `qualified`, **`attacks`**, **`force`**, `provides`, `required`, `run`, `check` (both removed — rejected), `do`, `don't`, `not`, `when`, **`unless`**, **`once`**, **`undo`** (rejected — decision pending), `into`, **`supersedes`**, **`level`**, **`fail`**, **`review`**, **`grounded`**, `on`, `every`, `until`, `has`, `if`, `at`, `least`, `above`, `less`, `than`, `most`, `certain`, `and`, `in`, `of`, `order`, `supersede`.
+- Keywords: `this`, `document`, `see`, `means`, **`reads`**, `as`, `is`, `a`, `an`, `from`, `general`, `rule`, `counter`, `except`, `case`, `using`, **`uses`**, `checking`, `with`, `qualified`, **`attacks`**, **`supports`**, **`force`**, `provides`, `required`, `run`, `check` (both removed — rejected), `do`, `don't`, `not`, `when`, **`unless`**, **`once`**, **`undo`** (rejected — decision pending), `into`, **`supersedes`**, **`level`**, **`fail`**, **`review`**, **`grounded`**, `on`, `every`, `until`, `has`, `if`, `at`, `least`, `above`, `less`, `than`, `most`, `certain`, `and`, `in`, `of`, `order`, `supersede`.
 
 ## Go API correspondence table
 
@@ -869,6 +876,7 @@ CASE_REF = NAME | NAME "." NAME        # same grammar as FUNC_REF: bare local ca
 | `` grounded on `source-body` `` | `.Grounds("source-body")` |
 | `` don't `x` when `y` `` | `y.Attacks(x)` |
 | `` `y` attacks `x` with force 0.5 `` | `y.Attacks(x, 0.5)` (explicit force; `with force 1` → `y.Attacks(x, 1)`) |
+| `` `y` supports `x` `` / `` `y` supports `x` with force 0.5 `` | `y.Supports(x)` / `y.Supports(x, 0.5)` |
 | `` `x` supersedes `y` `` | `x.Supersedes(y)` |
 | `` supersede in order: `A` > `B` > `C` `` | `A.Supersedes(B)`, `A.Supersedes(C)`, `B.Supersedes(C)` |
 | `` , level fail `` / `` , level review `` | `.Level(tangine.Fail)` / `.Level(tangine.Review)` |
