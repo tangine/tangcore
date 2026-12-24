@@ -5,7 +5,7 @@ package check
 import (
 	ground "github.com/tangine/tangcore/go/internal/ground"
 	tangdown "github.com/tangine/tangcore/go/pkg/tangdown"
-	expression "github.com/tangine/tangstd/go/expression"
+	expression "github.com/tangine/tangstd/go/pkg/expression"
 	tangine "github.com/tangine/tangine/go/pkg/tangine"
 )
 
@@ -816,7 +816,7 @@ func CheckingWellFormedDefinition(ctx tangine.Context, backing tangine.Backing) 
 func newDohttpstatusGraph() *tangine.Graph {
 	g := tangine.NewGraph("do-http-status")
 	hTTPStatusConstructed := g.Rule(expression.IsTrue).With(tangine.InSpec{Name: "value", Value: tangine.CtxRef{Path: []string{"httpStatus"}}})
-	explicitRefusal := g.Except(expression.Equals).With(tangine.InSpec{Name: "value", Value: tangine.CtxRef{Path: []string{"function"}}}).With(tangine.InSpec{Name: "target", Value: "github.com/tangine/tangstd/go/errors.Response"})
+	explicitRefusal := g.Except(expression.Equals).With(tangine.InSpec{Name: "value", Value: tangine.CtxRef{Path: []string{"function"}}}).With(tangine.InSpec{Name: "target", Value: "github.com/tangine/tangstd/go/pkg/errors.Response"})
 	explicitRefusal.Attacks(hTTPStatusConstructed)
 
 	return g

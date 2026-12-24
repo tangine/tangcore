@@ -89,7 +89,7 @@
 - `alias registered` 는 {value: 맥락["aliases"], key: 맥락["alias"]} 을 기준으로 하는 `expression`.`HasKey` 쓰는 규칙이다
 
 - `HTTP status constructed` 는 {value: 맥락["httpStatus"]} 을 기준으로 하는 `expression`.`IsTrue` 쓰는 규칙이다
-- `explicit refusal` 는 {value: 맥락["function"], target: "github.com/tangine/tangstd/go/errors.Response"} 을 기준으로 하는 `expression`.`Equals` 쓰는 규칙이다
+- `explicit refusal` 는 {value: 맥락["function"], target: "github.com/tangine/tangstd/go/pkg/errors.Response"} 을 기준으로 하는 `expression`.`Equals` 쓰는 규칙이다
 
 ## tangdown:사안
 

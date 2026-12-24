@@ -3,6 +3,6 @@
 package translatego
 
 // expressionStub is the host package of the test trees' See `expression`
-// (github.com/tangine/tangstd/go/expression) as writeFuncsStubs takes it:
+// (github.com/tangine/tangstd/go/pkg/expression) as writeFuncsStubs takes it:
 // the functions the trees call through it.
-var expressionStub = map[string][]string{"github.com/tangine/tangstd/go/expression": {"IsGreaterThan", "IsLessThan", "IsTrue"}}
+var expressionStub = map[string][]string{"github.com/tangine/tangstd/go/pkg/expression": {"IsGreaterThan", "IsLessThan", "IsTrue"}}

@@ -9,8 +9,8 @@ import (
 func TestDuckDBBoundary(t *testing.T) {
 	src := "package duckdb\nimport _ \"database/sql\"\nimport _ \"" + duckDBDriver + "\"\n"
 	for _, files := range []map[string]string{
-		{"go.mod": "module github.com/tangine/tangmodel/go\n", "duckdb/read.go": src},
-		{"go.mod": "module github.com/tangine/tangmodel/go\n", "duckdb/go.mod": "module example.org/other\n", "duckdb/read.go": src},
+		{"go.mod": "module github.com/tangine/tangmodel/go\n", "pkg/duckdb/read.go": src},
+		{"go.mod": "module github.com/tangine/tangmodel/go\n", "pkg/duckdb/go.mod": "module example.org/other\n", "pkg/duckdb/read.go": src},
 		{"go.mod": "module " + duckDBModule + "x\n", "read.go": src},
 		{"go.mod": "module " + duckDBModule + "\n", "read.go": "package other\nimport _ \"database/sql\"\nimport _ \"" + duckDBDriver + "\"\n"},
 		{"go.mod": "module " + tangstdModule + "\n", "duckdb/go.mod": "module " + duckDBModule + "\n", "duckdb/read.go": src},

@@ -12,7 +12,7 @@ func (b *pkgBuilder) checkDoHTTPStatus(files []goFile) {
 	edges := map[string][]string{}
 	status := map[string]bool{}
 	for _, f := range files {
-		collectHTTPFacts(f, b.pkg.Path == tangstdModule+"/errors", edges, status)
+		collectHTTPFacts(f, b.pkg.Path == tangstdModule+"/pkg/errors", edges, status)
 	}
 	for _, fn := range b.fnList {
 		if fn.kind != KindDo {

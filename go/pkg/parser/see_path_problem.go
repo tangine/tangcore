@@ -13,7 +13,7 @@ func seePathProblem(p string) (string, bool) {
 	if !strings.Contains(first, ".") || first == "." || first == ".." {
 		return "", false
 	}
-	const std, tangdown = "github.com/tangine/tangstd/go/", "github.com/tangine/tangcore/go/pkg/"
+	const std, tangdown = "github.com/tangine/tangstd/go/pkg/", "github.com/tangine/tangcore/go/pkg/"
 	switch {
 	case strings.HasPrefix(p, std):
 		return fmt.Sprintf("see path %q is a Go import path; write the logical path %q", p, "tangstd/"+strings.TrimPrefix(p, std)), true

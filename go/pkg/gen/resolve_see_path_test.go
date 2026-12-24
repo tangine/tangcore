@@ -12,16 +12,16 @@ func TestResolveSeePath(t *testing.T) {
 		want   string
 	}{
 		{"tangdown prefix maps to the tangdown module's pkg", "tangdown/orders", "example.com/m", "github.com/tangine/tangcore/go/pkg/orders"},
-		{"tangstd prefix maps to the tangstd module", "tangstd/errors", "example.com/m", "github.com/tangine/tangstd/go/errors"},
+		{"tangstd prefix maps to the tangstd module", "tangstd/errors", "example.com/m", "github.com/tangine/tangstd/go/pkg/errors"},
 		{"check", "tangdown/check", "example.com/app", "github.com/tangine/tangcore/go/pkg/check"},
-		{"source", "tangstd/source", "", "github.com/tangine/tangast/go/source"},
-		{"file", "tangstd/file", "example.com/app", "github.com/tangine/tangmodel/go/file"},
-		{"policy", "tangstd/policy", "example.com/app", "github.com/tangine/tangbiz/go/policy"},
-		{"mail", "tangstd/mail", "example.com/app", "github.com/tangine/tanginfra/go/mail"},
-		{"auth", "tangstd/auth", "example.com/app", "github.com/tangine/tangauth/go/auth"},
+		{"source", "tangstd/source", "", "github.com/tangine/tangast/go/pkg/source"},
+		{"file", "tangstd/file", "example.com/app", "github.com/tangine/tangmodel/go/pkg/file"},
+		{"policy", "tangstd/policy", "example.com/app", "github.com/tangine/tangbiz/go/pkg/policy"},
+		{"mail", "tangstd/mail", "example.com/app", "github.com/tangine/tanginfra/go/pkg/mail"},
+		{"auth", "tangstd/auth", "example.com/app", "github.com/tangine/tangauth/go/pkg/auth"},
 		{"other path goes under the module", "internal/pay", "example.com/m", "example.com/m/internal/pay"},
 		{"no module keeps the path as written", "app/log", "", "app/log"},
-		{"tangstd prefix without a module", "tangstd/response", "", "github.com/tangine/tangweb/go/response"},
+		{"tangstd prefix without a module", "tangstd/response", "", "github.com/tangine/tangweb/go/pkg/response"},
 	}
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {

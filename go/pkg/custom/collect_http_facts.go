@@ -11,7 +11,7 @@ func collectHTTPFacts(f goFile, local bool, edges map[string][]string, status ma
 	alias := ""
 	for _, imp := range f.ast.Imports {
 		path, _ := strconv.Unquote(imp.Path.Value)
-		if path != tangstdModule+"/errors" {
+		if path != tangstdModule+"/pkg/errors" {
 			continue
 		}
 		alias = "errors"

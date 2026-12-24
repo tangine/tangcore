@@ -68,7 +68,7 @@ func TestCompilePackageDocs(t *testing.T) {
 		"- `start` 발생 시\n" +
 		"  1. `can order` 면 한 번만 `notify` 한다\n"
 	pkgRoot := t.TempDir()
-	writeFuncsStubs(t, pkgRoot, map[string][]string{"github.com/tangine/tangstd/go/expression": {"IsGreaterThan", "IsGreaterThan"}})
+	writeFuncsStubs(t, pkgRoot, map[string][]string{"github.com/tangine/tangstd/go/pkg/expression": {"IsGreaterThan", "IsGreaterThan"}})
 	pkgDir := filepath.Join(pkgRoot, "shop")
 	if err := os.MkdirAll(pkgDir, 0o755); err != nil {
 		t.Fatal(err)

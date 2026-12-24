@@ -3,7 +3,7 @@ package custom
 import "regexp"
 
 const (
-	duckDBModule = "github.com/tangine/tangmodel/go/duckdb"
+	duckDBModule = "github.com/tangine/tangmodel/go/pkg/duckdb"
 	duckDBDriver = "github.com/duckdb/duckdb-go/v2"
 )
 

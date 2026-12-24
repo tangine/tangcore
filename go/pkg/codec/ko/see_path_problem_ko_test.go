@@ -12,7 +12,7 @@ import (
 
 func TestSeePathProblemKo(t *testing.T) {
 	bad := []struct{ path, want string }{
-		{"github.com/tangine/tangstd/go/errors", `write the logical path "tangstd/errors"`},
+		{"github.com/tangine/tangstd/go/pkg/errors", `write the logical path "tangstd/errors"`},
 		{"github.com/tangine/tangcore/go/pkg/log", `write the logical path "tangdown/log"`},
 		{"example.com/app/internal/pay", "relative to the project root, without the module path"},
 	}

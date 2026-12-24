@@ -10,7 +10,7 @@ import (
 
 	// Keeps the tangstd require in go.mod (go mod tidy drops it otherwise):
 	// GoMod pins generated demo modules to the tangstd version required here.
-	_ "github.com/tangine/tangstd/go/expression"
+	_ "github.com/tangine/tangstd/go/pkg/expression"
 )
 
 // TestGoMod checks the rendered go.mod with and without local tangine and

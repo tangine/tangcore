@@ -33,6 +33,6 @@ func localePairsTGPd() []localePair {
 		{code: "TGP-024", sub: "024 level on rule", want: "TGP-024", ko: kh + "## tangdown:규칙\n- `r` 은 실패를 보고하는 `f`.`R` 쓰는 규칙이다\n\n" + kc, en: eh + "## tangdown:Rules\n- `r` uses `f`.`R`, level fail\n\n" + ec, koAt: "8:3", enAt: "8:3"},
 		{code: "TGP-024", sub: "024 checking on rule", want: "TGP-024", ko: kh + "## tangdown:규칙\n- `r` 은 `C` 판정 쓰는 규칙이다\n\n" + kc, en: eh + "## tangdown:Rules\n- `r` uses checking `C`\n\n" + ec, koAt: "8:3", enAt: "8:3"},
 		{code: "TGP-024", sub: "024 checking on rule2", want: "TGP-024", ko: kh + "## tangdown:규칙\n- `r` 은 `C` 판정 쓰는 규칙이다\n\n" + kc, en: eh + "## tangdown:Rules\n- `r` checking `C`\n\n" + ec, koAt: "8:3", enAt: "8:3"},
-		{code: "TGP-026", sub: "026 see go import path", want: "TGP-026", ko: "## tangdown:주제\n- 이 문서는 `p` 의 `d` 이다\n\n## tangdown:참조\n- `f` 는 `github.com/tangine/tangstd/go/f` 에서 참조한다\n\n" + kr + kc, en: "## tangdown:Subject\n- this document is `d` of `p`\n\n## tangdown:See\n- see `f` from `github.com/tangine/tangstd/go/f`\n\n" + er + ec, koAt: "5:3", enAt: "5:3"},
+		{code: "TGP-026", sub: "026 see go import path", want: "TGP-026", ko: "## tangdown:주제\n- 이 문서는 `p` 의 `d` 이다\n\n## tangdown:참조\n- `f` 는 `github.com/tangine/tangstd/go/pkg/f` 에서 참조한다\n\n" + kr + kc, en: "## tangdown:Subject\n- this document is `d` of `p`\n\n## tangdown:See\n- see `f` from `github.com/tangine/tangstd/go/pkg/f`\n\n" + er + ec, koAt: "5:3", enAt: "5:3"},
 	}
 }

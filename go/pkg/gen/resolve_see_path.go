@@ -7,7 +7,7 @@ import "strings"
 // resolveSeePath maps a tangdown:See logical path (language-neutral, "/"-separated;
 // TANGEUL §References) to its Go import path. The built-in prefixes map to
 // their modules: "tangdown/<pkg>" becomes "github.com/tangine/tangcore/go/pkg/<pkg>"
-// and "tangstd/<pkg>" becomes "github.com/tangine/<standard-module>/go/<pkg>". Any
+// and "tangstd/<pkg>" becomes "github.com/tangine/<standard-module>/go/pkg/<pkg>". Any
 // other path is relative to the project root and goes under module, the
 // module path of the document's nearest go.mod ("internal/pay" becomes
 // "<module>/internal/pay"). With no module known (module == "": a document
@@ -20,7 +20,7 @@ func resolveSeePath(pkgPath, module string) string {
 	case strings.HasPrefix(pkgPath, stdPrefix):
 		pkg := strings.TrimPrefix(pkgPath, stdPrefix)
 		name, _, _ := strings.Cut(pkg, "/")
-		return "github.com/tangine/" + standardModule(name) + "go/" + pkg
+		return "github.com/tangine/" + standardModule(name) + "go/pkg/" + pkg
 	case externalModule(pkgPath), module == "":
 		return pkgPath
 	}

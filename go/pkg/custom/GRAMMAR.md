@@ -281,7 +281,7 @@ host 함수의 입력·출력은 Usage 이름으로 정하고, 구조체를 함�
 
 표준 Go 모듈과 그 하위 모듈은 파일·세션·캐시 I/O를 처리하므로 TSV-011 대신 TSV-012와 TSV-013을 쓴다. `specs/internal` 배치는 항상 커스텀 규칙을 적용한다.
 
-별도 SQL Model인 `github.com/tangine/tangmodel/go/duckdb` 모듈의 루트 패키지 `duckdb`만 `database/sql`과 `github.com/duckdb/duckdb-go/v2`를 직접 가져올 수 있다. 패키지 경로와 자체 `go.mod` 선언이 모두 일치해야 한다. 이 모듈의 하위 패키지와 다른 드라이버에는 예외가 없다.
+별도 SQL Model인 `github.com/tangine/tangmodel/go/pkg/duckdb` 모듈의 루트 패키지 `duckdb`만 `database/sql`과 `github.com/duckdb/duckdb-go/v2`를 직접 가져올 수 있다. 패키지 경로와 자체 `go.mod` 선언이 모두 일치해야 한다. 이 모듈의 하위 패키지와 다른 드라이버에는 예외가 없다.
 
 - **DB import 금지(TSV-012)**: `database/sql`, `github.com/jackc/pgx`(`pgx/v5/pgtype`과 그 하위 제외), `github.com/lib/pq`, DuckDB SQL 모델·드라이버·바인딩과 그 하위. 같은 실행에서 읽은 다른 패키지를 거쳐 닿아도 그 import 자리에 진단한다(메시지에 사슬).
 - **DB 계약 금지(TSV-013)**: 패키지의 `interface.yaml`에 SQL 포트(`query:`), `canonical_ddl`·`canonical_queries`, DDL·SQL 문, `postgres` 구현을 적지 않는다.

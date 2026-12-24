@@ -5,7 +5,7 @@ package parser
 import (
 	"github.com/tangine/tangcore/go/pkg/ast"
 	"github.com/tangine/tangcore/go/pkg/diag"
-	"github.com/tangine/tangstd/go/expression"
+	"github.com/tangine/tangstd/go/pkg/expression"
 	"github.com/tangine/tangine/go/pkg/tangine"
 )
 

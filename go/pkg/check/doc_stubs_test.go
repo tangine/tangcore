@@ -11,7 +11,7 @@ var docStubs = map[string][]string{
 	"bank/core":   {"deposit", "hasBalance", "isFrozen", "isValidAccount", "withdraw"},
 	"bank/policy": {"Allow", "Deny", "HasLicense", "IsIPBlocked", "IsInternalIP", "IsOverdrawn", "IsPending"},
 	"github.com/tangine/tangcore/go/pkg/log":   {"AccessResult", "OrderComplete", "TransferComplete"},
-	"github.com/tangine/tangstd/go/expression": {"IsAtLeast", "IsAtMost", "IsGreaterThan", "IsLessThan", "NotEquals"},
+	"github.com/tangine/tangstd/go/pkg/expression": {"IsAtLeast", "IsAtMost", "IsGreaterThan", "IsLessThan", "NotEquals"},
 	"shop/inventory": {"hasStock", "isDiscontinued", "reserve"},
 	"shop/payment":   {"charge", "isCardBlocked", "isValidMethod"},
 	"shop/shipping":  {"bookSlot", "isDeliverable"},

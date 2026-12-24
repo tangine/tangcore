@@ -113,7 +113,7 @@ TANGDOWN이 부를 수 있는 함수는 패키지가 export한 `var Funcs = tang
 
 ### DB 금지 (TSV-012, TSV-013, std만)
 
-- **DuckDB SQL Model**의 예외는 `github.com/tangine/tangmodel/go/duckdb` 경로와 패키지 폴더의 `go.mod` 선언이 모두 일치하는 `package duckdb`에 한정한다. 직접 참조한 `database/sql`과 `github.com/duckdb/duckdb-go/v2`만 허용한다. 다른 표준 패키지가 이 모델이나 드라이버를 가져오면 TSV-012, 커스텀 함수에서 가져오면 TSV-011이다. TSV-013에는 예외가 없다.
+- **DuckDB SQL Model**의 예외는 `github.com/tangine/tangmodel/go/pkg/duckdb` 경로와 패키지 폴더의 `go.mod` 선언이 모두 일치하는 `package duckdb`에 한정한다. 직접 참조한 `database/sql`과 `github.com/duckdb/duckdb-go/v2`만 허용한다. 다른 표준 패키지가 이 모델이나 드라이버를 가져오면 TSV-012, 커스텀 함수에서 가져오면 TSV-011이다. TSV-013에는 예외가 없다.
 - **TSV-012.** DB 패키지(`db_names.go` `dbImports`: `database/sql`, `github.com/jackc/pgx`, `github.com/lib/pq`, DuckDB SQL 모델·드라이버·바인딩과 그 하위, 단 `ioImportsAllowed`의 `pgx/v5/pgtype`은 값 타입이라 허용)를 import한 자리마다 진단한다. 같은 실행에서 읽은 패키지를 import하고 그 패키지가 (다시 거쳐서라도) DB 패키지를 import하면 그 import 자리에도 진단하고, 메시지에 사슬을 ` → `로 잇는다. 간접은 같은 실행에서 읽은 패키지만 따라간다(모듈 밖 의존성은 소스를 읽지 않는다). `_test.go`는 원래 읽지 않는다.
 - **TSV-013.** 패키지 폴더의 `interface.yaml`에서 `dbContractSigns`의 표지(SQL 포트 `ports[].query`, `canonical_ddl`·`canonical_queries`, DDL 문, SQL 질의 문, `postgres`) 중 하나라도 맞으면 첫 자리에 진단한다. YAML을 해석하지 않고 원문 정규식으로 본다(옛 시험과 같다).
 - 판정은 if 두 단계 이내라 Go로 썼다(tangine 그래프 없음).

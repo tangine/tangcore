@@ -25,8 +25,8 @@ func TestDoHTTPStatus(t *testing.T) {
 		{"return other.New(404)", false},
 	} {
 		files := map[string]string{
-			"pay/lookup.go": "package pay\nimport alias \"github.com/tangine/tangstd/go/errors\"\nfunc lookup() error {return alias.New(404, \"x\", \"\")}",
-			"pay/work.go":   "package pay\nimport e \"github.com/tangine/tangstd/go/errors\"\nimport t \"github.com/tangine/tangine/go/pkg/tangine\"\nfunc Work(ctx t.Context,b t.Backing)error{" + tc.body + "}",
+			"pay/lookup.go": "package pay\nimport alias \"github.com/tangine/tangstd/go/pkg/errors\"\nfunc lookup() error {return alias.New(404, \"x\", \"\")}",
+			"pay/work.go":   "package pay\nimport e \"github.com/tangine/tangstd/go/pkg/errors\"\nimport t \"github.com/tangine/tangine/go/pkg/tangine\"\nfunc Work(ctx t.Context,b t.Backing)error{" + tc.body + "}",
 		}
 		_, ds := ParseDir(writeExample(t, files))
 		got := false

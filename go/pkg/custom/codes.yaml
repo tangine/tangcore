@@ -402,7 +402,7 @@
     Forbidden imports, with their sub-paths: database/sql,
     github.com/jackc/pgx (but github.com/jackc/pgx/v5/pgtype and below,
     value types only, are allowed), github.com/lib/pq,
-    github.com/tangine/tangmodel/go/duckdb, github.com/duckdb/duckdb-go,
+    github.com/tangine/tangmodel/go/pkg/duckdb, github.com/duckdb/duckdb-go,
     github.com/duckdb/duckdb-go-bindings, go.duckdb.org/libduckdb,
     net/http, net/rpc,
     net/smtp, google.golang.org/grpc, os/exec, io/ioutil,
@@ -443,11 +443,11 @@
     Checked imports include database/sql, github.com/jackc/pgx (except
     pgx/v5/pgtype value types), github.com/lib/pq, github.com/duckdb/duckdb-go,
     github.com/duckdb/duckdb-go-bindings, go.duckdb.org/libduckdb,
-    github.com/tangine/tangmodel/go/duckdb and their subpackages.
+    github.com/tangine/tangmodel/go/pkg/duckdb and their subpackages.
     An import reaching one through packages read in the same run is
     reported with its import chain. Test files are ignored.
     Only package duckdb at the root of its own module declared as
-    github.com/tangine/tangmodel/go/duckdb may directly import
+    github.com/tangine/tangmodel/go/pkg/duckdb may directly import
     database/sql and github.com/duckdb/duckdb-go/v2. This exception does
     not extend to its subpackages, callers, or interface.yaml contracts.
   example:
@@ -779,7 +779,7 @@
       -- pay/pay.go --
       package pay
       import (
-        e "github.com/tangine/tangstd/go/errors"
+        e "github.com/tangine/tangstd/go/pkg/errors"
         "github.com/tangine/tangine/go/pkg/tangine"
       )
       func Lookup(ctx tangine.Context, b tangine.Backing) error {
