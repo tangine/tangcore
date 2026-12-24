@@ -157,7 +157,7 @@ dependencies = [
 
 [[package]]
 name = "tangdown"
-version = "0.10.0"
+version = "1.0.2"
 dependencies = [
  "proc-macro2",
  "quote",
@@ -169,7 +169,7 @@ dependencies = [
 
 [[package]]
 name = "tangine"
-version = "1.0.0"
+version = "1.0.2"
 dependencies = [
  "yaml-rust2",
 ]

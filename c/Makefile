@@ -1,5 +1,5 @@
 NAME    := tangdown
-VERSION := 0.10.0
+VERSION := 1.0.2
 
 CC      ?= cc
 

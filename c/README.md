@@ -2,7 +2,7 @@
 
 [한국어 문서](README.ko.md)
 
-Go `tangdown check custom`의 C 이식판이다. 버전 0.10.0, MIT 라이선스(`../LICENSE`).
+Go `tangdown check custom`의 C 이식판이다. 버전 1.0.2, MIT 라이선스(`../LICENSE`).
 C 호스트 함수(rule, do)가 tangine/c 함수 계약대로 쓰였는지 검사한다. 쓰임은
 둘이다. tangstd/c를 검사하고, 사용자가 직접 쓴 custom 함수를 검사한다.
 

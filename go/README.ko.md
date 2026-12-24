@@ -1,6 +1,6 @@
 # tangdown
 
-[![version](https://img.shields.io/badge/version-v1.0.1-blue)](https://github.com/tangine/tangdown/releases)
+[![version](https://img.shields.io/badge/version-v1.0.2-blue)](https://github.com/tangine/tangdown/releases)
 
 [English](README.md)
 

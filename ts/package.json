@@ -1,6 +1,6 @@
 {
   "name": "tangdown",
-  "version": "0.10.0",
+  "version": "1.0.2",
   "description": "tangdown check custom for TypeScript: checks rule and do host functions against the tangine function contract",
   "type": "module",
   "bin": {
