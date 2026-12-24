@@ -4,18 +4,20 @@
 
 ## 진단 형식
 
-진단 하나는 `diag.Diagnostic`(`pkg/diag`)이다.
+진단 하나는 tangstd `go/pkg/diagnostic`의 `diagnostic.Diagnostic`이다. 코드 상수와 목록 타입 `diag.List`, 만드는 함수 `diag.Errorf`·`diag.Warnf`는 `pkg/diag`에 있다.
 
 | 필드 | 뜻 |
 |---|---|
 | `Code` | 규칙 코드 `TGP-NNN`·`TGV-NNN`·`TGL-NNN` (아래 코드표) |
-| `Severity` | `error`(문서를 거부한다 — encode·check·gen이 멈춘다) 또는 `warning`(권고 — 문서는 받는다) |
-| `Path` | 파서에 준 문서 경로 |
-| `Pos` | 시작 위치 `{Line, Col}` — 1부터 센 줄과 줄 첫 바이트부터 센 바이트 열(go/token과 같다). 0은 모름 |
-| `End` | 끝 위치(배타). 파서가 AST에 위치를 채우므로(아래 §AST 위치) 검증 진단은 문제가 된 부분을 가리킨다 — 이름·참조·인자 키나 값·출력·참조 경로가 있으면 그것(백틱 포함, 적힌 그대로), 없으면 문장(`Pos.Col`은 들여쓰기와 목록 표지 `- `·`N. ` 뒤 첫 바이트, `End`는 같은 줄의 마지막 공백 아닌 바이트 바로 뒤). AST에 위치가 없는(`.geul`·프로그램이 만든 AST) 진단은 줄만 있거나 0이다 |
+| `Level` | `LevelCheck`(심각도 error — 문서를 거부한다. encode·check·gen이 멈춘다) 또는 `LevelLint`(심각도 warning — 권고. 문서는 받는다) |
+| `Pos.File` | 파서에 준 문서 경로 |
+| `Pos.Line`, `Pos.Col` | 시작 위치 — 1부터 센 줄과 줄 첫 바이트부터 센 바이트 열(go/token과 같다). 0은 모름 |
+| `End` | 끝 위치(배타, `Line`·`Col`만). 파서가 AST에 위치를 채우므로(아래 §AST 위치) 검증 진단은 문제가 된 부분을 가리킨다 — 이름·참조·인자 키나 값·출력·참조 경로가 있으면 그것(백틱 포함, 적힌 그대로), 없으면 문장(`Pos.Col`은 들여쓰기와 목록 표지 `- `·`N. ` 뒤 첫 바이트, `End`는 같은 줄의 마지막 공백 아닌 바이트 바로 뒤). AST에 위치가 없는(`.geul`·프로그램이 만든 AST) 진단은 줄만 있거나 0이다 |
 | `Message` | 무엇이 잘못인지. 코드를 되풀이하지 않는다 |
 
-**AST 위치.** 한국어·영어 두 파서는 같은 규칙으로 위치를 채운다. 단위는 `diag.Pos`와 같은 **바이트 열**(1부터, 줄 첫 바이트부터; 한글 한 글자는 3바이트)이고 끝은 배타다. 모든 문장(참조·정의·필드·규칙·사안 머리·필수 필드·노드·반박·우선·업무 머리·do 문장·내부 머리)에 `Line`·`Col`·`EndLine`·`EndCol`이 있고, `Document.SubjectSpan`은 주제 문장이다. 하위 요소는 `ast.Span`이다: `Ref.Span`(함수·사안 참조 `` `a`.`b` `` 전체), `NameSpan`(정의·필드·규칙·사안·노드·업무 이름), `See.AliasSpan`·`PackageSpan`, `Require.FieldSpan`, `Attack.TargetSpan`·`AttackerSpan`, `Supersede.SupersederSpan`·`SupersededSpan`, `Exec.CondSpan`(do 조건 사안), `DoArg.NameSpan`·`ValueSpan`(중첩 원소마다), `DoOutput.NameSpan`·`KeySpan`, `Document.PackageSpan`·`SubjectNameSpan`. 위치가 없는 것: `with`·`grounded on` 용어 목록, 내부의 사건·주기·`until`, 확신 조건, 필드 타입, 정의 값. `.geul`은 위치를 싣지 않는다(읽은 AST의 위치는 0) — `tangeul.EqualIgnoringLine`은 위치 필드를 모두 건너뛴다.
+`Phase`·`Advice`·`Basis`·`OperationID`는 비워 둔다.
+
+**AST 위치.** 한국어·영어 두 파서는 같은 규칙으로 위치를 채운다. 단위는 `diagnostic.Pos`와 같은 **바이트 열**(1부터, 줄 첫 바이트부터; 한글 한 글자는 3바이트)이고 끝은 배타다. 모든 문장(참조·정의·필드·규칙·사안 머리·필수 필드·노드·반박·우선·업무 머리·do 문장·내부 머리)에 `Line`·`Col`·`EndLine`·`EndCol`이 있고, `Document.SubjectSpan`은 주제 문장이다. 하위 요소는 `ast.Span`이다: `Ref.Span`(함수·사안 참조 `` `a`.`b` `` 전체), `NameSpan`(정의·필드·규칙·사안·노드·업무 이름), `See.AliasSpan`·`PackageSpan`, `Require.FieldSpan`, `Attack.TargetSpan`·`AttackerSpan`, `Supersede.SupersederSpan`·`SupersededSpan`, `Exec.CondSpan`(do 조건 사안), `DoArg.NameSpan`·`ValueSpan`(중첩 원소마다), `DoOutput.NameSpan`·`KeySpan`, `Document.PackageSpan`·`SubjectNameSpan`. 위치가 없는 것: `with`·`grounded on` 용어 목록, 내부의 사건·주기·`until`, 확신 조건, 필드 타입, 정의 값. `.geul`은 위치를 싣지 않는다(읽은 AST의 위치는 0) — `tangeul.EqualIgnoringLine`은 위치 필드를 모두 건너뛴다.
 
 여러 진단은 `diag.List`로 모은다. `diag.List`는 `error`를 구현하고 글은 진단마다 한 줄 `path:line: message`(경고는 `path:line: warning: message`)다 — 코드가 생기기 전의 글과 같으므로 글을 줄 단위로 나누어 읽는 호출자는 그대로 돈다. 코드와 위치는 `diag.FromError(err)` 또는 `errors.As(err, &list)`로 얻는다.
 
@@ -34,7 +36,7 @@
 | `registry.TangdownImports(doc)` | 별칭 → 생성 Go import 경로(TANGDOWN 패키지 별칭만) — `gen`의 `GenerateOptions.Imports`로 넘긴다 |
 | `validate.Lint(doc)` | `[]string` — `Diagnose`의 경고를 글로 바꾼 것(예전 꼴) |
 
-`tangdown check md`는 진단을 한 줄에 하나씩 `path:line:col: CODE severity: message`(예: `orders/b.md:7:3: TGV-030 error: …`)로 낸다 — `Diagnostic.Error()`에 열·코드·심각도를 더한 꼴이다. 열은 진단이 가진 것을 쓰고(AST 위치), 줄만 있으면 원문에서 `List.Locate`로 문장 위치를 채우며, 줄·열을 모르면 0이다. 경로·줄·열 순으로 정렬해 오류·경고 모두 stderr에 쓰고, 오류가 하나라도 있으면 종료 1이다(MANUAL.md §Commands).
+`tangdown check md`는 진단을 한 줄에 하나씩 `path:line:col: CODE severity: message`(예: `orders/b.md:7:3: TGV-030 error: …`)로 낸다 — `List.Error()`의 한 줄에 열·코드·심각도를 더한 꼴이다(심각도는 `LevelCheck`가 `error`, `LevelLint`가 `warning`). 열은 진단이 가진 것을 쓰고(AST 위치), 줄만 있으면 원문에서 `List.Locate`로 문장 위치를 채우며, 줄·열을 모르면 0이다. 경로·줄·열 순으로 정렬해 오류·경고 모두 stderr에 쓰고, 오류가 하나라도 있으면 종료 1이다(MANUAL.md §Commands).
 
 인코더 자신의 불변식 실패(`doc.VerifyTiling`, 스캐너·파서 어긋남)는 문서의 잘못이 아니라 내부 오류라 진단이 아니다 — 코드 없는 보통 `error`다.
 

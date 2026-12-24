@@ -7,6 +7,7 @@
 - 2026-12-11: (yongol) 10번 SSOT "TS (tangstd·커스텀 함수)". 진단 접두사 `CFP`/`CFV` → `TSP`/`TSV`(번호 그대로, 옛 코드는 `codes.yaml`의 `legacy`). 커스텀 함수 I/O 금지 TSV-011 신설
 - 2026-12-11: yongol `pkg/custom`을 tangdown `pkg/custom`으로 옮겼다(사용자 결정, 이곳이 유일한 원본이고 yongol은 import한다). 진단 형식(`Diagnostic`, `Pos`, `Level`, `CodeInfo`, `Compare`, `Sort`, `String`)을 yongol `pkg/diagnostic` 규격대로 이 패키지에 두었다. 명령 `tangdown check custom [PATH]`. 검사 대상을 specs 폴더뿐 아니라 Go 패키지·패키지 트리로 넓히고, 가장 가까운 `go.mod`의 모듈로 tangstd(std)와 custom을 가른다: TSV-011은 custom만, 새 TSV-012(DB import, 직접·간접)·TSV-013(`interface.yaml` DB 계약)은 std만(tangstd 루트 시험 `TestNoDBImport`·`TestNoDBContract`가 하던 검사)
 - 2026-12-11: 레거시 XFF-40, PRV-10~PRV-16을 옮겼다. TSV-014(rule·do 함수 스텁, std·custom), custom만 TSV-015(`panic`)·TSV-016(`Context`·`Backing` `Get` 값의 comma-ok 없는 단언)·TSV-017(`Unmarshal` 오류 무시)·TSV-018(길이 확인 없는 `x[0]`)·TSV-019(포인터 값 맵 원소의 필드 읽기)·TSV-020(`Get*`·`Find*` 결과의 필드 읽기). PRV-13(`Scan`)·PRV-17(`defer Close`)은 TSV-011로 대상이 없어 옮기지 않았다
+- 2026-12-24: 이 패키지에 두었던 진단 모델 사본(`Diagnostic`, `Pos`, `Level`, `Phase`, `CodeInfo`, `Example`, `Compare`, `Sort`, `codes.yaml` 도구)을 없애고 tangstd `go/pkg/diagnostic`을 직접 쓴다(사용자 결정: 진단 모델은 한 곳). 코드·문구·출력은 그대로다
 
 ## 역할
 
@@ -24,11 +25,9 @@ TANGDOWN이 부르는 Go host 함수(rule, do — 패키지의 `var Funcs = tang
 
 | 이름 | 시그니처 | 설명 |
 |---|---|---|
-| `ParseDir` | `(path string) ([]Package, []Diagnostic)` | PATH 아래를 읽는다(아래 "대상"). 패키지는 경로 순, 진단은 `Compare` 순 |
-| `CodeInfos` | `() []CodeInfo` | `codes.yaml`의 코드 전부(TSP·TSV) |
+| `ParseDir` | `(path string) ([]Package, []diagnostic.Diagnostic)` | PATH 아래를 읽는다(아래 "대상"). 패키지는 경로 순, 진단은 `diagnostic.Compare`(파일·줄·열·코드) 순이고 같으면 메시지 순 |
+| `CodeInfos` | `() []diagnostic.CodeInfo` | `codes.yaml`의 코드 전부(TSP·TSV) |
 | `Grammar` | `string` | 문법서 `GRAMMAR.md`(embed). 바른 예(`go ok` 블록)는 `TestGrammar`가 `ParseDir`로 진단 0을 확인 |
-| `Compare`, `Sort` | `(a, b Diagnostic) int`, `([]Diagnostic)` | 파일·줄·열·코드·메시지 순 |
-| `Diagnostic.String` | `() string` | `file:line:col: CODE [level]: message` |
 
 ### 대상
 
@@ -42,7 +41,7 @@ std·custom은 PATH에서 위로 가장 가까운 `go.mod`의 `module`로 정한
 
 ## 진단 형식
 
-`Diagnostic{Pos{File, Line, Col}, Phase, Level, Code, Message, Advice, Basis}`. 열은 바이트 단위(go/token 그대로), `Level`은 `check`·`lint`, 코드는 `TS[PVL]-NNN`(`checkCode`가 강제: P·V는 check, L은 lint). yongol `pkg/diagnostic`과 같은 규격이고, yongol은 필드를 그대로 옮겨 쓴다. tangdown `pkg/diag`(TGP/TGV/TGL, severity error·warning, 줄 기준 열)와는 따로 둔다: 이 코드는 yongol 진단표(`codes.yaml`의 `CodeInfo` 항목, `yongl explain`)에도 들어가야 하기 때문이다.
+tangstd `go/pkg/diagnostic`의 `Diagnostic`을 쓴다(한 줄 꼴은 `String()`의 `file:line:col: CODE [level]: message`). `Phase`는 TSP가 `parse`, TSV가 `validate`이고, `Basis`는 Go 문법 오류(TSP-002)의 원문만 싣고, `End`·`Advice`·`OperationID`는 비운다. 열은 바이트 단위(go/token 그대로), `Level`은 `check`·`lint`, 코드는 `TS[PVL]-NNN`이다(P·V는 check, L은 lint. 글자와 수준은 `diagnostic.CheckCode`로, `TS` 접두사는 이 패키지의 시험이 확인한다).
 
 ## 모델
 
@@ -86,7 +85,7 @@ std·custom은 PATH에서 위로 가장 가까운 `go.mod`의 `module`로 정한
 | TSV-019 | custom | 포인터 값 맵 원소의 필드를 바로 읽음(`m[k].F`) |
 | TSV-020 | custom | `Get*`·`Find*` 메서드 결과의 필드를 바로 읽음 |
 
-규칙의 근거는 `RULES.md`, 쓰는 법은 `GRAMMAR.md`. 코드 목록의 SSOT는 `codes.yaml`이고 `codes_gen.go`는 거기서 `generateCodes`로 만든다(시험이 생성물과 같은지 확인한다).
+규칙의 근거는 `RULES.md`, 쓰는 법은 `GRAMMAR.md`. 코드 목록의 SSOT는 `codes.yaml`이고 `codes_gen.go`는 거기서 `diagnostic.GenerateCodes`로 만든다(시험이 생성물과 같은지 확인한다).
 
 ## CLI
 

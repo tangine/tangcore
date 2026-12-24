@@ -116,12 +116,12 @@ do   log.TransferComplete      (can deposit / recipient valid)
 | `pkg/tangdown` | 생성 코드가 쓰는 런타임: saga 보상, once 가드 | `Required`, `InitCompensation`, `PushCompensation`, `Compensate`, `OnceDone`, `Review` |
 | `pkg/ast`, `pkg/parser` | 로케일 독립 AST, 마크다운 → AST | `parser.Parse` |
 | `pkg/validate`, `pkg/effects` | 구조 검증과 lint, 정적 effect summary 분석기 | `validate.Diagnose`, `validate.Validate`, `effects.Closure` |
-| `pkg/diag` | 파서·검증기가 함께 쓰는 진단(코드·심각도·위치·메시지). 코드표는 [DIAGNOSTICS.ko.md](../DIAGNOSTICS.ko.md) | `diag.Diagnostic`, `diag.List`, `diag.FromError` |
+| `pkg/diag` | 파서·검증기가 함께 쓰는 진단 코드와 진단 목록(진단 한 건은 tangstd `diagnostic.Diagnostic`). 코드표는 [DIAGNOSTICS.ko.md](../DIAGNOSTICS.ko.md) | `diag.List`, `diag.Errorf`, `diag.FromError` |
 | `pkg/eval`, `pkg/gen`, `pkg/materialize`, `pkg/types` | 참조 평가기, Go 코드 생성, 파일 목록 스냅샷, 필드 타입 | `eval.CompileDocument`, `gen.GenerateWithOptions` |
 | `pkg/codec/en`, `pkg/codec/ko`, `pkg/codec/scan` | 로케일 무관 span 스캐너 위의 한·영 표면 코덱 | `codec/en.ENCodec`, `codec/ko.KoCodec` |
 | `pkg/tangeul` | TANGEUL 이진 단일 진실(`.geul` = GEUL t002 DOC 하나, TOULMIN 코덱): 로드/저장, AST+prose 타일링 | `tangeul.Load`, `tangeul.Save` |
 | `pkg/tangeul/registry` | TANGDOWN 패키지: 참조 경로의 종류 판정, 패키지 적재, 패키지 검사 | `registry.DiagnosePackage`, `registry.DiagnosePackageWith`, `registry.CheckPackage`, `registry.TangdownImports`, `registry.ReadDocument`, `registry.PackageDirs` |
-| `pkg/custom` | Go 호스트 함수를 함수 계약으로 검사(`tangdown check custom`): 파싱, 등록, std/custom 대상 규칙. yongol 규격의 자체 진단, 코드는 [codes.yaml](pkg/custom/codes.yaml) | `custom.ParseDir`, `custom.Sort`, `custom.CodeInfos` |
+| `pkg/custom` | Go 호스트 함수를 함수 계약으로 검사(`tangdown check custom`): 파싱, 등록, std/custom 대상 규칙. 진단은 tangstd `diagnostic.Diagnostic`, 코드는 [codes.yaml](pkg/custom/codes.yaml) | `custom.ParseDir`, `custom.CodeInfos` |
 | `pkg/translatego` | `.geul`을 거치지 않는 직접 번역 경로(`.md` → `.go`)의 단일 진입점 | `translatego.Translate` |
 | `pkg/check` | Yongol에서 생성한 CLI가 호출하는 호스트 함수 | |
 

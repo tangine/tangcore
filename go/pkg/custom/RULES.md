@@ -1,6 +1,6 @@
 # custom 규칙 목록 (설계 문서)
 
-이 문서는 Go host 함수 코드(사용자 커스텀 함수 `specs/internal/**/*.go`와 tangstd 모듈) 단독 규칙의 설계 근거다. 진단 코드 목록(요약·설명·예·고치는 법)의 SSOT는 `codes.yaml`이고, 코드 상수 `codes_gen.go`는 거기서 `generateCodes`로 만든다(생성 명령은 없고, 시험이 생성물과 같은지 확인한다). 명령은 `tangdown check custom [PATH]`. 쓰는 법은 `GRAMMAR.md`. 교차 규칙은 마지막 절에 후보만 있고 구현하지 않았다.
+이 문서는 Go host 함수 코드(사용자 커스텀 함수 `specs/internal/**/*.go`와 tangstd 모듈) 단독 규칙의 설계 근거다. 진단 코드 목록(요약·설명·예·고치는 법)의 SSOT는 `codes.yaml`이고, 코드 상수 `codes_gen.go`는 거기서 `diagnostic.GenerateCodes`로 만든다(생성 명령은 없고, 시험이 생성물과 같은지 확인한다). 명령은 `tangdown check custom [PATH]`. 쓰는 법은 `GRAMMAR.md`. 교차 규칙은 마지막 절에 후보만 있고 구현하지 않았다.
 
 ## 무엇인가
 

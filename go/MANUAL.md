@@ -32,7 +32,7 @@ Each reason can establish failure on its own. Requiring all three would miss a f
 | `pkg/ast`, `pkg/parser`, `pkg/validate`, `pkg/effects`, `pkg/eval`, `pkg/gen`, `pkg/materialize`, `pkg/types` | AST, markdown parser, validator/lint, effect summary, reference evaluator, Go codegen, list materialization, field types | see "Key API by Package" below |
 | `pkg/codec/en`, `pkg/codec/ko`, `pkg/codec/scan` | EN/KO surface codecs over a shared locale-blind span scanner | `TANGEUL.en.md`, `TANGEUL.ko.md` |
 | `pkg/tangeul` | TANGEUL binary stream: the `.geul` SSOT the CLI operates on (load/save, AST+prose tiling) | `pkg/tangeul/README.md` |
-| `pkg/custom` | Go host functions against the function contract (`tangdown check custom`), with its own yongol-spec diagnostics and `codes.yaml` | `pkg/custom/README.md` |
+| `pkg/custom` | Go host functions against the function contract (`tangdown check custom`), with tangstd `diagnostic.Diagnostic` diagnostics and its own `codes.yaml` | `pkg/custom/README.md` |
 | `pkg/check` | Host functions used by the generated CLI | `test/README.md` |
 
 ## How to Navigate
@@ -164,7 +164,7 @@ Provides and Internal bodies.
 | `parser` | English markdown → AST | `Parse(path string) (*ast.Document, error)`, `ParseSource(src, path string) (*ast.Document, error)` — a parse error is a `diag.List` of TGP diagnostics with statement spans |
 | `tangeul` | binary SSOT stream: `.geul` load/save + AST/prose tiling | `Load`, `Save`, `EqualIgnoringLine`; en/ko surface codecs implement `doc.Codec` (see `TANGEUL.en.md`, `TANGEUL.ko.md`) |
 | `validate` | structural checks + advisories, as coded diagnostics (`DIAGNOSTICS.ko.md`) | `Diagnose(doc *ast.Document) diag.List` (every TGV error, then every TGL warning, in one list), `Validate(doc *ast.Document) error` (the TGV errors as a `diag.List`, nil when none: malformed/duplicate names, See aliases that are not Go identifiers, dangling references, definition/rule/node binding conflicts, invalid `every` intervals, with terms, do/rule argument and output blocks, weights/forces outside `[0, 1]`, Go identifiers gen cannot emit, checking/don't/supersede cycles — and execution statements in a case, which only a `.geul` stream or a hand-built AST can still carry), `ValidateReferences(doc *ast.Document) error` (only the dangling-reference rules, in line order; `tangdown encode` runs it on the parsed `.md` so every reference error carries its `.md` line), `Lint(doc *ast.Document) []string` (the TGL warnings as text: a `do` without `once` in a `tangdown:Internal` body, certainty gates outside `(50%, 100%]`, time-of-day `every` schedules, which `gen` does not support) |
-| `diag` | the diagnostic type shared by the parsers and the validator | `Diagnostic{Code, Severity, Path, Pos, End, Message}`, `List` (implements `error`; text is one `path:line: message` per diagnostic), `FromError(err) (List, bool)`, `List.Locate(src)` (fill the statement span), code constants `Code*` (TGP parse, TGV validate, TGL lint — listed in `DIAGNOSTICS.ko.md`) |
+| `diag` | the TG codes and the diagnostic list shared by the parsers and the validator; one diagnostic is tangstd `diagnostic.Diagnostic` (`LevelCheck` = error, `LevelLint` = warning) | `List` (`[]diagnostic.Diagnostic`; implements `error`; text is one `path:line: message` per diagnostic), `FromError(err) (List, bool)`, `List.Locate(src)` (fill the statement span), code constants `Code*` (TGP parse, TGV validate, TGL lint — listed in `DIAGNOSTICS.ko.md`) |
 | `effects` | static effect-summary analyzer | `Closure(doc *ast.Document, endpoint string) ([]Entry, error)`, `List(doc *ast.Document) []Entry`; `Entry{Owner, Func, Once, Case, Unless, Certainty}` |
 | `gen` | AST → Go source | `Generate`, `GenerateWithOptions`, `GeneratePackage(docs []*ast.Document, opts []GenerateOptions) (files []string, helpers string, err error)` (the documents of one package: one Go file per document plus one shared helper file) (`GenerateOptions.Imports` maps a TANGDOWN-package See alias to its generated Go import path; `tangdown gen` fills it from `registry.TangdownImports`) — definitions and materialized list Backing, rules, case graphs, endpoints, internal triggers, `gofmt`-ed. A host function reached through a See alias is emitted with an upper-case first letter (`` `bank`.`withdraw` `` → `bank.Withdraw`); a See path is a language-neutral logical path (TANGEUL §Logical paths) resolved to a Go import path: `` see `x` from `tangdown/<pkg>` `` imports `github.com/tangine/tangcore/go/pkg/<pkg>`, `tangstd/<pkg>` imports `github.com/tangine/<standard-module>/go/pkg/<pkg>`, any other path goes under the module of the document's nearest `go.mod` (`internal/pay` → `<module>/internal/pay`) |
 | `tangeul/registry` | TANGDOWN packages: See path kind (a directory of TANGDOWN documents relative to the document, else a Go package's logical path), package loading and the package check | `CheckPackage(dir string) (docs []*ast.Document, diags diag.List)`, `DiagnosePackage(dir string) diag.List` (per document the TGV/TGL of `validate.DiagnoseInPackage`, then the package rules TGV-027…032, TGL-005), `TangdownImports(doc *ast.Document) (map[string]string, error)`, `ReadDocument(path string) (*ast.Document, diag.List)` (one `.md`/`.geul` document, or its TGP / TGV-032 diagnostics), `PackageDirs(root string) []string` (every directory under root, root included, holding TANGDOWN documents — `tangdown check md <dir>`) |
@@ -303,7 +303,7 @@ any other argument — the old `tangdown check <path>` form included — is an
 unknown command (usage error, exit `2`).
 
 `tangdown check custom [PATH]` runs `custom.ParseDir` on PATH (default `.`, a
-folder) and prints `custom.Sort`ed diagnostics, one `String()` line each on
+folder) and prints `diagnostic.Sort`ed diagnostics, one `String()` line each on
 stdout, `file:line:col: CODE [level]: message`, then `check N, lint M`; with a
 check diagnostic the exit status is `1`. Only `go/parser`, `go/ast` and
 `go/token` are used. PATH is one Go package or a tree of them; a yongol specs
@@ -314,8 +314,8 @@ decides the target, with no flag: the tangstd module
 database — TSV-012 for a DB import, direct or through its own packages (the
 chain is in the message), TSV-013 for an `interface.yaml` declaring a DB
 contract — and any other code is custom and may not do I/O (TSV-011). The
-diagnostics are `custom.Diagnostic`, yongol's diagnostic spec (byte columns,
-level check/lint, code `TS[PVL]-NNN`, advice, basis), not `pkg/diag`; the
+diagnostics are tangstd `diagnostic.Diagnostic` (byte columns, level
+check/lint), with codes `TS[PVL]-NNN`; the
 codes are in `pkg/custom/codes.yaml` (`custom.CodeInfos`), described in
 `pkg/custom/README.md`, `RULES.md` and `GRAMMAR.md`.
 
@@ -389,14 +389,14 @@ billing/pay.md:0:0: TGL-005 warning: package "pay" differs from its directory na
 
 `CODE` is `TGP-NNN`, `TGV-NNN` or `TGL-NNN` (`DIAGNOSTICS.ko.md`); severity is
 `error` or `warning`; line and column are 1-based, `0` when unknown. The column
-counts **bytes** from the start of the line (as `diag.Pos` and go/token do — a
+counts **bytes** from the start of the line (as `diagnostic.Pos` and go/token do — a
 Hangul syllable is 3 bytes). A diagnostic about a `.md` points at the part of the
 statement it is about (a name, reference, argument key or value, output, See
 path — the AST positions both parsers fill), else at the statement; one that
 carries only a line gets the statement start from the source
 (`diag.List.Locate`). It is
-`diag.Diagnostic.Error()` (`path:line: message`) with the column, code and
-severity added. Lines are sorted by path, then line, then column; an identical
+a line of `diag.List.Error()` (`path:line: message`) with the column, code and
+severity added (`LevelCheck` prints as `error`, `LevelLint` as `warning`). Lines are sorted by path, then line, then column; an identical
 repeated line is printed once. Warnings share stderr with errors so
 the report is one sorted stream; stdout carries only `ok`, printed when there
 is no error (exit `0`, warnings alone succeed). Any error exits `1`.
