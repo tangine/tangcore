@@ -15,7 +15,7 @@ libclang은 쓰지 않는다. 파서는 손으로 쓴 작은 C 읽개다(주석,
 
 `build/tangdown gen PATH -t c -o OUT`에서 대상 언어 기본값은 C다. PATH는 마크다운 파일 또는 같은 폴더의 `*.tangdown.md` 문서 묶음이다. OUT이 폴더면 `tangdown_gen.c`를 쓰고, `.c` 경로면 해당 파일을 쓴다. 생략하면 표준 출력에 쓴다. Go 도구 없이 실행한다. 생성한 C 파일은 참조하는 tangstd 패키지와 tangine에 링크한다. 호출 예시는 `tests/gen/run.c`에 있다.
 
-- `tangdown_checking(name, ctx, host, &verdict)`는 활성 일반 규칙의 최댓값을 반환한다. 없으면 −1이다. 다른 사안의 연속 판정값을 All과 Any에서도 그대로 쓴다.
+- `tangdown_checking(name, ctx, host, &verdict)`는 사안의 유일한 결론의 판정값을 `verdict`에 쓴다. 다른 사안의 연속 판정값을 All과 Any에서도 그대로 쓴다.
 - `tangdown_provide(name, ctx, host)`는 업무를 순서대로 실행한다. 중첩 반복의 각 원소는 쓰기 영역과 사안 캐시를 따로 갖는다. 한 번만 실행하는 단계는 성공했을 때만 루트 맥락에 위치별로 기록한다.
 - `tangdown_internal(kind, name, ctx, host, &done)`은 이벤트(`on`) 또는 틱(`every`) 한 번을 처리한다. 주기 호출은 호스트가 담당한다. 각 틱 시작 전에 종료 사안을 판정하고 성립하면 done을 켠다.
 - 맥락에 `tangine_value_release` 소멸자를 등록한다. host는 사용자 함수 레지스트리이며 별칭이 붙은 함수 이름은 `별칭.함수명`이다. user_data는 키와 태그가 일치하는 포인터로 주입한다. 예를 들어 `ctx->set(ctx, "tangstd/mail", tangine_value_ptr("tangstd/mail", &transport, NULL))`이다. 사용자 함수는 `host/함수명`을 쓴다. 규칙의 근거는 소유권을 넘기는 `tangine_value`이며 반환 오류는 `tangine_error_free`로 해제한다.

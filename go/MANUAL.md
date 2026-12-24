@@ -1,6 +1,6 @@
 # tangdown — Manual for AI Agents
 
-tangdown is TANGEUL, a markdown policy language compiled onto the tangine rule engine (`github.com/tangine/tangine/go/pkg/tangine`, imported as a dependency, v0.10.0). For engine concepts (Graph, Rule, Spec, Ground, h-Categoriser, evaluation flow), see the tangine Go MANUAL: https://github.com/tangine/tangine/blob/main/go/MANUAL.md
+tangdown is TANGEUL, a markdown policy language compiled onto the tangine rule engine (`github.com/tangine/tangine/go/pkg/tangine`, imported as a dependency; see `go.mod` for the version). For engine concepts (Graph, Rule, Spec, Ground, verdict computation, evaluation flow), see the tangine Go MANUAL: https://github.com/tangine/tangine/blob/main/go/MANUAL.md
 
 Module `github.com/tangine/tangcore/go`. See the [build instructions](README.md#install) for the generated CLI.
 
@@ -64,7 +64,7 @@ conclusion is the tangine evaluation. Use `all` or `any` to judge a case for eac
 An empty list gives +1 for `all` and −1 for `any`. In Provides, use
 `for each` to run a numbered block in list order.
 
-### Document Shape (7 sections, in order)
+### Document Shape (8 sections, in order)
 
 | Section | Purpose |
 |---|---|
@@ -73,6 +73,7 @@ An empty list gives +1 for `all` and −1 for `any`. In Provides, use
 | `tangdown:Definitions` | constants, struct types, inline JSON string-list Backing, and registry-loaded file Backing |
 | `tangdown:Rules` | named host rules (`` `n` uses `alias`.`F` ``, KO `` `n` 은 … `별칭`.`F` 쓰는 규칙이다 ``); owns `with` criteria and `{…}` arguments and `grounded on` fact contracts. The condition-rule (expression) grammar is removed (TGP-020) |
 | `tangdown:Cases` | binds named Rules to general/counter/except graph roles and case-specific qualifier/level; also owns supports, attacks, supersedes, and checking. Cases only judge — a `do`/`undo`/`run` edge in a case is an error |
+| `tangdown:Systems` | named systems that judge several cases per tick, up to a tick limit. Each tick runs Observe → Judge → Act → Stop (Observe and Act are optional). Judged cases all read the previous tick's verdicts, never each other's new ones; stop cases read the new verdicts. A Provides body runs one with `` execute system `S` ``. Go generation only, no `.geul` encoding (TANGEUL.en.md §System phases) |
 | `tangdown:Provides` | external entry points (endpoints); the numbered body runs in order and supports required inputs, `for each` blocks and conditional or unconditional `do` statements; `run`/`check` there is an error |
 | `tangdown:Internal` | event/tick-driven triggers with no external caller; the numbered body holds only `do` statements, run in order; `run`/`check` there is an error |
 
@@ -101,8 +102,8 @@ helpers (`tangdown.PushCompensation`, `tangdown.Compensate`,
 `tangdown.CommitCompensation`, `tangdown.Review`) have no source form for now —
 compensation is decision pending. In generated Go one case is one rule func
 `func(tangine.Context, tangine.Backing) (float64, any)` exported as
-`Checking<Case>` (the maximum verdict among its general rules, `−1` if none,
-and the `[]tangine.EvalResult`), and one endpoint is one do func
+`Checking<Case>` (the verdict of the case's single claim and that claim rule's
+evidence), and one endpoint is one do func
 `func(tangine.Context, tangine.Backing) error`; the `once` key is
 `once:<subject>.<endpoint>#<n>`. A See alias may be a Go keyword or predeclared
 identifier (`error`): `gen` imports it as `<alias>pkg` (`errorpkg`). Host
@@ -208,15 +209,15 @@ Legacy Case-local `using`/`with`/`grounded on` remains readable only when no sam
 
 ### TANGEUL — the binary stream the CLI operates on
 
-Since Phase 007 the executing `tangdown` commands are **`.geul`-only**: they no
-longer parse `.md` directly. `tangdown encode <file.md>` absorbs an authored markdown surface
+`tangdown ast`, `effects` and `decode` read **`.geul` only** and do not parse
+`.md`. `tangdown encode <file.md>` absorbs an authored markdown surface
 into a `.geul` file (the `tangeul` package — AST + verbatim prose
 spans, locale-independent, the single source of truth; the file is exactly one
 GEUL t002 DOC whose records follow the TOULMIN codec, see
-`pkg/tangeul/README.md` §Binary format), and `ast`/`effects`/`gen` load that
-`.geul`. The long-term path stays `.md → .geul`; `check` alone also takes a
-`.md` (or a directory of them) as input, so a document is checked where it is
-authored (§Commands). The authoring
+`pkg/tangeul/README.md` §Binary format), and `ast`/`effects` load that
+`.geul`. The long-term path stays `.md → .geul`; `check md` and `gen` take a
+`.geul`, a `.md` or a directory, so a document is checked where it is
+authored, and `translate` takes a `.md` or a directory (§Commands). The authoring
 locale (en or ko) is auto-detected from the first `## tangdown:` section header's
 keyword (English `Subject`/`Cases`/… vs Korean `주제`/`사안`/…) and resolved to
 the matching registered `doc.Codec`; the whole document is one locale. `tangdown
@@ -284,7 +285,8 @@ $ tangdown gen transfer.geul --target go | grep -n 'bank\.Withdraw'
 
 ```bash
 tangdown encode <file.md> [-o out.geul]       # absorb a .md surface into a .geul stream (locale auto-detected)
-tangdown decode <file.geul> [--locale en|ko]  # render a stream back to text (default: mode-1 byte-identical; --locale: mode-2)
+tangdown translate <file.md|dir> --to ko|en [-o out]  # translate TANGDOWN syntax between Korean and English (dir: -o required)
+tangdown decode <file.geul> [--locale en|ko] [-o out]  # render a stream back to text (default: mode-1 byte-identical; --locale: mode-2)
 tangdown check md <file.md|file.geul>         # check one document: validate + lint + Funcs; prints "ok" or diagnostics
 tangdown check md <dir>                       # package-check every TANGDOWN package under <dir>, recursively (<dir>/.tgignore applied)
 tangdown check custom [PATH]                  # check the Go host functions (rule, do) under PATH (default ".") against the function contract
@@ -295,9 +297,8 @@ tangdown gen <dir|file.md> --target go -o <folder>  # check like `tangdown check
 tangdown gen <file.geul> --target go [-o <folder>]  # check, then generate one document (stdout, or <folder>/<name>.go)
 ```
 
-`tangdown check` is a command group with no path of its own (`NewCheckCmd`): its
-subcommands are `md` (`NewCheckMdCmd`, TANGDOWN documents) and `custom`
-(`NewCheckCustomCmd`, Go host functions). Bare `tangdown check` prints its help;
+`tangdown check` is a command group with no path of its own: its
+subcommands are `md` (TANGDOWN documents) and `custom` (Go host functions). Bare `tangdown check` prints its help;
 any other argument — the old `tangdown check <path>` form included — is an
 unknown command (usage error, exit `2`).
 

@@ -1,6 +1,6 @@
 # TANGEUL
 
-**Toulmin Amgoud Nute Graph - General Encoding Unified Language — English translation (canonical: `TANGEUL.ko.md`)**
+**Toulmin Argument Nute Graph - General Encoding Unified Language — English translation (canonical: `TANGEUL.ko.md`)**
 
 An executable language written by AI and read by humans. A markdown file is the executable code itself.
 
@@ -279,7 +279,7 @@ the shortest decimal (`0.8`).
 | Node | Engine | Meaning (when it attacks) |
 |---|---|---|
 | `general rule` | Rule (Warrant) | claim (as an attacker it acts as a rebuttal) |
-| `counter rule` | Counter (Rebuttal) | rebuttal — adds to the target's denominator; one full rebuttal brings a full warrant to `0`, it does not reverse it |
+| `counter rule` | Counter (Rebuttal) | rebuttal — subtracts from the target's numerator and adds to its denominator; one full rebuttal brings a full warrant to `0`, it does not reverse it |
 | `except rule` | Except (Defeater) | exception — gates the target's applicability; one full exception brings it to `−1` |
 
 `, level fail` / `, level review` is an optional trailing modifier on a node
@@ -312,20 +312,25 @@ Three distinct conditions are used below; the word "Active" alone is not used fo
 
 | Term | Condition | Engine | Used for |
 |---|---|---|---|
-| **applies** | the rule's own verdict `v > −1` | `TraceEntry.Activated` | an attacker contributes only while it applies; a node that does not apply is `−1` and its attackers are not evaluated |
+| **applies** | the rule's own verdict `b > −1` | `TraceEntry.Activated` | a node that does not apply is `−1` and its attackers are not evaluated. A node that can receive support evaluates its incoming signals even when its own verdict is `−1` |
 | **prevails** | applies **and** final verdict `> 0` (certainty above 50%) | `Activated && Verdict > 0` | a case is established (`checking`, `until`, the condition of a `do` statement) when its single claim prevails |
-| **effective applicability `a_eff`** | `a_eff = (v+1)/2 · Π_except (1 − F·(v_j+1)/2)` | `EvalResult.Applicability` | a superseder excludes while its `a_eff > 0` |
+| **effective applicability `a_eff`** | `(b+1)/2 · Π_except (1 − F·max(0, v_k))` (without support) | `EvalResult.Applicability` | a superseder excludes while its `a_eff > 0` |
 
-The verdict of a node with own verdict `v`, qualifier `q`, rebuttals `j ∈ R` and exceptions `k ∈ E` (each with attack force `F`, default 1, and each counted only while it applies) is
+The verdict of a node with own verdict `b`, qualifier `q`, supports `i ∈ P`, rebuttals `j ∈ R` and exceptions `k ∈ E` (each edge with force `F`, default 1) is given below. `α` is Alpha and `n` is the exponent, both 1 by default. The final verdict `v` of an edge's source node becomes a signal only when positive.
 
 ```
-a      = (v + 1) / 2
-S      = Σ_{j∈R} F_j · (v_j + 1)/2          rebuttal: denominator
-a_eff  = a · Π_{k∈E} (1 − F_k · (v_k + 1)/2)  exception: applicability gate
-verdict = 2 · q · a_eff / (1 + S) − 1
+z_x     = max(0, v_x)                    signal
+S       = Σ_{i∈P} F_i · z_i^n            support
+A       = Σ_{j∈R} F_j · z_j^n            rebuttal
+G       = Π_{k∈E} (1 − F_k · z_k)        exception: applicability gate
+u       = (α·b + S − A) / (α + S + A)
+verdict = q · G · (1 + u) − 1
+a_eff   = G · (α·(b + 1)/2 + S) / (α + S)
 ```
 
-A `strict` node ignores its attackers. Whether an attacker is a rebuttal or an exception is decided by **the attacker's role** (`except rule` → exception, anything else → rebuttal), not by the edge: the same `don't`/`attacks` statement is a denominator term from a counter rule and a gate from an except rule.
+This has the same form as divisive normalization, found in biological neural networks. Dividing by the sum of the incoming signals keeps `u` within `[−1, 1]` however many signals arrive. The shared form does not mean that the engine reproduces a neural implementation or its time course.
+
+A `strict` node ignores its incoming signals. Whether an attacker is a rebuttal or an exception is decided by **the attacker's role** (`except rule` → exception, anything else → rebuttal), not by the edge: the same `don't`/`attacks` statement adds to the rebuttal sum `A` from a counter rule and multiplies the gate `G` from an except rule.
 
 ### Defeat edges (don't / do not / attacks ... with force)
 
@@ -333,14 +338,14 @@ A `strict` node ignores its attackers. Whether an attacker is a rebuttal or an e
 1. don't `<target>` when `<attacker>`
 2. `<attacker>` attacks `<target>` with force <F>
 ```
-While the attacker applies, it attacks the target. `do not` is equivalent to `don't`.
+While the attacker's final verdict is positive, it attacks the target. `do not` is equivalent to `don't`.
 
 | Form | Force | GEUL | Engine |
 |---|---|---|---|
 | `` don't `<target>` when `<attacker>` `` (omitted) | 1 | ATTACKS, `F_FORCE` off | `attacker.Attacks(target)` |
 | `` `<attacker>` attacks `<target>` with force <F> `` (explicit) | `F` | ATTACKS, `F_FORCE` on + SIGNED-DECIMAL | `attacker.Attacks(target, F)` |
 
-- **Force** `F` scales one attack: the attacker's contribution `(v+1)/2` is multiplied by `F` before it enters the denominator (rebuttal) or the gate (exception) — §Judgment terms. It is a property of the edge; do not confuse it with a node's Strength (defeasible/strict) or its qualifier.
+- **Force** `F` scales one attack: the attacker's signal `max(0, v)` is multiplied by `F` before it enters the rebuttal sum (rebuttal) or the gate (exception) — §Judgment terms. It is a property of the edge; do not confuse it with a node's Strength (defeasible/strict) or its qualifier.
 - `F` is a number in `[0, 1]` with at most four decimal places. A value outside the range or a finer one is a load error (the parser rejects the literal; `Validate` rejects such a value in any AST).
 - The explicit form always records its force — `with force 1` and `with force 1.0` set `F_FORCE` and stay the explicit statement on every round trip; only `don't` leaves it off.
 - **Spelling and round trips.** The `.geul` stream stores the force as a SIGNED-DECIMAL with trailing zeros trimmed, so `0.50` and `0.5` are the same value there. The authored bytes are not lost: the whole source is kept in the stream's SOURCE record, and mode-1 decoding (`tangdown decode`) replays it byte-for-byte, `0.50` included. Mode-2 decoding (`tangdown decode --locale en|ko`) regenerates each statement from the AST and prints the shortest decimal (`0.5`, `1`). This is the same rule `qualified` follows.
@@ -354,12 +359,12 @@ While the attacker applies, it attacks the target. `do not` is equivalent to `do
 While the superseder's effective applicability `a_eff > 0` (§Judgment terms — its
 own applicability after its exceptions; rebuttals against it do not count), the
 superseded node is **crisply excluded from the tally** (it never enters the
-h-Categoriser traversal — only its trace is marked Excluded). An excluded node
+verdict computation — only its trace is marked Excluded). An excluded node
 keeps its own power to exclude. → `superseder.Supersedes(superseded)`
 
 | Edge | Effect | Engine |
 |---|---|---|
-| `don't <y> when <x>` / `<x> attacks <y> with force F` | graded: a rebuttal `<x>` lowers `<y>` through the denominator, an exception `<x>` gates `<y>`'s applicability (enters the tally) | `x.Attacks(y[, F])` |
+| `don't <y> when <x>` / `<x> attacks <y> with force F` | graded: a rebuttal `<x>` lowers `<y>` through both numerator and denominator, an exception `<x>` gates `<y>`'s applicability (enters the tally) | `x.Attacks(y[, F])` |
 | `<x> supersedes <y>` | crisply excludes `<y>` from the tally while `a_eff(x) > 0` (deterministic priority) | `x.Supersedes(y)` |
 
 The priority-chain form requires at least three distinct names. It is parser
@@ -375,7 +380,7 @@ case and must not form a cycle (validated independently of the Attacks graph).
 
 ### Rebuttal cycles (Go)
 
-Each property is optional and may appear once, in any order before the numbered body. Cycles are disabled by default. Alpha and exponent default to 1 and accept finite positive decimals independently, including in acyclic cases. Each rebuttal contributes its force times `((verdict + 1) / 2)^exponent / alpha`. Exceptions are unaffected.
+Each property is optional and may appear once, in any order before the numbered body. Cycles are disabled by default. Alpha and exponent default to 1 and accept finite positive decimals independently, including in acyclic cases. Each rebuttal contributes its force times `max(0, verdict)^exponent`. Alpha weights the node's own verdict in both numerator and denominator (§Judgment terms). Neither affects exceptions.
 
 ```markdown
 - in case of `advance`
@@ -392,7 +397,7 @@ Each property is optional and may appear once, in any order before the numbered 
 
 Both weighted attacks and `don't` generate `Attacks`. The claim stays outside all cycles. Exception cycles, supersession cycles and recursive case calls remain invalid. Supersession does not provide a path to the claim.
 
-The engine updates each cyclic component synchronously from the previous round, reusing rule outputs. Convergence requires a maximum verdict change of at most `1e-12`. Failure to converge after 4,096 rounds returns an error. English and Korean Markdown support this declaration for Go generation. Binary `.geul` encoding rejects it.
+The engine updates each cyclic component synchronously from the previous round, reusing rule outputs. Convergence requires every node to be within `1e-12` of its equilibrium value. Failure to converge after 4,096 rounds returns an error. English and Korean Markdown support this declaration for Go generation. Binary `.geul` encoding rejects it.
 
 ## Provides (tangdown:Provides) — endpoints, executed in order
 
@@ -704,10 +709,10 @@ How the verdicts come out (every predicate here is bool, so each rule's own verd
 | `block ip` | `exempt internal ip` | `block ip` verdict | `authenticate` verdict | `can access` | fires |
 |---|---|---|---|---|---|
 | false | — | −1 (does not apply) | +1 | established | Allow, AccessResult |
-| true | false | +1 | 0 — one full rebuttal: `2·1/(1+1) − 1` | not established | Deny |
+| true | false | +1 | 0 — one full rebuttal: `(1 − 1)/(1 + 1)` | not established | Deny |
 | true | true | −1 — the exception gates its applicability to 0 | +1 — the gated rebuttal contributes 0 | established | Allow, AccessResult |
 
-The exception does not attack `authenticate`; it removes `block ip` (a gate on the rebuttal), so the internal IP restores full authentication rather than a compromise value. To make blocking only partial, write `` `block ip` attacks `authenticate` with force 0.5 `` — then a blocked external IP leaves `authenticate` at `2·1/(1+0.5) − 1 ≈ 0.33`, which still prevails.
+The exception does not attack `authenticate`; it removes `block ip` (a gate on the rebuttal), so the internal IP restores full authentication rather than a compromise value. To make blocking only partial, write `` `block ip` attacks `authenticate` with force 0.5 `` — then a blocked external IP leaves `authenticate` at `(1 − 0.5)/(1 + 0.5) ≈ 0.33`, which still prevails.
 
 `` do `policy`.`Deny` unless `can access` `` is **an action taken on judgment rejection** — a negated condition + `do`. Rejection is one branch of the normal path. If `policy`.`Deny` returns an error, the endpoint stops there and returns that error.
 
@@ -889,7 +894,7 @@ CASE_REF = NAME | NAME "." NAME        # same grammar as FUNC_REF: bare local ca
 4. **Three-way split of declaration, connection, and execution** — node registration (`is a ... rule`) and defeat edges (`don't ... when`) live in Cases; execution (`do`, `do … when`, `do … unless`) lives in Provides and Internal bodies, triggered by a case being established or not, or unconditionally.
 5. **Policy in Cases, sequence in Provides** — Cases hold the judgment policy; Provides holds the provision surface (CLI/HTTP/func), required inputs, and the ordered steps the endpoint executes.
 6. **Separate execution from evaluation.** Each tick may evaluate a case with bounded internal feedback.
-7. **Continuous-valued verdict** — a counter rule lowers its target through the denominator (one full rebuttal → 0), an except rule gates its applicability (one full exception → −1), and an attack force scales either. Graded execution via the certainty gate (`if N% certain`).
+7. **Continuous-valued verdict** — a counter rule lowers its target through both numerator and denominator (one full rebuttal → 0), an except rule gates its applicability (one full exception → −1), and an attack force scales either. Graded execution via the certainty gate (`if N% certain`).
 8. **No concealment** — all policy is open to the auditor.
 9. **1:1 Go API correspondence** — `checking→Evaluate`, `once→ctx guard`; one case = one rule func, one endpoint = one do func.
 10. **Written by AI, read by humans** — readability is maximized.
@@ -932,8 +937,8 @@ Declare systems after Cases and before Provides. The original flat list of judgm
 Observe and Act are optional. Judge and Stop each occur once and require distinct cases. Do not mix grouped and flat syntax.
 
 1. **Observe** reads prior verdicts, defaulting to zero for missing records.
-2. **Judge** evaluates participants against the updated context and prior verdicts.
+2. **Judge** evaluates participants against the updated context and the previous tick's verdicts. Cases in this phase do not see each other's new results. Rebuttal cycles inside a case are solved within this evaluation and do not count as ticks.
 3. **Act** runs matching calls in order using this tick’s participant verdicts.
-4. **Stop** evaluates termination cases against current verdicts and action outputs. Any positive stop verdict terminates the system. The final allowed tick also runs Stop. The caller is responsible for safe shutdown on errors or exhaustion.
+4. **Stop** evaluates termination cases against current verdicts and action outputs. Verdicts of other stop cases are those of the previous tick. Any positive stop verdict terminates the system. The final allowed tick also runs Stop. The caller is responsible for safe shutdown on errors or exhaustion.
 
 Observe and Act accept numbered do statements with the usual arguments, outputs and once guards. Conditions can only name Judge participants. They read a snapshot at phase entry without reevaluation. Errors skip later phases. A failed tick publishes no new judgments. External effects and ordinary context writes are not rolled back. Systems support Markdown to Go generation only. GEUL encoding is unavailable.

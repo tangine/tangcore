@@ -1,10 +1,10 @@
 # tangdown
 
-[![version](https://img.shields.io/badge/version-0.10.0-blue)](https://github.com/tangine/tangdown/releases)
+[![version](https://img.shields.io/badge/version-v1.0.1-blue)](https://github.com/tangine/tangdown/releases)
 
 [English](README.md)
 
-TANGEUL은 [tangine](https://github.com/tangine/tangine) 규칙 엔진 위에 컴파일되는 마크다운 정책 언어다. 이 모듈은 tangine을 의존성으로 가져온다(`github.com/tangine/tangine/go/pkg/tangine`, v0.10.0). `tangdown:사안` 블록은 `tangine.Graph`로 그대로 컴파일되며 판정만 한다. 실행은 `tangdown:업무`·`tangdown:내부` 본문의 do 문장이 사안을 조건으로(`면`/`가 아니면`) 또는 조건 없이 순서대로 하고, 감사용 정적 effect summary를 제공한다(`undo` 보상은 결정 대기). 이 저장소는 TANGEUL 도구 체인(파서, 검증기, 평가기, Go 코드 생성기, 한·영 코덱, `.geul` 이진 스트림, `tangdown` CLI용 호스트 함수)을 담는다.
+TANGEUL은 [tangine](https://github.com/tangine/tangine) 규칙 엔진 위에 컴파일되는 마크다운 정책 언어다. 이 모듈은 tangine을 의존성으로 가져온다(`github.com/tangine/tangine/go/pkg/tangine`, 버전은 [go.mod](go.mod)). `tangdown:사안` 블록은 `tangine.Graph`로 그대로 컴파일되며 판정만 한다. 실행은 `tangdown:업무`·`tangdown:내부` 본문의 do 문장이 사안을 조건으로(`면`/`가 아니면`) 또는 조건 없이 순서대로 하고, 감사용 정적 effect summary를 제공한다(`undo` 보상은 결정 대기). 이 저장소는 TANGEUL 도구 체인(파서, 검증기, 평가기, Go 코드 생성기, 한·영 코덱, `.geul` 이진 스트림, `tangdown` CLI용 호스트 함수)을 담는다.
 
 판정은 세 층이다. 원자 판정은 규칙 함수(Go 호스트 함수, 또는 tangstd `expression` 패키지의 비교 함수 `IsAtLeast`·`IsIn`·`IsNotEmpty` 등을 `tangdown:규칙`의 호스트 규칙으로 선언)가 하고, 조합(근거·반박·예외·무효다·배제한다·다른 사안 `판정`)은 사안이 하고, 결론은 tangine 평가가 낸다. 조건식 규칙 문법(`` <조건> `n` 이다 ``)은 없어졌다(TGP-020).
 
@@ -50,8 +50,10 @@ TANGEUL은 [tangine](https://github.com/tangine/tangine) 규칙 엔진 위에 �
 ```
 
 - 같은 문서의 여러 업무가 시스템을 호출할 수 있다. 사안은 같은 패키지에서 찾는다.
-- 틱 상한은 양의 정수다. 일반 사안과 종료 사안은 각각 하나 이상 필요하다. 같은 사안을 두 번 넣거나 시스템 안에서 업무 함수를 실행할 수 없다.
-- 일반 사안은 직전 틱의 판정을 읽는다. 첫 틱에는 기존 판정을 쓰고 없는 판정은 0으로 시작한다. 종료 사안은 방금 얻은 일반 판정을 읽고, 다른 종료 사안은 직전 값으로 본다.
+- 틱 상한은 양의 정수다. 일반 사안과 종료 사안은 각각 하나 이상 필요하다. 같은 사안을 두 번 넣을 수 없다.
+- 한 틱은 관측 → 판정 → 행동 → 종료판정 순서로 진행한다. 관측과 행동은 선택 사항이며 do 문장을 실행한다. 그 조건에는 이 시스템의 판정 단계에 참여하는 사안만 쓴다. 단계별로 쓰는 형식은 [TANGEUL.ko.md](../TANGEUL.ko.md#시스템의-관측판정행동종료판정-go)를 참조한다.
+- 일반 사안은 모두 직전 틱의 같은 스냅샷을 읽는다. 같은 틱에 다른 사안이 낸 결과를 보지 않으므로 나열 순서가 판정에 영향을 주지 않는다. 첫 틱에는 기존 판정을 쓰고 없는 판정은 0으로 시작한다. 종료 사안은 방금 얻은 일반 판정을 읽고, 다른 종료 사안은 직전 값으로 본다.
+- 틱은 `순환 가능하다.`를 선언한 사안 내부의 반복과 다르다. 내부 반복은 규칙 함수의 결과를 고정하고 한 번의 판정 안에서 수렴값을 구한다. 틱은 관측과 규칙 평가를 다시 하며 수렴을 보장하지 않는다.
 - 종료 사안 중 하나라도 양수면 종료한다. 상한에 도달해도 마지막 판정과 근거를 `맥락["judgments"]`에 남긴다. 독립적인 입력에는 새 맥락을 쓴다.
 - Markdown 검사와 Go 코드 생성을 지원한다. 시스템을 담은 문서의 GEUL 저장은 지원하지 않는다.
 
