@@ -13,7 +13,7 @@ func TestIgnoreRules(t *testing.T) {
 	root := t.TempDir()
 	writeCheckFile(t, filepath.Join(root, ".tgignore"), "drafts/\n")
 	rules := ignoreRules(root)
-	if !rules.Ignored("drafts", true) || rules.Ignored("orders", true) {
+	if !rules.Match("drafts", true) || rules.Match("orders", true) {
 		t.Errorf("ignoreRules = %v; want drafts ignored, orders kept", rules)
 	}
 }

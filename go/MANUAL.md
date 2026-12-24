@@ -366,8 +366,8 @@ The directory walk of `tangdown check md <dir>` and `tangdown gen <dir>` is one
 function (`walkPackages` in `pkg/check`) and reads `<dir>/.tgignore` —
 that file only, no parent directory's; without it nothing is left out, and
 there are no default exclusions (`defaultIgnorePatterns`, empty, is the one
-place that would add them). The syntax and matching are gitignore's, ported
-from filefunc's `.ffignore` (`internal/tgignore`, checked against
+place that would add them). The syntax and matching are gitignore's, by
+tangast's `ignore` package (`go/pkg/ignore`; the walk is checked against
 `git ls-files --ignored` by `TestGitParity`): `#` comments, `!` re-includes
 with the last matching pattern winning, a trailing `/` matches directories
 only, a leading or inner `/` anchors to `<dir>`, `*`/`?`/`[...]` stay within

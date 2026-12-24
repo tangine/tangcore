@@ -1,6 +1,6 @@
-//ff:func feature=tangdown type=util control=sequence
+//ff:func feature=check type=test control=sequence
 //ff:what gitCases — the .tgignore contents of the git parity test (one item is one file)
-package tgignore
+package check
 
 func gitCases() []string {
 	return []string{

@@ -21,8 +21,9 @@ TANGEUL은 [tangine](https://github.com/tangine/tangine) 규칙 엔진으로 컴
 ```sh
 git clone https://github.com/tangine/tangine.git
 git clone https://github.com/tangine/tangstd.git
+git clone https://github.com/tangine/tangast.git
 git clone https://github.com/tangine/tangcore.git
-go work init ./tangine/go ./tangstd/go ./tangcore/go ./tangcore/go/pkg/gen/testdata/funcsmod
+go work init ./tangine/go ./tangstd/go ./tangast/go ./tangcore/go ./tangcore/go/pkg/gen/testdata/funcsmod
 cd tangcore/go
 go test ./pkg/parser -run '^TestParseSource$'
 ```

@@ -1,6 +1,6 @@
-//ff:func feature=tangdown type=util control=iteration dimension=1
+//ff:func feature=check type=test control=iteration dimension=1
 //ff:what TestGitParity — for many .tgignore contents the ignored files match git ls-files --ignored (skipped without git)
-package tgignore
+package check
 
 import (
 	"fmt"

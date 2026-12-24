@@ -3,15 +3,20 @@
 package check
 
 import (
+	"os"
 	"path/filepath"
+	"strings"
 
-	"github.com/tangine/tangcore/go/internal/tgignore"
+	"github.com/tangine/tangast/go/pkg/ignore"
 )
 
 // ignoreRules compiles defaultIgnorePatterns followed by the lines of
 // root/.tgignore — only that file, no parent directory's; when it is absent
-// nothing beyond the defaults is ignored.
-func ignoreRules(root string) tgignore.Rules {
-	lines := append(defaultIgnorePatterns(), tgignore.Parse(filepath.Join(root, tgignore.FileName))...)
-	return tgignore.Compile(lines)
+// or cannot be read nothing beyond the defaults is ignored.
+func ignoreRules(root string) *ignore.Matcher {
+	lines := defaultIgnorePatterns()
+	if data, err := os.ReadFile(filepath.Join(root, ignoreFileName)); err == nil {
+		lines = append(lines, string(data))
+	}
+	return ignore.Parse(strings.Join(lines, "\n"))
 }
